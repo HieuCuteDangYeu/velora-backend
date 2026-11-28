@@ -997,3 +997,6 @@ On the original 48 rows, run 101 scored 0.60 / 0.75 and run 102 0.56 / 0.69, aga
 | Korean | 0.42 / 0.42 | 0.25 / 0.33 |
 
 Most remaining misses are English answers about French or Korean speech, where a detail is translated wrongly, and chapter questions where the title leads retrieval to the wrong part of the video. Using the translated subtitle tracks as evidence is the next lever; it was not tried here.
+
+### Literal translation in the answer check (run 103; 2026-11-29, bf7c1e74, reverted in 3291ee24)
+A fourth check step told the model to translate evidence in another language literally and to quote passages it could not translate. On the 48 cross-lingual chapter rows, correct went from 0.56 to 0.52 and summary-correct from 0.71 to 0.56 (Korean 0.42 to 0.25), so it was reverted and the range run stopped. Five of the reels had been re-indexed in between (Whisper subscribe-line fix), so part of the drop may be transcript changes, but there is no gain to keep.

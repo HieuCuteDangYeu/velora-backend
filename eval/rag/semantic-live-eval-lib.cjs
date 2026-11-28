@@ -532,6 +532,10 @@ function claudeJson(
         HOME: process.env.HOME,
         TERM: 'dumb',
         NO_COLOR: '1',
+        // The account profile the caller is signed in with, as run-claude-rag-judge.cjs passes it.
+        ...(process.env.CLAUDE_CONFIG_DIR
+          ? { CLAUDE_CONFIG_DIR: process.env.CLAUDE_CONFIG_DIR }
+          : {}),
       },
     },
   );

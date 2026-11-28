@@ -25,7 +25,9 @@ const MAP = '.benchmarks/diverse-reel-map.json';
 const REFERENCE_DIR = 'test-data/reel-integration/diverse/reference';
 const BOT_USER_ID = process.env.BOT_USER_ID || 'b6ddf921-c87c-4f68-8d71-f1b1fd33f3e7';
 
-const readRows = () => fs.readFileSync(CASES, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+// --cases <path> reads another copy of the dataset (for example rows still waiting for review).
+const casesArg = process.argv.indexOf('--cases');
+const readRows = () => fs.readFileSync(casesArg > 0 ? process.argv[casesArg + 1] : CASES, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const writeAtomic = (file, data) => { fs.writeFileSync(`${file}.tmp`, JSON.stringify(data, null, 2)); fs.renameSync(`${file}.tmp`, file); };
 
 function referenceFor(fixtureId) {

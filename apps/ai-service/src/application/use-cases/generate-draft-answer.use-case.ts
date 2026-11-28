@@ -66,7 +66,6 @@ const ANSWER_CHECK_INSTRUCTION = [
   '1. For each sentence, find the evidence that states it. Remove or correct any detail, name, number, cause, example or opinion the evidence does not state.',
   '2. For each point the draft keeps, restore the qualifiers the evidence attaches to it: conditions, exceptions, contrasts, reasons, who says it, and quantities. A point stated without its qualifier is wrong.',
   '3. Add any main point of the requested interval that the draft leaves out, in chronological order.',
-  '4. When the evidence is in a different language from the question, translate what the speaker says literally: keep names, numbers and terms as spoken, and do not explain, generalise or fill in a passage you cannot translate with confidence; quote it in its original language instead.',
   'Stay within maxAnswerChars by tightening wording, not by dropping points or qualifiers. Return the full corrected answer with its claims and evidenceIds, not a list of changes.',
 ].join('\n');
 

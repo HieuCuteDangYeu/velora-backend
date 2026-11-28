@@ -978,3 +978,22 @@ Half of the chapter answers still wrong after the check scored 0.6 for one detai
 | Ranges, check + longer (run 100) | 0.56 | 0.60 | 0.65 | 51 s |
 
 Against the baselines: chapters +0.07 correct / +0.08 summary-correct, ranges +0.18 / +0.16. Each single step is within the ±0.1 run-to-run spread, but the two steps move every measure the same way on both sets. Still below the 0.85 target and the 0.75 interim aim for chapters.
+
+### 95 chapter questions (runs 101, 102; 2026-11-29, 6933b7f9)
+48 rows were too few to tell a step from noise, so 53 more template chapter rows were added from the YouTube chapters of the indexed videos, each checked by Haiku against the reference (53 kept, 6 marked partly answered). Rows with verdict `answered` give 95 chapters; each is also asked as a time range. Same code as runs 99 and 100, quiet system, Haiku judge. One chapter question hit an ai-service restart and was asked again; one 11-minute chapter timed out and counts as wrong.
+
+| Rows (95) | Correct (95% interval) | Summary-correct | Mean factual |
+|---|---|---|---|
+| Chapters (run 101) | 0.62 (±0.10) | 0.74 | 0.69 |
+| Ranges (run 102) | 0.56 (±0.10) | 0.66 | 0.66 |
+
+On the original 48 rows, run 101 scored 0.60 / 0.75 and run 102 0.56 / 0.69, against 0.67 / 0.71 and 0.56 / 0.60 in runs 99 and 100, so a rerun moves by about ±0.07. By audio language (correct / summary-correct):
+
+| Audio | Chapters | Ranges |
+|---|---|---|
+| English | 0.68 / 0.77 | 0.66 / 0.74 |
+| Vietnamese | 0.75 / 0.81 | 0.63 / 0.63 |
+| French | 0.50 / 0.80 | 0.45 / 0.70 |
+| Korean | 0.42 / 0.42 | 0.25 / 0.33 |
+
+Most remaining misses are English answers about French or Korean speech, where a detail is translated wrongly, and chapter questions where the title leads retrieval to the wrong part of the video. Using the translated subtitle tracks as evidence is the next lever; it was not tried here.

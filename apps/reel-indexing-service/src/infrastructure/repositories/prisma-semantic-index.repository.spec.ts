@@ -21,6 +21,95 @@ const config = {
   get: jest.fn((key: string) => configValues[key]),
 };
 
+function qdrantScopeFixture(hitId?: string) {
+  const record = {
+    id: 'doc-1',
+    reelId: 'reel-1',
+    indexAttemptId: 'attempt-1',
+    userId: 'user-1',
+    parentId: null,
+    tags: ['food'],
+    sourceLengthClass: 'SHORT',
+    indexVersion: 'v1',
+    embeddingProvider: embeddingIdentity.provider,
+    embeddingModel: embeddingIdentity.model,
+    embeddingVersion: embeddingIdentity.version,
+    embeddingDimensions: embeddingIdentity.dimensions,
+    ordinal: 0,
+    embeddingInputHash: 'input-hash',
+    retrievalHash: 'retrieval-hash',
+    evidenceHash: null,
+  };
+  const scopeRow = {
+    rowId: 'row-1',
+    record,
+    digest: '1234',
+    generation: 3n,
+    manifestHash: 'manifest',
+    readyCollection: 'test',
+    readyFingerprint: 'stable',
+    readyEpoch: 'epoch-1',
+    readyAt: new Date('2026-11-01T00:00:00Z'),
+    epoch: 'epoch-1',
+  };
+  const finalRow = {
+    id: 'doc-1',
+    reelId: 'reel-1',
+    text: 'noodles',
+    vectorDistance: 0.2,
+  };
+  const queries: string[] = [];
+  const results = [[scopeRow], [scopeRow], [finalRow]];
+  const tx = {
+    $queryRaw: jest.fn((sql: { strings: string[] }) => {
+      queries.push(sql.strings.join('?'));
+      return Promise.resolve(results.shift());
+    }),
+  };
+  const db = {
+    $transaction: jest.fn((fn: (client: typeof tx) => unknown) =>
+      Promise.resolve(fn(tx)),
+    ),
+  };
+  const pointId = vectorPointId('REEL', 'reel-1', 'attempt-1', '3', 'doc-1');
+  const search = jest.fn().mockResolvedValue([
+    {
+      id: hitId ?? pointId,
+      score: 0.8,
+      payload: {
+        ...record,
+        kind: 'REEL',
+        stableId: 'doc-1',
+        projectionGeneration: '3',
+        manifestHash: 'manifest',
+      },
+    },
+  ]);
+  const repository = new PrismaSemanticIndexRepository(
+    db as never,
+    {
+      get: (key: string) =>
+        key === 'INDEX_VECTOR_SEARCH_BACKEND' ? 'qdrant' : configValues[key],
+    } as never,
+    { required: true } as never,
+    {
+      identity: jest
+        .fn()
+        .mockResolvedValue({ collection: 'test', fingerprint: 'stable' }),
+      search,
+    } as never,
+  );
+
+  return { repository, search, queries, pointId };
+}
+
+const qdrantQuery = {
+  queryText: 'noodles',
+  queryEmbedding: Array(SEMANTIC_INDEX_EMBEDDING_DIMENSIONS).fill(0.01),
+  queryEmbeddingModel: embeddingIdentity.model,
+  queryEmbeddingVersion: embeddingIdentity.version,
+};
+
 describe('PrismaSemanticIndexRepository single-vector search', () => {
   it('keeps Qdrant request deadlines independent of a slow SQL scope check', async () => {
     const tx = { $queryRaw: jest.fn().mockResolvedValue([]) };
@@ -62,90 +151,9 @@ describe('PrismaSemanticIndexRepository single-vector search', () => {
   });
 
   it('checks Qdrant hits against identity columns without serialising whole rows', async () => {
-    const record = {
-      id: 'doc-1',
-      reelId: 'reel-1',
-      indexAttemptId: 'attempt-1',
-      userId: 'user-1',
-      parentId: null,
-      tags: ['food'],
-      sourceLengthClass: 'SHORT',
-      indexVersion: 'v1',
-      embeddingProvider: embeddingIdentity.provider,
-      embeddingModel: embeddingIdentity.model,
-      embeddingVersion: embeddingIdentity.version,
-      embeddingDimensions: embeddingIdentity.dimensions,
-      ordinal: 0,
-      embeddingInputHash: 'input-hash',
-      retrievalHash: 'retrieval-hash',
-      evidenceHash: null,
-    };
-    const scopeRow = {
-      rowId: 'row-1',
-      record,
-      digest: '1234',
-      generation: 3n,
-      manifestHash: 'manifest',
-      readyCollection: 'test',
-      readyFingerprint: 'stable',
-      readyEpoch: 'epoch-1',
-      readyAt: new Date('2026-11-01T00:00:00Z'),
-      epoch: 'epoch-1',
-    };
-    const finalRow = {
-      id: 'doc-1',
-      reelId: 'reel-1',
-      text: 'noodles',
-      vectorDistance: 0.2,
-    };
-    const queries: string[] = [];
-    const results = [[scopeRow], [scopeRow], [finalRow]];
-    const tx = {
-      $queryRaw: jest.fn((sql: { strings: string[] }) => {
-        queries.push(sql.strings.join('?'));
-        return Promise.resolve(results.shift());
-      }),
-    };
-    const db = {
-      $transaction: jest.fn((fn: (client: typeof tx) => unknown) =>
-        Promise.resolve(fn(tx)),
-      ),
-    };
-    const pointId = vectorPointId('REEL', 'reel-1', 'attempt-1', '3', 'doc-1');
-    const search = jest.fn().mockResolvedValue([
-      {
-        id: pointId,
-        score: 0.8,
-        payload: {
-          ...record,
-          kind: 'REEL',
-          stableId: 'doc-1',
-          projectionGeneration: '3',
-          manifestHash: 'manifest',
-        },
-      },
-    ]);
-    const repository = new PrismaSemanticIndexRepository(
-      db as never,
-      {
-        get: (key: string) =>
-          key === 'INDEX_VECTOR_SEARCH_BACKEND' ? 'qdrant' : configValues[key],
-      } as never,
-      { required: true } as never,
-      {
-        identity: jest
-          .fn()
-          .mockResolvedValue({ collection: 'test', fingerprint: 'stable' }),
-        search,
-      } as never,
-    );
+    const { repository, search, queries, pointId } = qdrantScopeFixture();
 
-    const hits = await repository.searchReels({
-      queryText: 'noodles',
-      queryEmbedding: Array(SEMANTIC_INDEX_EMBEDDING_DIMENSIONS).fill(0.01),
-      queryEmbeddingModel: embeddingIdentity.model,
-      queryEmbeddingVersion: embeddingIdentity.version,
-    });
+    const hits = await repository.searchReels(qdrantQuery);
 
     expect(hits.map((hit) => hit.reelId)).toEqual(['reel-1']);
     expect(search).toHaveBeenCalledWith(
@@ -157,6 +165,16 @@ describe('PrismaSemanticIndexRepository single-vector search', () => {
       expect(query).toContain('t.xmin::text AS digest');
       expect(query).not.toContain('to_jsonb(t)');
     }
+  });
+
+  it('rejects a Qdrant hit whose point id is outside the captured scope', async () => {
+    const { repository } = qdrantScopeFixture(
+      vectorPointId('REEL', 'reel-2', 'attempt-1', '3', 'doc-9'),
+    );
+
+    await expect(repository.searchReels(qdrantQuery)).rejects.toThrow(
+      'Qdrant semantic retrieval is unavailable',
+    );
   });
 
   it('reads a timestamp-scoped active visual scene with Reel and version fences', async () => {

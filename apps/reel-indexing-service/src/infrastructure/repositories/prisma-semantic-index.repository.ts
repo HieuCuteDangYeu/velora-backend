@@ -755,19 +755,24 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         }),
       ).values(),
     ];
+    // Hash each in-scope row's point id once. Looking a hit up by re-hashing every row cost
+    // 120 hits x ~6,750 rows of SHA-256 (~1 s) and blocked the event loop, so a parallel
+    // search's 250 ms Qdrant deadline expired while it waited.
+    const pointIds = before.map((r) =>
+      vectorPointId(
+        kind,
+        r.record.reelId,
+        r.record.indexAttemptId,
+        r.generation!.toString(),
+        String(r.record['id']),
+      ),
+    );
+    const rowByPointId = new Map(pointIds.map((id, i) => [id, before[i]]));
     const hits = await measured('qdrantMs', () =>
       this.vectors!.search({
         kind,
         tuples,
-        pointIds: before.map((r) =>
-          vectorPointId(
-            kind,
-            r.record.reelId,
-            r.record.indexAttemptId,
-            r.generation!.toString(),
-            String(r.record['id']),
-          ),
-        ),
+        pointIds,
         vector: normalized.queryEmbedding!,
         limit: normalized.candidateLimit,
         signal: AbortSignal.timeout(250),
@@ -776,16 +781,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     if (hits.length !== Math.min(before.length, normalized.candidateLimit))
       throw new Error('projection_incomplete');
     const external = hits.map((hit, i) => {
-      const row = before.find(
-        (r) =>
-          vectorPointId(
-            kind,
-            r.record.reelId,
-            r.record.indexAttemptId,
-            r.generation!.toString(),
-            String(r.record['id']),
-          ) === hit.id,
-      );
+      const row = rowByPointId.get(hit.id);
       if (!row) throw new Error('hit_mismatch');
       const expected = {
         kind,

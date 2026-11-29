@@ -38,6 +38,22 @@ export class AuthServiceAdapter implements IAuthService {
     );
   }
 
+  async invalidateCachedUser(userId: string): Promise<void> {
+    try {
+      await lastValueFrom(
+        this.rmqClient
+          .send('auth.invalidate_cached_user', { userId })
+          .pipe(timeout(3000)),
+      );
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.warn(
+        `Auth user cache eviction failed; entry expires by TTL: ${errorMessage}`,
+      );
+    }
+  }
+
   deleteUserRoles(userId: string): void {
     this.rmqClient.emit('auth.delete_user_roles', { userId });
   }

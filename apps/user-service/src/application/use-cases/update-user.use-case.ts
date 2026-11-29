@@ -12,12 +12,14 @@ import { UserAlreadyExistsError } from '@user/domain/errors/user-already-exists.
 import { UserNotFoundError } from '@user/domain/errors/user-not-found.error';
 import { UsernameAlreadyTakenError } from '@user/domain/errors/username-already-taken.error';
 import * as bcrypt from 'bcrypt';
+import type { IAuthService } from '../../domain/interfaces/auth-service.interface';
 import type { IUserRepository } from '../../domain/interfaces/user.repository.interface';
 
 @Injectable()
 export class UpdateUserUseCase {
   constructor(
     @Inject('IUserRepository') private readonly userRepository: IUserRepository,
+    @Inject('IAuthService') private readonly authService: IAuthService,
   ) {}
 
   async execute(command: UpdateUserPayload): Promise<UpdateUserResponse> {
@@ -47,6 +49,8 @@ export class UpdateUserUseCase {
 
     try {
       const updatedUser = await this.userRepository.update(id, data);
+      // /auth/me reads a cached copy of the user; without this it keeps the old profile.
+      await this.authService.invalidateCachedUser(id);
 
       return {
         id: updatedUser.id!,

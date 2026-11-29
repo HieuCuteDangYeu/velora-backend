@@ -22,8 +22,9 @@ import { IUserService } from '../../domain/interfaces/user-service.interface';
 // for that is cached briefly in Redis. Only the identity fields returned to callers are
 // stored, never credentials, and a missing user or a failed lookup is never cached. A
 // deleted user is evicted by the delete event (`auth.delete_user_roles`) and a user changed
-// through this service is evicted on update or verification; profile edits made elsewhere
-// show up when the entry expires, so a deactivated or deleted user stops authenticating
+// through this service is evicted on update or verification; user-service evicts after a
+// profile or avatar edit (`auth.invalidate_cached_user`). Anything else shows up when the
+// entry expires, so a deactivated or deleted user stops authenticating
 // within the TTL (30 s by default, `AUTH_USER_CACHE_TTL_SECONDS`, 0 disables).
 const USER_KEY_PREFIX = 'auth:verify-user:';
 const DEFAULT_USER_TTL_SECONDS = 30;

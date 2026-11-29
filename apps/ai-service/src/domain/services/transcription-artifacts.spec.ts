@@ -1,4 +1,5 @@
 import {
+  removeStretchedSignOffs,
   removeTranscriptionArtifacts,
   stripTranscriptionArtifactsFromText,
 } from './transcription-artifacts';
@@ -98,6 +99,15 @@ describe('removeTranscriptionArtifacts', () => {
     expect(result[1]).toMatchObject({ start: 1, end: 10 });
   });
 
+  it('collapses the same loop in the plain text, and keeps short repeats', () => {
+    const loop = Array<string>(12).fill('không').join(' ');
+    expect(stripTranscriptionArtifactsFromText(`đi lại đi ${loop} nhá`)).toBe(
+      'đi lại đi không nhá',
+    );
+    const stutter = Array<string>(7).fill('không').join(' ');
+    expect(stripTranscriptionArtifactsFromText(stutter)).toBe(stutter);
+  });
+
   it('leaves stutters and ordinary text untouched', () => {
     const input = words(
       ...Array<string>(6).fill('醒'),
@@ -114,5 +124,61 @@ describe('removeTranscriptionArtifacts', () => {
       words('a', '点赞订阅转发', 'b'),
     );
     expect(result.map((item) => item.id)).toEqual([0, 1]);
+  });
+});
+
+describe('removeStretchedSignOffs', () => {
+  const timed = (...entries: [string, number][]) => {
+    let at = 0;
+    return entries.map(([text, seconds], id) => {
+      const item = { id, start: at, end: at + seconds, text };
+      at += seconds;
+      return item;
+    });
+  };
+  // Timings seen on reel 774b4d5f.
+  const invented: [string, number][] = [
+    ['Cảm', 12.9],
+    ['ơn', 0.02],
+    ['các', 14.2],
+    ['bạn', 0.02],
+    ['đã', 0.02],
+    ['theo', 0.02],
+    ['dõi.', 0.02],
+  ];
+  const spoken: [string, number][] = 'Cảm ơn các bạn đã theo dõi.'
+    .split(' ')
+    .map((word) => [word, 0.3]);
+
+  it('drops a sign-off stretched over silence from words and text', () => {
+    const result = removeStretchedSignOffs(
+      timed(...invented, ['nó', 0.2], ['còn', 0.5]),
+      'Cảm ơn các bạn đã theo dõi. nó còn',
+    );
+    expect(result.text).toBe('nó còn');
+    expect(result.words.map((item) => item.text)).toEqual(['nó', 'còn']);
+  });
+
+  it('keeps a sign-off spoken at a normal pace', () => {
+    const input = timed(...spoken);
+    const text = 'Cảm ơn các bạn đã theo dõi.';
+    expect(removeStretchedSignOffs(input, text)).toEqual({
+      words: input,
+      text,
+    });
+  });
+
+  it('removes only the invented one when the same sign-off is also spoken', () => {
+    const result = removeStretchedSignOffs(
+      timed(...invented, ['hết', 0.3], ...spoken),
+      'Cảm ơn các bạn đã theo dõi. hết Cảm ơn các bạn đã theo dõi.',
+    );
+    expect(result.text).toBe('hết Cảm ơn các bạn đã theo dõi.');
+    expect(result.words).toHaveLength(8);
+  });
+
+  it('keeps a long word that is not part of a sign-off', () => {
+    const input = timed(['không', 5], ['quay', 0.3]);
+    expect(removeStretchedSignOffs(input, 'không quay').words).toEqual(input);
   });
 });

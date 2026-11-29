@@ -21,6 +21,25 @@ const CREDIT_PHRASE = new RegExp(
 
 const MIN_LOOP_RUN = 8;
 
+// Sign-offs that creators also really say, so the words alone prove nothing.
+// Whisper's invented ones are stretched over silence or music: on 311 indexed
+// reels (2026-11-30) the two invented ones each had a word lasting 14-19 s,
+// and the normally spoken ones never more than 0.74 s.
+const SIGN_OFFS = [
+  'cảm ơn các bạn đã theo dõi',
+  'cảm ơn các bạn đã xem',
+  'cảm ơn các bạn đã lắng nghe',
+  'hẹn gặp lại các bạn',
+  'đăng ký kênh',
+  'thank you for watching',
+  'thanks for watching',
+  'thank you so much for watching',
+  'see you next time',
+  'see you in the next video',
+  'please subscribe',
+].map((phrase) => phrase.split(' '));
+const STRETCHED_WORD_SECONDS = 3;
+
 export interface TimedTranscriptItem {
   start: number;
   end: number;
@@ -29,7 +48,76 @@ export interface TimedTranscriptItem {
 }
 
 export function stripTranscriptionArtifactsFromText(text: string): string {
-  return text.replace(CREDIT_PHRASE, ' ').replace(/\s+/gu, ' ').trim();
+  const words = text
+    .replace(CREDIT_PHRASE, ' ')
+    .split(/\s+/u)
+    .filter(Boolean)
+    .map((word) => ({ start: 0, end: 0, text: word }));
+  // The saved transcript is built from this text, so loops go here too.
+  return collapseLoops(words)
+    .map((word) => word.text)
+    .join(' ');
+}
+
+const normalizeWord = (word: string): string =>
+  word
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
+
+function findPhrase(words: string[], phrase: string[]): number[] {
+  const starts: number[] = [];
+  for (let i = 0; i + phrase.length <= words.length; i += 1) {
+    if (phrase.every((word, k) => words[i + k] === word)) starts.push(i);
+  }
+  return starts;
+}
+
+/**
+ * Drops a stock sign-off whose word timings are impossible, from the word
+ * items and from the same place in the plain text. Needs one item per word:
+ * a whole segment normally lasts longer than the limit.
+ */
+export function removeStretchedSignOffs<T extends TimedTranscriptItem>(
+  words: T[],
+  text: string,
+): { words: T[]; text: string } {
+  const spoken = words.map((item) => normalizeWord(item.text));
+  const tokens = text.split(/\s+/u).filter(Boolean);
+  const written = tokens.map(normalizeWord);
+  const droppedWords = new Set<number>();
+  const droppedTokens = new Set<number>();
+
+  for (const phrase of SIGN_OFFS) {
+    const inWords = findPhrase(spoken, phrase);
+    const stretched = inWords.map((start) =>
+      words
+        .slice(start, start + phrase.length)
+        .some((item) => item.end - item.start >= STRETCHED_WORD_SECONDS),
+    );
+    if (!stretched.includes(true)) continue;
+
+    const inText = findPhrase(written, phrase);
+    // The text carries no timing, so its occurrences are matched by order. When
+    // the counts differ, it is only safe if every spoken one was invented.
+    const sameCount = inText.length === inWords.length;
+    const allStretched = !stretched.includes(false);
+    inText.forEach((start, n) => {
+      if (sameCount ? stretched[n] : allStretched) {
+        phrase.forEach((_, k) => droppedTokens.add(start + k));
+      }
+    });
+    inWords.forEach((start, n) => {
+      if (stretched[n]) {
+        phrase.forEach((_, k) => droppedWords.add(start + k));
+      }
+    });
+  }
+
+  return {
+    words: words.filter((_, i) => !droppedWords.has(i)),
+    text: tokens.filter((_, i) => !droppedTokens.has(i)).join(' '),
+  };
 }
 
 // Removes the stock credit phrase character by character, so an item that

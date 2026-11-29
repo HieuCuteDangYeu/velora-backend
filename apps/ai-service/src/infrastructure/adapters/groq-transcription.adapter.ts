@@ -2,6 +2,7 @@ import type { TranscriptionResult } from '@common/ai/interfaces/transcription-re
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
+  removeStretchedSignOffs,
   removeTranscriptionArtifacts,
   stripTranscriptionArtifactsFromText,
 } from '@ai/domain/services/transcription-artifacts';
@@ -127,7 +128,9 @@ export class GroqTranscriptionAdapter implements ITranscriptionService {
           );
         }
         this.keyPool.reportSuccess(keyIndex, response.headers, model);
-        const text = stripTranscriptionArtifactsFromText(payload.text ?? '');
+        const words = this.normalizeWords(payload.words);
+        const timed = removeStretchedSignOffs(words ?? [], payload.text ?? '');
+        const text = stripTranscriptionArtifactsFromText(timed.text);
         const detectedLanguage =
           typeof payload.language === 'string' && payload.language.trim()
             ? payload.language.trim().toLowerCase()
@@ -136,8 +139,7 @@ export class GroqTranscriptionAdapter implements ITranscriptionService {
           text,
           detectedLanguage,
           segments: this.withoutArtifacts(
-            this.normalizeWords(payload.words) ??
-              this.normalizeSegments(payload.segments),
+            words ? timed.words : this.normalizeSegments(payload.segments),
           ),
           wordCount: text ? text.split(/\s+/u).length : 0,
           provider: 'groq',

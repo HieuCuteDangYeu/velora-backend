@@ -111,9 +111,23 @@ export class QdrantReelVectorStoreAdapter implements IReelVectorStore {
   }
 
   async identity(signal?: AbortSignal): Promise<VectorTarget> {
-    const aliases = await this.request<{
-      aliases: { alias_name: string; collection_name: string }[];
-    }>('/aliases', 'GET', undefined, signal);
+    // Both reads are checked before anything is returned, so they can run together (each search
+    // reads the identity twice).
+    const [aliases, info] = await Promise.all([
+      this.request<{
+        aliases: { alias_name: string; collection_name: string }[];
+      }>('/aliases', 'GET', undefined, signal),
+      this.request<{
+        created_at?: string;
+        status: string;
+        config: {
+          params: {
+            vectors: { size: number; distance: string; datatype?: string };
+          };
+          quantization_config?: unknown;
+        };
+      }>(`/collections/${this.collection}`, 'GET', undefined, signal),
+    ]);
     if (
       !aliases.aliases?.some(
         (a) =>
@@ -121,16 +135,6 @@ export class QdrantReelVectorStoreAdapter implements IReelVectorStore {
       )
     )
       throw new Error('Qdrant alias identity mismatch');
-    const info = await this.request<{
-      created_at?: string;
-      status: string;
-      config: {
-        params: {
-          vectors: { size: number; distance: string; datatype?: string };
-        };
-        quantization_config?: unknown;
-      };
-    }>(`/collections/${this.collection}`, 'GET', undefined, signal);
     const vectors = info.config?.params?.vectors;
     if (
       !info.created_at ||

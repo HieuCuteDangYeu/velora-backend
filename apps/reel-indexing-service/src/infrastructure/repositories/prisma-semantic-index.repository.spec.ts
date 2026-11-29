@@ -59,11 +59,19 @@ function qdrantScopeFixture(hitId?: string) {
     vectorDistance: 0.2,
   };
   const queries: string[] = [];
-  const results = [[scopeRow], [scopeRow], [finalRow]];
+  // Answers each query by its kind; `fingerprints` is consumed one per fingerprint read.
+  const fingerprints: string[] = [];
   const tx = {
     $queryRaw: jest.fn((sql: { strings: string[] }) => {
       queries.push(sql.strings.join('?'));
-      return Promise.resolve(results.shift());
+      const text = sql.strings.join('?');
+      if (text.includes('string_agg('))
+        return Promise.resolve([
+          { rows: 1n, digest: fingerprints.shift() ?? 'stable-digest' },
+        ]);
+      if (text.includes('jsonb_build_object('))
+        return Promise.resolve([scopeRow]);
+      return Promise.resolve([finalRow]);
     }),
   };
   const db = {
@@ -100,7 +108,9 @@ function qdrantScopeFixture(hitId?: string) {
     } as never,
   );
 
-  return { repository, search, queries, pointId };
+  const scopeReads = () =>
+    queries.filter((query) => query.includes('jsonb_build_object(')).length;
+  return { repository, search, queries, pointId, fingerprints, scopeReads };
 }
 
 const qdrantQuery = {
@@ -112,7 +122,15 @@ const qdrantQuery = {
 
 describe('PrismaSemanticIndexRepository single-vector search', () => {
   it('keeps Qdrant request deadlines independent of a slow SQL scope check', async () => {
-    const tx = { $queryRaw: jest.fn().mockResolvedValue([]) };
+    const tx = {
+      $queryRaw: jest.fn((sql: { strings: string[] }) =>
+        Promise.resolve(
+          sql.strings.join('?').includes('string_agg(')
+            ? [{ rows: 0n, digest: '' }]
+            : [],
+        ),
+      ),
+    };
     let calls = 0;
     const db = {
       $transaction: jest.fn(async (fn: (tx: typeof tx) => unknown) => {
@@ -159,12 +177,43 @@ describe('PrismaSemanticIndexRepository single-vector search', () => {
     expect(search).toHaveBeenCalledWith(
       expect.objectContaining({ pointIds: [pointId] }),
     );
-    const scopeQueries = queries.slice(0, 2);
+    const scopeQueries = queries.filter((query) =>
+      query.includes('jsonb_build_object('),
+    );
+    expect(scopeQueries).toHaveLength(1);
     for (const query of scopeQueries) {
-      expect(query).toContain('jsonb_build_object(');
       expect(query).toContain('t.xmin::text AS digest');
       expect(query).not.toContain('to_jsonb(t)');
     }
+  });
+
+  it('reuses the captured scope while its fingerprint is unchanged', async () => {
+    const { repository, search, scopeReads } = qdrantScopeFixture();
+
+    await repository.searchReels(qdrantQuery);
+    await repository.searchReels(qdrantQuery);
+
+    expect(scopeReads()).toBe(1);
+    expect(search).toHaveBeenCalledTimes(2);
+  });
+
+  it('reads the scope again when its fingerprint changes', async () => {
+    const { repository, fingerprints, scopeReads } = qdrantScopeFixture();
+    fingerprints.push('v1', 'v1', 'v2', 'v2');
+
+    await repository.searchReels(qdrantQuery);
+    await repository.searchReels(qdrantQuery);
+
+    expect(scopeReads()).toBe(2);
+  });
+
+  it('fails the search when the scope changes while Qdrant is queried', async () => {
+    const { repository, fingerprints } = qdrantScopeFixture();
+    fingerprints.push('before', 'after');
+
+    await expect(repository.searchReels(qdrantQuery)).rejects.toThrow(
+      'Qdrant semantic retrieval is unavailable',
+    );
   });
 
   it('rejects a Qdrant hit whose point id is outside the captured scope', async () => {

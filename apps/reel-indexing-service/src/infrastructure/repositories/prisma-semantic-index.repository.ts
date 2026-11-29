@@ -22,7 +22,6 @@ import type {
 import {
   VECTOR_TABLES,
   validateVector,
-  vectorHash,
   vectorPointId,
 } from '@indexing/domain/services/reel-vector-manifest';
 import { PrismaVectorProjectionRepository } from './prisma-vector-projection.repository';
@@ -65,6 +64,35 @@ interface SearchRow {
   metadataRank: bigint | null;
 }
 
+interface ScopeRow {
+  rowId: string;
+  record: ReelVectorPayload & { id: string; [key: string]: unknown };
+  digest: string;
+  generation: bigint | null;
+  manifestHash: string | null;
+  readyCollection: string | null;
+  readyFingerprint: string | null;
+  readyEpoch: string | null;
+  readyAt: Date | null;
+  epoch: string | null;
+}
+
+/** The in-scope rows of one search scope, with what the Qdrant query and hit check derive from them. */
+interface CapturedScope {
+  fingerprint: string;
+  rows: ScopeRow[];
+  tuples: VectorTuple[];
+  pointIds: string[];
+  rowByPointId: Map<string, ScopeRow>;
+  capturedAt: number;
+}
+
+// Reading the whole scope costs 100-160 ms for ~5-7k rows, while its fingerprint costs ~15-30 ms; the
+// rows are re-read only when the fingerprint changes. The age limit is a safety net, not the freshness
+// mechanism.
+const SCOPE_CACHE_MAX_ENTRIES = 32;
+const SCOPE_CACHE_MAX_AGE_MS = 5 * 60_000;
+
 interface ReelDocumentRow {
   id: string;
   reelId: string;
@@ -90,6 +118,8 @@ interface ReelDocumentRow {
 
 @Injectable()
 export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
+  private readonly scopeCache = new Map<string, CapturedScope>();
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
@@ -666,20 +696,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       normalized.excludedIds,
       normalized.requiredIndexVersion,
     );
-    const rows = await tx.$queryRaw<
-      {
-        rowId: string;
-        record: ReelVectorPayload & { id: string; [key: string]: unknown };
-        digest: string;
-        generation: bigint | null;
-        manifestHash: string | null;
-        readyCollection: string | null;
-        readyFingerprint: string | null;
-        readyEpoch: string | null;
-        readyAt: Date | null;
-        epoch: string | null;
-      }[]
-    >(
+    const rows = await tx.$queryRaw<ScopeRow[]>(
       // An unscoped search captures every active row twice, so read only the columns the Qdrant hit
       // check compares; serialising and hashing whole rows (texts included) cost 1-3 s per search.
       // xmin changes on every write to a row, so it detects a change between the two captures as the
@@ -709,6 +726,119 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     if (rows.length > 20000) throw new Error('projection_incomplete');
     return rows;
   }
+  /**
+   * A digest of exactly what captureScope returns: each in-scope row's id and version (xmin changes on
+   * every write to the row) plus the projection and collection-state columns joined to it.
+   */
+  private async scopeFingerprint(
+    tx: Prisma.TransactionClient,
+    target: SemanticTable,
+    normalized: ReturnType<PrismaSemanticIndexRepository['normalizeSearch']>,
+  ): Promise<string> {
+    const where = this.filters(
+      normalized.filters,
+      normalized.excludedIds,
+      normalized.requiredIndexVersion,
+    );
+    const [row] = await tx.$queryRaw<{ rows: bigint; digest: string }[]>(
+      Prisma.sql`
+      SELECT count(*) AS rows,
+        coalesce(md5(string_agg(
+          json_build_array(t."rowId", t.xmin::text, p."generation"::text, p."manifestHash",
+            p."readyCollection", p."readyFingerprint", p."readyEpoch", p."readyAt", s."epoch")::text,
+          ',' ORDER BY t."rowId", p."generation", p."manifestHash"
+        )), '') AS digest
+      FROM ${Prisma.raw(`"${target}"`)} t
+      LEFT JOIN "VectorProjection" p ON p."reelId" = t."reelId" AND p."indexAttemptId" = t."indexAttemptId" AND NOT p."revoked"
+      LEFT JOIN "VectorCollectionState" s ON s."collection" = p."readyCollection" AND s."fingerprint" = p."readyFingerprint" AND NOT s."maintenance"
+      WHERE t."isActive" = true ${where}
+        AND t."embeddingDimensions" = ${normalized.embeddingDimensions}
+        AND t."embeddingModel" = ${normalized.queryEmbeddingModel} AND t."embeddingVersion" = ${normalized.queryEmbeddingVersion}
+    `,
+    );
+    if (!row || Number(row.rows) > 20000)
+      throw new Error('projection_incomplete');
+    return `${String(row.rows)}:${row.digest}`;
+  }
+
+  private scopeCacheKey(
+    target: SemanticTable,
+    normalized: ReturnType<PrismaSemanticIndexRepository['normalizeSearch']>,
+  ): string {
+    return JSON.stringify([
+      target,
+      normalized.filters,
+      normalized.excludedIds,
+      normalized.requiredIndexVersion ?? null,
+      normalized.embeddingDimensions,
+      normalized.queryEmbeddingModel,
+      normalized.queryEmbeddingVersion,
+    ]);
+  }
+
+  /** The scope as of this transaction: the cached copy when its fingerprint still matches. */
+  private async currentScope(
+    tx: Prisma.TransactionClient,
+    target: SemanticTable,
+    kind: VectorKind,
+    normalized: ReturnType<PrismaSemanticIndexRepository['normalizeSearch']>,
+  ): Promise<CapturedScope> {
+    const key = this.scopeCacheKey(target, normalized);
+    const fingerprint = await this.scopeFingerprint(tx, target, normalized);
+    const cached = this.scopeCache.get(key);
+    if (
+      cached &&
+      cached.fingerprint === fingerprint &&
+      Date.now() - cached.capturedAt < SCOPE_CACHE_MAX_AGE_MS
+    )
+      return cached;
+    const rows = await this.captureScope(tx, target, normalized);
+    const tuples = [
+      ...new Map(
+        rows
+          .filter((row) => row.generation !== null && row.manifestHash)
+          .map((row) => {
+            const tuple: VectorTuple = {
+              reelId: row.record.reelId,
+              indexAttemptId: row.record.indexAttemptId,
+              projectionGeneration: row.generation!.toString(),
+              manifestHash: row.manifestHash!,
+            };
+            return [JSON.stringify(tuple), tuple];
+          }),
+      ).values(),
+    ];
+    // Each point id is hashed once per capture. Looking a hit up by re-hashing every row cost
+    // 120 hits x ~6,750 rows of SHA-256 (~1 s) and blocked the event loop, so a parallel
+    // search's 250 ms Qdrant deadline expired while it waited.
+    const pointIds = rows.map((r) =>
+      r.generation === null
+        ? ''
+        : vectorPointId(
+            kind,
+            r.record.reelId,
+            r.record.indexAttemptId,
+            r.generation.toString(),
+            String(r.record['id']),
+          ),
+    );
+    const scope: CapturedScope = {
+      fingerprint,
+      rows,
+      tuples,
+      pointIds,
+      rowByPointId: new Map(pointIds.map((id, i) => [id, rows[i]])),
+      capturedAt: Date.now(),
+    };
+    this.scopeCache.delete(key);
+    this.scopeCache.set(key, scope);
+    for (const oldest of this.scopeCache.keys()) {
+      if (this.scopeCache.size <= SCOPE_CACHE_MAX_ENTRIES) break;
+      this.scopeCache.delete(oldest);
+    }
+    return scope;
+  }
+
   private async searchQdrant(
     target: SemanticTable,
     normalized: ReturnType<PrismaSemanticIndexRepository['normalizeSearch']>,
@@ -717,15 +847,23 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       operation: () => Promise<T>,
     ) => Promise<T>,
   ): Promise<SearchRow[]> {
-    const physical = await measured('qdrantMs', () =>
-      this.vectors!.identity(AbortSignal.timeout(250)),
-    );
-    const before = await measured('sqlMs', () =>
-      this.prisma.$transaction(
-        (tx) => this.captureScope(tx, target, normalized),
-        { isolationLevel: 'RepeatableRead' },
+    const kind = Object.keys(VECTOR_TABLES).find(
+      (k) => VECTOR_TABLES[k] === target,
+    ) as VectorKind;
+    // The Qdrant identity and the scope are independent reads; the identity and scope are read again
+    // after the search, so reading them together here does not weaken the check.
+    const [physical, scope] = await Promise.all([
+      measured('qdrantMs', () =>
+        this.vectors!.identity(AbortSignal.timeout(250)),
       ),
-    );
+      measured('sqlMs', () =>
+        this.prisma.$transaction(
+          (tx) => this.currentScope(tx, target, kind, normalized),
+          { isolationLevel: 'RepeatableRead' },
+        ),
+      ),
+    ]);
+    const before = scope.rows;
     if (
       before.some(
         (r) =>
@@ -739,35 +877,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       )
     )
       throw new Error('projection_incomplete');
-    const kind = Object.keys(VECTOR_TABLES).find(
-      (k) => VECTOR_TABLES[k] === target,
-    ) as VectorKind;
-    const tuples = [
-      ...new Map(
-        before.map((row) => {
-          const tuple: VectorTuple = {
-            reelId: row.record.reelId,
-            indexAttemptId: row.record.indexAttemptId,
-            projectionGeneration: row.generation!.toString(),
-            manifestHash: row.manifestHash!,
-          };
-          return [JSON.stringify(tuple), tuple];
-        }),
-      ).values(),
-    ];
-    // Hash each in-scope row's point id once. Looking a hit up by re-hashing every row cost
-    // 120 hits x ~6,750 rows of SHA-256 (~1 s) and blocked the event loop, so a parallel
-    // search's 250 ms Qdrant deadline expired while it waited.
-    const pointIds = before.map((r) =>
-      vectorPointId(
-        kind,
-        r.record.reelId,
-        r.record.indexAttemptId,
-        r.generation!.toString(),
-        String(r.record['id']),
-      ),
-    );
-    const rowByPointId = new Map(pointIds.map((id, i) => [id, before[i]]));
+    const { tuples, pointIds, rowByPointId } = scope;
     const hits = await measured('qdrantMs', () =>
       this.vectors!.search({
         kind,
@@ -825,9 +935,8 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     return measured('sqlMs', () =>
       this.prisma.$transaction(
         async (tx) => {
-          const after = await this.captureScope(tx, target, normalized);
-          if (vectorHash(before) !== vectorHash(after))
-            throw new Error('scope_changed');
+          const after = await this.scopeFingerprint(tx, target, normalized);
+          if (after !== scope.fingerprint) throw new Error('scope_changed');
           return tx.$queryRaw<SearchRow[]>(
             this.searchQuery(target, normalized, external),
           );

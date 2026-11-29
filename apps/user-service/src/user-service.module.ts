@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import {
   ClientsModule,
   ClientsProviderAsyncOptions,
@@ -13,6 +14,7 @@ import { ListBannedUserIdsUseCase } from '@user/application/use-cases/list-banne
 import { UnbanUserUseCase } from '@user/application/use-cases/unban-user.use-case';
 import { DeleteUserUseCase } from '@user/application/use-cases/delete-user.use-case';
 import { DeleteOwnAccountUseCase } from '@user/application/use-cases/delete-own-account.use-case';
+import { PurgeDeletedAccountDataUseCase } from '@user/application/use-cases/purge-deleted-account-data.use-case';
 import { FindAllUsersUseCase } from '@user/application/use-cases/find-all-users.use-case';
 import { FindPublicUserByUsernameUseCase } from '@user/application/use-cases/find-public-user-by-username.use-case';
 import { FindPublicUsersByIdsUseCase } from '@user/application/use-cases/find-public-users-by-ids.use-case';
@@ -26,11 +28,13 @@ import { UpdateUserUseCase } from '@user/application/use-cases/update-user.use-c
 import { ValidateUserUseCase } from '@user/application/use-cases/validate-user.use-case';
 import { ValidateUsersListUseCase } from '@user/application/use-cases/validate-users-list.use-case';
 import { VerifyUserUseCase } from '@user/application/use-cases/verify-user.use-case';
+import { AccountDataPurgeAdapter } from '@user/infrastructure/adapters/account-data-purge.adapter';
 import { AuthServiceAdapter } from '@user/infrastructure/adapters/auth-service.adapter';
 import { FriendDiscoveryServiceAdapter } from '@user/infrastructure/adapters/friend-discovery-service.adapter';
 import { RecommendationTelemetryServiceAdapter } from '@user/infrastructure/adapters/recommendation-telemetry-service.adapter';
 import { UserController } from '@user/infrastructure/controllers/user.controller';
 import { UserMetricsController } from '@user/infrastructure/controllers/user-metrics.controller';
+import { DeletedAccountPurgeJob } from '@user/infrastructure/jobs/deleted-account-purge.job';
 import { UserPrometheusMetricsService } from '@user/infrastructure/metrics/user-prometheus-metrics.service';
 import { PrismaService } from '@user/infrastructure/prisma/prisma.service';
 import { UserRepository } from '@user/infrastructure/repositories/user.repository';
@@ -63,10 +67,17 @@ function createRmqClientRegistration(
       isGlobal: true,
       envFilePath: '.env',
     }),
+    ScheduleModule.forRoot(),
     ClientsModule.registerAsync([
       createRmqClientRegistration('AUTH_SERVICE_RMQ', 'auth_queue'),
       createRmqClientRegistration('MONITORING_SERVICE_RMQ', 'monitoring_queue'),
       createRmqClientRegistration('FRIEND_SERVICE_RMQ', 'friend_queue'),
+      createRmqClientRegistration('CONTENT_SERVICE_RMQ', 'content_queue'),
+      createRmqClientRegistration('AI_SERVICE_RMQ', 'ai_queue'),
+      createRmqClientRegistration(
+        'NOTIFICATION_SERVICE_RMQ',
+        'notification_queue',
+      ),
     ]),
   ],
   controllers: [UserController, UserMetricsController],
@@ -78,6 +89,8 @@ function createRmqClientRegistration(
     UpdateUserUseCase,
     DeleteUserUseCase,
     DeleteOwnAccountUseCase,
+    PurgeDeletedAccountDataUseCase,
+    DeletedAccountPurgeJob,
     BanUserUseCase,
     UnbanUserUseCase,
     ListBannedUserIdsUseCase,
@@ -101,6 +114,10 @@ function createRmqClientRegistration(
     {
       provide: 'IAuthService',
       useClass: AuthServiceAdapter,
+    },
+    {
+      provide: 'IAccountDataPurgeService',
+      useClass: AccountDataPurgeAdapter,
     },
     {
       provide: 'IFriendDiscoveryService',

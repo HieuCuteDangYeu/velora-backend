@@ -18,6 +18,9 @@ import {
 import { ReplaceReelHlsUseCase } from '@content/application/use-cases/replace-reel-hls.use-case';
 import { GetReelHlsReplacementSnapshotUseCase } from '@content/application/use-cases/get-reel-hls-replacement-snapshot.use-case';
 import { ReelHlsOperatorController } from './infrastructure/controllers/reel-hls-operator.controller';
+import { AccountDataController } from './infrastructure/controllers/account-data.controller';
+import { AccountContentRepository } from './infrastructure/repositories/account-content.repository';
+import { PurgeAccountContentUseCase } from '@content/application/use-cases/purge-account-content.use-case';
 import { ReelHlsArtifactValidatorService } from './infrastructure/services/reel-hls-artifact-validator.service';
 import { BuildReelMediaJobUseCase } from '@content/application/use-cases/build-reel-media-job.use-case';
 import { ClassifyReelJobLengthUseCase } from '@content/application/use-cases/classify-reel-job-length.use-case';
@@ -164,9 +167,14 @@ function createRmqClientRegistration(name: string, queue: string) {
     ReelAskQuestionsController,
     IndexingAttemptGuardController,
     ReelHlsOperatorController,
+    AccountDataController,
   ],
   providers: [
     { provide: 'IReelCommentRepository', useClass: ReelCommentRepository },
+    {
+      provide: 'IAccountContentRepository',
+      useClass: AccountContentRepository,
+    },
     {
       provide: 'IReelSubtitleTrackRepository',
       useClass: ReelSubtitleTrackRepository,
@@ -218,6 +226,7 @@ function createRmqClientRegistration(name: string, queue: string) {
     GetProfileReelContextUseCase,
     UpdateReelUseCase,
     DeleteReelUseCase,
+    PurgeAccountContentUseCase,
     UpdateReelStatusUseCase,
     GetReelStatusUseCase,
     GetReelMonitoringSnapshotUseCase,

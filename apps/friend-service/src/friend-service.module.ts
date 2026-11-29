@@ -18,6 +18,9 @@ import { ConversationServiceAdapter } from '@friend/infrastructure/adapters/conv
 import { UserServiceAdapter } from '@friend/infrastructure/adapters/user-service.adapter';
 import { FriendRecommendationController } from '@friend/infrastructure/controllers/friend-recommendation.controller';
 import { FriendController } from '@friend/infrastructure/controllers/friend.controller';
+import { AccountDataController } from '@friend/infrastructure/controllers/account-data.controller';
+import { PurgeAccountDataUseCase } from '@friend/application/use-cases/purge-account-data.use-case';
+import { AccountDataRepository } from '@friend/infrastructure/repositories/account-data.repository';
 import { PrismaService } from '@friend/infrastructure/prisma/prisma.service';
 import { FriendGraphRepository } from '@friend/infrastructure/repositories/friend-graph.repository';
 import { FriendRepository } from '@friend/infrastructure/repositories/friend.repository';
@@ -63,8 +66,17 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
       },
     ]),
   ],
-  controllers: [FriendController, FriendRecommendationController],
+  controllers: [
+    FriendController,
+    FriendRecommendationController,
+    AccountDataController,
+  ],
   providers: [
+    PurgeAccountDataUseCase,
+    {
+      provide: 'IAccountDataRepository',
+      useClass: AccountDataRepository,
+    },
     PrismaService,
     SendFriendRequestUseCase,
     AcceptFriendRequestUseCase,

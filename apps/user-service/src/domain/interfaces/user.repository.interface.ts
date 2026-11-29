@@ -49,6 +49,9 @@ export interface IUserRepository {
    * to "Deleted user" and the e-mail can register again.
    */
   eraseDeletedAccount(id: string): Promise<User>;
+  /** Deleted accounts whose data other services have not all erased yet, oldest first. */
+  findAccountsAwaitingDataPurge(limit: number): Promise<string[]>;
+  markAccountDataPurged(id: string): Promise<void>;
   unban(id: string): Promise<User>;
   findBannedIds(): Promise<string[]>;
   countUsersByIds(ids: string[]): Promise<number>;

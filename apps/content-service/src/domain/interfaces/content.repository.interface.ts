@@ -52,7 +52,7 @@ export interface ReelProcessingMediaMetadata {
 export interface ReelListQuery {
   userId?: string;
   viewerId?: string;
-  visibility?: 'public' | 'private';
+  visibility?: 'public' | 'friends' | 'private';
   seriesId?: string;
   limit?: number;
   cursor?: { createdAt: Date; id: string };

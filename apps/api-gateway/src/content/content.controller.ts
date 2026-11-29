@@ -421,6 +421,7 @@ export class ContentController {
           userId: query.userId,
           seriesId: query.seriesId,
           viewerId: request.user!.id,
+          isAdmin: request.user!.roles?.includes('ADMIN') === true,
           visibility: effectiveVisibility,
           limit: query.limit,
           cursor: query.cursor,

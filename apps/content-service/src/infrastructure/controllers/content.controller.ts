@@ -1607,7 +1607,8 @@ export class ContentController {
     data: {
       userId?: string;
       viewerId?: string;
-      visibility?: 'public' | 'private';
+      visibility?: 'public' | 'friends' | 'private';
+      isAdmin?: boolean;
       seriesId?: string;
       limit?: number;
       cursor?: { createdAt: string; id: string };
@@ -1632,7 +1633,10 @@ export class ContentController {
         ranked: data.ranked,
       };
 
-      const result = await this.listReelsUseCase.execute(query);
+      const result = await this.listReelsUseCase.execute(
+        query,
+        data.isAdmin === true,
+      );
       return {
         items: result.items.map((r) => this.toListSerializable(r)),
         nextCursor: this.serializeCursor(result.nextCursor),

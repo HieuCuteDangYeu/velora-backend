@@ -22,6 +22,7 @@ import type {
 import {
   VECTOR_TABLES,
   validateVector,
+  vectorHash,
   vectorPointId,
 } from '@indexing/domain/services/reel-vector-manifest';
 import { PrismaVectorProjectionRepository } from './prisma-vector-projection.repository';
@@ -549,7 +550,9 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         }
       };
       try {
-        const result = await this.searchQdrant(target, normalized, measured);
+        const result = input.fastScopeCheck
+          ? await this.searchQdrant(target, normalized, measured)
+          : await this.searchQdrantLegacy(target, normalized, measured);
         this.vectorTelemetry({
           backend: 'qdrant',
           ...timing,
@@ -854,7 +857,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     // after the search, so reading them together here does not weaken the check.
     const [physical, scope] = await Promise.all([
       measured('qdrantMs', () =>
-        this.vectors!.identity(AbortSignal.timeout(250)),
+        this.vectors!.identity(AbortSignal.timeout(250), true),
       ),
       measured('sqlMs', () =>
         this.prisma.$transaction(
@@ -928,7 +931,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       return { rowId: row.rowId, rank: i + 1, distance: 1 - hit.score };
     });
     const afterPhysical = await measured('qdrantMs', () =>
-      this.vectors!.identity(AbortSignal.timeout(250)),
+      this.vectors!.identity(AbortSignal.timeout(250), true),
     );
     if (afterPhysical.fingerprint !== physical.fingerprint)
       throw new Error('scope_changed');
@@ -937,6 +940,178 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         async (tx) => {
           const after = await this.scopeFingerprint(tx, target, normalized);
           if (after !== scope.fingerprint) throw new Error('scope_changed');
+          return tx.$queryRaw<SearchRow[]>(
+            this.searchQuery(target, normalized, external),
+          );
+        },
+        { isolationLevel: 'RepeatableRead' },
+      ),
+    );
+  }
+
+  // The scope check as it was before the app-search speed-ups (f3f972d3). Every caller except the app's
+  // reel search (SemanticIndexSearchRequest.fastScopeCheck) still uses it, so the AI agent's retrieval
+  // is unchanged; keep it byte-for-byte unless the agent is meant to change too.
+  private async captureScopeLegacy(
+    tx: Prisma.TransactionClient,
+    target: SemanticTable,
+    normalized: ReturnType<PrismaSemanticIndexRepository['normalizeSearch']>,
+  ) {
+    const where = this.filters(
+      normalized.filters,
+      normalized.excludedIds,
+      normalized.requiredIndexVersion,
+    );
+    const rows = await tx.$queryRaw<
+      {
+        rowId: string;
+        record: ReelVectorPayload & { id: string; [key: string]: unknown };
+        digest: string;
+        generation: bigint | null;
+        manifestHash: string | null;
+        readyCollection: string | null;
+        readyFingerprint: string | null;
+        readyEpoch: string | null;
+        readyAt: Date | null;
+        epoch: string | null;
+      }[]
+    >(Prisma.sql`
+      SELECT t."rowId", (to_jsonb(t) - 'searchVector') AS record, md5(to_jsonb(t)::text) AS digest,
+        p."generation", p."manifestHash", p."readyCollection", p."readyFingerprint", p."readyEpoch", p."readyAt", s."epoch"
+      FROM ${Prisma.raw(`"${target}"`)} t
+      LEFT JOIN "VectorProjection" p ON p."reelId" = t."reelId" AND p."indexAttemptId" = t."indexAttemptId" AND NOT p."revoked"
+      LEFT JOIN "VectorCollectionState" s ON s."collection" = p."readyCollection" AND s."fingerprint" = p."readyFingerprint" AND NOT s."maintenance"
+      WHERE t."isActive" = true ${where}
+        AND t."embeddingDimensions" = ${normalized.embeddingDimensions}
+        AND t."embeddingModel" = ${normalized.queryEmbeddingModel} AND t."embeddingVersion" = ${normalized.queryEmbeddingVersion}
+      ORDER BY t."rowId" LIMIT 20001
+    `);
+    if (rows.length > 20000) throw new Error('projection_incomplete');
+    return rows;
+  }
+  private async searchQdrantLegacy(
+    target: SemanticTable,
+    normalized: ReturnType<PrismaSemanticIndexRepository['normalizeSearch']>,
+    measured: <T>(
+      key: 'qdrantMs' | 'sqlMs',
+      operation: () => Promise<T>,
+    ) => Promise<T>,
+  ): Promise<SearchRow[]> {
+    const physical = await measured('qdrantMs', () =>
+      this.vectors!.identity(AbortSignal.timeout(250)),
+    );
+    const before = await measured('sqlMs', () =>
+      this.prisma.$transaction(
+        (tx) => this.captureScopeLegacy(tx, target, normalized),
+        { isolationLevel: 'RepeatableRead' },
+      ),
+    );
+    if (
+      before.some(
+        (r) =>
+          !r.readyAt ||
+          r.generation === null ||
+          !r.manifestHash ||
+          r.readyCollection !== physical.collection ||
+          r.readyFingerprint !== physical.fingerprint ||
+          !r.epoch ||
+          r.readyEpoch !== r.epoch,
+      )
+    )
+      throw new Error('projection_incomplete');
+    const kind = Object.keys(VECTOR_TABLES).find(
+      (k) => VECTOR_TABLES[k] === target,
+    ) as VectorKind;
+    const tuples = [
+      ...new Map(
+        before.map((row) => {
+          const tuple: VectorTuple = {
+            reelId: row.record.reelId,
+            indexAttemptId: row.record.indexAttemptId,
+            projectionGeneration: row.generation!.toString(),
+            manifestHash: row.manifestHash!,
+          };
+          return [JSON.stringify(tuple), tuple];
+        }),
+      ).values(),
+    ];
+    const hits = await measured('qdrantMs', () =>
+      this.vectors!.search({
+        kind,
+        tuples,
+        pointIds: before.map((r) =>
+          vectorPointId(
+            kind,
+            r.record.reelId,
+            r.record.indexAttemptId,
+            r.generation!.toString(),
+            String(r.record['id']),
+          ),
+        ),
+        vector: normalized.queryEmbedding!,
+        limit: normalized.candidateLimit,
+        signal: AbortSignal.timeout(250),
+      }),
+    );
+    if (hits.length !== Math.min(before.length, normalized.candidateLimit))
+      throw new Error('projection_incomplete');
+    const external = hits.map((hit, i) => {
+      const row = before.find(
+        (r) =>
+          vectorPointId(
+            kind,
+            r.record.reelId,
+            r.record.indexAttemptId,
+            r.generation!.toString(),
+            String(r.record['id']),
+          ) === hit.id,
+      );
+      if (!row) throw new Error('hit_mismatch');
+      const expected = {
+        kind,
+        stableId: row.record['id'],
+        reelId: row.record.reelId,
+        indexAttemptId: row.record.indexAttemptId,
+        projectionGeneration: row.generation!.toString(),
+        manifestHash: row.manifestHash,
+        ...Object.fromEntries(
+          [
+            'userId',
+            'parentId',
+            'tags',
+            'sourceLengthClass',
+            'indexVersion',
+            'embeddingProvider',
+            'embeddingModel',
+            'embeddingVersion',
+            'embeddingDimensions',
+            'ordinal',
+            'embeddingInputHash',
+            'retrievalHash',
+            'evidenceHash',
+          ].map((key) => [key, row.record[key]]),
+        ),
+      };
+      if (
+        Object.entries(expected).some(
+          ([key, value]) =>
+            JSON.stringify(hit.payload[key]) !== JSON.stringify(value),
+        )
+      )
+        throw new Error('hit_mismatch');
+      return { rowId: row.rowId, rank: i + 1, distance: 1 - hit.score };
+    });
+    const afterPhysical = await measured('qdrantMs', () =>
+      this.vectors!.identity(AbortSignal.timeout(250)),
+    );
+    if (afterPhysical.fingerprint !== physical.fingerprint)
+      throw new Error('scope_changed');
+    return measured('sqlMs', () =>
+      this.prisma.$transaction(
+        async (tx) => {
+          const after = await this.captureScopeLegacy(tx, target, normalized);
+          if (vectorHash(before) !== vectorHash(after))
+            throw new Error('scope_changed');
           return tx.$queryRaw<SearchRow[]>(
             this.searchQuery(target, normalized, external),
           );

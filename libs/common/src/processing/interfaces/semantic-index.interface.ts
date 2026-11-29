@@ -44,6 +44,12 @@ export interface SemanticIndexSearchRequest {
   requiredIndexVersion?: string;
   limit?: number;
   candidateLimit?: number;
+  /**
+   * Opt in to the faster Qdrant scope check (scope fingerprint cache, point-id map, parallel identity
+   * reads). Set only by the app's reel search; every other caller, the AI agent included, keeps the
+   * original check.
+   */
+  fastScopeCheck?: boolean;
 }
 
 export interface SemanticIndexSearchResult {

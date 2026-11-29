@@ -52,6 +52,8 @@ export class SemanticReelSearchAdapter implements ISemanticReelSearchService {
         queryText: input.query,
         limit: wanted,
         candidateLimit: Math.min(Math.max(wanted * 4, 24), 120),
+        // App search is latency-bound UX; the AI agent and the feed keep the original scope check.
+        fastScopeCheck: true,
         ...(embedding
           ? {
               queryEmbedding: embedding.values,

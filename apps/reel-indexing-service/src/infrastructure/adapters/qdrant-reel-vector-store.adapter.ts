@@ -110,13 +110,15 @@ export class QdrantReelVectorStoreAdapter implements IReelVectorStore {
     await this.identity();
   }
 
-  async identity(signal?: AbortSignal): Promise<VectorTarget> {
-    // Both reads are checked before anything is returned, so they can run together (each search
-    // reads the identity twice).
-    const [aliases, info] = await Promise.all([
+  async identity(
+    signal?: AbortSignal,
+    parallel = false,
+  ): Promise<VectorTarget> {
+    const readAliases = () =>
       this.request<{
         aliases: { alias_name: string; collection_name: string }[];
-      }>('/aliases', 'GET', undefined, signal),
+      }>('/aliases', 'GET', undefined, signal);
+    const readInfo = () =>
       this.request<{
         created_at?: string;
         status: string;
@@ -126,15 +128,28 @@ export class QdrantReelVectorStoreAdapter implements IReelVectorStore {
           };
           quantization_config?: unknown;
         };
-      }>(`/collections/${this.collection}`, 'GET', undefined, signal),
-    ]);
-    if (
-      !aliases.aliases?.some(
-        (a) =>
-          a.alias_name === this.alias && a.collection_name === this.collection,
+      }>(`/collections/${this.collection}`, 'GET', undefined, signal);
+    const checkAliases = (aliases: Awaited<ReturnType<typeof readAliases>>) => {
+      if (
+        !aliases.aliases?.some(
+          (a) =>
+            a.alias_name === this.alias &&
+            a.collection_name === this.collection,
+        )
       )
-    )
-      throw new Error('Qdrant alias identity mismatch');
+        throw new Error('Qdrant alias identity mismatch');
+    };
+    let info: Awaited<ReturnType<typeof readInfo>>;
+    if (parallel) {
+      // App reel search: both reads are checked before anything is returned, so they can run together.
+      const [aliases, read] = await Promise.all([readAliases(), readInfo()]);
+      checkAliases(aliases);
+      info = read;
+    } else {
+      // Every other caller (the AI agent included) keeps the original sequential reads.
+      checkAliases(await readAliases());
+      info = await readInfo();
+    }
     const vectors = info.config?.params?.vectors;
     if (
       !info.created_at ||

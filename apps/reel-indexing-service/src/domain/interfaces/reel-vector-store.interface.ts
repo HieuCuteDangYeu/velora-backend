@@ -43,7 +43,8 @@ export interface VectorTarget {
 }
 export interface IReelVectorStore {
   readonly collection: string;
-  identity(signal?: AbortSignal): Promise<VectorTarget>;
+  /** `parallel` reads the alias list and collection info together (app reel search only). */
+  identity(signal?: AbortSignal, parallel?: boolean): Promise<VectorTarget>;
   upsert(points: ReelVectorPoint[]): Promise<void>;
   retrieve(
     pointIds: string[],

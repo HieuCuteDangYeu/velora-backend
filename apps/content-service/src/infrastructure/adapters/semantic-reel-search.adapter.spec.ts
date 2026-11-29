@@ -117,6 +117,15 @@ describe('SemanticReelSearchAdapter', () => {
     expect(send.mock.calls[0][1]).toMatchObject({ limit: 24 });
   });
 
+  it('opts every app search leg into the fast scope check', async () => {
+    const embed = jest.fn().mockResolvedValue(vector);
+    const { adapter, send } = build([], [], embed);
+    await adapter.searchPublicReels({ query: 'x', limit: 8 });
+    expect(send).toHaveBeenCalledTimes(3);
+    for (const [, request] of send.mock.calls)
+      expect(request).toMatchObject({ fastScopeCheck: true });
+  });
+
   it('still returns reel matches when the chunk search fails', async () => {
     const embed = jest.fn().mockResolvedValue(vector);
     const { adapter } = build(

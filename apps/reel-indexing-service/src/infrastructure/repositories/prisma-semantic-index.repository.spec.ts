@@ -69,7 +69,7 @@ function qdrantScopeFixture(hitId?: string) {
         return Promise.resolve([
           { rows: 1n, digest: fingerprints.shift() ?? 'stable-digest' },
         ]);
-      if (text.includes('jsonb_build_object('))
+      if (text.includes('jsonb_build_object(') || text.includes('to_jsonb(t)'))
         return Promise.resolve([scopeRow]);
       return Promise.resolve([finalRow]);
     }),
@@ -114,6 +114,7 @@ function qdrantScopeFixture(hitId?: string) {
 }
 
 const qdrantQuery = {
+  fastScopeCheck: true,
   queryText: 'noodles',
   queryEmbedding: Array(SEMANTIC_INDEX_EMBEDDING_DIMENSIONS).fill(0.01),
   queryEmbeddingModel: embeddingIdentity.model,
@@ -185,6 +186,24 @@ describe('PrismaSemanticIndexRepository single-vector search', () => {
       expect(query).toContain('t.xmin::text AS digest');
       expect(query).not.toContain('to_jsonb(t)');
     }
+  });
+
+  it('keeps the original whole-row scope check for callers that do not opt in (the AI agent)', async () => {
+    const { repository, search, queries } = qdrantScopeFixture();
+
+    const hits = await repository.searchReels({
+      ...qdrantQuery,
+      fastScopeCheck: undefined,
+    });
+
+    expect(hits.map((hit) => hit.reelId)).toEqual(['reel-1']);
+
+    // The original check reads whole rows before and after the Qdrant query and no fingerprint.
+    expect(
+      queries.filter((query) => query.includes('to_jsonb(t)')),
+    ).toHaveLength(2);
+    expect(queries.some((query) => query.includes('string_agg('))).toBe(false);
+    expect(search).toHaveBeenCalledTimes(1);
   });
 
   it('reuses the captured scope while its fingerprint is unchanged', async () => {

@@ -72,7 +72,10 @@ import { RetrievalAgentPolicyAdapter } from '@ai/infrastructure/adapters/retriev
 import { StructuredLlmCitationAttributionAdapter } from '@ai/infrastructure/adapters/structured-llm-citation-attribution.adapter';
 import { TeiEmbeddingAdapter } from '@ai/infrastructure/adapters/tei-embedding.adapter';
 import { TeiRerankerAdapter } from '@ai/infrastructure/adapters/tei-reranker.adapter';
+import { AccountDataController } from '@ai/infrastructure/controller/account-data.controller';
 import { AiController } from '@ai/infrastructure/controller/ai.controller';
+import { PurgeAccountDataUseCase } from '@ai/application/use-cases/purge-account-data.use-case';
+import { PrismaAccountDataRepository } from '@ai/infrastructure/repositories/prisma-account-data.repository';
 import { IndexQualityAgentController } from '@ai/infrastructure/controllers/index-quality-agent.controller';
 import { PrismaService } from '@ai/infrastructure/prisma/prisma.service';
 import { PrismaConversationMemoryRepository } from '@ai/infrastructure/repositories/prisma-conversation-memory.repository';
@@ -173,7 +176,11 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
       },
     ]),
   ],
-  controllers: [AiController, IndexQualityAgentController],
+  controllers: [
+    AiController,
+    IndexQualityAgentController,
+    AccountDataController,
+  ],
   providers: [
     PrismaService,
     LangfuseTracingService,
@@ -203,6 +210,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
     HandleConversationTurnCompletedUseCase,
     GetConversationMemoryUseCase,
     UpdateConversationMemoryUseCase,
+    PurgeAccountDataUseCase,
     BackfillUserMemoryEmbeddingsUseCase,
 
     QueryRouterAgentUseCase,
@@ -323,6 +331,10 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
     {
       provide: 'IConversationMemoryRepository',
       useClass: PrismaConversationMemoryRepository,
+    },
+    {
+      provide: 'IAccountDataRepository',
+      useClass: PrismaAccountDataRepository,
     },
     {
       provide: 'IConversationSummarizerService',

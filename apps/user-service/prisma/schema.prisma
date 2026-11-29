@@ -35,6 +35,8 @@ model User {
   bannedAt   DateTime?
   banReason  String?
   bannedBy   String?
+  /// Set when every other service has erased this deleted account's data.
+  dataPurgedAt DateTime?
 
   @@index([fullName])
 }

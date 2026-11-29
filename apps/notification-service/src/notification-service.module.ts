@@ -4,6 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import Redis from 'ioredis';
 
 import { DeactivatePushTokenUseCase } from './application/use-cases/deactivate-push-token.use-case';
+import { PurgeAccountDataUseCase } from './application/use-cases/purge-account-data.use-case';
 import { ProcessNotificationJobUseCase } from './application/use-cases/process-notification-job.use-case';
 import { RegisterPushTokenUseCase } from './application/use-cases/register-push-token.use-case';
 import { RetryNotificationJobsUseCase } from './application/use-cases/retry-notification-jobs.use-case';
@@ -11,6 +12,8 @@ import { SendCallStateUpdateUseCase } from './application/use-cases/send-call-st
 import { SendMissedCallNotificationUseCase } from './application/use-cases/send-missed-call-notification.use-case';
 import { SendIncomingCallNotificationUseCase } from './application/use-cases/send-incoming-call-notification.use-case';
 import { SendNewMessageNotificationUseCase } from './application/use-cases/send-new-message-notification.use-case';
+import { IAccountDataRepository } from './domain/interfaces/account-data.repository.interface';
+import { AccountDataController } from './infrastructure/controllers/account-data.controller';
 import { InternalNotificationsController } from './infrastructure/controllers/internal-notifications.controller';
 import { NotificationHealthController } from './infrastructure/controllers/notification-health.controller';
 import { NotificationMetricsController } from './infrastructure/controllers/notification-metrics.controller';
@@ -19,6 +22,7 @@ import { ApnsVoipGateway } from './infrastructure/gateways/apns-voip.gateway';
 import { FirebaseAdminGateway } from './infrastructure/gateways/firebase-admin.gateway';
 import { PrismaService } from './infrastructure/prisma/prisma.service';
 import { NotificationPrometheusMetricsService } from './infrastructure/metrics/notification-prometheus-metrics.service';
+import { PrismaAccountDataRepository } from './infrastructure/repositories/prisma-account-data.repository';
 import { PrismaNotificationJobRepository } from './infrastructure/repositories/prisma-notification-job.repository';
 import { PrismaPushTokenRepository } from './infrastructure/repositories/prisma-push-token.repository';
 import { RedisPushTokenLifecycleRepository } from './infrastructure/repositories/redis-push-token-lifecycle.repository';
@@ -39,6 +43,7 @@ import { CallEventsSubscriber } from './infrastructure/subscribers/call-events.s
     CallEventsSubscriber,
     NotificationHealthController,
     NotificationMetricsController,
+    AccountDataController,
   ],
   providers: [
     PrismaService,
@@ -57,6 +62,11 @@ import { CallEventsSubscriber } from './infrastructure/subscribers/call-events.s
     SendMissedCallNotificationUseCase,
     RetryNotificationJobsUseCase,
     NotificationRetryScheduler,
+    PurgeAccountDataUseCase,
+    {
+      provide: IAccountDataRepository,
+      useClass: PrismaAccountDataRepository,
+    },
     {
       provide: 'IPushTokenRepository',
       useExisting: PrismaPushTokenRepository,

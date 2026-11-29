@@ -14,6 +14,9 @@ import type {
 } from '@user/domain/interfaces/user.repository.interface';
 import { PrismaService } from '@user/infrastructure/prisma/prisma.service';
 
+/** banReason of an account its owner deleted, as opposed to an admin ban. */
+const ACCOUNT_DELETED_REASON = 'account_deleted';
+
 @Injectable()
 export class UserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -301,8 +304,9 @@ export class UserRepository implements IUserRepository {
         avatarKey: null,
         status: 'BANNED',
         bannedAt: new Date(),
-        banReason: 'account_deleted',
+        banReason: ACCOUNT_DELETED_REASON,
         bannedBy: id,
+        dataPurgedAt: null,
       },
     });
 
@@ -321,6 +325,27 @@ export class UserRepository implements IUserRepository {
     });
 
     return this.toDomain(restored);
+  }
+
+  async findAccountsAwaitingDataPurge(limit: number): Promise<string[]> {
+    const accounts = await this.prisma.user.findMany({
+      where: {
+        status: 'BANNED',
+        banReason: ACCOUNT_DELETED_REASON,
+        dataPurgedAt: null,
+      },
+      orderBy: { bannedAt: 'asc' },
+      take: limit,
+      select: { id: true },
+    });
+    return accounts.map((account) => account.id);
+  }
+
+  async markAccountDataPurged(id: string): Promise<void> {
+    await this.prisma.user.updateMany({
+      where: { id, banReason: ACCOUNT_DELETED_REASON, dataPurgedAt: null },
+      data: { dataPurgedAt: new Date() },
+    });
   }
 
   async findBannedIds(): Promise<string[]> {

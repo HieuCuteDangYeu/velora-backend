@@ -679,8 +679,23 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         readyAt: Date | null;
         epoch: string | null;
       }[]
-    >(Prisma.sql`
-      SELECT t."rowId", (to_jsonb(t) - 'searchVector') AS record, md5(to_jsonb(t)::text) AS digest,
+    >(
+      // An unscoped search captures every active row twice, so read only the columns the Qdrant hit
+      // check compares; serialising and hashing whole rows (texts included) cost 1-3 s per search.
+      // xmin changes on every write to a row, so it detects a change between the two captures as the
+      // old full-row md5 did.
+      Prisma.sql`
+      SELECT t."rowId",
+        jsonb_build_object(
+          'id', t."id", 'reelId', t."reelId", 'indexAttemptId', t."indexAttemptId",
+          'userId', t."userId", 'parentId', t."parentId", 'tags', t."tags",
+          'sourceLengthClass', t."sourceLengthClass", 'indexVersion', t."indexVersion",
+          'embeddingProvider', t."embeddingProvider", 'embeddingModel', t."embeddingModel",
+          'embeddingVersion', t."embeddingVersion", 'embeddingDimensions', t."embeddingDimensions",
+          'ordinal', t."ordinal", 'embeddingInputHash', t."embeddingInputHash",
+          'retrievalHash', t."retrievalHash", 'evidenceHash', t."evidenceHash"
+        ) AS record,
+        t.xmin::text AS digest,
         p."generation", p."manifestHash", p."readyCollection", p."readyFingerprint", p."readyEpoch", p."readyAt", s."epoch"
       FROM ${Prisma.raw(`"${target}"`)} t
       LEFT JOIN "VectorProjection" p ON p."reelId" = t."reelId" AND p."indexAttemptId" = t."indexAttemptId" AND NOT p."revoked"
@@ -689,7 +704,8 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         AND t."embeddingDimensions" = ${normalized.embeddingDimensions}
         AND t."embeddingModel" = ${normalized.queryEmbeddingModel} AND t."embeddingVersion" = ${normalized.queryEmbeddingVersion}
       ORDER BY t."rowId" LIMIT 20001
-    `);
+    `,
+    );
     if (rows.length > 20000) throw new Error('projection_incomplete');
     return rows;
   }

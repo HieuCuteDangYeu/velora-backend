@@ -1,5 +1,6 @@
 import { SEMANTIC_INDEX_EMBEDDING_DIMENSIONS } from '@common/processing/interfaces/semantic-index.interface';
 import type { SemanticIndexCandidate } from '@indexing/domain/interfaces/semantic-index.repository.interface';
+import { vectorPointId } from '@indexing/domain/services/reel-vector-manifest';
 import { PrismaSemanticIndexRepository } from './prisma-semantic-index.repository';
 
 const embeddingIdentity = {
@@ -58,6 +59,104 @@ describe('PrismaSemanticIndexRepository single-vector search', () => {
     ).resolves.toEqual([]);
     expect(search).toHaveBeenCalledTimes(1);
     expect(identity).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks Qdrant hits against identity columns without serialising whole rows', async () => {
+    const record = {
+      id: 'doc-1',
+      reelId: 'reel-1',
+      indexAttemptId: 'attempt-1',
+      userId: 'user-1',
+      parentId: null,
+      tags: ['food'],
+      sourceLengthClass: 'SHORT',
+      indexVersion: 'v1',
+      embeddingProvider: embeddingIdentity.provider,
+      embeddingModel: embeddingIdentity.model,
+      embeddingVersion: embeddingIdentity.version,
+      embeddingDimensions: embeddingIdentity.dimensions,
+      ordinal: 0,
+      embeddingInputHash: 'input-hash',
+      retrievalHash: 'retrieval-hash',
+      evidenceHash: null,
+    };
+    const scopeRow = {
+      rowId: 'row-1',
+      record,
+      digest: '1234',
+      generation: 3n,
+      manifestHash: 'manifest',
+      readyCollection: 'test',
+      readyFingerprint: 'stable',
+      readyEpoch: 'epoch-1',
+      readyAt: new Date('2026-11-01T00:00:00Z'),
+      epoch: 'epoch-1',
+    };
+    const finalRow = {
+      id: 'doc-1',
+      reelId: 'reel-1',
+      text: 'noodles',
+      vectorDistance: 0.2,
+    };
+    const queries: string[] = [];
+    const results = [[scopeRow], [scopeRow], [finalRow]];
+    const tx = {
+      $queryRaw: jest.fn((sql: { strings: string[] }) => {
+        queries.push(sql.strings.join('?'));
+        return Promise.resolve(results.shift());
+      }),
+    };
+    const db = {
+      $transaction: jest.fn((fn: (client: typeof tx) => unknown) =>
+        Promise.resolve(fn(tx)),
+      ),
+    };
+    const pointId = vectorPointId('REEL', 'reel-1', 'attempt-1', '3', 'doc-1');
+    const search = jest.fn().mockResolvedValue([
+      {
+        id: pointId,
+        score: 0.8,
+        payload: {
+          ...record,
+          kind: 'REEL',
+          stableId: 'doc-1',
+          projectionGeneration: '3',
+          manifestHash: 'manifest',
+        },
+      },
+    ]);
+    const repository = new PrismaSemanticIndexRepository(
+      db as never,
+      {
+        get: (key: string) =>
+          key === 'INDEX_VECTOR_SEARCH_BACKEND' ? 'qdrant' : configValues[key],
+      } as never,
+      { required: true } as never,
+      {
+        identity: jest
+          .fn()
+          .mockResolvedValue({ collection: 'test', fingerprint: 'stable' }),
+        search,
+      } as never,
+    );
+
+    const hits = await repository.searchReels({
+      queryText: 'noodles',
+      queryEmbedding: Array(SEMANTIC_INDEX_EMBEDDING_DIMENSIONS).fill(0.01),
+      queryEmbeddingModel: embeddingIdentity.model,
+      queryEmbeddingVersion: embeddingIdentity.version,
+    });
+
+    expect(hits.map((hit) => hit.reelId)).toEqual(['reel-1']);
+    expect(search).toHaveBeenCalledWith(
+      expect.objectContaining({ pointIds: [pointId] }),
+    );
+    const scopeQueries = queries.slice(0, 2);
+    for (const query of scopeQueries) {
+      expect(query).toContain('jsonb_build_object(');
+      expect(query).toContain('t.xmin::text AS digest');
+      expect(query).not.toContain('to_jsonb(t)');
+    }
   });
 
   it('reads a timestamp-scoped active visual scene with Reel and version fences', async () => {

@@ -72,6 +72,26 @@ export function isSpeechlessAudio(
   );
 }
 
+/**
+ * The transcript Content should keep for the Reel. When this attempt transcribed audio and heard
+ * no speech, it says so with an empty transcript: leaving the fields out makes Content keep the
+ * previous transcript, so a Reel whose only text Whisper invented kept showing it as subtitles.
+ */
+export function completionTranscript(
+  job: Pick<ReelIndexJob, 'transcriptionAudioManifestKey'>,
+  transcript: string | undefined,
+  transcriptSegments: CompleteReelIndexCommand['transcriptSegments'],
+): Pick<CompleteReelIndexCommand, 'transcript' | 'transcriptSegments'> {
+  if (
+    transcript?.trim() ||
+    transcriptSegments?.length ||
+    !job.transcriptionAudioManifestKey
+  ) {
+    return { transcript, transcriptSegments };
+  }
+  return { transcript: '', transcriptSegments: [] };
+}
+
 export interface ReelIndexGraphState {
   job: ReelIndexJob;
   allowReclaim: boolean;
@@ -903,13 +923,18 @@ export class ReelIndexLangGraphWorkflow implements IReelIndexWorkflow {
       documents,
     });
     await this.checkpoints.setStage(state.job.indexAttemptId, 'PERSISTING');
+    const { transcript, transcriptSegments } = completionTranscript(
+      state.job,
+      checkpoint.mergedTranscript,
+      checkpoint.mergedSegments,
+    );
     return {
       ...(await this.stageNode(state, 'persist_semantic_candidate', 95)),
       indexCompletion: this.toCompletionCommand(
         state.job,
         documents,
-        checkpoint.mergedTranscript,
-        checkpoint.mergedSegments,
+        transcript,
+        transcriptSegments,
       ),
     };
   }

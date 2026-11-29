@@ -1,3 +1,4 @@
+import { ListReelsQuerySchema } from '@common/content/dtos/list-reels.dto';
 import { ListReelsUseCase } from './list-reels.use-case';
 
 describe('ListReelsUseCase', () => {
@@ -59,5 +60,13 @@ describe('ListReelsUseCase', () => {
 
     expect(access.canView).not.toHaveBeenCalled();
     expect(repository.listReels).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('ListReelsQuerySchema', () => {
+  it('accepts friends so a creator can list their friends-only reels', () => {
+    expect(ListReelsQuerySchema.parse({ visibility: 'friends' })).toMatchObject(
+      { visibility: 'friends' },
+    );
   });
 });

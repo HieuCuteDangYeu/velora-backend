@@ -190,6 +190,11 @@ them any more (see below). The dashboard "Velora / Reel Pipeline" shows the dept
 - **See what is in them:** `scripts/ops/peek-dead-letters.cjs` (read-only, puts each message back).
   The reason is not in the message. For index jobs it is `"IndexingAttempt"."lastError"` in the
   reel-indexing database, matched on `reelId`; for media jobs it is the media worker log.
+- **Clear what you have checked:** `scripts/ops/peek-dead-letters.cjs --purge --job=<jobId>[,...]`
+  (or `--all`, optionally with `--queue=`). It saves the messages it deletes to `--backup=<file>`
+  first and deletes nothing if that fails. Do this once the reel is fixed or gone: nothing consumes
+  these queues, so a stale message keeps the `VeloraReelDeadLetters` warning on. The two critical
+  alerts only page for 24 hours after the queue grows.
 - **Seen on 2026-11-16:** five re-index jobs (visual analysis required) died within minutes with
   `Visual provider rate limit or quota exhausted`: every Groq organization the worker tried had spent
   its 200,000 tokens/day (used 197,560-199,633). `isDeferredProviderQuotaFailure` skips the queue

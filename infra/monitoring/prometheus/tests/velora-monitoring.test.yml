@@ -507,21 +507,51 @@ tests:
         alertname: VeloraReelIndexBacklogWithoutConsumers
         exp_alerts: []
 
-  - name: Reel index dead letter work becomes critical
-    interval: 15s
+  - name: Reel index dead letter pages only while it is new
+    interval: 1m
     input_series:
+      # Two old dead letters, one more at minute 10, none removed.
       - series: 'rabbitmq_detailed_queue_messages_ready{queue="reel_index_long_dlq"}'
-        values: '1+0x5'
+        values: '2+0x9 3+0x1600'
     alert_rule_test:
-      - eval_time: 1m
+      - eval_time: 5m
+        alertname: VeloraReelIndexDlqNotEmpty
+        exp_alerts: []
+      - eval_time: 12m
         alertname: VeloraReelIndexDlqNotEmpty
         exp_alerts:
           - exp_labels:
               severity: critical
               service: reel-indexing-service
             exp_annotations:
-              summary: Reel index dead-letter queue is not empty
-              description: At least one Reel index job exhausted queue retry handling and is waiting in a dead-letter queue.
+              summary: Reel index job was dead-lettered in the last day
+              description: A Reel index job exhausted queue retry handling during the last 24 hours. Inspect it with scripts/ops/peek-dead-letters.cjs and re-run the reel if it is not already indexed.
+      - eval_time: 1500m
+        alertname: VeloraReelIndexDlqNotEmpty
+        exp_alerts: []
+
+  - name: Reel media dead letter after a purge pages again
+    interval: 1m
+    input_series:
+      # 18 stale messages, purged at minute 10, then a new one at minute 30.
+      - series: 'rabbitmq_detailed_queue_messages_ready{queue="reel_media_short_dlq"}'
+        values: '18+0x9 0+0x19 1+0x30'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: VeloraReelMediaDlqNotEmpty
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: VeloraReelMediaDlqNotEmpty
+        exp_alerts: []
+      - eval_time: 35m
+        alertname: VeloraReelMediaDlqNotEmpty
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              service: media-processing-service
+            exp_annotations:
+              summary: Reel media job was dead-lettered in the last day
+              description: A Reel media job exhausted queue retry handling or was rejected during the last 24 hours. Inspect it with scripts/ops/peek-dead-letters.cjs; the reel may already be marked failed (for example a video that is too short).
 
   - name: exhausted Reel retries warn with pipeline context
     interval: 15s

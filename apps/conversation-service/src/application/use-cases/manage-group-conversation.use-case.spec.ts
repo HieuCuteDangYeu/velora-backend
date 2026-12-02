@@ -255,6 +255,51 @@ describe('ManageGroupConversationUseCase', () => {
     expect(activityService.publish).not.toHaveBeenCalled();
   });
 
+  const fillerIds = (count: number) =>
+    Array.from(
+      { length: count },
+      (_, index) =>
+        `55555555-5555-4555-8555-${index.toString().padStart(12, '0')}`,
+    );
+
+  it('refuses to add a member to a group that already has 100 members', async () => {
+    const full = group([OWNER_ID, ADMIN_ID, MEMBER_ID, ...fillerIds(97)]);
+    chatRepository.findConversation.mockResolvedValue(full);
+
+    await expect(
+      useCase.addMember({
+        conversationId: full.id,
+        actorUserId: OWNER_ID,
+        userId: NEW_MEMBER_ID,
+      }),
+    ).rejects.toThrow(
+      new ConflictException(
+        'This group already has the maximum of 100 members',
+      ),
+    );
+    expect(mutationRepository.addParticipantAsOwner).not.toHaveBeenCalled();
+    expect(activityService.publish).not.toHaveBeenCalled();
+  });
+
+  it('reports a full group when a concurrent add took the last seat', async () => {
+    const before = group([OWNER_ID, ADMIN_ID, MEMBER_ID, ...fillerIds(96)]);
+    const after = group([...before.participantIds, ...fillerIds(97).slice(96)]);
+    expect(after.participantIds).toHaveLength(100);
+    chatRepository.findConversation
+      .mockResolvedValueOnce(before)
+      .mockResolvedValueOnce(after);
+    mutationRepository.addParticipantAsOwner.mockResolvedValue(false);
+
+    await expect(
+      useCase.addMember({
+        conversationId: before.id,
+        actorUserId: OWNER_ID,
+        userId: NEW_MEMBER_ID,
+      }),
+    ).rejects.toThrow('This group already has the maximum of 100 members');
+    expect(activityService.publish).not.toHaveBeenCalled();
+  });
+
   it('blocks a regular member from adding members in V2 mode', async () => {
     adminPermissionsEnabled = true;
     chatRepository.findConversation.mockResolvedValue(group());

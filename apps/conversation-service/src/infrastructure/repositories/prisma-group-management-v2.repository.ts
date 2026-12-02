@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/conversation-client';
 
+import { isGroupFull } from '../../domain/group-member-limit';
 import type { ConversationMemberRole } from '../../domain/interfaces/conversation-member.repository.interface';
 import type { ConversationMetadataPatch } from '../../domain/interfaces/conversation-mutation.repository.interface';
 import { IGroupManagementV2Repository } from '../../domain/interfaces/group-management-v2.repository.interface';
@@ -115,6 +116,11 @@ export class PrismaGroupManagementV2Repository implements IGroupManagementV2Repo
       if (conversation.participantIds.includes(userId)) {
         await this.restoreMemberTimestamp(tx, actorGuard);
         return true;
+      }
+      // The write below is a CAS on this exact member list, so this check
+      // holds even when two admins add the last member at the same time.
+      if (isGroupFull(conversation.participantIds)) {
+        throw ROLLBACK;
       }
 
       const participantIds = [...conversation.participantIds, userId];

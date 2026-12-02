@@ -9,6 +9,7 @@ import { Prisma } from '@prisma/conversation-client';
 import Redis from 'ioredis';
 
 import { Conversation } from '../../domain/entities/conversation.entity';
+import { isGroupFull } from '../../domain/group-member-limit';
 import type { IChatMediaService } from '../../domain/interfaces/chat-media.service.interface';
 import type { IConversationMutationRepository } from '../../domain/interfaces/conversation-mutation.repository.interface';
 import type { IEncryptionRepository } from '../../domain/interfaces/encryption.repository.interface';
@@ -180,7 +181,12 @@ export class PrismaConversationChatRepository
         return false;
       }
 
-      if (conversation.participantIds.includes(userId)) {
+      // Checked on the snapshot the CAS below compares against, so concurrent
+      // adds cannot push the group past the limit.
+      if (
+        conversation.participantIds.includes(userId) ||
+        isGroupFull(conversation.participantIds)
+      ) {
         return false;
       }
 

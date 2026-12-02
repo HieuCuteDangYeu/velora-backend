@@ -72,6 +72,26 @@ describe('CreateConversationUseCase', () => {
     });
   });
 
+  it('creates a group of exactly 100 members but refuses 101', async () => {
+    const others = (count: number) =>
+      Array.from(
+        { length: count },
+        (_, index) =>
+          `55555555-5555-4555-8555-${index.toString().padStart(12, '0')}`,
+      );
+
+    await expect(
+      useCase.execute({ participantIds: others(99), type: 'GROUP' }, OWNER_ID),
+    ).resolves.toMatchObject({ created: true });
+
+    await expect(
+      useCase.execute({ participantIds: others(100), type: 'GROUP' }, OWNER_ID),
+    ).rejects.toThrow(
+      new BadRequestException('A group can have at most 100 members'),
+    );
+    expect(chatRepository.createConversation).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps legacy isGroup=false direct creation compatible and reuses an existing direct chat', async () => {
     const existing = new Conversation({
       id: 'existing-direct',

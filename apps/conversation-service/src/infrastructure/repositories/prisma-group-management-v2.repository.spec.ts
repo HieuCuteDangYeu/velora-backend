@@ -136,6 +136,34 @@ describe('PrismaGroupManagementV2Repository', () => {
     expect(tx.conversationMember.update).not.toHaveBeenCalled();
   });
 
+  it('refuses to add a member once the group snapshot has 100 members', async () => {
+    const tx = createTx();
+    const participantIds = [
+      OWNER_ID,
+      ADMIN_ID,
+      ...Array.from({ length: 98 }, (_, index) => `filler-${index}`),
+    ];
+    tx.conversation.findUnique.mockResolvedValue(
+      conversationSnapshot({ participantIds }),
+    );
+    tx.conversationMember.findUnique.mockResolvedValue(
+      activeMember(ADMIN_ID, 'ADMIN'),
+    );
+    const { repository } = createRepository(tx);
+
+    await expect(
+      repository.addParticipantWithRoleGuard(
+        CONVERSATION_ID,
+        ADMIN_ID,
+        'ADMIN',
+        NEW_MEMBER_ID,
+        new Date('2026-08-20T02:00:00.000Z'),
+      ),
+    ).resolves.toBe(false);
+    expect(tx.conversation.updateMany).not.toHaveBeenCalled();
+    expect(tx.conversationMember.upsert).not.toHaveBeenCalled();
+  });
+
   it('adds a member by atomically updating the legacy projection and ConversationMember row', async () => {
     const tx = createTx();
     tx.conversationMember.findUnique.mockResolvedValue(

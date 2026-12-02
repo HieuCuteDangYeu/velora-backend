@@ -1,4 +1,18 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ConflictException } from '@nestjs/common';
+
+import { isGroupFull, MAX_GROUP_MEMBERS } from '../../domain/group-member-limit';
+
+export { MAX_GROUP_MEMBERS };
+
+export const groupFullMessage = `This group already has the maximum of ${MAX_GROUP_MEMBERS} members`;
+
+export const assertGroupCanAddMember = (
+  participantIds: readonly string[],
+): void => {
+  if (isGroupFull(participantIds)) {
+    throw new ConflictException(groupFullMessage);
+  }
+};
 
 export type ConversationKind = 'DIRECT' | 'GROUP';
 

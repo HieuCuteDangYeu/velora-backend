@@ -24,6 +24,7 @@ import {
   type GroupPermission,
 } from '../policies/group-permission.policy';
 import {
+  assertGroupCanAddMember,
   assertValidConversationUserId,
   normalizeGroupName,
   normalizeGroupPicture,
@@ -166,6 +167,7 @@ export class ManageGroupConversationUseCase {
     if (conversation.participantIds.includes(userId)) {
       return { conversation, added: false };
     }
+    assertGroupCanAddMember(conversation.participantIds);
 
     await this.assertUserExists(userId);
     const joinedAt = new Date();
@@ -198,6 +200,11 @@ export class ManageGroupConversationUseCase {
         return { conversation: currentConversation, added: false };
       }
 
+      // A concurrent add can fill the last seat; the repository refuses
+      // atomically, so report why instead of a generic retry hint.
+      if (!currentConversation.participantIds.includes(userId)) {
+        assertGroupCanAddMember(currentConversation.participantIds);
+      }
       throw this.conflict();
     }
 

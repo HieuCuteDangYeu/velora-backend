@@ -285,6 +285,35 @@ describe('PrismaConversationChatRepository', () => {
     );
   });
 
+  it('gives up when a concurrent add took the last of the 100 seats', async () => {
+    const fillers = Array.from({ length: 97 }, (_, index) => `filler-${index}`);
+    const almostFull = [OWNER_ID, MEMBER_ID, ...fillers];
+    prisma.conversation.findUnique
+      .mockResolvedValueOnce({
+        creatorId: OWNER_ID,
+        participantIds: almostFull,
+        memberJoinedAt: joinedAtMap(almostFull, createdAt),
+        createdAt,
+      })
+      .mockResolvedValueOnce({
+        creatorId: OWNER_ID,
+        participantIds: [...almostFull, THIRD_ID],
+        memberJoinedAt: joinedAtMap([...almostFull, THIRD_ID], createdAt),
+        createdAt,
+      });
+    prisma.conversation.updateMany.mockResolvedValueOnce({ count: 0 });
+
+    await expect(
+      repository.addParticipantAsOwner(
+        'conversation-id',
+        OWNER_ID,
+        NEW_MEMBER_ID,
+        new Date('2026-08-19T01:00:00.000Z'),
+      ),
+    ).resolves.toBe(false);
+    expect(prisma.conversation.updateMany).toHaveBeenCalledTimes(1);
+  });
+
   it('retries a concurrent leave without resurrecting the member who already left', async () => {
     prisma.conversation.findUnique
       .mockResolvedValueOnce({

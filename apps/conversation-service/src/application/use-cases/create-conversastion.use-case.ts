@@ -5,6 +5,7 @@ import { Conversation } from '../../domain/entities/conversation.entity';
 import { IChatRepository } from '../../domain/interfaces/chat.repository.interface';
 import {
   assertValidConversationUserIds,
+  MAX_GROUP_MEMBERS,
   normalizeConversationParticipantIds,
   normalizeGroupName,
   normalizeGroupPicture,
@@ -51,6 +52,12 @@ export class CreateConversationUseCase {
     if (!isGroup && participantIds.length !== 2) {
       throw new BadRequestException(
         'Direct conversations must have exactly 2 participants',
+      );
+    }
+
+    if (isGroup && participantIds.length > MAX_GROUP_MEMBERS) {
+      throw new BadRequestException(
+        `A group can have at most ${MAX_GROUP_MEMBERS} members`,
       );
     }
 

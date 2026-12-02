@@ -165,6 +165,9 @@ if allowLateJoin and joinedNow and guestLike then
   session.groupInvitations[userId] = {invitationId = ARGV[7] ~= '' and ARGV[7] or session.callId,
     sentAt = now, expiresAt = session.expiresAt or now, status = 'joining'}
   invitation = session.groupInvitations[userId]
+  -- A fresh private identity rings nowhere, so its join needs no
+  -- answered-elsewhere push (see CONFIRM_GROUP_INVITATION_JOIN_SCRIPT).
+  if ARGV[7] ~= '' then invitation.lateJoin = true end
 end
 if joinedNow then
   table.insert(session.participantIds, userId)
@@ -223,11 +226,18 @@ session.lifecycleRevision = (session.lifecycleRevision or 0) + 1
 local ttl = redis.call('TTL', KEYS[1])
 if ttl < 1 then ttl = ${SESSION_TTL_SECONDS} end
 redis.call('SET', KEYS[1], cjson.encode(session), 'EX', ttl)
-redis.call('ZADD', KEYS[2], ARGV[4], cjson.encode({
-  event = 'call.answered', callId = session.callId, userId = userId,
-  actionId = actionId, lifecycleRevision = session.lifecycleRevision, at = ARGV[3],
-  invitationId = invitation and invitation.invitationId or nil
-}))
+-- call.answered only tells the joiner's other devices to stop ringing for this
+-- invitation. A late join's identity was minted for the joining device alone
+-- (any older ringing invitation already got call.rejected answered_elsewhere),
+-- and the joiner's own phone reads an "active" push for its outgoing call as
+-- answered elsewhere and hangs up, so nobody could rejoin a group call.
+if not (invitation and invitation.lateJoin) then
+  redis.call('ZADD', KEYS[2], ARGV[4], cjson.encode({
+    event = 'call.answered', callId = session.callId, userId = userId,
+    actionId = actionId, lifecycleRevision = session.lifecycleRevision, at = ARGV[3],
+    invitationId = invitation and invitation.invitationId or nil
+  }))
+end
 return 1
 `;
 

@@ -354,14 +354,17 @@ describeWithRedis('Redis group-call transitions', () => {
         )
       ).outcome,
     ).toBe('invitation_expired');
-    expect(
-      await repository.claimPendingGroupInvitationEvents(now, 100),
-    ).toContainEqual(
+    const events = await repository.claimPendingGroupInvitationEvents(now, 100);
+    expect(events).toContainEqual(
       expect.objectContaining({
         event: 'call.rejected',
         invitationId: 'old-native',
         reason: 'answered_elsewhere',
       }),
+    );
+    // The joiner's own phone would end its call on an "active" push for it.
+    expect(events).not.toContainEqual(
+      expect.objectContaining({ event: 'call.answered' }),
     );
   });
 
@@ -1168,6 +1171,11 @@ describeWithRedis('Redis group-call transitions', () => {
           new Date(),
         ),
       ).toBe(true);
+
+      const answered = (
+        await repository.claimPendingGroupInvitationEvents(new Date(), 100)
+      ).filter((event) => event.event === 'call.answered');
+      expect(answered.map((event) => event.userId)).toEqual(['guest']);
 
       const session = await repository.findByCallId('no-host-rejoin');
       expect(session?.participantIds.sort()).toEqual(['guest', 'host']);

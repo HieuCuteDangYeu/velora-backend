@@ -27,6 +27,8 @@ export type GroupInvitation = {
     | 'busy'
     | 'expired'
     | 'left';
+  /** Minted by a late join for the joining device only; nothing rings for it. */
+  lateJoin?: boolean;
 };
 
 export class CallSession {

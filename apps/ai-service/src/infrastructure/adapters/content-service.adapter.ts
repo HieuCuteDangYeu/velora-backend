@@ -25,6 +25,7 @@ interface RawContentReel {
   id: string;
   userId: string;
   mediaKey: string;
+  hlsMasterKey?: string | null;
   title?: string;
   description?: string;
   tags?: string[];
@@ -172,10 +173,12 @@ export class ContentServiceAdapter implements IContentService {
   }
 
   private normalizeReel(reel: RawContentReel): AiRecommendedReel {
+    // Only hlsMasterKey says where the video was published (one folder per processing attempt);
+    // a path guessed from the uploaded file does not exist on the CDN.
     const streamUrl =
       reel.streamUrl ??
-      (this.cdnDomain && reel.mediaKey
-        ? this.buildStreamUrl(reel.mediaKey)
+      (this.cdnDomain && reel.hlsMasterKey
+        ? this.buildStreamUrl(reel.hlsMasterKey)
         : undefined);
 
     const thumbnailUrl =
@@ -229,15 +232,11 @@ export class ContentServiceAdapter implements IContentService {
     return parsed.toISOString();
   }
 
-  private buildStreamUrl(mediaKey: string): string {
-    if (mediaKey.startsWith('http://') || mediaKey.startsWith('https://')) {
-      return mediaKey;
+  private buildStreamUrl(hlsMasterKey: string): string {
+    if (/^https?:\/\//.test(hlsMasterKey)) {
+      return hlsMasterKey;
     }
 
-    const extIndex = mediaKey.lastIndexOf('.');
-    const folderPath =
-      extIndex !== -1 ? mediaKey.substring(0, extIndex) : mediaKey;
-
-    return `${this.cdnDomain}/${folderPath}/master.m3u8`;
+    return `${this.cdnDomain}/${hlsMasterKey.replace(/^\/+/, '')}`;
   }
 }

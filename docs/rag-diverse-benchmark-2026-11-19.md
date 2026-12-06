@@ -1003,3 +1003,22 @@ A fourth check step told the model to translate evidence in another language lit
 
 ### Larger sentence targets and caps (run 105; 2026-12-07, a933f433, reverted)
 Answers passing and failing the judge were the same length (median about 590 characters against a 1,200-character cap), so the sentence targets looked like the limit. a933f433 raised them to 4–7 / 7–11 / 8–14 sentences and the caps to 1,500 / 2,000 characters. On the 95 chapter rows (4 got no reply while another deploy restarted ai-service): median answer length 582 to 621 characters, correct 0.62 to 0.57, summary-correct 0.74 to 0.64. The model did not use the extra room and the score did not rise, so it was reverted. Cited evidence covers about half of the chapter whether the answer is right (0.51) or partly right (0.47); only the 6 badly wrong answers cover less (0.33), so the near misses are details the model leaves out, not missing evidence.
+
+### What caps the chapter score: oracle runs (runs 106–112; 2026-12-07)
+To separate the answer model from the pipeline, 48 chapter questions were answered outside the pipeline from the exact chapter text with one plain prompt ("5–8 sentences, only what the excerpt states"), then judged by the same Haiku judge:
+
+| Text given to the model | Model | Correct | Summary-correct | Mean factual |
+|---|---|---|---|---|
+| YouTube reference captions (the judge's own reference) | Sonnet | 0.96 | 0.98 | 0.91 |
+| YouTube reference captions | Llama 3.3 70B | 0.96 | 1.00 | 0.87 |
+| Our Whisper chunks, clipped to the chapter | Llama 3.3 70B | 0.67 | 0.65 | 0.74 |
+| Our Whisper chunks, clipped | gpt-oss-120b (low reasoning) | 0.69 | 0.56 | 0.74 |
+| Our Whisper chunks, clipped | Qwen3.8-27B (no thinking) | 0.73 | 0.73 | 0.78 |
+| Our Whisper chunks, clipped | Sonnet | 0.79 | 0.65 | 0.80 |
+| Pipeline run 101, same rows (47) | Llama 3.3 70B | 0.72 | | |
+
+- The 0.96 rows are circular: the answer is written from the text the judge compares against.
+- On our own transcript text the pipeline already matches the plain-prompt ceiling for the same model (0.72 against 0.67), so the pipeline is not losing much.
+- A stronger model adds about 0.1 at best (Sonnet 0.79). The Cloudflare models are within noise of each other (n = 48, about ±0.13).
+- Whisper large-v3 does not help: on 3 minutes each of French, Vietnamese and Korean audio, bigram similarity to the reference captions was 0.965/0.940/0.861 for large-v3 against 0.963/0.939/0.834 for large-v3-turbo.
+- The remaining gap is wording the reference captions have and Whisper does not (names, numbers, small details), which the judge marks as unsupported or missing. 0.85 on this benchmark is therefore not reachable by changing the answer model.

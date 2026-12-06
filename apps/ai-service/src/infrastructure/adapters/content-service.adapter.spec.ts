@@ -1,4 +1,4 @@
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { ContentServiceAdapter } from './content-service.adapter';
 
 describe('ContentServiceAdapter recommended reel playback', () => {
@@ -41,5 +41,43 @@ describe('ContentServiceAdapter recommended reel playback', () => {
     const result = await search({ ...reel, hlsMasterKey: null });
 
     expect(result.streamUrl).toBeUndefined();
+  });
+});
+
+describe('ContentServiceAdapter reel titles', () => {
+  const adapter = (send: jest.Mock) =>
+    new ContentServiceAdapter({ send } as never, { get: () => '' } as never);
+
+  it('asks content-service for the titles of the Reels shared in the chat', async () => {
+    const send = jest
+      .fn()
+      .mockReturnValue(of({ reelIds: ['a'], titles: { a: 'Docker basics' } }));
+
+    await expect(
+      adapter(send).resolveReelContextTitles({
+        userId: 'u',
+        conversationId: 'c',
+      }),
+    ).resolves.toEqual({ a: 'Docker basics' });
+    expect(send).toHaveBeenCalledWith('content.resolve_reel_context_access', {
+      userId: 'u',
+      conversationId: 'c',
+      includeTitles: true,
+    });
+  });
+
+  it('continues without titles when content-service has none or fails', async () => {
+    const input = { userId: 'u', conversationId: 'c' };
+
+    await expect(
+      adapter(
+        jest.fn().mockReturnValue(of({ reelIds: ['a'] })),
+      ).resolveReelContextTitles(input),
+    ).resolves.toEqual({});
+    await expect(
+      adapter(
+        jest.fn().mockReturnValue(throwError(() => new Error('down'))),
+      ).resolveReelContextTitles(input),
+    ).resolves.toEqual({});
   });
 });

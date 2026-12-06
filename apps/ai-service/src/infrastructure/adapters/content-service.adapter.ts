@@ -86,6 +86,29 @@ export class ContentServiceAdapter implements IContentService {
     }
   }
 
+  async resolveReelContextTitles(
+    input: ReelContextAccessRequest,
+  ): Promise<Record<string, string>> {
+    try {
+      const result = await firstValueFrom(
+        this.contentClient.send<ReelContextAccessResult>(
+          'content.resolve_reel_context_access',
+          { ...input, includeTitles: true },
+        ),
+      );
+
+      return result?.titles && typeof result.titles === 'object'
+        ? result.titles
+        : {};
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(
+        `ContentServiceAdapter.resolveReelContextTitles failed: ${message}. Continuing without titles.`,
+      );
+      return {};
+    }
+  }
+
   async searchPublicReels(
     input: PublicReelSearchInput,
   ): Promise<AiRecommendedReel[]> {

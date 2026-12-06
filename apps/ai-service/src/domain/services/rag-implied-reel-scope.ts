@@ -99,6 +99,56 @@ const IMPLICIT_REEL_CUES: readonly RegExp[] = [
   /\btrong\s+(do|video|reel|clip)\b/,
 ];
 
+/** The line an implied-Reel answer starts with: Re: “title”. */
+const ANSWER_NOTE = /^Re:\s*“([^”]+)”/;
+
+/** True when the history shows Reels only by title (its builder sent no Reel ids), so titles are needed. */
+export function needsLegacyReelIds(
+  history: readonly AiChatMessageContext[],
+): boolean {
+  if (history.some((entry) => entry.reelId)) return false;
+  return history.some(
+    (entry) =>
+      entry.eventType === 'REEL_SHARE' ||
+      (entry.role === 'assistant' && ANSWER_NOTE.test(entry.content)),
+  );
+}
+
+/**
+ * Gives history lines a `reelId` by matching the title a share line or an answer note shows to the
+ * titles of the Reels shared in this chat. A title two Reels share is left unmatched, never guessed.
+ */
+export function attachReelIdsByTitle(
+  history: readonly AiChatMessageContext[],
+  titles: Readonly<Record<string, string>>,
+): AiChatMessageContext[] {
+  const byTitle = new Map<string, string | null>();
+  for (const [reelId, title] of Object.entries(titles)) {
+    const key = normalize(title).trim();
+    byTitle.set(key, byTitle.has(key) ? null : reelId);
+  }
+
+  const lookup = (shown: string): string | undefined => {
+    const clipped = shown.endsWith('…');
+    const key = normalize(clipped ? shown.slice(0, -1) : shown).trim();
+    if (!clipped) return byTitle.get(key) ?? undefined;
+    const matches = [...byTitle].filter(([title]) => title.startsWith(key));
+    return matches.length === 1 ? (matches[0][1] ?? undefined) : undefined;
+  };
+
+  return history.map((entry) => {
+    if (entry.reelId) return entry;
+    const shown =
+      entry.eventType === 'REEL_SHARE'
+        ? entry.content.replace(SHARE_PREFIX, '').trim()
+        : entry.role === 'assistant'
+          ? ANSWER_NOTE.exec(entry.content)?.[1]
+          : undefined;
+    const reelId = shown ? lookup(shown) : undefined;
+    return reelId ? { ...entry, reelId } : entry;
+  });
+}
+
 function normalize(text: string): string {
   return text
     .normalize('NFD')

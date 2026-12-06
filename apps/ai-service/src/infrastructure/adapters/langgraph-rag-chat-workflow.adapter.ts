@@ -67,7 +67,11 @@ import {
 } from '@ai/domain/services/rag-prompt-bounds';
 import { asksForReelsLikePhoto } from '@ai/domain/services/rag-photo-reel-request';
 import { allowsGroundedGeneration } from '@ai/domain/services/rag-context-policy';
-import { resolveImpliedReelScope } from '@ai/domain/services/rag-implied-reel-scope';
+import {
+  attachReelIdsByTitle,
+  needsLegacyReelIds,
+  resolveImpliedReelScope,
+} from '@ai/domain/services/rag-implied-reel-scope';
 import {
   LONG_RANGE_SECONDS,
   markLongRangeTurn,
@@ -734,21 +738,29 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
             conversationId: state.conversationId,
           }),
       );
+      let history = [
+        ...(state.memory?.olderMessages ?? []),
+        ...(state.memory?.recentMessages ?? []),
+      ];
+      // History from an older conversation-service shows Reels by title only; the titles of this chat's
+      // Reels put the ids back, so naming and "the one we were on" still work during a mixed deploy.
+      if (sharedReelIds.length > 1 && needsLegacyReelIds(history)) {
+        history = attachReelIdsByTitle(
+          history,
+          await this.contentService.resolveReelContextTitles({
+            userId: state.userId,
+            conversationId: state.conversationId,
+          }),
+        );
+      }
       const scope = resolveImpliedReelScope({
         accessibleReelIds: sharedReelIds,
         replyToReelId: state.replyToReelId,
         message: state.userMessage,
-        history: [
-          ...(state.memory?.olderMessages ?? []),
-          ...(state.memory?.recentMessages ?? []),
-        ],
+        history,
       });
       const accessibleReelIds = scope.reelIds;
       if (sharedReelIds.length > 1 && scope.reason !== 'REPLY') {
-        const history = [
-          ...(state.memory?.olderMessages ?? []),
-          ...(state.memory?.recentMessages ?? []),
-        ];
         const historyReelRefs = history.filter(
           (message) => message.reelId,
         ).length;

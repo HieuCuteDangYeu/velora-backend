@@ -788,4 +788,27 @@ describe('ContentRepository shared reel access', () => {
       }),
     );
   });
+
+  it('reads Reel titles by id and skips Reels without one', async () => {
+    const findMany = jest.fn().mockResolvedValue([
+      { id: 'a', title: ' Docker basics ' },
+      { id: 'b', title: null },
+      { id: 'c', title: '   ' },
+    ]);
+    const repository = {
+      reel: { findMany },
+    } as unknown as ContentRepository;
+
+    await expect(
+      ContentRepository.prototype.findReelTitles.call(repository, [
+        'a',
+        'b',
+        'c',
+      ]),
+    ).resolves.toEqual({ a: 'Docker basics' });
+    await expect(
+      ContentRepository.prototype.findReelTitles.call(repository, []),
+    ).resolves.toEqual({});
+    expect(findMany).toHaveBeenCalledTimes(1);
+  });
 });

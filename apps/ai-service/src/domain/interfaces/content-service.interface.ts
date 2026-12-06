@@ -18,6 +18,11 @@ export interface RecommendedReelsInput {
 export interface IContentService {
   resolveReelContextAccess(input: ReelContextAccessRequest): Promise<string[]>;
 
+  /** Titles of the Reels shared in the conversation, keyed by id; empty when they cannot be read. */
+  resolveReelContextTitles(
+    input: ReelContextAccessRequest,
+  ): Promise<Record<string, string>>;
+
   searchPublicReels(input: PublicReelSearchInput): Promise<AiRecommendedReel[]>;
 
   getRecommendedReels(

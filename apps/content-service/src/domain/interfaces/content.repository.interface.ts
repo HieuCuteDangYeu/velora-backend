@@ -475,6 +475,9 @@ export interface IContentRepository {
     input: ReelContextAccessRequest,
   ): Promise<string[]>;
 
+  /** Titles of the given Reels, keyed by id. Reels without a title are left out. */
+  findReelTitles(ids: string[]): Promise<Record<string, string>>;
+
   findSearchablePublicReels(ids: string[]): Promise<Reel[]>;
 
   getSearchSuggestions(

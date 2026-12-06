@@ -15,8 +15,16 @@ export class ResolveReelContextAccessUseCase {
   async execute(
     input: ReelContextAccessRequest,
   ): Promise<ReelContextAccessResult> {
+    const reelIds =
+      await this.contentRepository.findAccessibleSharedReelIds(input);
+
+    if (input.includeTitles !== true) {
+      return { reelIds };
+    }
+
     return {
-      reelIds: await this.contentRepository.findAccessibleSharedReelIds(input),
+      reelIds,
+      titles: await this.contentRepository.findReelTitles(reelIds),
     };
   }
 }

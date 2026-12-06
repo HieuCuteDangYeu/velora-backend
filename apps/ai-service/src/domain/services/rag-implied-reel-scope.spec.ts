@@ -1,5 +1,7 @@
 import type { AiChatMessageContext } from '@common/ai/interfaces/chat-memory-context.interface';
 import {
+  attachReelIdsByTitle,
+  needsLegacyReelIds,
   refersToImplicitReel,
   resolveImpliedReelScope,
 } from '@ai/domain/services/rag-implied-reel-scope';
@@ -242,5 +244,94 @@ describe('refersToImplicitReel', () => {
     'hello there',
   ])('is false for "%s"', (message) => {
     expect(refersToImplicitReel(message)).toBe(false);
+  });
+});
+
+describe('legacy history without Reel ids', () => {
+  const noId = (content: string, role: 'user' | 'assistant' = 'user') =>
+    ({
+      role,
+      content,
+      createdAt: '2026-12-01T00:00:00.000Z',
+      eventType:
+        role === 'user' && content.startsWith('[Shared')
+          ? 'REEL_SHARE'
+          : 'TEXT',
+    }) as AiChatMessageContext;
+  const titles = {
+    docker: 'Docker and chroot jails explained',
+    pasta: 'Creamy carbonara pasta in ten minutes',
+  };
+
+  it('is detected only when a share or answer note is there and no line has an id', () => {
+    expect(needsLegacyReelIds([noId('[Shared reel] Docker')])).toBe(true);
+    expect(needsLegacyReelIds([noId('hello')])).toBe(false);
+    expect(needsLegacyReelIds([DOCKER])).toBe(false);
+  });
+
+  it('puts ids back on share lines and answer notes by title', () => {
+    const out = attachReelIdsByTitle(
+      [
+        noId('[Shared reel] Docker and chroot jails explained'),
+        noId('[Shared reel] Creamy carbonara pasta in ten minutes'),
+        noId(
+          'Re: “Docker and chroot jails explained”\n\nIt covers chroot.',
+          'assistant',
+        ),
+        noId('thanks'),
+      ],
+      titles,
+    );
+
+    expect(out.map((entry) => entry.reelId)).toEqual([
+      'docker',
+      'pasta',
+      'docker',
+      undefined,
+    ]);
+  });
+
+  it('matches a shortened note and never guesses between two Reels with one title', () => {
+    expect(
+      attachReelIdsByTitle(
+        [noId('Re: “Docker and chroot jails…”\n\nx', 'assistant')],
+        titles,
+      )[0].reelId,
+    ).toBe('docker');
+    expect(
+      attachReelIdsByTitle([noId('[Shared reel] Episode 5')], {
+        a: 'Episode 5',
+        b: 'Episode 5',
+      })[0].reelId,
+    ).toBeUndefined();
+  });
+
+  it('lets naming and "the one we were on" work again once ids are back', () => {
+    const history = attachReelIdsByTitle(
+      [
+        noId('[Shared reel] Docker and chroot jails explained'),
+        noId('[Shared reel] Creamy carbonara pasta in ten minutes'),
+        noId(
+          'Re: “Docker and chroot jails explained”\n\nIt covers chroot.',
+          'assistant',
+        ),
+      ],
+      titles,
+    );
+
+    expect(
+      resolveImpliedReelScope({
+        accessibleReelIds: ['pasta', 'docker'],
+        message: 'what does the speaker say after that?',
+        history,
+      }),
+    ).toMatchObject({ reelIds: ['docker'], reason: 'FOCUS' });
+    expect(
+      resolveImpliedReelScope({
+        accessibleReelIds: ['pasta', 'docker'],
+        message: 'what does the carbonara pasta video say about eggs?',
+        history,
+      }),
+    ).toMatchObject({ reelIds: ['pasta'], reason: 'NAMED' });
   });
 });

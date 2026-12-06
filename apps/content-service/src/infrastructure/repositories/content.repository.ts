@@ -2091,6 +2091,21 @@ export class ContentRepository
     return shares.map((share) => share.reelId);
   }
 
+  async findReelTitles(ids: string[]): Promise<Record<string, string>> {
+    if (ids.length === 0) return {};
+
+    const records = await this.reel.findMany({
+      where: { id: { in: ids } },
+      select: { id: true, title: true },
+    });
+
+    return Object.fromEntries(
+      records
+        .filter((record) => record.title?.trim())
+        .map((record) => [record.id, record.title!.trim()]),
+    );
+  }
+
   async findSearchablePublicReels(ids: string[]): Promise<Reel[]> {
     return this.reelFeedRepository.findSearchablePublicReels(ids);
   }

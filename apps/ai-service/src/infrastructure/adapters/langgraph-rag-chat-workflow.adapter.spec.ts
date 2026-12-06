@@ -2251,6 +2251,10 @@ describe('LangGraphRagChatWorkflowAdapter implied reel scope', () => {
       { get: jest.fn() } as never,
       {
         resolveReelContextAccess: jest.fn().mockResolvedValue(sharedReelIds),
+        resolveReelContextTitles: jest.fn().mockResolvedValue({
+          docker: 'Docker basics',
+          pasta: 'Carbonara pasta',
+        }),
         getReelDescription: jest.fn().mockResolvedValue(undefined),
       } as never,
     );
@@ -2289,6 +2293,30 @@ describe('LangGraphRagChatWorkflowAdapter implied reel scope', () => {
 
     expect(result.accessibleReelIds).toEqual(['docker']);
     expect(result.hasSharedReelContext).toBe(true);
+  });
+
+  it('recovers the Reel from titles when the history carries no Reel ids', async () => {
+    const node = build(['pasta', 'docker']);
+    const legacyShare = (title: string) => ({
+      role: 'user' as const,
+      content: `[Shared reel] ${title}`,
+      createdAt: '2026-12-01T00:00:00.000Z',
+      eventType: 'REEL_SHARE' as const,
+    });
+
+    const result = await node({
+      userId: 'user-1',
+      conversationId: 'conversation-1',
+      userMessage: 'what does the carbonara pasta video say?',
+      memory: {
+        recentMessages: [
+          legacyShare('Carbonara pasta'),
+          legacyShare('Docker basics'),
+        ],
+      },
+    });
+
+    expect(result.accessibleReelIds).toEqual(['pasta']);
   });
 
   it('keeps every shared Reel for a question that names none', async () => {

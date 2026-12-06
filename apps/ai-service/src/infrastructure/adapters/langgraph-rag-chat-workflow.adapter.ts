@@ -94,6 +94,8 @@ const RagChatStateSchema = new StateSchema({
   userMessage: z.string(),
   memory: z.any().optional(),
   replyToReelId: z.string().optional(),
+  /** Title of the Reel the answer is about when it was implied rather than named, to tell the user. */
+  impliedReelTitle: z.string().optional(),
   images: z.array(z.any()).optional(),
   accessibleReelIds: z.array(z.string()).default([]),
   hasSharedReelContext: z.boolean().default(false),
@@ -319,7 +321,7 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       }
 
       return {
-        answer: result.answer?.trim() ?? '',
+        answer: this.withImpliedReelNote(result),
         citations: result.citations ?? [],
         recommendedReels: result.recommendedReels ?? [],
         suggestedQueries: result.suggestedQueries ?? [],
@@ -384,6 +386,20 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       }
       this.publishRagTelemetry(result, latencyMs, outcome, tokenUsage);
     }
+  }
+
+  /**
+   * When the Reel was implied (no reply, no name), the answer starts with its title so a wrong guess is
+   * visible and can be corrected. Only a grounded answer gets it; a refusal or a chat reply does not.
+   */
+  private withImpliedReelNote(result: RagChatWorkflowState): string {
+    const answer = result.answer?.trim() ?? '';
+    const title = result.impliedReelTitle?.trim();
+    if (!answer || !title || !(result.citations?.length ?? 0)) return answer;
+
+    const shown =
+      title.length > 80 ? `${title.slice(0, 79).trimEnd()}…` : title;
+    return `Re: “${shown}”\n\n${answer}`;
   }
 
   /**
@@ -758,6 +774,10 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
         accessibleReelIds,
         hasSharedReelContext: accessibleReelIds.length > 0,
         ...(chapterQuestion ? { userMessage: chapterQuestion } : {}),
+        ...(scope.title &&
+        (scope.reason === 'FOCUS' || scope.reason === 'LATEST_SHARE')
+          ? { impliedReelTitle: scope.title }
+          : {}),
       };
     };
   }

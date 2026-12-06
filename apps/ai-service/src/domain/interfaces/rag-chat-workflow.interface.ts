@@ -494,6 +494,8 @@ export interface RagChatWorkflowState {
   userMessage: string;
   memory?: AiChatMemoryContext;
   replyToReelId?: string;
+  /** Title of the Reel the answer is about when it was implied, not named or replied to. */
+  impliedReelTitle?: string;
   images?: RagImageContext[];
 
   accessibleReelIds?: string[];

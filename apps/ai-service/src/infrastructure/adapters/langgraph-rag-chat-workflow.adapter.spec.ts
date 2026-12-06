@@ -2309,6 +2309,51 @@ describe('LangGraphRagChatWorkflowAdapter implied reel scope', () => {
     expect(result.accessibleReelIds).toEqual(['docker', 'pasta']);
   });
 
+  it('remembers the title of an implied Reel so the answer can name it', async () => {
+    const node = build(['docker', 'pasta']);
+
+    const result = await node({
+      userId: 'user-1',
+      conversationId: 'conversation-1',
+      userMessage: 'what is this video about?',
+      memory: {
+        recentMessages: [
+          share('pasta', 'Carbonara pasta'),
+          share('docker', 'Docker basics'),
+        ],
+      },
+    });
+
+    expect(result.impliedReelTitle).toBe('Docker basics');
+  });
+
+  it('does not name the Reel when the user replied to it or named it', async () => {
+    const node = build(['docker', 'pasta']);
+    const history = {
+      recentMessages: [
+        share('pasta', 'Carbonara pasta'),
+        share('docker', 'Docker basics'),
+      ],
+    };
+
+    const replied = await node({
+      userId: 'u',
+      conversationId: 'c',
+      userMessage: 'summarise it',
+      replyToReelId: 'pasta',
+      memory: history,
+    });
+    const named = await node({
+      userId: 'u',
+      conversationId: 'c',
+      userMessage: 'what does the carbonara pasta video say?',
+      memory: history,
+    });
+
+    expect(replied.impliedReelTitle).toBeUndefined();
+    expect(named.impliedReelTitle).toBeUndefined();
+  });
+
   it('still lets a swipe-reply win over the focus', async () => {
     const node = build(['docker', 'pasta']);
 
@@ -2321,5 +2366,49 @@ describe('LangGraphRagChatWorkflowAdapter implied reel scope', () => {
     });
 
     expect(result.accessibleReelIds).toEqual(['pasta']);
+  });
+});
+
+describe('LangGraphRagChatWorkflowAdapter implied reel note', () => {
+  const workflow = new LangGraphRagChatWorkflowAdapter(
+    ...(Array.from({ length: 13 }, () => undefined) as [never]),
+    { get: jest.fn() } as never,
+    undefined as never,
+  );
+  const note = (state: Partial<RagChatWorkflowState>) =>
+    (
+      workflow as unknown as {
+        withImpliedReelNote: (s: Partial<RagChatWorkflowState>) => string;
+      }
+    ).withImpliedReelNote(state);
+  const cited = [
+    { sourceType: 'REEL', reelId: 'r', evidenceType: 'TRANSCRIPT' },
+  ];
+
+  it('starts a grounded answer with the implied Reel title', () => {
+    expect(
+      note({
+        answer: 'It covers chroot.',
+        impliedReelTitle: 'Docker basics',
+        citations: cited as never,
+      }),
+    ).toBe('Re: “Docker basics”\n\nIt covers chroot.');
+  });
+
+  it('leaves refusals, uncited answers and unimplied Reels untouched', () => {
+    expect(
+      note({ answer: 'I could not verify that.', impliedReelTitle: 'T' }),
+    ).toBe('I could not verify that.');
+    expect(note({ answer: 'Hello', citations: cited as never })).toBe('Hello');
+    expect(note({ citations: cited as never, impliedReelTitle: 'T' })).toBe('');
+  });
+
+  it('shortens a very long title', () => {
+    const out = note({
+      answer: 'A',
+      impliedReelTitle: 'x'.repeat(200),
+      citations: cited as never,
+    });
+    expect(out.split('\n')[0].length).toBeLessThan(90);
   });
 });

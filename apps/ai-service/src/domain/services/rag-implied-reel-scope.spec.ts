@@ -46,7 +46,7 @@ describe('resolveImpliedReelScope', () => {
         message: 'what is this video about?',
         history: [PASTA, DOCKER],
       }),
-    ).toEqual({ reelIds: ['docker'], reason: 'FOCUS' });
+    ).toMatchObject({ reelIds: ['docker'], reason: 'FOCUS' });
   });
 
   it('follows the conversation to the Reel the bot last answered about', () => {
@@ -63,7 +63,7 @@ describe('resolveImpliedReelScope', () => {
           say('assistant', 'It covers chroot.', 'docker'),
         ],
       }),
-    ).toEqual({ reelIds: ['docker'], reason: 'FOCUS' });
+    ).toMatchObject({ reelIds: ['docker'], reason: 'FOCUS' });
   });
 
   it('treats a timestamp as a pointer at the focused Reel', () => {
@@ -93,7 +93,7 @@ describe('resolveImpliedReelScope', () => {
         message: 'what does the carbonara pasta one say about eggs?',
         history: [PASTA, DOCKER],
       }),
-    ).toEqual({ reelIds: ['pasta'], reason: 'NAMED' });
+    ).toMatchObject({ reelIds: ['pasta'], reason: 'NAMED' });
   });
 
   it('does not guess when the message names two Reels equally', () => {
@@ -123,7 +123,7 @@ describe('resolveImpliedReelScope', () => {
         message: 'Tóm tắt video này giúp mình',
         history: [DOCKER, PASTA],
       }),
-    ).toEqual({ reelIds: ['pasta'], reason: 'FOCUS' });
+    ).toMatchObject({ reelIds: ['pasta'], reason: 'FOCUS' });
   });
 
   it('keeps everything when the chat has no history to point at', () => {
@@ -151,6 +151,55 @@ describe('resolveImpliedReelScope', () => {
         history: [share('hidden', 'Secret reel')],
       }).reason,
     ).toBe('ALL');
+  });
+
+  it('uses the newest share when the history carries no Reel ids at all', () => {
+    const legacy = (title: string): AiChatMessageContext => ({
+      role: 'user',
+      content: `[Shared reel] ${title}`,
+      createdAt: '2026-12-01T00:00:00.000Z',
+      eventType: 'REEL_SHARE',
+    });
+
+    expect(
+      resolveImpliedReelScope({
+        // Newest share first, as the content service lists them.
+        accessibleReelIds: ['pasta', 'docker', 'sushi'],
+        message: 'what is this video about?',
+        history: [legacy('Docker basics'), legacy('Creamy carbonara pasta')],
+      }),
+    ).toEqual({
+      reelIds: ['pasta'],
+      reason: 'LATEST_SHARE',
+      title: 'Creamy carbonara pasta',
+    });
+  });
+
+  it('does not use the newest-share fallback for a question that points at nothing', () => {
+    expect(
+      resolveImpliedReelScope({
+        accessibleReelIds: ['pasta', 'docker'],
+        message: 'how long do I boil spaghetti?',
+        history: [
+          {
+            role: 'user',
+            content: '[Shared reel] Creamy carbonara pasta',
+            createdAt: '2026-12-01T00:00:00.000Z',
+            eventType: 'REEL_SHARE',
+          },
+        ],
+      }).reason,
+    ).toBe('ALL');
+  });
+
+  it('reports the title of the Reel it chose', () => {
+    expect(
+      resolveImpliedReelScope({
+        accessibleReelIds: ALL,
+        message: 'what is this video about?',
+        history: [PASTA, DOCKER],
+      }).title,
+    ).toBe('Docker and chroot jails explained');
   });
 
   it('leaves a single shared Reel alone', () => {

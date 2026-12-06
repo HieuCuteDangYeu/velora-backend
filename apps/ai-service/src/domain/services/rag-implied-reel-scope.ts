@@ -8,16 +8,26 @@ export type ImpliedReelScopeReason =
   | 'NAMED'
   /** The message points at "the video" without naming it, so the Reel the chat is on is used. */
   | 'FOCUS'
+  /**
+   * The message points at "the video" and the history carries no Reel ids (it was built by an older
+   * conversation-service), so the Reel shared last is used.
+   */
+  | 'LATEST_SHARE'
   /** Nothing singles one Reel out; every Reel shared in the chat stays a candidate. */
   | 'ALL';
 
 export interface ImpliedReelScope {
   reelIds: string[];
   reason: ImpliedReelScopeReason;
+  /** Title of the chosen Reel when the history shows it, so the answer can say which Reel it used. */
+  title?: string;
 }
 
 export interface ImpliedReelScopeInput {
-  /** Reels shared in this conversation. The result is always a subset, so a guess never widens access. */
+  /**
+   * Reels shared in this conversation, newest share first. The result is always a subset, so a guess
+   * never widens access.
+   */
   accessibleReelIds: readonly string[];
   replyToReelId?: string;
   message: string;
@@ -167,6 +177,23 @@ function findFocusedReel(
 }
 
 /**
+ * History from a conversation-service that does not send Reel ids: no line has one, yet a share is
+ * there. The title is the last share's, and the Reel is the newest share the content service lists.
+ */
+function findLegacyLatestShare(
+  history: readonly AiChatMessageContext[],
+): { title: string } | undefined {
+  if (history.some((entry) => entry.reelId)) return undefined;
+
+  for (let index = history.length - 1; index >= 0; index -= 1) {
+    if (history[index].eventType === 'REEL_SHARE') {
+      return { title: history[index].content.replace(SHARE_PREFIX, '').trim() };
+    }
+  }
+  return undefined;
+}
+
+/**
  * Decides which of the Reels shared in a chat a message is about, without the user swiping to reply.
  * Narrowing is a preference, never a lock: it only happens when the message names one Reel or points
  * at "the video" with nothing else to go on, and any other question keeps every shared Reel in play
@@ -191,18 +218,29 @@ export function resolveImpliedReelScope(
   const history = input.history ?? [];
   const accessibleSet = new Set(accessible);
 
-  const named = findNamedReel(
-    input.message,
-    collectTitles(history, accessibleSet),
-  );
+  const titles = collectTitles(history, accessibleSet);
+  const named = findNamedReel(input.message, titles);
   if (named) {
-    return { reelIds: [named], reason: 'NAMED' };
+    return { reelIds: [named], reason: 'NAMED', title: titles.get(named) };
   }
 
   if (refersToImplicitReel(input.message)) {
     const focused = findFocusedReel(history, accessibleSet);
     if (focused) {
-      return { reelIds: [focused], reason: 'FOCUS' };
+      return {
+        reelIds: [focused],
+        reason: 'FOCUS',
+        title: titles.get(focused),
+      };
+    }
+
+    const legacy = findLegacyLatestShare(history);
+    if (legacy) {
+      return {
+        reelIds: [accessible[0]],
+        reason: 'LATEST_SHARE',
+        title: legacy.title,
+      };
     }
   }
 

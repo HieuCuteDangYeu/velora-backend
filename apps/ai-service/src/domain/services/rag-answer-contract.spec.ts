@@ -337,11 +337,11 @@ describe('validateRagAnswerContract distinctive tokens in range summaries', () =
 
 describe('transcriptSummaryMaxChars', () => {
   it('gives a long-range turn the longer summary budget', async () => {
-    expect(transcriptSummaryMaxChars('TRANSCRIPT_CONTENT')).toBe(1_500);
+    expect(transcriptSummaryMaxChars('TRANSCRIPT_CONTENT')).toBe(1_200);
     expect(transcriptSummaryMaxChars('MULTIMODAL_CONTENT')).toBe(1_600);
     await runTurnScope(() => {
       markLongRangeTurn();
-      expect(transcriptSummaryMaxChars('TRANSCRIPT_CONTENT')).toBe(2_000);
+      expect(transcriptSummaryMaxChars('TRANSCRIPT_CONTENT')).toBe(1_600);
       return Promise.resolve();
     });
   });

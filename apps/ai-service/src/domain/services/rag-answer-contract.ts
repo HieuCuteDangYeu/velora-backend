@@ -165,13 +165,13 @@ export interface RagAnswerBudgetOptions {
 
 export const MULTI_REEL_TRANSCRIPT_COMPARISON_MAX_CHARS = 1_800;
 // Room for the qualifiers the judge marked missing in 600-character chapter answers.
-export const TRANSCRIPT_SEGMENT_SUMMARY_MAX_CHARS = 1_500;
+export const TRANSCRIPT_SEGMENT_SUMMARY_MAX_CHARS = 1_200;
 export const MULTIMODAL_TRANSCRIPT_SUMMARY_MAX_CHARS = 1_600;
 /**
  * A summary of more than five minutes (a long-range turn, answered by the large-context remote model). At 900
  * characters the longest answers hit the cap and the judge marked most of them as covering only part of the range.
  */
-export const LONG_RANGE_SUMMARY_MAX_CHARS = 2_000;
+export const LONG_RANGE_SUMMARY_MAX_CHARS = 1_600;
 
 /** Character budget for a transcript summary answer. */
 export function transcriptSummaryMaxChars(

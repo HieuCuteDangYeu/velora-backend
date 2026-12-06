@@ -2080,6 +2080,8 @@ export class ContentRepository
           indexStatus: { in: ['COMPLETED', 'PROCESSING'] },
         },
       },
+      // Newest share first, so a cap on how many Reels are searched keeps the ones shared last.
+      orderBy: { createdAt: 'desc' },
       distinct: ['reelId'],
       select: {
         reelId: true,

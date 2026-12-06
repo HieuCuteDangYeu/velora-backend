@@ -7,7 +7,7 @@ describe('conversation memory context builders', () => {
   const at = (second: number) =>
     new Date(`2026-01-01T00:00:${String(second).padStart(2, '0')}Z`);
 
-  it('preserves structural reel-share events without exposing reel IDs', async () => {
+  it('preserves structural reel-share events and keeps the reel id off the text', async () => {
     const repository = {
       findMessagesByConversationId: jest.fn().mockResolvedValue([
         new Message({
@@ -41,6 +41,7 @@ describe('conversation memory context builders', () => {
           content: '[Shared reel] Orbit',
           createdAt: at(1).toISOString(),
           eventType: 'REEL_SHARE',
+          reelId: 'private-id',
         },
         {
           role: 'assistant',
@@ -50,7 +51,55 @@ describe('conversation memory context builders', () => {
         },
       ],
     });
-    expect(JSON.stringify(result)).not.toContain('private-id');
+    // The id travels beside the text, never inside it, so it cannot reach a prompt.
+    expect(
+      result.recentMessages.every((m) => !m.content.includes('private-id')),
+    ).toBe(true);
+  });
+
+  it('tags the bot answer with the first reel it cited, and ignores a user message', async () => {
+    const repository = {
+      findMessagesByConversationId: jest.fn().mockResolvedValue([
+        new Message({
+          id: 'user-text',
+          senderId: 'user',
+          type: 'text',
+          content: 'what is the docker video about?',
+          createdAt: at(1),
+        }),
+        new Message({
+          id: 'answer',
+          senderId: BOT_USER_ID,
+          type: 'text',
+          content: 'It covers chroot.',
+          metadata: {
+            kind: 'velora_ai_response',
+            citations: [
+              {
+                sourceType: 'REEL',
+                reelId: 'docker',
+                evidenceType: 'TRANSCRIPT',
+              },
+              {
+                sourceType: 'REEL',
+                reelId: 'pasta',
+                evidenceType: 'TRANSCRIPT',
+              },
+            ],
+          },
+          createdAt: at(2),
+        }),
+      ]),
+    };
+
+    const result = await new BuildBotMemoryContextUseCase(
+      repository as never,
+    ).execute({ conversationId: 'conversation', currentMessageId: 'current' });
+
+    expect(result.recentMessages.map((m) => m.reelId)).toEqual([
+      undefined,
+      'docker',
+    ]);
   });
 
   it('keeps a photo message as a caption line and never as image data', async () => {

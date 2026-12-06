@@ -67,7 +67,7 @@ import {
 } from '@ai/domain/services/rag-prompt-bounds';
 import { asksForReelsLikePhoto } from '@ai/domain/services/rag-photo-reel-request';
 import { allowsGroundedGeneration } from '@ai/domain/services/rag-context-policy';
-import { scopeAccessibleReelsToReplyTarget } from '@ai/domain/services/rag-reply-reel-scope';
+import { resolveImpliedReelScope } from '@ai/domain/services/rag-implied-reel-scope';
 import {
   LONG_RANGE_SECONDS,
   markLongRangeTurn,
@@ -709,15 +709,30 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
     return async (
       state: RagChatWorkflowState,
     ): Promise<Partial<RagChatWorkflowState>> => {
-      const accessibleReelIds = scopeAccessibleReelsToReplyTarget(
-        await this.timed('resolveReelContextNode', nodeTimings, () =>
+      const sharedReelIds = await this.timed(
+        'resolveReelContextNode',
+        nodeTimings,
+        () =>
           this.contentService.resolveReelContextAccess({
             userId: state.userId,
             conversationId: state.conversationId,
           }),
-        ),
-        state.replyToReelId,
       );
+      const scope = resolveImpliedReelScope({
+        accessibleReelIds: sharedReelIds,
+        replyToReelId: state.replyToReelId,
+        message: state.userMessage,
+        history: [
+          ...(state.memory?.olderMessages ?? []),
+          ...(state.memory?.recentMessages ?? []),
+        ],
+      });
+      const accessibleReelIds = scope.reelIds;
+      if (scope.reason !== 'ALL' && scope.reason !== 'REPLY') {
+        this.logger.debug(
+          `[RagGraph] implied reel scope=${scope.reason} reel=${accessibleReelIds[0]} of ${sharedReelIds.length}`,
+        );
+      }
 
       const chapterQuestion = await this.resolveChapterQuestion(
         state.userMessage,

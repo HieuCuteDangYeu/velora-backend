@@ -769,4 +769,23 @@ describe('ContentRepository shared reel access', () => {
       }),
     );
   });
+
+  it('returns the newest share first so a cap keeps the latest Reels', async () => {
+    const findMany = jest.fn().mockResolvedValue([{ reelId: 'reel-9' }]);
+    const repository = {
+      reelShare: { findMany },
+    } as unknown as ContentRepository;
+
+    await ContentRepository.prototype.findAccessibleSharedReelIds.call(
+      repository,
+      { userId: 'user-1', conversationId: 'conversation-1' },
+    );
+
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        orderBy: { createdAt: 'desc' },
+        distinct: ['reelId'],
+      }),
+    );
+  });
 });

@@ -10,6 +10,7 @@ export const AiChatMessageContextSchema = z.object({
   content: z.string().min(1),
   createdAt: z.string(),
   eventType: z.enum(['TEXT', 'REEL_SHARE']).optional(),
+  reelId: z.string().min(1).max(128).optional(),
   authorIsRequester: z.boolean().optional(),
 });
 

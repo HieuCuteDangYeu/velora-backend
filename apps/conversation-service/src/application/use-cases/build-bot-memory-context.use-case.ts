@@ -56,6 +56,7 @@ export class BuildBotMemoryContextUseCase {
             message.type === 'reel'
               ? ('REEL_SHARE' as const)
               : ('TEXT' as const),
+          ...this.toReelRef(message),
           ...(role === 'user' && input.requesterUserId
             ? { authorIsRequester: message.senderId === input.requesterUserId }
             : {}),
@@ -76,6 +77,18 @@ export class BuildBotMemoryContextUseCase {
       recentMessages,
       ...(older.length > 0 ? { olderMessages: older } : {}),
     };
+  }
+
+  /** The Reel a message is about: a share's own Reel, or the first Reel the bot's answer cited. */
+  private toReelRef(message: Message): { reelId?: string } {
+    const reelId =
+      message.type === 'reel'
+        ? message.media?.reelId
+        : message.senderId === BOT_USER_ID
+          ? message.metadata?.citations?.[0]?.reelId
+          : undefined;
+
+    return reelId ? { reelId } : {};
   }
 
   private isMemoryEligibleMessage(message: Message): boolean {

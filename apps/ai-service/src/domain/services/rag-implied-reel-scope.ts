@@ -1,0 +1,210 @@
+import type { AiChatMessageContext } from '@common/ai/interfaces/chat-memory-context.interface';
+import { scopeAccessibleReelsToReplyTarget } from './rag-reply-reel-scope';
+
+export type ImpliedReelScopeReason =
+  /** The user swipe-replied to the Reel. */
+  | 'REPLY'
+  /** The message names one Reel by its title. */
+  | 'NAMED'
+  /** The message points at "the video" without naming it, so the Reel the chat is on is used. */
+  | 'FOCUS'
+  /** Nothing singles one Reel out; every Reel shared in the chat stays a candidate. */
+  | 'ALL';
+
+export interface ImpliedReelScope {
+  reelIds: string[];
+  reason: ImpliedReelScopeReason;
+}
+
+export interface ImpliedReelScopeInput {
+  /** Reels shared in this conversation. The result is always a subset, so a guess never widens access. */
+  accessibleReelIds: readonly string[];
+  replyToReelId?: string;
+  message: string;
+  /** Oldest first. Messages without a `reelId` are ignored. */
+  history?: readonly AiChatMessageContext[];
+}
+
+const SHARE_PREFIX = /^\[shared reel\]\s*/i;
+
+/** Words that appear in many titles and questions and say nothing about which Reel is meant. */
+const FILLER_WORDS = new Set([
+  'video',
+  'reel',
+  'clip',
+  'this',
+  'that',
+  'the',
+  'and',
+  'for',
+  'with',
+  'from',
+  'about',
+  'what',
+  'how',
+  'why',
+  'who',
+  'when',
+  'does',
+  'did',
+  'are',
+  'was',
+  'you',
+  'your',
+  'can',
+  'tell',
+  'show',
+  'say',
+  'says',
+  'said',
+  'cua',
+  'va',
+  'la',
+  'nay',
+  'khong',
+  'nhu',
+  'nhung',
+  'trong',
+  'cho',
+  'mot',
+]);
+
+/**
+ * Phrases that only make sense about one particular Reel: "this video", "the speaker", "summarise it",
+ * a timestamp, a chapter number, "the one I just sent". Matched on lower-case text with accents removed.
+ */
+const IMPLICIT_REEL_CUES: readonly RegExp[] = [
+  /\b(this|that|the same|the above|the previous|the earlier|the last)\s+(video|reel|clip|lecture|recording|one)\b/,
+  /\b(the|this|that)\s+(speaker|presenter|narrator|creator|lecturer|chef|host)\b/,
+  /\b(summari[sz]e|explain|translate|recap|transcribe)\s+(it|this|that)\b/,
+  /\b(in|from|of|about|after|before|during)\s+(it|this|that)\b/,
+  /\bwhat('s| is| was)\s+(it|this|that)\s+about\b/,
+  /\bwhat\s+(happens|happened|is said|was said|does (he|she|they|the \w+) say)\b/,
+  /\bjust\s+(sent|shared|posted|forwarded)\b/,
+  /\b\d{1,2}:\d{2}(:\d{2})?\b/,
+  /\bchapter\s+\d+\b/,
+  /\b(video|reel|clip|bai giang|doan|phan)\s+(nay|do|kia|ay|vua (gui|chia se))\b/,
+  /\bvua\s+(gui|chia se)\b/,
+  /\btom tat\s+(no|cai nay|cai do|video|reel)\b/,
+  /\btrong\s+(do|video|reel|clip)\b/,
+];
+
+function normalize(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase();
+}
+
+function significantTokens(text: string): Set<string> {
+  const tokens = normalize(text).match(/[\p{L}\p{N}]{3,}/gu) ?? [];
+  return new Set(tokens.filter((token) => !FILLER_WORDS.has(token)));
+}
+
+/** True when the message cannot be understood without knowing which Reel is meant. */
+export function refersToImplicitReel(message: string): boolean {
+  const text = normalize(message);
+  return IMPLICIT_REEL_CUES.some((cue) => cue.test(text));
+}
+
+/** Title of each accessible Reel, taken from the newest history line that shows it. */
+function collectTitles(
+  history: readonly AiChatMessageContext[],
+  accessible: ReadonlySet<string>,
+): Map<string, string> {
+  const titles = new Map<string, string>();
+  for (const entry of history) {
+    if (
+      entry.eventType === 'REEL_SHARE' &&
+      entry.reelId &&
+      accessible.has(entry.reelId)
+    ) {
+      titles.set(entry.reelId, entry.content.replace(SHARE_PREFIX, '').trim());
+    }
+  }
+  return titles;
+}
+
+/**
+ * The one Reel whose title the message names, or undefined when none or several do. A title counts
+ * when at least two of its distinctive words appear in the message, or when its only distinctive
+ * word does. Two named Reels ("compare the docker one with the pasta one") are ambiguous, however
+ * many words each matched.
+ */
+function findNamedReel(
+  message: string,
+  titles: ReadonlyMap<string, string>,
+): string | undefined {
+  const messageTokens = significantTokens(message);
+  const named: string[] = [];
+
+  for (const [reelId, title] of titles) {
+    const titleTokens = significantTokens(title);
+    let score = 0;
+    for (const token of titleTokens) {
+      if (messageTokens.has(token)) score += 1;
+    }
+    if (score >= 2 || (titleTokens.size === 1 && score === 1)) {
+      named.push(reelId);
+    }
+  }
+
+  return named.length === 1 ? named[0] : undefined;
+}
+
+/** The Reel the chat touched last: the most recent share or bot answer that points at an accessible Reel. */
+function findFocusedReel(
+  history: readonly AiChatMessageContext[],
+  accessible: ReadonlySet<string>,
+): string | undefined {
+  for (let index = history.length - 1; index >= 0; index -= 1) {
+    const reelId = history[index].reelId;
+    if (reelId && accessible.has(reelId)) return reelId;
+  }
+  return undefined;
+}
+
+/**
+ * Decides which of the Reels shared in a chat a message is about, without the user swiping to reply.
+ * Narrowing is a preference, never a lock: it only happens when the message names one Reel or points
+ * at "the video" with nothing else to go on, and any other question keeps every shared Reel in play
+ * so the search can find the right one by content. It only ever picks from `accessibleReelIds`.
+ */
+export function resolveImpliedReelScope(
+  input: ImpliedReelScopeInput,
+): ImpliedReelScope {
+  const accessible = [...input.accessibleReelIds];
+  const replyScoped = scopeAccessibleReelsToReplyTarget(
+    accessible,
+    input.replyToReelId,
+  );
+
+  if (accessible.length > 1 && replyScoped.length === 1) {
+    return { reelIds: replyScoped, reason: 'REPLY' };
+  }
+  if (accessible.length <= 1) {
+    return { reelIds: accessible, reason: 'ALL' };
+  }
+
+  const history = input.history ?? [];
+  const accessibleSet = new Set(accessible);
+
+  const named = findNamedReel(
+    input.message,
+    collectTitles(history, accessibleSet),
+  );
+  if (named) {
+    return { reelIds: [named], reason: 'NAMED' };
+  }
+
+  if (refersToImplicitReel(input.message)) {
+    const focused = findFocusedReel(history, accessibleSet);
+    if (focused) {
+      return { reelIds: [focused], reason: 'FOCUS' };
+    }
+  }
+
+  return { reelIds: accessible, reason: 'ALL' };
+}

@@ -2243,3 +2243,83 @@ describe('LangGraphRagChatWorkflowAdapter photo turns', () => {
     );
   });
 });
+
+describe('LangGraphRagChatWorkflowAdapter implied reel scope', () => {
+  const build = (sharedReelIds: string[]) => {
+    const workflow = new LangGraphRagChatWorkflowAdapter(
+      ...(Array.from({ length: 13 }, () => undefined) as [never]),
+      { get: jest.fn() } as never,
+      {
+        resolveReelContextAccess: jest.fn().mockResolvedValue(sharedReelIds),
+        getReelDescription: jest.fn().mockResolvedValue(undefined),
+      } as never,
+    );
+    return (
+      workflow as unknown as {
+        createResolveReelContextNode: (
+          timings: Record<string, number>,
+        ) => (
+          state: Partial<RagChatWorkflowState>,
+        ) => Promise<Partial<RagChatWorkflowState>>;
+      }
+    ).createResolveReelContextNode({});
+  };
+  const share = (reelId: string, title: string) => ({
+    role: 'user' as const,
+    content: `[Shared reel] ${title}`,
+    createdAt: '2026-12-01T00:00:00.000Z',
+    eventType: 'REEL_SHARE' as const,
+    reelId,
+  });
+
+  it('narrows "what is this video about?" to the Reel shared last, with no reply', async () => {
+    const node = build(['docker', 'pasta']);
+
+    const result = await node({
+      userId: 'user-1',
+      conversationId: 'conversation-1',
+      userMessage: 'what is this video about?',
+      memory: {
+        recentMessages: [
+          share('pasta', 'Carbonara pasta'),
+          share('docker', 'Docker basics'),
+        ],
+      },
+    });
+
+    expect(result.accessibleReelIds).toEqual(['docker']);
+    expect(result.hasSharedReelContext).toBe(true);
+  });
+
+  it('keeps every shared Reel for a question that names none', async () => {
+    const node = build(['docker', 'pasta']);
+
+    const result = await node({
+      userId: 'user-1',
+      conversationId: 'conversation-1',
+      userMessage: 'how long do I boil spaghetti?',
+      memory: {
+        recentMessages: [
+          share('pasta', 'Carbonara pasta'),
+          share('docker', 'Docker basics'),
+        ],
+      },
+    });
+
+    expect(result.accessibleReelIds).toEqual(['docker', 'pasta']);
+  });
+
+  it('still lets a swipe-reply win over the focus', async () => {
+    const node = build(['docker', 'pasta']);
+
+    const result = await node({
+      userId: 'user-1',
+      conversationId: 'conversation-1',
+      userMessage: 'summarise it',
+      replyToReelId: 'pasta',
+      memory: { recentMessages: [share('docker', 'Docker basics')] },
+    });
+
+    expect(result.accessibleReelIds).toEqual(['pasta']);
+  });
+});

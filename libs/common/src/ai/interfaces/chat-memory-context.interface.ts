@@ -7,6 +7,11 @@ export interface AiChatMessageContext {
   createdAt: string;
   eventType?: AiChatMessageEventType;
   /**
+   * The Reel this message is about: the shared Reel on a `REEL_SHARE`, or the first Reel an
+   * assistant answer cited. Lets the AI tell which Reel the conversation is on without a reply.
+   */
+  reelId?: string;
+  /**
    * For `user` messages: whether the person this turn is for wrote it. A group
    * chat that includes the bot has several human authors, so only the
    * requester's own words may become that person's long-term memory.

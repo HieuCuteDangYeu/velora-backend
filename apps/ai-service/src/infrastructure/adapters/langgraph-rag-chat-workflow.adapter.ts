@@ -728,9 +728,13 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
         ],
       });
       const accessibleReelIds = scope.reelIds;
-      if (scope.reason !== 'ALL' && scope.reason !== 'REPLY') {
+      if (sharedReelIds.length > 1 && scope.reason !== 'REPLY') {
+        const historyReelRefs = [
+          ...(state.memory?.olderMessages ?? []),
+          ...(state.memory?.recentMessages ?? []),
+        ].filter((message) => message.reelId).length;
         this.logger.debug(
-          `[RagGraph] implied reel scope=${scope.reason} reel=${accessibleReelIds[0]} of ${sharedReelIds.length}`,
+          `[RagGraph] implied reel scope=${scope.reason} using=${accessibleReelIds.length} of ${sharedReelIds.length} historyReelRefs=${historyReelRefs}`,
         );
       }
 

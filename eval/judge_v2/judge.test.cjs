@@ -153,3 +153,23 @@ test('the 100 selected cases are content types, each with a reference, and the c
   assert.deepEqual(a.selected.map((c) => c.id), b.selected.map((c) => c.id));
   assert.ok(a.selected.every((c) => D.CONTENT_TYPES.includes(c.answerType) && c.referenceAnswer && c.split === 'DEVELOPMENT'));
 });
+
+test('noise report: per-item SD and MAD, drops items missing a repeat, and finds the quieter judge', () => {
+  const R = require('./noise_report.cjs');
+  const mk = (kind, label, rep, caseId, o) => ({ kind, label, rep, caseId, ...o });
+  const fixed = [];
+  for (const caseId of ['a', 'b']) {
+    const oldScores = caseId === 'a' ? [0.6, 0.8, 0.6, 0.8, 0.6] : [0.9, 0.9, 0.9, 0.9, 0.9];
+    oldScores.forEach((s, i) => fixed.push(mk('old', 'fixed', i + 1, caseId, { score: s, dims: { factualCorrectness: s, responseRelevancy: s, faithfulness: s } })));
+    for (let i = 1; i <= 5; i += 1) fixed.push(mk('v2', 'fixed', i, caseId, { score: 0.9, rejudged: false, samples: [{ score: 0.9, faithfulness: 0.9, recall: 0.9 }] }));
+  }
+  fixed.push(mk('old', 'fixed', 1, 'c', { score: 0.5, dims: { factualCorrectness: 0.5, responseRelevancy: 0.5, faithfulness: 0.5 } })); // only one repeat: dropped
+  const rep = R.buildReport({ fixed });
+  const oldRow = rep.rows.find((r) => r.row.includes('old: overall'));
+  assert.equal(oldRow.items, 2);
+  near(oldRow.mean_mad, (0.2 * 6 / 10 + 0) / 2); // item a: 6 of its 10 pairs differ by 0.2 -> 0.12; item b 0
+  const v2Row = rep.rows.find((r) => r.row.includes('v2 single judgement: combined'));
+  assert.equal(v2Row.mean_mad, 0);
+  assert.ok(rep.paired['single judgement v2 vs old (MAD v2 - old)'].mean < 0);
+  assert.match(R.toCsv(rep.rows), /^row,items,/);
+});

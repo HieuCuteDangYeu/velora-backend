@@ -65,7 +65,7 @@ async function judgeClaims(judge, { question, answer, ranges }) {
   if (!Array.isArray(out?.claims)) throw new Error('claims judge returned no claims array');
   const claims = out.claims.map((c) => ({ claim: String(c.claim), reason: String(c.reason), verdict: c.verdict, supporting_citations: c.supporting_citations ?? [] }));
   if (claims.some((c) => c.verdict !== 'supported' && c.verdict !== 'not_supported')) throw new Error('claims judge returned an invalid verdict');
-  return { claims, ...scoring.faithfulnessMetrics(claims, ranges.length), noCitations: ranges.length === 0 };
+  return { claims_list: claims, ...scoring.faithfulnessMetrics(claims, ranges.length), noCitations: ranges.length === 0 };
 }
 
 async function judgeNuggets(judge, { question, answer, goldWindow, nuggets }) {

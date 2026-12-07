@@ -1,0 +1,3802 @@
+{
+  "status": "draft",
+  "model": "claude-haiku-5-5",
+  "prompt": "0c3820dd89f158a9",
+  "dataset": {
+    "development": "71183c92e233ee0f4eb31cc59ca88b6b29c760a872f55801f63778f37d2c8e01",
+    "fixtures": "f67b7c21ee0e24cb83a5398e1670cc6baed0c23de8b3ccdde72cf16cd70339b9"
+  },
+  "createdAt": "2026-12-07T06:11:59.576Z",
+  "cases": {
+    "rag-coverage-v6-enriched-20261014-01-0002": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 8–63.9 seconds of \"The Broken Hero's Return Episode 30\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The segment asks whether there are even more twists waiting for us tonight.",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "The segment says \"Let the real game begin.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "The segment names \"The Broken Hero's Return\".",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Someone asks whether he is sure he'll come.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The answer is absolutely: he won't be able to resist.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0003": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 20.58–84.26 seconds of \"The Silver Bind Episode 34\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 121,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "One charge is illegal transfer of a First Age sacred artifact.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Another charge is conspiracy to defraud the bloodline verification.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The penalty for each of these crimes individually is eternal banishment.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Collectively, the penalty is soul-shedding.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Asked how she pleads, the accused says \"I don't plead. I confess.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "She confesses that everything Lord Arestok said is true.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "She confesses that she gave the Dawnstar gem to the Shadow Wraith.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "She confesses that she tried to destroy Lutharia Greenmon's standing, not because Lutharia was unworthy but because she was.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "She says she was so consumed by envy that she became the very thing she claimed to disguise.",
+          "importance": "okay"
+        },
+        {
+          "id": "n10",
+          "text": "Serethine Dawnweaver says the confession is noted but the law demands consequence, and asks whether anyone wishes to speak on the accused's behalf; someone answers \"I do.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0004": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 9.52–62.28 seconds of \"The Broken Hero's Return Episode 24\".",
+      "referenceWords": 4,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence in the indexed transcript segment spanning 9.52–62.28 seconds is \"Get away from me.\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0005": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 32.8–122.87734 seconds of \"The Broken Hero's Return Episode 24\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The Broken Hero's Return must not kill them; they need to be kept alive.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker says this is very weird and asks why someone would eat that.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Another speaker agrees, replying \"I know, right?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker says that was tough.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker says they had told the other person it was going to be easy.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0006": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 10.02–77.82 seconds of \"The Broken Hero's Return Episode 11\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The segment says the speaker has wanted to renovate \"this dump\" for years.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The segment says \"I don't care who you are.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The segment says that with power like yours, the speaker could conquer any nation they wanted.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The segment includes the words \"So, thank you.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "The segment asks \"powerful?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The segment includes the exclamation \"What the fuck?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The segment includes the sound \"Rerr!\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0007": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 10.3–48.6 seconds of \"The Broken Hero's Return Episode 27\".",
+      "referenceWords": 2,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence in the transcript segment is \"you're Outrider?\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0008": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 13.84–81.96 seconds of \"The Broken Hero's Return Episode 12\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A speaker asks whether to cut her neck now or after she refuses.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker says \"Now.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Someone is told to wake the commander.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Someone is told to give Lord Jade something; the object is not clear in the reference.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Someone says they found the crystal.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "A line about \"Eve\" is cut off (\"When Eve pul...\"), so its meaning is unclear.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The name or exclamation \"Qtar!\" is called out; its meaning is unclear.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The reference is fragmentary, with mis-heard words, so the full segment meaning and any uncertainty cannot be confirmed from it.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0009": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 41.66–96.48 seconds of \"The Silver Bind Episode 12\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 155,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker orders Leyen seized and asks what the meaning of this is.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker says they brought a peace offering.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Shadow essence in the moonbrath was one thing, but the substance here is breachwaith poison, forged in the sanded lands.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Breachwaith poison is punishable by eternal banishment.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Leyen tried to murder the speaker's bondmate under the speaker's own roof.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker calls the bondmate \"nothing\" and \"a lowborn weed choking the legacy of House Silverthorn.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker says they would do it again a thousand times.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "As Lord of House Silverthorn, the speaker strips Leyen of the seat on the Silver Council, revokes access to the family wards, and places Leyen under house arrest pending trial for attempted murder of a bondmate.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "The speaker says the bondmate was going to pour the poison into the speaker's mouth and watch them die.",
+          "importance": "okay"
+        },
+        {
+          "id": "n10",
+          "text": "The speaker swears on their mother's soul, the undying stars, and the blood that binds them that the bondmate will never touch Leyen again.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0010": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 0.82–51.6 seconds of \"The Broken Hero's Return Episode 14\".",
+      "referenceWords": 8,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence in the transcript segment is \"It's been a long time, my old friend.\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0011": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 9.62–74.56 seconds of \"The Broken Hero's Return Episode 2\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Comm power is 33%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Combat power is 32%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A speaker questions the figure 32 (\"32?\"), so the value is treated as doubtful rather than confirmed.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker tells someone that they are dead (\"You're dead\").",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker asks the listener what they want to do, addressing them as sweetheart.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "A speaker asks, \"Are you okay?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A speaker reassures the listener: \"Hey, stay with me. You'll be alright. I got you.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The phrase \"The Broken Hero's Return\" appears in the segment.",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "A sentence beginning \"You seriously think\" is cut off, so what the speaker thinks is not stated.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0012": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 46.26–115.96669 seconds of \"The Broken Hero's Return Episode 2\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Comm power is 33%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Combat power is 32%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker asks whether the listener seriously thinks they can replace Outrider with numbers like that.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The speaker says the listener shouldn't try to replace Outrider.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker reassures the listener: \"You'll be alright. I got you.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "A line reads \"32?\" as a question.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker begins \"For all his power, he\" and the segment ends before the sentence is finished.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0013": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 75.22–123.16669 seconds of \"The Broken Hero's Return Episode 2\".",
+      "referenceWords": 5,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The transcript segment includes the phrase \"Outrider with numbers like that?\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0014": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 2.42–94.5 seconds of \"The Broken Hero's Return Episode 34\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The segment includes \"Oh, finally that's not a good idea\" after the label \"Outrider\".",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "\"Yee-ah!\" is repeated many times after the word \"Shiroffs\".",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "The segment includes the word \"Impressive.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker says \"I see the powers really are hereditary.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker says \"Unfortunately, I'm going to have to end\", and the sentence is cut off, so the segment does not say how it ends.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0015": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 27.18–84.76 seconds of \"The Broken Hero's Return Episode 53\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A speaker asks, \"What are you planning?\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "A speaker says, \"Now we'll have some fun.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A speaker says, \"Move.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker asks, \"What if we try this?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker shouts, \"Hey, stop!\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "A speaker asks, \"Is that supposed to happen?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A speaker says, \"I can't breathe!\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "A speaker says, \"You did this.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "A speaker says, \"You're gonna regret this.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n10",
+          "text": "The segment ends on the unfinished word \"Then\", so no outcome is stated.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0016": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 11.54–69.22 seconds of \"The Broken Hero's Return Episode 15\".",
+      "referenceWords": 3,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The transcript segment reads \"please, help her.\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0017": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 0.02–44.9 seconds of \"The Silver Bind Episode 5\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 76,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker opens with a hushed \"Shhhhhh\".",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker asks why the listener brought them beyond the wards, saying they thought they were there to discuss contract terms.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker says this place is their sanctuary and has been since they were an elfling of 30 summers.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "The listener is the first soul the speaker has ever led to this place.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker says they are only the listener's contracted bondmate and asks why the listener would show them this.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "For a thousand years the speaker has navigated the venomous politics of the Silver Council.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker says every smile hides a blade and every alliance conceals treachery.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The reference cuts off mid-sentence after \"I\", so the segment's final statement is incomplete.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0018": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 3.5–80.68 seconds of \"The Broken Hero's Return Episode 19\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A speaker says \"You're back.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker says they are in no condition to fight.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker says \"I'm fine.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "The speaker says \"They're my soldiers.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker says they can't leave the soldiers behind.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker says the soldiers are their responsibility.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker asks \"Outrider, where are you?\"; the caption's words \"is for you\" are garbled, so the addressee is not clear.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The speaker asks \"What is this?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "The speaker says \"Amazing.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n10",
+          "text": "The speaker says \"This crystal can make me\", but the sentence is cut off, so what the crystal does is not stated.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0019": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 12.38–57.34 seconds of \"The abandoned human girl Episode 6\".",
+      "referenceWords": 1,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The answer to the question is \"No.\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0020": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 1.5–49.06 seconds of \"The Broken Hero's Return Episode 38\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "They control us through the media.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Believe only your own eyes.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "I'm here to see one of your patients.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Follow me.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Mom? I have been waiting for you.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The segment ends mid-sentence with \"He was right in my\".",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0021": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 32.08–77.76 seconds of \"The Broken Hero's Return Episode 42\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker says to the addressee: \"You have a son.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker says the addressee violated the Empire's most sacred law.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker states that only the Emperor may produce offspring.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A command is given to throw \"him\" in prison.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A line of dialogue says \"Fascinating.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "A command is given to take \"her\" to purification.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The planet Vogar is named.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The on-screen text \"Quantum Jump Distance Three Stellar Spans\" is displayed.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0022": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 35.28–81.14 seconds of \"The Silver Bind Episode 16\".",
+      "referenceWords": 20,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence is: \"As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Her immortal essence shall be scattered to the winds.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Her immortal essence will never reform in the halls of Mandos.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0023": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 30.96–91.38 seconds of \"The Broken Hero's Return Episode 26\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker had a chance to kill the other person back then.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker was certain the other person would not survive.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker says that being certain the other would not survive was a mistake.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Someone responds with \"No!\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker says \"I have a father.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker says the father raised them.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker says \"He's my father!\" and then \"Unfortunately, so am I.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0024": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 28.52–88.30269 seconds of \"The Broken Hero's Return Episode 28\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The segment says a hundred thousand people were in the stadium.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The segment says millions more people were watching live.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A speaker says \"Que padre! Que padre?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker says \"Miren! Gringos!\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker tells the group \"You're all alive.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "A speaker asks \"What happened?\" and \"How did you escape?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A speaker says Harold saved them.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "A speaker asks \"So he's dead?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "The segment ends mid-sentence with \"Hey. I\".",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0025": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 64.86–111.12269 seconds of \"The Broken Hero's Return Episode 28\".",
+      "referenceWords": 2,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "REFERENCE contains no facts: it is only the question \"What happened?\", so no nuggets can be extracted from it.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0026": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 38.5–85.26 seconds of \"The Silver Bind Episode 23\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The segment is from Episode 23 of The Silver Bind.",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "Someone tells another person \"You will live.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A speaker says \"Oh, come on.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker says \"Stay alive.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker says \"That's enough!\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Someone says \"You spent everything you have!\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A speaker calls for a healer, saying \"You need a healer!\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "A speaker calls someone a \"reckless, impossible, infuriating woman.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "A line reads \"I gave you one\" and is cut off, so its full meaning is unclear.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0027": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 7.1–63.68 seconds of \"The Broken Hero's Return Episode 36\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A speaker shouts for someone to leave him alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "A speaker tells Outrider to leave someone alone and calls Outrider a \"son of a bitch.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A speaker declares \"We are the people of God!\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker exclaims \"What the fuck?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker asks where \"he\" is.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "A speaker asks where \"she\" is.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A speaker says \"Come on.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "A speaker says \"I can't believe this is\" and the sentence is left unfinished.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0028": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 31.34–76.3 seconds of \"The Broken Hero's Return Episode 36\".",
+      "referenceWords": 3,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence in the segment is \"Where is he?\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0030": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 3.38–85.54 seconds of \"The Broken Hero's Return Episode 29\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker says \"Now. It's beautiful.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker says \"I want you.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker says \"I want you, bad girl.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The speaker says \"Don't stop.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker says \"It feels so good.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker says \"Now it's your turn.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The segment includes the fragment \"me like the summer never learned to fade.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The segment ends mid-sentence with \"Even if tomorrow was just all the.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0031": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 30.6–81.38 seconds of \"The Silver Bind Episode 8\".",
+      "referenceWords": 4,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The insult is unforgivable.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0032": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 8.46–58.94 seconds of \"The Broken Hero's Return Episode 8\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Compassion is listed at 90%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The reference puts a question mark after 'Compassion', so that reading is questioned.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The crystal has not measured compassion since Outrider.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A girl defeated 'you'.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker calls it embarrassing.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker says they have to do everything themselves.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "'Robin' and 'death-drama' are repeated several times, and the rest of the caption is garbled.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0033": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 72.52–134.16534 seconds of \"The Broken Hero's Return Episode 8\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The segment includes the line \"You can't do it.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The segment includes the line \"You can't expose yourself.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The segment includes the line \"Looking good!\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The segment includes the line \"Now, let's deal with the rest.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The segment includes the fragment \"EVE pul...\", which is repeated.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The segment includes the line \"How ironic.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The segment includes the phrase \"Humanity's great savior,\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The caption text also includes the fragments \"beautiful body\", \"a death-drama\" and \"firm ... are wearing too much\", which are garbled and unclear.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0034": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 94.12534–154.98535 seconds of \"The Broken Hero's Return Episode 8\".",
+      "referenceWords": 1,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The reference contains no transcript sentence; it only says \"good!\".",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0035": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 24.56–77.48 seconds of \"The Broken Hero's Return Episode 47\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A speaker, answering 'Yes, Commander', says they thought maybe they could join the Kingsguard (hedged: 'I..thought maybe..I could').",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Someone asks what a servant is doing here.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Someone asks in surprise, 'You? The Kingsguard?'",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "The Commander replies 'Then prove it!'",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker exclaims 'What the fuck?'",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The Commander says 'You've got guts. And you've got talent.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "The segment ends mid-sentence at 'You're accepted into', so the group or role the person is accepted into is not stated.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0036": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 41.68–86.28 seconds of \"The Broken Hero's Return Episode 47\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 37,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker tells the listener \"Then prove it!\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker exclaims \"What the fuck?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker says the listener has guts.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The speaker says the listener has talent.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The listener is accepted into the Royal Guard Training Program as a prison guard.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker says the place is going to eat the listener alive.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker says the place will be especially hard because of a new prisoner.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0037": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 14.54–60.76 seconds of \"The Broken Hero's Return Episode 44\".",
+      "referenceWords": 4,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence in that segment is \"you're protecting this place.\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0038": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 1–70.94 seconds of \"The Broken Hero's Return Episode 33\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker says that now that his sweetheart is here, he will be here any second.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The speaker states the arrival is expected with confidence (\"I'm sure\"), not as a confirmed fact.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "A line in Spanish says: 'They saved you so that someday you would save others.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The segment says the Ragees are going to take something, but the sentence is cut off and the object is unclear.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A Spanish line begins 'Igual que tu madre decidió' (just as your mother decided), but it is cut off and the decision is not stated.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0039": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 12.42–69.58 seconds of \"The Broken Hero's Return Episode 39\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The planet overheating level is at 14%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Someone says \"Stop this!\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Someone says there are billions of people down there.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Someone addresses children and families and tells them not to do this.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Someone says \"all of this just to kill him.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "A reply of \"Yes, my lord.\" is given to a system prompt.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A line says \"You're willing to destroy an entire\" and is cut off mid-sentence.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0040": {
+      "answerType": "QUOTE",
+      "question": "Quote the first complete sentence in the indexed transcript segment spanning 23.86–68.76 seconds of \"The Broken Hero's Return Episode 5\".",
+      "referenceWords": 2,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The first complete sentence in the segment is \"Miss me?\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0041": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "Summarize what is said in the indexed transcript segment spanning 0.54–54.82 seconds of \"The Broken Hero's Return Episode 40\"; preserve any quantities, negation and uncertainty.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Imperial law states that only the Emperor may produce offspring.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Lord Jade is told he is under arrest.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The planet's overheating level is 46%.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A speaker says \"Mom, I'm sorry\" and \"It's not your fault.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A speaker refers to \"my son\" and \"my boy.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The segment ends mid-sentence with \"We don't\", so the rest of that statement and any negation in it is not stated.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0042": {
+      "answerType": "SEMANTIC_FACTS",
+      "question": "What does the indexed transcript segment spanning 19.38–72.84 seconds of \"The abandoned human girl Episode 3\" say? Explain the stated facts without adding a cause or outcome.",
+      "referenceWords": 83,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The speaker says they have waited for this day for a very long time.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Asked why they are being so gentle, the speaker answers: because it's you.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The speaker says the marriage is only a matter of convenience.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The speaker says the other person does not owe them anything.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "The speaker says they will be an obedient wife who stays out of trouble.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The speaker says they will never overstep or covet what the other person's heart holds.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The speaker says what they want from the other person is not obedience but their heart.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "The speaker says the two have only known each other for a day.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "The speaker says \"I want you.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n10",
+          "text": "The speaker says that from night on, the other person belongs only to them.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0071": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 0.2 seconds of \"Owned by the Alpha: His Human Temptation Episode 6\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 23,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The man has gray hair.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The man wears a black outfit.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The man wears a black coat and a black shirt.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "The man wears a silver cross necklace.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0072": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 13.32 seconds of \"Owned by the Alpha: His Human Temptation Episode 5\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 37,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "An older woman is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The woman has red hair with gray roots.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The woman wears a purple dress with black lace trim.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The woman wears gold hoop earrings.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "The woman wears multiple gold necklaces.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The woman wears a pearl headband.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0073": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 34.033 seconds of \"The Broken Hero's Return Episode 50\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 32,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A woman with long blonde hair is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The woman is wearing a gold armor outfit.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A group of people is in the background.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The reference gives the line \"She's going to give him his offspring\" but does not say it is visible on screen.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0074": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 64 seconds of \"Owned by the Alpha: His Human Temptation Episode 15\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 26,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The frame shows a hospital room scene.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "A man is lying in bed.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "An older woman is standing beside the man.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A younger woman is standing beside the man.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "A hospital bed is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "A monitor is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Power outlets are visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "A chair is visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0075": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 80 seconds of \"The Broken Hero's Return Episode 49\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 16,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A group of costumed humanoid figures is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The figures are in an arched stone interior.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Readable text reads \"This pathetic creature\".",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0076": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 56.92 seconds of \"Owned by the Alpha: His Human Temptation Episode 4\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 20,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man in a black suit is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "A woman in a red dress is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The man stands behind the woman.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Window curtains are visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0077": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 43.491 seconds of \"The Broken Hero's Return Episode 1\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 23,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A long-haired blonde person is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The person stands outdoors.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "The person has one arm raised to the forehead.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Trees are visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Grass is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "No readable text is clearly legible in the frame.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0078": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 28 seconds of \"Owned by the Alpha: His Human Temptation Episode 12\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 36,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A blonde person with bangs is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The person wears a black shirt.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The person wears a white apron.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The person is in front of a window and curtains.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A cup is visible at the lower edge of the frame.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Part of a serving tray is visible at the lower edge of the frame.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "No readable text is visible.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0079": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 36 seconds of \"Owned by the Alpha: His Human Temptation Episode 8\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 18,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man and a woman face each other.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The setting is an ornate hallway.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A chandelier is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A door is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Windows are visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The floor is black and white.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0080": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 86.033 seconds of \"The Broken Hero's Return Episode 53\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 25,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A green-skinned humanoid figure stands at the center of the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Pale humanoid figures flank the green-skinned figure.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The figures are in an ornate room.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Gold-colored accessories are visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "No readable text is clearly legible in the frame.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0081": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 0.2 seconds of \"The Silver Bind Episode 5\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 22,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The scene is a fantasy scene in a forest.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Two characters are walking on a stone path.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The reference reports no readable text in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Trees are visible in the scene.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Mushrooms are visible in the scene.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Rocks are visible in the scene.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Blue flowers are visible in the scene.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0082": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 28 seconds of \"The Broken Hero's Return Episode 51\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 24,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A mustached man is visible in the frame.",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "The man wears a white spacesuit.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The spacesuit has a dark collar with red accents.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "The man faces the camera.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Readable text on screen reads: “I hope you understand now”.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0083": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 45.533 seconds of \"The Broken Hero's Return Episode 19\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 20,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "An elderly woman is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The woman stands behind a curtain of wooden beads.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The woman is smiling.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The woman is holding her hands together.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A scarf is visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0084": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 65.68 seconds of \"Owned by the Alpha: His Human Temptation Episode 18\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 24,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Two men are in a jewelry store.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "One man is showing the other a necklace.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A jewelry display case is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Shoes are on shelves.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "One man wears a black coat.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The other man wears a gray jacket.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A watch is visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0085": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 62.95 seconds of \"The Broken Hero's Return Episode 16\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 19,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A young man is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The man has short brown hair.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The man wears a beige striped shirt.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The man looks to the left.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0086": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 80.4 seconds of \"Owned by the Alpha: His Human Temptation Episode 19\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 27,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A young girl in a yellow dress stands between three men in suits.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The scene is a hallway with ornate decorations.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A chandelier is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Portraits are visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A door and a window are visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "The floor is black and white.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0087": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 8 seconds of \"Owned by the Alpha: His Human Temptation Episode 1\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 33,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man in dark clothing bends near a lit stone fireplace.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Animal pelts lie on the wooden floor.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Ropes hang overhead.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Wolf imagery appears on wall banners.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "No readable text is clearly legible in the frame.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0088": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 41.6 seconds of \"Owned by the Alpha: His Human Temptation Episode 13\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 32,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "An older gray-haired woman wears a purple lace dress and pearl jewelry.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The older woman faces a younger woman in pink.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A TV screen is partly visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A fireplace area is partly visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "No readable text is clearly legible in the frame.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0089": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 77.44 seconds of \"Owned by the Alpha: His Human Temptation Episode 17\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 20,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Two men are in a bedroom.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "One man is lying in bed.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The other man is standing beside him.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Visible objects include a bed, a window and curtains.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Visible objects include a pillow and a blanket.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0090": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 72 seconds of \"The Broken Hero's Return Episode 21\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 24,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man wearing a white jumpsuit is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The man stands with one foot forward.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "The setting is a gray locker room.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The room is lit by fluorescent lights.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "No readable text is clearly legible in the frame.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0091": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 3.76 seconds of \"Owned by the Alpha: His Human Temptation Episode 11\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 17,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A close-up shot shows a man.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The man has dark hair.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The man wears a black outfit.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Visible face and eyes are named.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Visible clothing items named are a coat and a shirt.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0092": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 28 seconds of \"Owned by the Alpha: His Human Temptation Episode 14\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 29,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A person stands beside a curved scythe.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The person wears black trousers and black shoes.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "The ground is glossy and dark.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "The dark ground has dark red stains.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A yellow marker is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "No readable text is clearly legible in the frame.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0093": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 24 seconds of \"Owned by the Alpha: His Human Temptation Episode 7\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 21,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A woman and a man are sitting at a dinner table.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "A wine glass is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "A plate is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A suit jacket is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A pearl necklace is visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0094": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 59.491 seconds of \"The Broken Hero's Return Episode 47\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 21,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man is standing.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The man is wearing a black outfit.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The man is in a sandy area.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Large stone structures are present.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0095": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 69.575 seconds of \"The Broken Hero's Return Episode 18\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 29,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man in a white outfit stands beside a desk.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "He is looking at a holographic projection of another man's head.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The readable text includes \"My lord,\".",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Listed objects include a desk lamp, phone, tablet, chair, bookshelf and curtains.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0096": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 78.366 seconds of \"The Broken Hero's Return Episode 20\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 18,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The frame is a close-up of a young man.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The young man has brown hair.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The young man wears a beige collared shirt.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "A face is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A collar and a button are visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0097": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 8.033 seconds of \"The Broken Hero's Return Episode 52\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 27,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A reptilian-looking humanoid in a light robe stands beside a copper-colored device.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The humanoid stands beneath a stone arch.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "A green-skinned figure reclines in the foreground.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Readable text in the frame reads \"Stay still\".",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0098": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 24 seconds of \"The Broken Hero's Return Episode 48\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 38,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A man in a white jumpsuit stands behind bars.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The man faces another person in a blue and red costume.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The person in the blue and red costume holds a gun with blue lights.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Readable text: \"Then they lied to you.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "A collar with red lights is visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0099": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 36 seconds of \"Owned by the Alpha: His Human Temptation Episode 16\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 39,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A group of people is in a room with a staircase.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "A man in a wheelchair is among the people.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "A woman in a pink dress is among the people.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "A woman in a purple dress is among the people.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "A man in a gray jacket is among the people.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "A staircase is visible.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "A window is visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Curtains are visible.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0100": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What is visible in the sampled frame at 44 seconds of \"Owned by the Alpha: His Human Temptation Episode 3\"? Describe only visible details, separating readable text from objects.",
+      "referenceWords": 16,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "A woman is visible in the frame.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The woman wears a red dress.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "The woman is standing in a doorway.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "The woman wears high heels.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0121": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 1\", describe the sampled frame at 16 seconds and summarize the indexed speech segment at 0–58.48 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 86,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible at 16 seconds: a woman holding a baby in her arms.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible tags for the frame: woman, baby, gray shirt.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Said: the speaker has to do this for her, and he has to see her and understand.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: someone asks Miranda what she is doing here, and Cornelius is asked please.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the speaker says he has brought his child and that she is their baby.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speaker proposes they raise her together and says he cannot do it alone.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: a speaker asks 'What child?' and another says 'I told you to abort that thing' and 'Get out of here.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Said: a speaker calls him a monster and asks what sort of man abandons his own child.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0122": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 10\", describe the sampled frame at 40 seconds and summarize the indexed speech segment at 0–44.8 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 90,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a close-up of a man's face with dark hair and a black shirt.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: the frame's tags include the words 'face', 'hair' and 'shirt'.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Said: a speaker greets Darius and says he is back after being away for so long.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: Darius (or the speaker) says it was only one week away, and that he needed to clear his head.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the speech says the wolf's mate has not come out of her room once.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speech says Darius looks at her indifferently and not like she is his mate.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Said: the speaker asks why that is.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: the final words are garbled and include 'human' and 'not', so their meaning is unclear.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0123": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 11\", describe the sampled frame at 61.4 seconds and summarize the indexed speech segment at 21.9–81.48 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 149,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a bed with a dark blue comforter and pillows, and a gray upholstered headboard.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Speech: the speaker says his wolf always feels restless, as if it is always hungry for blood.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Speech: the restlessness stopped the moment she touched him.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Speech: asked whether touching his mate Serenia calmed his wolf, he says yes, and says he does not understand why.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Speech: they have tried spells, shamans, potions and chains, and none of them worked.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Speech: a news report says the Patriarch struck again, killing four werewolves on Adeba Street.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Speech: the four victims had their hearts ripped out, and their heads were not found.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Speech: the patriarch did not just hate werewolves; he loathed them.",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "Speech: the patriarch killed the speaker's father.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0124": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 12\", describe the sampled frame at 21.48 seconds and summarize the indexed speech segment at 0.56–84.02 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 219,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible at 21.48 s: a woman in a pink dress, and a maid holding a tray with pastries and a teapot.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Said: Darius did not touch the speaker the way others would have; he just stayed there with his eyes locked on them.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Said: the speaker wonders why they were chosen as his mate, and says mates are something sacred to them, like a soulmate.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Said: Soria tells the listener that Alpha Darius is her master, and that since the listener is his mate, the listener is also her master.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the listener has been in their room for eight days and is urged to step out and explore the gardens.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speaker asks whether the listener saw how Emily treated them, and says they never want to step out again.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: Mrs. Opeon asks to see Miss Soraya, and the speaker wonders why Darius's mom wants to see them.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Said: Mrs. Opeon says she knows the listener has not left their room since dinner, and apologizes for Emily being rude.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0125": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 13\", describe the sampled frame at 41.6 seconds and summarize the indexed speech segment at 0.02–44.78 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 176,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible in the sampled frame: an older gray-haired woman in a purple lace dress and pearl jewelry faces a younger woman in pink.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible in the frame: a TV or fireplace area is partly visible.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Visible objects: pearl necklace, pearl bracelet, lace collar, and gold ring.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Said in the speech segment: the speaker apologizes to Mrs. Opaline and says the police will find him soon.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the Patriarch killed the speaker's husband, Darius's father.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Said: werewolves are supposed to take the Alpha throne at age 20, but Darius had to take it at 16.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Said: Darius has a problem with his wolf; since his first shift it has seemed untamed and restless, and he cannot control it.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: the speaker hates the Patriarch, and is glad Darius has taken that path too; Darius hates the Patriarch more than anything.",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "Said: the speaker recalls accusing Darius of going to a brothel.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0126": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 14\", describe the sampled frame at 71.88 seconds and summarize the indexed speech segment at 42.88–88.28 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 105,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a wolf-headed, dark-furred humanoid stands in a hospital room with four dark dogs behind it.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: fur is on the shoulders and arms, while the chest and abdomen are exposed.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Visible: a wound is on one of the humanoid's arms.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Visible objects: a hospital bed, the dark dogs, and a medical room.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the speaker is taking Darius to the hospital because he is bleeding out after one of the Patriarch's men attacked him.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speaker tells someone to hold on and not shift, and says he does not know what is wrong with Mr. Darius.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: Darius is acting like a lunatic.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: Seuss is the name of Darius's wolf.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0127": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 15\", describe the sampled frame at 26.64 seconds and summarize the indexed speech segment at 0–44.66 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 102,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible at 26.64 s: a medical professional in blue scrubs tends to a patient's heavily bandaged and bloodied leg.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible setting: a hospital setting.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Frame tags list a hospital bed, medical scrubs, bandaged leg, bloodstains and medical equipment.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Speech (0–44.66 s): someone says not to let go of the patient's hands and asks for the wound to be treated because he is losing too much blood.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Speech: the patient is calm now.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Speech: some tissues and muscles are badly damaged, and the patient might need surgery.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Speech: Mr. Devonia's behavior is discussed; he strangled a nurse, destroyed things and was extremely aggressive.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Speech: a speaker apologizes, saying \"I'm sorry, doctor.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0128": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 16\", describe the sampled frame at 36 seconds and summarize the indexed speech segment at 0–41.98 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 64,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a group of people in a room with a staircase.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: a man in a wheelchair.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Visible: a woman in a pink dress.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Visible: a woman in a purple dress.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Visible: a man in a gray jacket.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Visible: the frame also shows a window and curtains, with the staircase and wheelchair.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: someone asks Darius whether he is on a wheelchair and how this happened.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Said: it is described as a long story.",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "Said: Sariah is asked to take him upstairs.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0129": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 17\", describe the sampled frame at 84.92 seconds and summarize the indexed speech segment at 62.88–114.9 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 91,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: three women sweeping leaves on a grassy area.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible objects in the frame include a broom, an apron, a dress, trees and leaves.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Speech: the speaker says they worked every day at an orphanage.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Speech: when the speaker turned 19, the woman who ran the orphanage loaded some of them into a van and they were taken to a brothel.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Speech: the speaker says it was not by choice.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Speech: the speaker addresses Kifana and asks what has happened.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Speech: the speaker tells the listener \"you're not gonna say anything.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Speech: the speaker then says they feel much better now and are heading to work.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0130": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 18\", describe the sampled frame at 30.84 seconds and summarize the indexed speech segment at 0.02–44.94 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 111,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: two men are sitting in the backseat of a car.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: a box of chocolates and roses are in view.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Said: a speaker calls someone \"brothel girl\" and says she cannot be mated to his brother.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: the speaker calls her low-class, human, and from a brothel.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the speaker says her sister Kimberly has a responsible mate.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speaker says the addressee does not seem mated to anyone.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: the speaker says the other person is judgmental and always says mean things.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: the speaker says the addressee was mean to her sister, and that he cannot believe she ignored him.",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "Said: the speaker suggests a bouquet of roses, some chocolate, and an apology letter as a nice gift to make amends.",
+          "importance": "vital"
+        },
+        {
+          "id": "n10",
+          "text": "Said: the speech cuts off mid-sentence at \"Sounds like a\".",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0131": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 19\", describe the sampled frame at 41.88 seconds and summarize the indexed speech segment at 40.74–87.08 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 121,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a man in a black suit and a woman in a pink dress stand in an ornate bedroom.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: the bedroom contains a bed, nightstands, lamps and high heels.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Said: the speaker says \"You're right\" and that Sam suggested the idea, but that the speaker bought the gifts.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: someone asks \"What happened?\" and the other person says \"I kissed Soria.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the speaker says the other man was coming out of Soria's room.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speaker says they forced the other man to go to the brothel that night, and that is how he found his beloved mate.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Said: the speaker says they heard the other man got gifts for \"that girl\" and tells him to respect her name.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: the speaker is addressed as Tarius and Darius, and the speaker orders him to come out right now, return all the gifts and leave the house.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0133": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 20\", describe the sampled frame at 16.28 seconds and summarize the indexed speech segment at 0–44.74 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 128,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a woman in a pink dress and a man in a black suit stand in a hallway.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: the hallway has a black-and-white tiled floor and a chandelier.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Said: a speaker tells a woman to return all the gifts her brother gave her and get out of the house right now.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: someone asks what the commotion is and claims the woman attacked them, tried to hit Emily and bumped into them.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: Mom says her niece is throwing another tantrum and is tired of her little vacation.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Said: Darius says you can't just send her away like a criminal, because she is his cousin.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: the speaker orders her to go back right now and says they are calling Aunt Ronnie.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0134": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 3\", describe the sampled frame at 26.08 seconds and summarize the indexed speech segment at 0–60.352 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 110,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a woman in a red dress is looking down.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Visible: the frame also shows a gold necklace, a window and red curtains.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Said: the speaker pleads \"Please. Don't make me do this.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Said: a particular client is one of the richest the speaker has ever had, and he is powerful; the speaker will not keep him waiting.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the listener is told to get up, and a trick \"won't work today\" as the speaker calms a \"savage wolf\".",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Said: a single tear slipped down the speaker's cheek.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: the speaker says they were going to spread their legs for a stranger.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: the listener is told to sit on the bed quickly and stay on it.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "Said: the speaker threatens to kill the listener if the door is opened and the listener is not on the bed.",
+          "importance": "vital"
+        },
+        {
+          "id": "n10",
+          "text": "Said: the speech is cut off mid-sentence at \"She calms his\".",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0135": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 4\", describe the sampled frame at 48 seconds and summarize the indexed speech segment at 0.38–59.98 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 110,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a man and a woman in a dimly lit room.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The frame's tag list includes man, woman, red dress, cross necklace, window and bed.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Said: the speaker asks whether this was really happening and whether this was really how they would lose their virginity, to a stranger in a cold room they did not walk into willingly.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: repeated commands to take clothes off, turn around, get on hands and knees, and face the speaker.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: the speaker asks whether the man was British, noting that his accent was not British, and what he meant.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Said: the speaker asks whether the man was a maniac.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: other lines include \"come with me right now\", \"In the lead!\", and \"Why are you? Wait, why are you?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Said: the speech includes the line \"She calms his savage wolf mate.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0136": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 5\", describe the sampled frame at 16 seconds and summarize the indexed speech segment at 0–59.38 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 94,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Visible: a close-up shot of a man with gray hair and a black shirt.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Said: Darius is asked whether there is a problem and whether the service was not liked, with an offer of another girl, \"more... compliant\".",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Said: a speaker insists \"i want this one\" and says he is taking her with him.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Said: a price of two million dollars is mentioned in the exchange.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Said: another speaker agrees, \"Of course, Mr. Darius. Absolutely. She's yours. Take her.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Said: a speaker asks \"what the hell was going on?\" and then \"What is wrong with you? Who are you?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Said: the speech includes a refusal-style line, \"you can't\", before the speaker says he is taking her with him.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0137": {
+      "answerType": "MULTIMODAL_FACTS",
+      "question": "For \"Owned by the Alpha: His Human Temptation Episode 6\", describe the sampled frame at 33.6 seconds and summarize the indexed speech segment at 0.56–65.5 seconds. Keep what is visible separate from what is said.",
+      "referenceWords": 175,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "At 33.6 s the sampled frame shows a woman in a black and white uniform gesturing with her hands.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "The visible frame text also lists a bow tie apron.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "In the speech from 0.56 to 65.5 s, a speaker tells staff to get the woman out of the blanket and make sure she showers properly.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "In that speech, the speaker says to bring the woman downstairs to have dinner with them and to get her clean clothes.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "In that speech, the speaker says to handle the woman with care.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "The woman says \"Don't touch me.\" Staff reply that they only want to remove the blanket and do as the Alpha instructed.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "A staff member offers to do the maids' job instead and asks whether they should bathe her; the woman refuses.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "The woman says she knew werewolves existed but had never been this close to one, let alone been kidnapped by one.",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "The speech describes the werewolves as creatures with fangs and claws, and ends with the woman asking, \"Could I really feel safe, Tear?\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0172": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 10\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 162,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 10 opens with Darius returning after being away; he says it was only one week and he needed to clear his head.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 10: someone tells Darius that his mate hasn't come out of her room once.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 10: Darius is told that he looks at his mate indifferently and not like she is his mate.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 10: Darius asks why that is.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 1 opens with Miranda at Cornelius's door, saying she has brought his child and that they should raise her together.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1: Miranda says she can't do it alone and calls the baby 'our baby'.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1: Cornelius tells Miranda he had told her to abort the child and orders her to get out.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1: Miranda calls Cornelius a monster and asks what sort of man abandons his own child.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1: Cornelius answers Miranda with 'Shut up.'",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0173": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 11\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 171,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 11 clip: Mr. Darius is told it is time to leave the room, and he replies that he is not leaving.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 11 clip: the female lead says she always feels restless, as if her wolf is always hungry for blood.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 11 clip: the restlessness stopped the moment she was touched.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 11 clip: she tells Darius to get off her, calls him a pervert, and says bringing her home does not let him touch her without her permission.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 11 clip: she says she is confused by the feeling, and her wolf does not feel so restless.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1 clip: Miranda comes to Cornelius, says she has brought his child, and asks them to raise her together because she cannot do it alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1 clip: Cornelius tells Miranda he told her to abort the child and orders her to get out.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1 clip: Miranda calls Cornelius a monster and asks what sort of man abandons his own child; he answers \"Shut up.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1 clip: a woman calms his savage wolf.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0175": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 13\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 231,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 13's first segment has the Patriarch's name come up again, and a speaker apologizes to Mrs. Opaline and says the police will find him soon.",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 13: the speaker says the Patriarch killed Darius's father, who was the speaker's husband.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 13: werewolves are supposed to take the Alpha throne at 20, but Darius had to take it at 16 while still a boy.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 13: Darius's wolf has been untamed and restless since his first shift, and he cannot control it.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 13: the speaker hates the Patriarch, and says Darius hates him more than anything.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1: Miranda shows up and tells Cornelius she has brought his child, that the baby is theirs, and that she cannot raise her alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1: a speaker says \"I have to do this, for her\" and that he has to see her and understand.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1: a speaker tells Miranda to get out, calls her a monster, and asks what sort of man abandons his own child.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1: a line says \"I told you to abort that thing\", which is about the child.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0176": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 14\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 150,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 14 opens with a line that she calms him (caption garbled, reads 'She calms his asses Mr. Ken').",
+          "importance": "okay"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 14: any scrap of information could bring the speaker one step closer to the Patriarch, and they need to pass Darius.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 14: Darius's claws can barely hold a sickle, the Patriarch's signature weapon.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 14: after 'Dammit, Darius', the speaker says they will take him to the hospital and tells him to hold on.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 1: a speaker says they have to do this for her, and that he has to see her and understand.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1: Miranda tells Cornelius she has brought his child, that the baby is their daughter, and that they should raise her together.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1: Miranda says she can't do it alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1: a speaker asks 'What child?' and says they told her to abort 'that thing' and to get out.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1: a speaker calls the other a monster and asks what sort of man abandons his own child.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0178": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 16\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 113,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 16 opens with a question about Darius being in a wheelchair and how it happened.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 16 has a line saying it is a long story.",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 16 has a line asking Sariah to take him upstairs.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 16 has a line that refers to Sam as a sister.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 1 opens with a speaker saying they have to do this for her and that he has to see her and understand.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1 has a character confront Miranda with the question \"Miranda, what are you doing here?\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1 has a woman say she has brought his child, that the baby is theirs, and that they should raise her together.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1 has a character say they cannot do it alone and ask \"What child?\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1 has a character tell someone to abort the child, and another call a man a monster for abandoning his own child.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0179": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 17\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 191,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 17's first segment is an exchange where a speaker asks 'do i look like a witch to you?' and another asks 'why Zeus listens to you', with Darius D'Avina named in the exchange.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 17 has a line telling Ssorea that she is 'some girl from a brothel' and that this is what she is to the speaker and everybody else, right after calling her 'my mate'.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "In Episode 17, a segment says Ssorea was seen storming out, looked really upset, and had watery eyes.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "In Episode 17, a segment says 'That girl is your mate, Darius' and that Ssorea is a good girl.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 1's first segment opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "In Episode 1, a woman says to Cornelius 'I've brought your child' and 'She's our baby. Let's raise her together. I can't do it alone.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "In Episode 1, Cornelius is told 'I told you to abort that thing' and 'Get out of here.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "In Episode 1, a line calls Cornelius 'a monster' and asks 'What sort of man abandons his own child?'",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0181": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 19\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 195,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 19's first segment opens with Sareia thanking Prince Charming for saving her from his arrogant little cousin.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "In Episode 19, Sareia says she got gifts to apologize for what she said two days ago and asks to be heard out.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "In Episode 19, Sareia apologizes to Soraya for the things she said, admitting she can't unsay them but can make things better.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 1's first segment opens with Miranda saying she has brought Cornelius's child and asks him to raise her together, because she can't do it alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "In Episode 1, someone tells Miranda to abort the child, and the segment includes the lines \"You're a monster!\" and \"What sort of man abandons his own child?\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "In Episode 19, Darius asks Soria why she is blushing and whether she liked the gifts, and asks if the gifts were her idea.",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "The Episode 1 transcript has no speaker labels, so the speaker of each of its lines is not stated.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "In Episode 1, the speaker says \"I have to do this. For her. He has to see her. He has to understand.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0182": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 2\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 229,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 2 opens with a question about why there are so many hickeys on the neck, answered with \"It's not that many. Just about three.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 2 says \"Look at your arm. You have two more.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 2 has the lines \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 2 has the line \"Wake up, Sariah. This is our life now.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 2 has a character refuse, saying \"There was no way I was gonna let that be my reality.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 2 has \"I can't attend to a client\" and \"you're in a brothel, you work.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1 opens with \"I have to do this. For her. He has to see her. He has to understand.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1 has Miranda say \"I've brought your child. She's our baby. Let's raise her together.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1 has \"I told you to abort that thing\" and \"What sort of man abandons his own child?\"",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0184": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 3\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 183,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 3's opening segment has a pleading line: \"Please. Don't make me do this.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 3 says a client is one of the richest the speaker's side has ever had, and that he is powerful and will not be kept waiting.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 3's opening also has a speaker saying \"Now get up\" and \"My chest,\" and a line that \"That trick's not gonna work today.\"",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 3 has a speaker say a single tear slipped down her cheek, and that she was about to submit to a stranger.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 3 has a threat: \"If I open this door and you're not on the bed, I'll kill you,\" with orders to sit on the bed quickly.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1's opening segment has a speaker saying \"I have to do this. For her.\" and that someone \"has to see her\" and \"has to understand.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1's opening segment has Miranda asked \"what are you doing here?\" and Cornelius addressed with \"please.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "Episode 1's opening segment has a speaker say \"I've brought your child. She's our baby. Let's raise her together. I can't do it alone.\"",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "Episode 1's opening segment has a speaker say \"I told you to abort that thing,\" then \"Get out of here. You're a monster!\" and \"What sort of man abandons his own child?\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0185": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 4\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 181,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 4 opens with the narrator asking whether this was really happening and whether this was how they would lose their virginity.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 4 says the encounter is with a stranger in a cold room the speaker did not walk into willingly.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 4 has a man order the speaker to take off their clothes and turn around onto hands and knees.",
+          "importance": "vital"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 4 has the speaker asking whether the man is a maniac, what he meant, and whether he was British, since his accent was not British.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 1 opens with a speaker saying they have to do this for her and that he has to see her and understand.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1 has Miranda arrive and say she has brought Cornelius's child, that the baby is theirs, and that they should raise her together because she cannot do it alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1 has a character tell Miranda to abort the child and get out, and another say a man who abandons his own child is a monster.",
+          "importance": "okay"
+        },
+        {
+          "id": "n8",
+          "text": "Both episodes end with the caption \"She calms his savage wolf\" (Episode 4 adds \"mate\"; Episode 1 adds \"narto-drama\").",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0187": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 6\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 247,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 6 (first segment): the Alpha tells his men to take Bessie out of the blanket, make sure she showers properly, and bring her downstairs to have dinner with him.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 6: the Alpha also tells them to get Bessie clean clothes and to handle her with care.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "Episode 6: Bessie reacts to being told the Alpha is a werewolf, saying she knew werewolves existed but has never been this close to one, let alone been kidnapped by one.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "Episode 6: Bessie tells the staff not to touch her and not to come close to her, and says they are giving the maids a hard time.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 1 (first segment): Miranda arrives and tells Cornelius she has brought his child, that they should raise her together, and that she cannot do it alone.",
+          "importance": "vital"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1: Cornelius responds that he never knew of a child, tells her to abort it and to get out, and calls her a monster.",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "Episode 1: Miranda asks what sort of man abandons his own child, and Cornelius replies \"Shut up.\"",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0188": {
+      "answerType": "MULTI_SOURCE_FACTS",
+      "question": "Compare the first indexed transcript segments of \"Owned by the Alpha: His Human Temptation Episode 7\" and \"Owned by the Alpha: His Human Temptation Episode 1\". Attribute each statement to its own clip.",
+      "referenceWords": 188,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "Episode 7's first segment opens with Darius saying dinner is ready and that they are waiting at the table.",
+          "importance": "vital"
+        },
+        {
+          "id": "n2",
+          "text": "Episode 7's first segment has a character call the woman Darius brought home a 'whore', and Emily is told not to say things like that.",
+          "importance": "vital"
+        },
+        {
+          "id": "n3",
+          "text": "In Episode 7's first segment, the woman is described as Darius's guest and then as his mate, not his guest aunt.",
+          "importance": "okay"
+        },
+        {
+          "id": "n4",
+          "text": "In Episode 7's first segment, a character says you don't have to use the cutlery and can just use the spoon.",
+          "importance": "okay"
+        },
+        {
+          "id": "n5",
+          "text": "Episode 7's first segment ends with a narrator saying that for a few blissful seconds they forgot where they were, lost in how delicious the food tasted.",
+          "importance": "okay"
+        },
+        {
+          "id": "n6",
+          "text": "Episode 1's first segment opens with a speaker saying 'I have to do this. For her. He has to see her. He has to understand.'",
+          "importance": "vital"
+        },
+        {
+          "id": "n7",
+          "text": "In Episode 1's first segment, Miranda arrives and says she has brought Cornelius's child and asks him to raise her together.",
+          "importance": "vital"
+        },
+        {
+          "id": "n8",
+          "text": "In Episode 1's first segment, the line 'I told you to abort that thing' and 'Get out of here' are said.",
+          "importance": "vital"
+        },
+        {
+          "id": "n9",
+          "text": "In Episode 1's first segment, a character calls someone a monster and asks what sort of man abandons his own child.",
+          "importance": "okay"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0292": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What color is the visible dark-haired man's outer coat in the sampled frame at 15.24 seconds of \"The abandoned human girl Episode 10\"?",
+      "referenceWords": 1,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The visible dark-haired man's outer coat is black.",
+          "importance": "vital"
+        }
+      ]
+    },
+    "rag-coverage-v6-enriched-20261014-01-0300": {
+      "answerType": "SCENE_DESCRIPTION",
+      "question": "What color is the dark-haired man's outer coat on the left in the sampled frame at 24 seconds of \"The abandoned human girl Episode 18\"?",
+      "referenceWords": 1,
+      "nuggets": [
+        {
+          "id": "n1",
+          "text": "The dark-haired man's outer coat on the left is black.",
+          "importance": "vital"
+        }
+      ]
+    }
+  }
+}

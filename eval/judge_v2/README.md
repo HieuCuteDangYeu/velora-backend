@@ -73,3 +73,11 @@ output-schema or temperature option and adds its own system prompt, so it does N
 ```sh
 node --test eval/judge_v2/
 ```
+
+## Results (2026-12-07)
+
+- `eval/results/judge-v2-report/20261207T145005Z/`: Judge v2 on `claude-haiku-4-5-20251001` at temperature 0 (current).
+- `eval/results/judge-v2-report/20261207T083714Z/`: the earlier v2 on `claude-haiku-5-5` without temperature control.
+- `eval/results/judge-v2-jury/20261207T084106Z/`: two-family jury, partial (42 of 100 cases), on the earlier v2 model.
+
+All nugget scores so far use the draft nuggets.

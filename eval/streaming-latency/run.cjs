@@ -13,7 +13,11 @@
  * cut to a word budget. Held-out videos are not used. Sizes are in words; the real token count comes from the model
  * (`prompt_eval_count`) and is what the summary reports.
  *
- *   node eval/streaming-latency/run.cjs [--url http://127.0.0.1:11434] [--reps 2] [--resume <run dir>] [--limit-videos 9]
+ * Cold (default): the request id in the system prompt is unique per run AND per item, so Ollama's prompt cache cannot help.
+ * `--warm`: each prompt is sent once unrecorded and then measured, i.e. the cost of re-sending evidence the host just saw
+ * (a repeated chat turn about the same reel). Results go to goal `streaming-latency-warm`.
+ *
+ *   node eval/streaming-latency/run.cjs [--warm] [--url http://127.0.0.1:11434] [--reps 2] [--resume <run dir>] [--limit-videos 9]
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,7 +25,8 @@ const h = require('../lib/run-harness.cjs');
 const { selectSplit, assertVideoLevelSplit } = require('../lib/splits.cjs');
 const { clusterStat } = require('../retrieval-scope/analyze.cjs');
 
-const GOAL = 'streaming-latency';
+const GOAL_COLD = 'streaming-latency';
+const GOAL_WARM = 'streaming-latency-warm';
 const MODEL = 'gemma4:e2b-it-qat';
 const WORD_BUDGETS = [150, 400, 800, 1500, 2200];
 const MAX_NEW_TOKENS = 160;
@@ -119,6 +124,7 @@ async function main() {
   const url = args.url || process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
   const reps = Number(args.reps || 2);
   const boot = 5000, seed = 20261207;
+  const warm = Boolean(args.warm);
 
   const rows = fs.readFileSync(DATASET, 'utf8').split('\n').filter(Boolean).map(JSON.parse);
   assertVideoLevelSplit(rows);
@@ -150,9 +156,9 @@ async function main() {
   items.sort((a, b) => a.rep - b.rep || a.id.localeCompare(b.id));
 
   const run = h.openRun({
-    goal: GOAL,
+    goal: warm ? GOAL_WARM : GOAL_COLD,
     resumeDir: args.resume,
-    flags: { url: url.replace(/\/\/[^/@]*@/, '//'), reps, wordBudgets: WORD_BUDGETS, maxNewTokens: MAX_NEW_TOKENS, temperature: TEMPERATURE, think: false, stream: true, split: 'dev', questionType: 'detail', language: 'en', videos: questions.length },
+    flags: { warm, url: url.replace(/\/\/[^/@]*@/, '//'), reps, wordBudgets: WORD_BUDGETS, maxNewTokens: MAX_NEW_TOKENS, temperature: TEMPERATURE, think: false, stream: true, split: 'dev', questionType: 'detail', language: 'en', videos: questions.length },
     models: { answer: MODEL, digest, ollamaVersion: ver.version, residentContextLength: resident.context_length },
     prompts: { ...h.hashFiles(['eval/streaming-latency/run.cjs']), systemPromptSha: h.sha256(SYSTEM).slice(0, 16) },
     dataset: { ...h.describeDataset(DATASET, { version: 'rag-diverse-v1 dev, en detail, first per video' }), captionDir: path.relative(h.REPO_ROOT, REF_DIR) },
@@ -162,13 +168,14 @@ async function main() {
     const ctx = contextAround(it.ref.referenceSegments, it.q.gold, it.wordBudget);
     const messages = [
       // A per-item id first, so Ollama's prompt-prefix cache cannot make a repeat look faster than a cold prefill.
-      { role: 'system', content: `Request ${h.itemKey(it.id)}. ${SYSTEM}` },
+      { role: 'system', content: `Request ${h.itemKey(`${path.basename(run.dir)}|${it.id}`)}. ${SYSTEM}` },
       { role: 'user', content: `Transcript excerpt:\n${ctx.text}\n\nQuestion: ${it.q.question}` },
     ];
     const startedAt = new Date().toISOString();
+    if (warm) await timedChat(url, messages); // priming call, not recorded
     const r = await timedChat(url, messages);
     if (r.promptTokens < ctx.words) throw new Error(`prompt only ${r.promptTokens} tokens: cache hit or truncation, not recording`);
-    return { video: it.q.fixtureId, questionId: it.q.id, wordBudget: it.wordBudget, rep: it.rep, contextWords: ctx.words, startedAt, ...r };
+    return { video: it.q.fixtureId, questionId: it.q.id, wordBudget: it.wordBudget, rep: it.rep, contextWords: ctx.words, startedAt, warm, ...r };
   }, { onProgress: ({ finished, todo }) => { if (finished % 10 === 0 || finished === todo) process.stderr.write(`${finished}/${todo}\n`); } });
 
   const status = run.finish(items.map((i) => i.id));

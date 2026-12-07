@@ -1,0 +1,79 @@
+{
+  "id": "div-2ad885b96025|reel",
+  "result": {
+    "caseId": "div-2ad885b96025",
+    "scope": "reel",
+    "fixtureId": "diverse-SKGigfdYHdI",
+    "type": "opening",
+    "datasetSplit": "dev",
+    "durationBand": "under-3min",
+    "language": "en",
+    "crossLingual": true,
+    "goldReelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+    "gold": {
+      "startSec": 0.08,
+      "endSec": 48.76
+    },
+    "question": "What is the first thing said in this video?",
+    "poolPerBranch": 50,
+    "resultLimit": 100,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "version": "bge-m3-tei-v1"
+    },
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "candidates": [
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:3",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 102.4915,
+        "endTime": 141.7315,
+        "vectorRank": 1,
+        "vectorDistance": 0.59408852,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:2",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 69.9,
+        "endTime": 114.5715,
+        "vectorRank": 2,
+        "vectorDistance": 0.59638792,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:1",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 35.7,
+        "endTime": 79.9315,
+        "vectorRank": 3,
+        "vectorDistance": 0.63426122,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:0",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 0.24,
+        "endTime": 45.18,
+        "vectorRank": 4,
+        "vectorDistance": 0.64443147,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T19:20:10.974Z"
+}

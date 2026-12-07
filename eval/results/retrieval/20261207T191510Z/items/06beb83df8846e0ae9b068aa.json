@@ -1,0 +1,235 @@
+{
+  "id": "div-85b05f182d10|reel",
+  "result": {
+    "caseId": "div-85b05f182d10",
+    "scope": "reel",
+    "fixtureId": "diverse-Cnnq1ShPKvQ",
+    "type": "detail",
+    "datasetSplit": "dev",
+    "durationBand": "3-10min",
+    "language": "ar",
+    "crossLingual": false,
+    "goldReelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+    "gold": {
+      "startSec": 374.195,
+      "endSec": 426.495
+    },
+    "question": "ما النتيجة التي تلقى بها منتخب كوستاريكا الهزيمة أمام المكسيك في عام 1975؟",
+    "poolPerBranch": 50,
+    "resultLimit": 100,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "version": "bge-m3-tei-v1"
+    },
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "candidates": [
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:16",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 383.9635,
+        "endTime": 430.7235,
+        "vectorRank": 1,
+        "vectorDistance": 0.4294331,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:15",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 358.14,
+        "endTime": 402.9635,
+        "vectorRank": 2,
+        "vectorDistance": 0.45037269999999996,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:0",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 0,
+        "endTime": 44.88,
+        "vectorRank": 3,
+        "vectorDistance": 0.4572809,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:12",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 299.86322,
+        "endTime": 344.5,
+        "vectorRank": 4,
+        "vectorDistance": 0.47284424,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:14",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 341.74,
+        "endTime": 386.64349,
+        "vectorRank": 5,
+        "vectorDistance": 0.47380745,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:13",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 328.62,
+        "endTime": 373.5635,
+        "vectorRank": 6,
+        "vectorDistance": 0.48155349999999997,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:10",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 224.24324,
+        "endTime": 269.00323,
+        "vectorRank": 7,
+        "vectorDistance": 0.48747087,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:1",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 24.92,
+        "endTime": 69.84,
+        "vectorRank": 8,
+        "vectorDistance": 0.49093926,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:11",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 238.44324,
+        "endTime": 300.1,
+        "vectorRank": 9,
+        "vectorDistance": 0.49275769999999997,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:9",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 205.58215,
+        "endTime": 246.26323,
+        "vectorRank": 10,
+        "vectorDistance": 0.49521404999999996,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:5",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 115.52107,
+        "endTime": 160.44215,
+        "vectorRank": 11,
+        "vectorDistance": 0.5094907,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:6",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 143.18108,
+        "endTime": 187.82214,
+        "vectorRank": 12,
+        "vectorDistance": 0.5096112500000001,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:4",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 95.84108,
+        "endTime": 140.22107,
+        "vectorRank": 13,
+        "vectorDistance": 0.51184332,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:7",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 163.44215,
+        "endTime": 207.88216,
+        "vectorRank": 14,
+        "vectorDistance": 0.5130782,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:2",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 48.92,
+        "endTime": 93.601074,
+        "vectorRank": 15,
+        "vectorDistance": 0.5265115,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:8",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 181.32214,
+        "endTime": 226.30324,
+        "vectorRank": 16,
+        "vectorDistance": 0.5419101399999999,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:73a000be-23d4-4675-b8e5-f42296000e3d:chunk:3",
+        "reelId": "73a000be-23d4-4675-b8e5-f42296000e3d",
+        "startTime": 69.5,
+        "endTime": 114.461075,
+        "vectorRank": 17,
+        "vectorDistance": 0.55786538,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T19:21:41.474Z"
+}

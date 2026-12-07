@@ -1,4 +1,6 @@
 import { isLongRangeTurn } from '@ai/domain/services/long-range-turn';
+import { currentExperimentFlags } from '@ai/domain/services/rag-experiment-scope';
+import { toIndexFusionOptions } from '@common/ai/rag-experiment-flags';
 import { trimTranscriptToWindow } from '@ai/domain/services/transcript-window-trim';
 import {
   requiresReelCoverage,
@@ -134,14 +136,33 @@ export class DeterministicRetrievalEngineAdapter implements IRetrievalEngine {
     accessibleReelIds?: string[];
     diagnostics?: RagRetrievalExecutionDiagnostics;
   }): Promise<TranscriptMatch[]> {
+    const results = await this.retrieveWithinFlags(input);
+    // USE_FRAME_EVIDENCE=false is transcript-only: no visual-scene search ran, and none may come back.
+    return currentExperimentFlags().USE_FRAME_EVIDENCE
+      ? results
+      : results.filter((item) => item.evidenceType !== 'VISUAL');
+  }
+
+  private async retrieveWithinFlags(input: {
+    userId: string;
+    conversationId: string;
+    route: RagChatRouteDecision;
+    plan: RagRetrievalPlan;
+    accessibleReelIds?: string[];
+    diagnostics?: RagRetrievalExecutionDiagnostics;
+  }): Promise<TranscriptMatch[]> {
     const diagnostics = input.diagnostics;
     this.initializeAccessDiagnostics(diagnostics, input.accessibleReelIds);
     const queries = this.getQueries(input.plan);
-    const includeVisual = input.route.requiredEvidence.includes('VISUAL');
+    const frameEvidence = currentExperimentFlags().USE_FRAME_EVIDENCE;
+    const wantsVisual = input.route.requiredEvidence.includes('VISUAL');
+    const includeVisual = frameEvidence && wantsVisual;
     const includeTranscript =
-      (!includeVisual && !input.route.requiredEvidence.includes('METADATA')) ||
+      (!wantsVisual && !input.route.requiredEvidence.includes('METADATA')) ||
       input.route.requiredEvidence.includes('TRANSCRIPT') ||
-      input.route.requiredEvidence.includes('AUDIO');
+      input.route.requiredEvidence.includes('AUDIO') ||
+      // Transcript-only: a question that needed frames is answered from the transcript instead.
+      (!frameEvidence && wantsVisual);
     const allCandidates: TranscriptMatch[] = [];
     let accessibleReelIds: string[];
     try {
@@ -525,13 +546,16 @@ export class DeterministicRetrievalEngineAdapter implements IRetrievalEngine {
     input: RetrievalExecutionInput,
     queryDiagnostics?: RagRetrievalQueryDiagnostics,
   ): Promise<TranscriptMatch[]> {
-    const hierarchyRequested = this.readBoolean(
-      'RAG_HIERARCHICAL_RETRIEVAL_ENABLED',
-      false,
-    );
+    // USE_SECTION_SUMMARIES=false forces direct chunk retrieval and skips the section-based shadow comparison.
+    // true (the default) leaves the RAG_HIERARCHICAL_* configuration in charge, as before.
+    const sectionSummaries = currentExperimentFlags().USE_SECTION_SUMMARIES;
+    const hierarchyRequested =
+      sectionSummaries &&
+      this.readBoolean('RAG_HIERARCHICAL_RETRIEVAL_ENABLED', false);
     const hierarchicalEnabled =
       this.hierarchicalRetrievalEnabled(hierarchyRequested);
     const shadowEnabled =
+      sectionSummaries &&
       !hierarchicalEnabled &&
       (hierarchyRequested ||
         this.readBoolean('RAG_HIERARCHICAL_RETRIEVAL_SHADOW_ENABLED', true));
@@ -762,26 +786,34 @@ export class DeterministicRetrievalEngineAdapter implements IRetrievalEngine {
     | 'sourceOrder'
     | 'sourceTimestampSec'
     | 'sourceTimestampEndSec'
+    | 'fusion'
   > {
+    const flags = currentExperimentFlags();
+    const fusion = toIndexFusionOptions(flags);
     const sourceConstraints = {
       ...(input.sourceOrder ? { sourceOrder: input.sourceOrder } : {}),
       ...this.temporalSearchConstraints(input, evidenceType),
+      ...(fusion ? { fusion } : {}),
     };
+    // A branch is switched off by not sending its input: no embedding (no vector branch), no query
+    // text (no keyword branch), no tags (no tag branch). With every flag on this is the original request.
+    const vector = flags.USE_VECTOR_BRANCH
+      ? {
+          queryEmbedding: input.queryEmbedding,
+          queryEmbeddingModel: input.queryEmbeddingModel,
+          queryEmbeddingVersion: input.queryEmbeddingVersion,
+        }
+      : {};
     if (input.mode === 'REEL_VECTOR') {
-      return {
-        ...sourceConstraints,
-        queryEmbedding: input.queryEmbedding,
-        queryEmbeddingModel: input.queryEmbeddingModel,
-        queryEmbeddingVersion: input.queryEmbeddingVersion,
-      };
+      return { ...sourceConstraints, ...vector };
     }
     return {
       ...sourceConstraints,
-      queryText: input.queryText,
-      queryEmbedding: input.queryEmbedding,
-      queryEmbeddingModel: input.queryEmbeddingModel,
-      queryEmbeddingVersion: input.queryEmbeddingVersion,
-      queryTags: this.extractExplicitQueryTags(input.queryText),
+      ...(flags.USE_KEYWORD_BRANCH ? { queryText: input.queryText } : {}),
+      ...vector,
+      ...(flags.USE_TAG_BRANCH
+        ? { queryTags: this.extractExplicitQueryTags(input.queryText) }
+        : {}),
     };
   }
 

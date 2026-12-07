@@ -41,6 +41,12 @@ type SemanticTable =
   | 'ReelChunk'
   | 'ReelVisualScene';
 
+interface NormalizedFusion {
+  mode: 'rrf' | 'convex';
+  rrfK: number;
+  weights: { vector: number; keyword: number; tag: number };
+}
+
 interface SearchRow {
   id: string;
   indexVersion?: string;
@@ -630,6 +636,33 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       SELECT "rowId", rank::bigint, distance FROM jsonb_to_recordset(${JSON.stringify(external ?? [])}::jsonb)
         AS x("rowId" text, rank integer, distance double precision)
     `;
+    // Default: reciprocal rank fusion with k = 60, the original query. `fusion` is set only by ablation experiments.
+    // rrfK is validated to an integer in normalizeFusion, so inlining it as a literal cannot inject SQL.
+    const convex = normalized.fusion?.mode === 'convex' ? normalized.fusion : undefined;
+    const rrfK = Prisma.raw(String(normalized.fusion?.rrfK ?? 60));
+    const keywordScore = convex
+      ? Prisma.sql`, ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) AS score`
+      : Prisma.empty;
+    const metadataScore = convex
+      ? Prisma.sql`, cardinality(ARRAY(
+              SELECT unnest(t."tags") INTERSECT SELECT unnest(${normalized.queryTags}::text[])
+            )) AS score`
+      : Prisma.empty;
+    // Convex fusion: each branch score is min-max normalised over the fused candidates, then weighted.
+    // A branch with a single distinct score normalises to 1 for rows it returned and 0 for the rest.
+    const norm = (value: string, present: string) =>
+      Prisma.raw(`(CASE WHEN ${present} IS NULL THEN 0
+        WHEN max(${value}) OVER () = min(${value}) OVER () THEN 1
+        ELSE (${value} - min(${value}) OVER ()) / (max(${value}) OVER () - min(${value}) OVER ()) END)`);
+    const w = convex ? convex.weights : undefined;
+    const total = w ? w.vector + w.keyword + w.tag : 1;
+    const fusedScore = convex
+      ? Prisma.sql`((${w!.vector / total}::double precision) * ${norm('(1 - v.distance)', 'v.distance')} +
+         (${w!.keyword / total}::double precision) * ${norm('k.score', 'k.score')} +
+         (${w!.tag / total}::double precision) * ${norm('m.score', 'm.score')})::double precision`
+      : Prisma.sql`(coalesce(1.0 / (${rrfK} + v.rank), 0) +
+         coalesce(1.0 / (${rrfK} + k.rank), 0) +
+         coalesce(1.0 / (${rrfK} + m.rank), 0))::double precision`;
     return Prisma.sql`
       WITH vector_candidates AS (
         ${vectorCandidates}
@@ -638,7 +671,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
           row_number() OVER (
             ORDER BY ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) DESC,
               t."rowId"
-          ) AS rank
+          ) AS rank${keywordScore}
         FROM ${table} t
         WHERE t."isActive" = true
           AND ${normalized.queryText} <> ''
@@ -654,7 +687,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
             ORDER BY cardinality(ARRAY(
               SELECT unnest(t."tags") INTERSECT SELECT unnest(${normalized.queryTags}::text[])
             )) DESC, t."rowId"
-          ) AS rank
+          ) AS rank${metadataScore}
         FROM ${table} t
         WHERE t."isActive" = true
           AND cardinality(${normalized.queryTags}::text[]) > 0
@@ -676,9 +709,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         t."startTime", t."endTime", t."sourceDurationMs", t."sourceOrientation",
         t."sourceLengthClass", v.distance AS "vectorDistance", v.rank AS "vectorRank",
         k.rank AS "keywordRank", m.rank AS "metadataRank",
-        (coalesce(1.0 / (60 + v.rank), 0) +
-         coalesce(1.0 / (60 + k.rank), 0) +
-         coalesce(1.0 / (60 + m.rank), 0))::double precision AS "rrfScore"
+        ${fusedScore} AS "rrfScore"
       FROM candidates c
       JOIN ${table} t ON t."rowId" = c."rowId"
       LEFT JOIN vector_candidates v ON v."rowId" = c."rowId"
@@ -1133,6 +1164,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     requiredIndexVersion?: string;
     limit: number;
     candidateLimit: number;
+    fusion?: NormalizedFusion;
   } {
     const queryText = input.queryText?.trim() ?? '';
     const queryTags = this.cleanStrings(input.queryTags);
@@ -1176,6 +1208,32 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         limit,
         this.boundedInt(input.candidateLimit, 100, 1, 1_000),
       ),
+      ...(input.fusion ? { fusion: this.normalizeFusion(input.fusion) } : {}),
+    };
+  }
+
+  /** Validated fusion override. An invalid one is an error: a mislabelled experiment must not run. */
+  private normalizeFusion(
+    fusion: NonNullable<SemanticIndexSearchRequest['fusion']>,
+  ): NormalizedFusion {
+    if (fusion.fusionMode !== 'rrf' && fusion.fusionMode !== 'convex') {
+      throw new Error('fusion.fusionMode must be rrf or convex');
+    }
+    if (!Number.isInteger(fusion.rrfK) || fusion.rrfK < 1 || fusion.rrfK > 1000) {
+      throw new Error('fusion.rrfK must be an integer from 1 to 1000');
+    }
+    const { vector, keyword, tag } = fusion.convexWeights ?? {};
+    const weights = [vector, keyword, tag];
+    if (
+      !weights.every((w) => typeof w === 'number' && Number.isFinite(w) && w >= 0) ||
+      (weights as number[]).reduce((a, b) => a + b, 0) <= 0
+    ) {
+      throw new Error('fusion.convexWeights must be three non-negative numbers, not all zero');
+    }
+    return {
+      mode: fusion.fusionMode,
+      rrfK: fusion.rrfK,
+      weights: { vector: vector!, keyword: keyword!, tag: tag! },
     };
   }
 

@@ -1,0 +1,117 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import {
+  SEMANTIC_INDEX_EMBEDDING_DIMENSIONS,
+  type SemanticIndexSearchRequest,
+} from '@common/processing/interfaces/semantic-index.interface';
+import { PrismaSemanticIndexRepository } from './prisma-semantic-index.repository';
+
+const identity = {
+  INDEX_EMBEDDING_PROVIDER: 'cloudflare-workers-ai',
+  AI_EMBEDDING_MODEL: '@cf/baai/bge-m3',
+  AI_EMBEDDING_DIMENSIONS: String(SEMANTIC_INDEX_EMBEDDING_DIMENSIONS),
+  AI_EMBEDDING_VERSION: 'cf-bge-m3-v1',
+};
+
+function repository() {
+  return new PrismaSemanticIndexRepository(
+    {} as never,
+    { get: (key: string) => (identity as Record<string, string>)[key] } as never,
+  ) as unknown as {
+    normalizeSearch(input: SemanticIndexSearchRequest): unknown;
+    searchQuery(
+      target: string,
+      normalized: unknown,
+      external?: { rowId: string; rank: number; distance: number }[],
+    ): { sql: string; values: unknown[] };
+  };
+}
+
+const base: SemanticIndexSearchRequest = {
+  queryText: 'noodle recipe',
+  queryTags: ['food', 'cooking'],
+  filters: { reelIds: ['reel-1'] },
+  limit: 8,
+};
+const embedded: SemanticIndexSearchRequest = {
+  ...base,
+  queryEmbedding: Array.from({ length: SEMANTIC_INDEX_EMBEDDING_DIMENSIONS }, () => 0.01),
+  queryEmbeddingModel: identity.AI_EMBEDDING_MODEL,
+  queryEmbeddingVersion: identity.AI_EMBEDDING_VERSION,
+};
+const external = [
+  { rowId: 'row-a', rank: 1, distance: 0.1 },
+  { rowId: 'row-b', rank: 2, distance: 0.4 },
+];
+
+function build(input: SemanticIndexSearchRequest, target = 'ReelChunk', ext?: typeof external) {
+  const repo = repository();
+  const query = repo.searchQuery(target, repo.normalizeSearch(input), ext);
+  return { sql: query.sql, values: query.values.map((v) => (Array.isArray(v) ? `[${v.length} items]` : v)) };
+}
+
+const GOLDEN = path.join(__dirname, '__golden__', 'search-query-default.json');
+const scenarios = {
+  hybridPostgres: () => build(base),
+  hybridWithVectorCandidates: () => build(embedded, 'ReelChunk', external),
+  visualScenes: () => build(base, 'ReelVisualScene'),
+  sections: () => build({ ...base, filters: { sourceLengthClasses: ['LONG'] } }, 'ReelSection'),
+};
+
+describe('semantic search fusion', () => {
+  it('without a fusion override the query is exactly the original reciprocal rank fusion (k = 60)', () => {
+    const actual = Object.fromEntries(Object.entries(scenarios).map(([k, f]) => [k, f()]));
+    if (process.env.GOLDEN_WRITE === '1') {
+      fs.writeFileSync(GOLDEN, `${JSON.stringify(actual, null, 2)}\n`);
+    }
+    expect(actual).toEqual(JSON.parse(fs.readFileSync(GOLDEN, 'utf8')));
+  });
+
+  it('an explicit rrf k=60 override is the same query as no override', () => {
+    const plain = build(embedded, 'ReelChunk', external);
+    const explicit = build(
+      { ...embedded, fusion: { fusionMode: 'rrf', rrfK: 60, convexWeights: { vector: 1, keyword: 1, tag: 1 } } },
+      'ReelChunk',
+      external,
+    );
+    expect(explicit).toEqual(plain);
+  });
+
+  it('rrf with another k changes only the constant', () => {
+    const k10 = build(
+      { ...embedded, fusion: { fusionMode: 'rrf', rrfK: 10, convexWeights: { vector: 1, keyword: 1, tag: 1 } } },
+      'ReelChunk',
+      external,
+    );
+    expect(k10.sql).toContain('1.0 / (10 + v.rank)');
+    expect(k10.sql).not.toContain('(60 +');
+    expect(k10.sql).toBe(build(embedded, 'ReelChunk', external).sql.replaceAll('(60 +', '(10 +'));
+  });
+
+  it('convex mode scores the branches by normalised weighted score and keeps the output columns', () => {
+    const q = build(
+      { ...embedded, fusion: { fusionMode: 'convex', rrfK: 60, convexWeights: { vector: 2, keyword: 1, tag: 1 } } },
+      'ReelChunk',
+      external,
+    );
+    expect(q.sql).not.toContain('1.0 / (');
+    expect(q.sql).toContain('ts_rank_cd(t."searchVector"');
+    expect(q.sql).toContain('AS score');
+    expect(q.sql).toContain('AS "rrfScore"');
+    expect(q.values).toEqual(expect.arrayContaining([0.5, 0.25]));
+  });
+
+  it('rejects an invalid fusion override instead of running another configuration', () => {
+    const repo = repository();
+    const bad = [
+      { fusionMode: 'sum', rrfK: 60, convexWeights: { vector: 1, keyword: 1, tag: 1 } },
+      { fusionMode: 'rrf', rrfK: 0, convexWeights: { vector: 1, keyword: 1, tag: 1 } },
+      { fusionMode: 'rrf', rrfK: 1.5, convexWeights: { vector: 1, keyword: 1, tag: 1 } },
+      { fusionMode: 'convex', rrfK: 60, convexWeights: { vector: 0, keyword: 0, tag: 0 } },
+      { fusionMode: 'convex', rrfK: 60, convexWeights: { vector: -1, keyword: 1, tag: 1 } },
+    ];
+    for (const fusion of bad) {
+      expect(() => repo.normalizeSearch({ ...base, fusion: fusion as never })).toThrow(/fusion/);
+    }
+  });
+});

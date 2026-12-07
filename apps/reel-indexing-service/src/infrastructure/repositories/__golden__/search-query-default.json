@@ -1,0 +1,88 @@
+{
+  "hybridPostgres": {
+    "sql": "\n      WITH vector_candidates AS (\n        \n      SELECT \"rowId\", rank::bigint, distance FROM jsonb_to_recordset(?::jsonb)\n        AS x(\"rowId\" text, rank integer, distance double precision)\n    \n      ), keyword_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n              t.\"rowId\"\n          ) AS rank\n        FROM \"ReelChunk\" t\n        WHERE t.\"isActive\" = true\n          AND ? <> ''\n          AND t.\"searchVector\" @@ websearch_to_tsquery('simple', ?)\n          \n          \n      AND t.\"reelId\" IN (?)\n      \n      \n      \n      \n      \n      \n    \n        ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n          t.\"rowId\"\n        LIMIT ?\n      ), metadata_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY cardinality(ARRAY(\n              SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n            )) DESC, t.\"rowId\"\n          ) AS rank\n        FROM \"ReelChunk\" t\n        WHERE t.\"isActive\" = true\n          AND cardinality(?::text[]) > 0\n          AND t.\"tags\" && ?::text[]\n          \n          \n      AND t.\"reelId\" IN (?)\n      \n      \n      \n      \n      \n      \n    \n        ORDER BY cardinality(ARRAY(\n          SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n        )) DESC, t.\"rowId\"\n        LIMIT ?\n      ), candidates AS (\n        SELECT \"rowId\" FROM vector_candidates\n        UNION SELECT \"rowId\" FROM keyword_candidates\n        UNION SELECT \"rowId\" FROM metadata_candidates\n      )\n      SELECT t.\"id\", t.\"indexVersion\", t.\"reelId\", t.\"parentId\", t.\"ordinal\", t.\"userId\",\n        t.\"retrievalText\" AS \"text\", t.\"retrievalText\" AS \"retrievalText\",\n        t.\"evidenceText\", ?::text AS \"evidenceType\", t.\"tags\",\n        t.\"startTime\", t.\"endTime\", t.\"sourceDurationMs\", t.\"sourceOrientation\",\n        t.\"sourceLengthClass\", v.distance AS \"vectorDistance\", v.rank AS \"vectorRank\",\n        k.rank AS \"keywordRank\", m.rank AS \"metadataRank\",\n        (coalesce(1.0 / (60 + v.rank), 0) +\n         coalesce(1.0 / (60 + k.rank), 0) +\n         coalesce(1.0 / (60 + m.rank), 0))::double precision AS \"rrfScore\"\n      FROM candidates c\n      JOIN \"ReelChunk\" t ON t.\"rowId\" = c.\"rowId\"\n      LEFT JOIN vector_candidates v ON v.\"rowId\" = c.\"rowId\"\n      LEFT JOIN keyword_candidates k ON k.\"rowId\" = c.\"rowId\"\n      LEFT JOIN metadata_candidates m ON m.\"rowId\" = c.\"rowId\"\n      ORDER BY \"rrfScore\" DESC, t.\"id\"\n      LIMIT ?\n    ",
+    "values": [
+      "[]",
+      "noodle recipe",
+      "noodle recipe",
+      "noodle recipe",
+      "reel-1",
+      "noodle recipe",
+      100,
+      "[2 items]",
+      "[2 items]",
+      "[2 items]",
+      "reel-1",
+      "[2 items]",
+      100,
+      "TRANSCRIPT",
+      8
+    ]
+  },
+  "hybridWithVectorCandidates": {
+    "sql": "\n      WITH vector_candidates AS (\n        \n      SELECT \"rowId\", rank::bigint, distance FROM jsonb_to_recordset(?::jsonb)\n        AS x(\"rowId\" text, rank integer, distance double precision)\n    \n      ), keyword_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n              t.\"rowId\"\n          ) AS rank\n        FROM \"ReelChunk\" t\n        WHERE t.\"isActive\" = true\n          AND ? <> ''\n          AND t.\"searchVector\" @@ websearch_to_tsquery('simple', ?)\n          AND t.\"embeddingDimensions\" = ?\n          AND t.\"embeddingModel\" = ?\n          AND t.\"embeddingVersion\" = ?\n          \n      AND t.\"reelId\" IN (?)\n      \n      \n      \n      \n      \n      \n    \n        ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n          t.\"rowId\"\n        LIMIT ?\n      ), metadata_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY cardinality(ARRAY(\n              SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n            )) DESC, t.\"rowId\"\n          ) AS rank\n        FROM \"ReelChunk\" t\n        WHERE t.\"isActive\" = true\n          AND cardinality(?::text[]) > 0\n          AND t.\"tags\" && ?::text[]\n          AND t.\"embeddingDimensions\" = ?\n          AND t.\"embeddingModel\" = ?\n          AND t.\"embeddingVersion\" = ?\n          \n      AND t.\"reelId\" IN (?)\n      \n      \n      \n      \n      \n      \n    \n        ORDER BY cardinality(ARRAY(\n          SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n        )) DESC, t.\"rowId\"\n        LIMIT ?\n      ), candidates AS (\n        SELECT \"rowId\" FROM vector_candidates\n        UNION SELECT \"rowId\" FROM keyword_candidates\n        UNION SELECT \"rowId\" FROM metadata_candidates\n      )\n      SELECT t.\"id\", t.\"indexVersion\", t.\"reelId\", t.\"parentId\", t.\"ordinal\", t.\"userId\",\n        t.\"retrievalText\" AS \"text\", t.\"retrievalText\" AS \"retrievalText\",\n        t.\"evidenceText\", ?::text AS \"evidenceType\", t.\"tags\",\n        t.\"startTime\", t.\"endTime\", t.\"sourceDurationMs\", t.\"sourceOrientation\",\n        t.\"sourceLengthClass\", v.distance AS \"vectorDistance\", v.rank AS \"vectorRank\",\n        k.rank AS \"keywordRank\", m.rank AS \"metadataRank\",\n        (coalesce(1.0 / (60 + v.rank), 0) +\n         coalesce(1.0 / (60 + k.rank), 0) +\n         coalesce(1.0 / (60 + m.rank), 0))::double precision AS \"rrfScore\"\n      FROM candidates c\n      JOIN \"ReelChunk\" t ON t.\"rowId\" = c.\"rowId\"\n      LEFT JOIN vector_candidates v ON v.\"rowId\" = c.\"rowId\"\n      LEFT JOIN keyword_candidates k ON k.\"rowId\" = c.\"rowId\"\n      LEFT JOIN metadata_candidates m ON m.\"rowId\" = c.\"rowId\"\n      ORDER BY \"rrfScore\" DESC, t.\"id\"\n      LIMIT ?\n    ",
+    "values": [
+      "[{\"rowId\":\"row-a\",\"rank\":1,\"distance\":0.1},{\"rowId\":\"row-b\",\"rank\":2,\"distance\":0.4}]",
+      "noodle recipe",
+      "noodle recipe",
+      "noodle recipe",
+      1024,
+      "@cf/baai/bge-m3",
+      "cf-bge-m3-v1",
+      "reel-1",
+      "noodle recipe",
+      100,
+      "[2 items]",
+      "[2 items]",
+      "[2 items]",
+      1024,
+      "@cf/baai/bge-m3",
+      "cf-bge-m3-v1",
+      "reel-1",
+      "[2 items]",
+      100,
+      "TRANSCRIPT",
+      8
+    ]
+  },
+  "visualScenes": {
+    "sql": "\n      WITH vector_candidates AS (\n        \n      SELECT \"rowId\", rank::bigint, distance FROM jsonb_to_recordset(?::jsonb)\n        AS x(\"rowId\" text, rank integer, distance double precision)\n    \n      ), keyword_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n              t.\"rowId\"\n          ) AS rank\n        FROM \"ReelVisualScene\" t\n        WHERE t.\"isActive\" = true\n          AND ? <> ''\n          AND t.\"searchVector\" @@ websearch_to_tsquery('simple', ?)\n          \n          \n      AND t.\"reelId\" IN (?)\n      \n      \n      \n      \n      \n      \n    \n        ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n          t.\"rowId\"\n        LIMIT ?\n      ), metadata_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY cardinality(ARRAY(\n              SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n            )) DESC, t.\"rowId\"\n          ) AS rank\n        FROM \"ReelVisualScene\" t\n        WHERE t.\"isActive\" = true\n          AND cardinality(?::text[]) > 0\n          AND t.\"tags\" && ?::text[]\n          \n          \n      AND t.\"reelId\" IN (?)\n      \n      \n      \n      \n      \n      \n    \n        ORDER BY cardinality(ARRAY(\n          SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n        )) DESC, t.\"rowId\"\n        LIMIT ?\n      ), candidates AS (\n        SELECT \"rowId\" FROM vector_candidates\n        UNION SELECT \"rowId\" FROM keyword_candidates\n        UNION SELECT \"rowId\" FROM metadata_candidates\n      )\n      SELECT t.\"id\", t.\"indexVersion\", t.\"reelId\", t.\"parentId\", t.\"ordinal\", t.\"userId\",\n        t.\"retrievalText\" AS \"text\", t.\"retrievalText\" AS \"retrievalText\",\n        t.\"evidenceText\", ?::text AS \"evidenceType\", t.\"tags\",\n        t.\"startTime\", t.\"endTime\", t.\"sourceDurationMs\", t.\"sourceOrientation\",\n        t.\"sourceLengthClass\", v.distance AS \"vectorDistance\", v.rank AS \"vectorRank\",\n        k.rank AS \"keywordRank\", m.rank AS \"metadataRank\",\n        (coalesce(1.0 / (60 + v.rank), 0) +\n         coalesce(1.0 / (60 + k.rank), 0) +\n         coalesce(1.0 / (60 + m.rank), 0))::double precision AS \"rrfScore\"\n      FROM candidates c\n      JOIN \"ReelVisualScene\" t ON t.\"rowId\" = c.\"rowId\"\n      LEFT JOIN vector_candidates v ON v.\"rowId\" = c.\"rowId\"\n      LEFT JOIN keyword_candidates k ON k.\"rowId\" = c.\"rowId\"\n      LEFT JOIN metadata_candidates m ON m.\"rowId\" = c.\"rowId\"\n      ORDER BY \"rrfScore\" DESC, t.\"id\"\n      LIMIT ?\n    ",
+    "values": [
+      "[]",
+      "noodle recipe",
+      "noodle recipe",
+      "noodle recipe",
+      "reel-1",
+      "noodle recipe",
+      100,
+      "[2 items]",
+      "[2 items]",
+      "[2 items]",
+      "reel-1",
+      "[2 items]",
+      100,
+      "VISUAL",
+      8
+    ]
+  },
+  "sections": {
+    "sql": "\n      WITH vector_candidates AS (\n        \n      SELECT \"rowId\", rank::bigint, distance FROM jsonb_to_recordset(?::jsonb)\n        AS x(\"rowId\" text, rank integer, distance double precision)\n    \n      ), keyword_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n              t.\"rowId\"\n          ) AS rank\n        FROM \"ReelSection\" t\n        WHERE t.\"isActive\" = true\n          AND ? <> ''\n          AND t.\"searchVector\" @@ websearch_to_tsquery('simple', ?)\n          \n          \n      \n      \n      \n      \n      AND t.\"sourceLengthClass\" IN (?)\n      \n      \n    \n        ORDER BY ts_rank_cd(t.\"searchVector\", websearch_to_tsquery('simple', ?)) DESC,\n          t.\"rowId\"\n        LIMIT ?\n      ), metadata_candidates AS (\n        SELECT t.\"rowId\",\n          row_number() OVER (\n            ORDER BY cardinality(ARRAY(\n              SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n            )) DESC, t.\"rowId\"\n          ) AS rank\n        FROM \"ReelSection\" t\n        WHERE t.\"isActive\" = true\n          AND cardinality(?::text[]) > 0\n          AND t.\"tags\" && ?::text[]\n          \n          \n      \n      \n      \n      \n      AND t.\"sourceLengthClass\" IN (?)\n      \n      \n    \n        ORDER BY cardinality(ARRAY(\n          SELECT unnest(t.\"tags\") INTERSECT SELECT unnest(?::text[])\n        )) DESC, t.\"rowId\"\n        LIMIT ?\n      ), candidates AS (\n        SELECT \"rowId\" FROM vector_candidates\n        UNION SELECT \"rowId\" FROM keyword_candidates\n        UNION SELECT \"rowId\" FROM metadata_candidates\n      )\n      SELECT t.\"id\", t.\"indexVersion\", t.\"reelId\", t.\"parentId\", t.\"ordinal\", t.\"userId\",\n        t.\"retrievalText\" AS \"text\", t.\"retrievalText\" AS \"retrievalText\",\n        t.\"evidenceText\", ?::text AS \"evidenceType\", t.\"tags\",\n        t.\"startTime\", t.\"endTime\", t.\"sourceDurationMs\", t.\"sourceOrientation\",\n        t.\"sourceLengthClass\", v.distance AS \"vectorDistance\", v.rank AS \"vectorRank\",\n        k.rank AS \"keywordRank\", m.rank AS \"metadataRank\",\n        (coalesce(1.0 / (60 + v.rank), 0) +\n         coalesce(1.0 / (60 + k.rank), 0) +\n         coalesce(1.0 / (60 + m.rank), 0))::double precision AS \"rrfScore\"\n      FROM candidates c\n      JOIN \"ReelSection\" t ON t.\"rowId\" = c.\"rowId\"\n      LEFT JOIN vector_candidates v ON v.\"rowId\" = c.\"rowId\"\n      LEFT JOIN keyword_candidates k ON k.\"rowId\" = c.\"rowId\"\n      LEFT JOIN metadata_candidates m ON m.\"rowId\" = c.\"rowId\"\n      ORDER BY \"rrfScore\" DESC, t.\"id\"\n      LIMIT ?\n    ",
+    "values": [
+      "[]",
+      "noodle recipe",
+      "noodle recipe",
+      "noodle recipe",
+      "LONG",
+      "noodle recipe",
+      100,
+      "[2 items]",
+      "[2 items]",
+      "[2 items]",
+      "LONG",
+      "[2 items]",
+      100,
+      "TRANSCRIPT",
+      8
+    ]
+  }
+}

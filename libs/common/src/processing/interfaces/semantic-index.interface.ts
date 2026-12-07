@@ -1,3 +1,4 @@
+import type { RagRetrievalFlagsForIndex } from '@common/ai/rag-experiment-flags';
 import type {
   ReelSourceLengthClass,
   ReelSourceOrientation,
@@ -50,6 +51,11 @@ export interface SemanticIndexSearchRequest {
    * original check.
    */
   fastScopeCheck?: boolean;
+  /**
+   * Fusion override for ablation experiments (FUSION_MODE, RRF_K, CONVEX_WEIGHTS). Absent means the
+   * built-in reciprocal rank fusion with k = 60; it is sent only when an experiment changes it.
+   */
+  fusion?: RagRetrievalFlagsForIndex;
 }
 
 export interface SemanticIndexSearchResult {

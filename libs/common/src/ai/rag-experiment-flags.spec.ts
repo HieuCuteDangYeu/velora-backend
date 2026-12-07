@@ -118,6 +118,23 @@ describe('rag experiment flags', () => {
     }
   });
 
+  it('switching off every retrieval branch is rejected, but the naive baseline is not', () => {
+    const none = {
+      USE_VECTOR_BRANCH: false,
+      USE_KEYWORD_BRANCH: false,
+      USE_TAG_BRANCH: false,
+    };
+    expect(
+      resolveRagExperimentFlags({ env: GATE, override: none }).overrideError,
+    ).toMatch(/at least one/);
+    expect(
+      resolveRagExperimentFlags({
+        env: GATE,
+        override: { ...none, NAIVE_RAG: true },
+      }).overrideError,
+    ).toBeUndefined();
+  });
+
   it('an empty override is no override', () => {
     const r = resolveRagExperimentFlags({ env: GATE, override: {} });
     expect(r).toMatchObject({ source: 'default', overrideIgnored: false });

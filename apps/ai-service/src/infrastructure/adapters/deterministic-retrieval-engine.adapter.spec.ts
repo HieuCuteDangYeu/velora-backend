@@ -23,6 +23,11 @@ import {
   markLongRangeTurn,
   runTurnScope,
 } from '@ai/domain/services/long-range-turn';
+import { runWithExperimentFlags } from '@ai/domain/services/rag-experiment-scope';
+import {
+  DEFAULT_RAG_EXPERIMENT_FLAGS,
+  type RagExperimentFlags,
+} from '@common/ai/rag-experiment-flags';
 
 const transcriptRoute: RagChatRouteDecision = {
   intent: 'REEL_VIDEO_QUESTION',
@@ -1419,5 +1424,115 @@ describe('DeterministicRetrievalEngineAdapter', () => {
         1,
       );
     });
+  });
+});
+
+
+describe('component flags in retrieval', () => {
+  const withFlags = <T>(
+    overrides: Partial<RagExperimentFlags>,
+    work: () => Promise<T>,
+  ) =>
+    runWithExperimentFlags(
+      { ...DEFAULT_RAG_EXPERIMENT_FLAGS, ...overrides },
+      work,
+    );
+  const taggedPlan: RagRetrievalPlan = {
+    ...plan,
+    query: 'noodle recipe #food',
+    queries: ['noodle recipe #food'],
+  };
+  const retrieve = (
+    adapter: ReturnType<typeof buildAdapter>['adapter'],
+    route: RagChatRouteDecision = transcriptRoute,
+    retrievalPlan: RagRetrievalPlan = taggedPlan,
+  ) =>
+    adapter.retrieve({
+      userId: 'user',
+      conversationId: 'conversation',
+      route,
+      plan: retrievalPlan,
+      accessibleReelIds: ['reel-1'],
+      diagnostics: emptyRetrievalDiagnostics(),
+    });
+  const firstChunkRequest = (searchChunks: jest.Mock) =>
+    searchChunks.mock.calls[0][0] as SemanticIndexSearchRequest;
+
+  it('with every flag on the request carries all three branches and no fusion override', async () => {
+    const { adapter, searchChunks } = buildAdapter({});
+    await retrieve(adapter);
+    const request = firstChunkRequest(searchChunks);
+    expect(request.queryEmbedding).toHaveLength(1024);
+    expect(request.queryText).toBe('noodle recipe #food');
+    expect(request.queryTags).toEqual(['food']);
+    expect(request).not.toHaveProperty('fusion');
+  });
+
+  it.each([
+    ['USE_VECTOR_BRANCH', 'queryEmbedding'],
+    ['USE_KEYWORD_BRANCH', 'queryText'],
+    ['USE_TAG_BRANCH', 'queryTags'],
+  ] as const)('%s=false drops only %s from the request', async (flag, field) => {
+    const { adapter, searchChunks } = buildAdapter({});
+    await withFlags({ [flag]: false }, () => retrieve(adapter));
+    const request = firstChunkRequest(searchChunks);
+    expect(request).not.toHaveProperty(field);
+    const others = ['queryEmbedding', 'queryText', 'queryTags'].filter(
+      (f) => f !== field,
+    );
+    for (const other of others) expect(request).toHaveProperty(other);
+  });
+
+  it('sends the fusion override only when it differs from rrf k=60', async () => {
+    const { adapter, searchChunks } = buildAdapter({});
+    await withFlags({ FUSION_MODE: 'convex' }, () => retrieve(adapter));
+    expect(firstChunkRequest(searchChunks).fusion).toMatchObject({
+      fusionMode: 'convex',
+      rrfK: 60,
+    });
+    searchChunks.mockClear();
+    await withFlags({ RRF_K: 20 }, () => retrieve(adapter));
+    expect(firstChunkRequest(searchChunks).fusion).toMatchObject({
+      fusionMode: 'rrf',
+      rrfK: 20,
+    });
+  });
+
+  it('USE_FRAME_EVIDENCE=false never searches visual scenes and never returns VISUAL evidence', async () => {
+    const on = buildAdapter({});
+    const withFrames = await retrieve(on.adapter, multimodalRoute);
+    expect(on.searchVisualScenes).toHaveBeenCalled();
+    expect(withFrames.some((c) => c.evidenceType === 'VISUAL')).toBe(true);
+
+    const off = buildAdapter({});
+    const transcriptOnly = await withFlags({ USE_FRAME_EVIDENCE: false }, () =>
+      retrieve(off.adapter, multimodalRoute),
+    );
+    expect(off.searchVisualScenes).not.toHaveBeenCalled();
+    expect(transcriptOnly.length).toBeGreaterThan(0);
+    expect(transcriptOnly.every((c) => c.evidenceType !== 'VISUAL')).toBe(true);
+  });
+
+  it('a visual-only question falls back to the transcript when frames are off', async () => {
+    const { adapter, searchChunks, searchVisualScenes } = buildAdapter({});
+    const result = await withFlags({ USE_FRAME_EVIDENCE: false }, () =>
+      retrieve(adapter, visualRoute),
+    );
+    expect(searchVisualScenes).not.toHaveBeenCalled();
+    expect(searchChunks).toHaveBeenCalled();
+    expect(result.length).toBeGreaterThan(0);
+  });
+
+  it('USE_SECTION_SUMMARIES=false forces direct retrieval even when the hierarchy is configured on', async () => {
+    const config = { RAG_HIERARCHICAL_RETRIEVAL_ENABLED: 'true' };
+    const on = buildAdapter(config);
+    await retrieve(on.adapter);
+    expect(on.semanticIndexService.searchReels).toHaveBeenCalled();
+
+    const off = buildAdapter(config);
+    await withFlags({ USE_SECTION_SUMMARIES: false }, () => retrieve(off.adapter));
+    expect(off.semanticIndexService.searchReels).not.toHaveBeenCalled();
+    expect(off.hierarchyObservationRepository.save).not.toHaveBeenCalled();
+    expect(off.searchChunks).toHaveBeenCalled();
   });
 });

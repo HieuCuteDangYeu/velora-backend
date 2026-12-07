@@ -264,6 +264,14 @@ export function resolveRagExperimentFlags(input: {
       });
       if (merged.errors.length > 0) {
         overrideError = merged.errors.join('; ');
+      } else if (
+        !merged.flags.NAIVE_RAG &&
+        !merged.flags.USE_VECTOR_BRANCH &&
+        !merged.flags.USE_KEYWORD_BRANCH &&
+        !merged.flags.USE_TAG_BRANCH
+      ) {
+        overrideError =
+          'at least one of USE_VECTOR_BRANCH, USE_KEYWORD_BRANCH, USE_TAG_BRANCH must be true';
       } else {
         flags = merged.flags;
         source = 'request';

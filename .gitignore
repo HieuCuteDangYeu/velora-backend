@@ -101,3 +101,6 @@ scripts/narto-scraper/*.json
 
 # Service-specific Qdrant credentials and certificates
 infra/qdrant/private/
+
+# Python bytecode from eval/stats
+/eval/stats/__pycache__/

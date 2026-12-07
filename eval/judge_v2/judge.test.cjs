@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const J = require('./judge.cjs');
 const S = require('./lib/scoring.cjs');
 const L = require('./lib/llm.cjs');
@@ -112,7 +113,10 @@ test('prompt files are versioned, ask for the reason before the verdict, and are
   assert.equal(J.SETTINGS.oldJudge.model, 'claude-haiku-5-5');
 });
 
-test('judgeClaims gives the judge the text inside each cited range and scores from the verdicts', async () => {
+// the saved dataset and answers are not in git (.benchmarks/); a clean checkout skips these tests
+const noData = fs.existsSync(D.DATASET_DIR) && fs.existsSync(D.DEFAULT_RESPONSES) ? false : '.benchmarks data is not present';
+
+test('judgeClaims gives the judge the text inside each cited range and scores from the verdicts', { skip: noData }, async () => {
   const c = D.loadDevCases().find((x) => x.answerType === 'SEMANTIC_FACTS');
   const response = D.loadResponses().get(c.id);
   const ranges = D.citedRanges(c.fixture, response.citations);
@@ -123,7 +127,8 @@ test('judgeClaims gives the judge the text inside each cited range and scores fr
   const r = await J.judgeClaims(judge, { question: c.question, answer: response.answer, ranges });
   assert.equal(r.faithfulness, 0.5);
   assert.ok(judge.calls[0].prompt.includes(ranges[0].textInRange.slice(0, 40)));
-  assert.ok(judge.calls[0].prompt.startsWith('prompt: claims-v2'));
+  assert.ok(judge.calls[0].prompt.startsWith('prompt: claims-v3'));
+  assert.equal('citationRecall' in r || 'citationPrecision' in r, false);
 });
 
 test('judgeNuggets refuses a reply that skips a nugget', async () => {
@@ -146,7 +151,7 @@ test('claude judge: pinned model, schema passed, tool-less session, failures ret
   assert.throws(() => L.makeClaudeJudge({}), /pinned model/);
 });
 
-test('the 100 selected cases are content types, each with a reference, and the choice is stable', () => {
+test('the 100 selected cases are content types, each with a reference, and the choice is stable', { skip: noData }, () => {
   const cases = D.loadDevCases();
   const a = D.selectCases(cases);
   const b = D.selectCases([...cases].reverse());
@@ -304,4 +309,55 @@ test('noise results are reused for the jury only when model, prompts, dataset an
   assert.throws(() => assertNoiseReusable(noise, { ...juryManifest, prompts: { 'p.txt': '2' } }, { model: 'm', nuggetHash: 'n' }), /p.txt differs/);
   const item = juryItem('c', 'j', 'f', { score: 0.7, pass: true, rejudged: true, samples: [{ recall: 1, faithfulness: null }, { recall: 0.5, faithfulness: 0.5 }] });
   assert.deepEqual([item.recall, item.faithfulness, item.citationRecall], [0.75, 0.5, null]);
+});
+
+const range = (startSec, endSec, reelId = 'r') => ({ reelId, startSec, endSec });
+const cite = (startTime, endTime, reelId = 'r') => ({ reelId, startTime, endTime });
+
+test('gold hit: the lenient rule on spans, containment for single times', () => {
+  assert.equal(S.goldHit(range(0, 100), range(10, 20)), true);
+  assert.equal(S.goldHit(range(17, 100), range(10, 20)), true); // 3 s = 30% of the 10 s gold
+  assert.equal(S.goldHit(range(18, 100), range(10, 20)), false);
+  assert.equal(S.goldHit(range(55, 200), range(0, 60)), true); // long gold: 5 s is enough
+  assert.equal(S.goldHit(range(56, 200), range(0, 60)), false);
+  assert.equal(S.goldHit(range(0, 100, 'other'), range(10, 20)), false);
+  assert.equal(S.goldHit(range(0, 58), range(0.2, 0.2)), true);
+  assert.equal(S.goldHit(range(16, 16), range(16, 16)), true);
+  assert.equal(S.goldHit(range(16, 16), range(0.2, 0.2)), false);
+});
+
+test('judge-free citation metrics: known answers', () => {
+  const gold = [range(10, 20), range(40, 40)];
+  const m = S.goldCitationMetrics([cite(10, 30), cite(70, 80)], gold);
+  assert.equal(m.goldOverlapShare, 0.5);
+  near(m.bestGoldIou, 0.5); // 10 s shared of a 20 s union; the single-time gold has no IoU
+  assert.equal(m.pointGoldIntervals, 1);
+  assert.equal(S.goldCitationMetrics([cite(10, 20)], gold).bestGoldIou, 1);
+  // two gold intervals with a length: the mean of each one's best citation
+  near(S.goldCitationMetrics([cite(0, 10)], [range(0, 10), range(50, 60)]).bestGoldIou, 0.5);
+  const none = S.goldCitationMetrics([], gold);
+  assert.deepEqual([none.goldOverlapShare, none.bestGoldIou], [null, 0]);
+  const untimed = S.goldCitationMetrics([{ reelId: 'r' }], [range(40, 40)]);
+  assert.deepEqual([untimed.timedCitations, untimed.goldOverlapShare, untimed.bestGoldIou], [0, null, null]);
+});
+
+test('jury: judge-free citation metrics are reported once, and the judged ones are gone', () => {
+  const { juryItem, summarizeJury, juryMarkdown } = require('./compare.cjs');
+  const r = { score: 1, pass: true, rejudged: false, samples: [{ faithfulness: 1, recall: 1 }], citationMetrics: { goldOverlapShare: 0.5, bestGoldIou: 0.25 } };
+  const items = ['a', 'b'].map((j) => juryItem('c', j, j, r));
+  const s = summarizeJury(['a', 'b'], ['c'], items);
+  assert.deepEqual(Object.keys(s.metrics), ['score', 'faithfulness', 'recall']);
+  assert.deepEqual(s.judgeFree.goldOverlapShare, { cases: 1, mean: 0.5 });
+  const md = juryMarkdown({ ...s, cases: 1, families: ['a', 'b'] });
+  assert.match(md, /Cited ranges that overlap gold \| 1 \| 0.500/);
+  assert.doesNotMatch(md, /Citation (precision|recall)/);
+});
+
+test('citation probe moves one citation to a range of the same reel and type that does not touch it, repeatably', () => {
+  const { moveCitation } = require('./citation_probe.cjs');
+  const fixture = { chunks: [{ reelId: 'r', startTime: 0, endTime: 10 }, { reelId: 'r', startTime: 8, endTime: 20 }, { reelId: 'r', startTime: 30, endTime: 40 }, { reelId: 'x', startTime: 50, endTime: 60 }], scenes: [{ reelId: 'r', startTime: 90, endTime: 90 }] };
+  const moved = moveCitation(fixture, [cite(0, 10)], 'salt');
+  assert.deepEqual([moved.citations[0].startTime, moved.citations[0].endTime], [30, 40]);
+  assert.deepEqual(moveCitation(fixture, [cite(0, 10)], 'salt'), moved);
+  assert.equal(moveCitation(fixture, [cite(0, 100)], 'salt'), null);
 });

@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 1,
+  "goal": "judge-v2-citation-probe",
+  "status": "complete",
+  "git": {
+    "commit": "5edd8c2a92485ad2ea9a63355edd1922e11bc443",
+    "branch": "paper/judge-v2",
+    "dirty": true
+  },
+  "flags": {
+    "seed": 20261207,
+    "limit": 20,
+    "judgeVersion": "judge-v2.4",
+    "model": "none (computed in code)"
+  },
+  "models": {},
+  "prompts": {},
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/development.json",
+    "sha256": "d07d5ed23a9fa629fd99391dbf3c14a93b18af5361cdaed3a06e22ef0b44d0d8",
+    "rows": null,
+    "version": "v8-development"
+  },
+  "startedAt": "2026-12-07T19:09:22.160Z",
+  "endedAt": "2026-12-07T19:09:22.164Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T19:09:22.160Z",
+      "endedAt": "2026-12-07T19:09:22.164Z",
+      "commit": "5edd8c2a92485ad2ea9a63355edd1922e11bc443",
+      "dirty": true
+    }
+  ],
+  "counts": {
+    "expected": 20,
+    "done": 20,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

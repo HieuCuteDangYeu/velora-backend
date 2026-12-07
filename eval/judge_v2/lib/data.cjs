@@ -87,6 +87,13 @@ function goldWindow(fixture, relevantEvidenceIds) {
   return parts.join('\n').slice(0, MAX_RANGE_CHARS * 2) || '(no gold window recorded)';
 }
 
+/** The gold evidence of a case as time ranges (a video frame is a single time). */
+function goldIntervals(fixture, relevantEvidenceIds) {
+  const ids = new Set(relevantEvidenceIds);
+  return evidenceItems(fixture).filter((e) => ids.has(e.id) && Number.isFinite(num(e.startTime)))
+    .map((e) => ({ reelId: e.reelId, startSec: num(e.startTime), endSec: num(e.endTime ?? e.startTime) }));
+}
+
 /** Content answer types with a reference, ordered by a seeded hash; the first `count` are the experiment's cases. */
 function selectCases(cases, { count = 100, seed = 20261207 } = {}) {
   const eligible = cases.filter((c) => CONTENT_TYPES.includes(c.answerType) && c.referenceAnswer && c.fixture);
@@ -95,4 +102,4 @@ function selectCases(cases, { count = 100, seed = 20261207 } = {}) {
   return { eligible: eligible.length, selected: ordered.slice(0, count).sort((a, b) => a.id.localeCompare(b.id)) };
 }
 
-module.exports = { BENCH, DATASET_DIR, DEFAULT_RESPONSES, CONTENT_TYPES, loadDevCases, loadResponses, datasetFingerprint, textInRange, citedRanges, goldWindow, selectCases };
+module.exports = { BENCH, DATASET_DIR, DEFAULT_RESPONSES, CONTENT_TYPES, loadDevCases, loadResponses, datasetFingerprint, textInRange, citedRanges, goldWindow, goldIntervals, selectCases };

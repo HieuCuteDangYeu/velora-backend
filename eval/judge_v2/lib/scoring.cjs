@@ -26,6 +26,53 @@ function faithfulnessMetrics(claims, citationCount) {
   };
 }
 
+// ---------------------------------------------------------------- judge-free citation metrics (judge-v2.4)
+// A range is { reelId, startSec, endSec }. The overlap rule is the "lenient hit" of eval/retrieval_ablation/ablation.py.
+const MIN_OVERLAP_SEC = 5;
+const MIN_GOLD_SHARE = 0.3;
+const isPoint = (r) => !(r.endSec > r.startSec);
+const overlapSec = (a, b) => Math.max(0, Math.min(a.endSec, b.endSec) - Math.max(a.startSec, b.startSec));
+
+/**
+ * Same reel and overlap >= min(5 s, 30% of the gold length). A single-time gold or citation (a video frame) has no
+ * length, so the rule can never fire on it; there, lying inside the other range (ends included) counts.
+ */
+function goldHit(cited, gold) {
+  if (cited.reelId !== gold.reelId) return false;
+  if (isPoint(cited) || isPoint(gold)) return cited.startSec <= gold.endSec && gold.startSec <= cited.endSec;
+  const overlap = overlapSec(cited, gold);
+  return overlap > 0 && overlap >= Math.min(MIN_OVERLAP_SEC, MIN_GOLD_SHARE * (gold.endSec - gold.startSec));
+}
+
+function intervalIou(cited, gold) {
+  if (cited.reelId !== gold.reelId) return 0;
+  const inter = overlapSec(cited, gold);
+  const union = Math.max(0, cited.endSec - cited.startSec) + Math.max(0, gold.endSec - gold.startSec) - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+const timedRange = (c) => {
+  if (c.startTime === null || c.startTime === undefined || c.startTime === '') return null;
+  const startSec = Number(c.startTime);
+  const endSec = Number(c.endTime ?? c.startTime);
+  return Number.isFinite(startSec) && Number.isFinite(endSec) ? { reelId: c.reelId, startSec, endSec } : null;
+};
+
+/**
+ * goldOverlapShare: cited time ranges that hit any gold interval / cited time ranges (null without either).
+ * bestGoldIou: for each gold interval with a length, the IoU of the best-matching citation (0 with no citation), then
+ * the mean. Single-time gold has no IoU and is only counted (pointGoldIntervals).
+ */
+function goldCitationMetrics(citations, gold) {
+  const timed = citations.map(timedRange).filter(Boolean);
+  const spans = gold.filter((g) => !isPoint(g));
+  return {
+    citations: citations.length, timedCitations: timed.length, goldIntervals: gold.length, pointGoldIntervals: gold.length - spans.length,
+    goldOverlapShare: timed.length && gold.length ? timed.filter((c) => gold.some((g) => goldHit(c, g))).length / timed.length : null,
+    bestGoldIou: spans.length ? mean(spans.map((g) => Math.max(0, ...timed.map((c) => intervalIou(c, g))))) : null,
+  };
+}
+
 /**
  * Nugget recall, vital-weighted. nuggets: [{id, importance}], verdicts: [{id, verdict}].
  * A missing verdict is an error: a nugget that was never judged must not count as absent.
@@ -88,4 +135,4 @@ function meanAbsPairDiff(xs) {
   return pairs ? sum / pairs : 0;
 }
 
-module.exports = { faithfulnessMetrics, nuggetRecall, isBorderline, majorityPass, combinePairwise, pairwiseSummary, sampleSd, meanAbsPairDiff, mean };
+module.exports = { goldHit, intervalIou, goldCitationMetrics, faithfulnessMetrics, nuggetRecall, isBorderline, majorityPass, combinePairwise, pairwiseSummary, sampleSd, meanAbsPairDiff, mean };

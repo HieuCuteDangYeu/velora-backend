@@ -1,0 +1,40 @@
+{
+  "probe": {
+    "answers": 20,
+    "eligible": 57,
+    "caughtByOverlapShare": 16,
+    "couldNotDrop": 0,
+    "withIou": 6,
+    "iouDropped": 2,
+    "caughtByEither": 16
+  },
+  "candidate": {
+    "cases": 100,
+    "answersWithoutCitation": 1,
+    "goldOverlapShare": {
+      "cases": 99,
+      "mean": 1,
+      "casesBelow1": 0
+    },
+    "bestGoldIou": {
+      "cases": 68,
+      "mean": 0.9852941176470589
+    }
+  },
+  "baseline": {
+    "cases": 100,
+    "answersWithoutCitation": 19,
+    "goldOverlapShare": {
+      "cases": 81,
+      "mean": 0.9506172839506173,
+      "casesBelow1": 4
+    },
+    "bestGoldIou": {
+      "cases": 68,
+      "mean": 0.4779924012340782
+    }
+  },
+  "chanceARandomRangeHitsGold": 0.6138096741936836,
+  "goldIntervals": 128,
+  "pointGoldIntervals": 48
+}

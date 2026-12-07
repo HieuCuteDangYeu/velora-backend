@@ -4,18 +4,34 @@ Yes/no decisions in place of one 0-1 "overall score". The model decides, the cod
 
 ## What is judged
 
+Current version: **judge-v2.4** (`settings.json`).
+
 | Score | Decision the judge makes | Number |
 |---|---|---|
 | Claim faithfulness | per claim: `supported` / `not_supported` by the text inside the cited time ranges | supported / claims |
-| Citation recall | per claim: which citations support it | claims with a supporting citation / claims |
-| Citation precision | (same reply) | citations that support at least one claim / citations |
 | Nugget recall (main correctness score) | per key point: `present` / `partial` / `absent` | credit 1 / 0.5 / 0, vital weighted 2x |
+| Cited ranges that overlap gold | none, computed in code | cited time ranges that hit a gold interval / cited time ranges |
+| Best-citation IoU | none, computed in code | per gold interval with a length, IoU of the best citation; mean |
 | Pairwise | which of two answers is better, or tie, asked in both orders | only verdicts that survive the swap |
+
+**Dropped in v2.4: judged citation recall and citation precision.** The answers carry no marker linking a sentence to a
+citation (0 of 400 candidate and 0 of 400 baseline answers), so the judge picked the supporting citation itself. Recall
+then repeated faithfulness, and precision ("supports any claim") was 1.000 on every case. The saved trace does hold the
+pipeline's own claim-to-evidence links, but they are the answer model's report, not part of the answer, and regenerated
+answers have none. `JUDGE_V2_SETTINGS=settings.v2.3.json` runs the old version.
+
+Gold overlap uses the lenient hit of `eval/retrieval_ablation` (same reel, overlap >= min(5 s, 30% of the gold length)).
+48 of the 128 gold intervals are single video frames, which that rule can never hit; for them (and single-time
+citations) lying inside the other range counts, and they have no IoU. The rule ignores evidence type.
+
+```sh
+node eval/judge_v2/citation_probe.cjs   # move one citation on 20 answers; no model call
+```
 
 - Borderline rule: a score within 0.15 of the 0.7 threshold is judged 2 more times; the mean is the score and the
   majority is the pass/fail.
 - The judge writes a one-line reason before every verdict, and sees the gold transcript window (nuggets, pairwise).
-- `settings.json` pins the model id, system prompt and prompt files. Prompts are versioned (`prompts/v1`, `prompts/v2`);
+- `settings.json` pins the model id, system prompt and prompt files. Prompts are versioned (`prompts/v1` to `v3`);
   change a prompt by adding a file, not editing one.
 - **Temperature 0 is enforced** on the pinned model, `claude-haiku-4-5-20251001`, with extended thinking off (see
   `settings.json` for how it was verified). `claude-haiku-5-5` rejects the temperature field. The old judge stays on

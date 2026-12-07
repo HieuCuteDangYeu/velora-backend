@@ -41,6 +41,8 @@ function datasetOf() { const fp = D.datasetFingerprint(); return { ...harness.de
 
 const METRICS = ['score', 'faithfulness', 'citationPrecision', 'citationRecall', 'recall'];
 const LABELS = { score: 'Combined', faithfulness: 'Claim faithfulness', citationPrecision: 'Citation precision', citationRecall: 'Citation recall', recall: 'Nugget recall' };
+// computed in code from the answer's citations and the gold intervals, so no juror can differ on them (judge-v2.4)
+const JUDGE_FREE = { goldOverlapShare: 'Cited ranges that overlap gold', bestGoldIou: 'Best-citation IoU with gold' };
 
 /**
  * Each juror's mean and the jury mean per metric. A metric is averaged over the cases where EVERY juror has a number
@@ -49,14 +51,19 @@ const LABELS = { score: 'Combined', faithfulness: 'Claim faithfulness', citation
 function summarizeJury(jurorIds, caseIds, items) {
   const get = new Map(items.map((i) => [`${i.juror}|${i.caseId}`, i]));
   const metrics = {};
-  for (const m of METRICS) {
+  for (const m of METRICS.filter((x) => items.some((i) => x in i))) {
     const ids = caseIds.filter((c) => jurorIds.every((j) => typeof get.get(`${j}|${c}`)?.[m] === 'number'));
     const perJuror = Object.fromEntries(jurorIds.map((j) => [j, ids.length ? S.mean(ids.map((c) => get.get(`${j}|${c}`)[m])) : null]));
     metrics[m] = { cases: ids.length, perJuror, jury: ids.length ? S.mean(Object.values(perJuror)) : null };
   }
   const passes = (c) => jurorIds.map((j) => get.get(`${j}|${c}`).pass);
+  const judgeFree = {};
+  for (const m of Object.keys(JUDGE_FREE).filter((x) => items.some((i) => x in i))) {
+    const values = caseIds.map((c) => get.get(`${jurorIds[0]}|${c}`)[m]).filter((v) => typeof v === 'number');
+    judgeFree[m] = { cases: values.length, mean: values.length ? S.mean(values) : null };
+  }
   return {
-    metrics,
+    metrics, judgeFree,
     passRate: Object.fromEntries(jurorIds.map((j) => [j, caseIds.length ? caseIds.filter((c) => get.get(`${j}|${c}`).pass).length / caseIds.length : null])),
     passAgreement: caseIds.length ? caseIds.filter((c) => new Set(passes(c)).size === 1).length / caseIds.length : null,
     rejudged: Object.fromEntries(jurorIds.map((j) => [j, caseIds.filter((c) => get.get(`${j}|${c}`).rejudged).length])),
@@ -67,8 +74,12 @@ function juryMarkdown(s) {
   const ids = Object.keys(s.passRate);
   const f = (x) => (typeof x === 'number' ? x.toFixed(3) : '');
   const lines = [`| Metric | Cases | ${ids.join(' | ')} | Jury average |`, `|---|---|${ids.map(() => '---|').join('')}---|`];
-  for (const m of METRICS) lines.push(`| ${LABELS[m]} | ${s.metrics[m].cases} | ${ids.map((j) => f(s.metrics[m].perJuror[j])).join(' | ')} | ${f(s.metrics[m].jury)} |`);
+  for (const m of Object.keys(s.metrics)) lines.push(`| ${LABELS[m]} | ${s.metrics[m].cases} | ${ids.map((j) => f(s.metrics[m].perJuror[j])).join(' | ')} | ${f(s.metrics[m].jury)} |`);
   lines.push(`| Pass rate (0.7) | ${s.cases} | ${ids.map((j) => f(s.passRate[j])).join(' | ')} | |`);
+  if (Object.keys(s.judgeFree ?? {}).length) {
+    lines.push('', 'Computed in code, not judged:', '', '| Metric | Cases | Mean |', '|---|---|---|');
+    for (const [m, v] of Object.entries(s.judgeFree)) lines.push(`| ${JUDGE_FREE[m]} | ${v.cases} | ${f(v.mean)} |`);
+  }
   lines.push('', `Jurors agree on pass/fail for ${f(s.passAgreement)} of cases. Families: ${s.families.join(', ')}.`);
   return `${lines.join('\n')}\n`;
 }
@@ -83,8 +94,10 @@ function assertSameInputs(from, to) {
 /** One jury item from one Judge v2 result (the borderline samples are averaged). */
 function juryItem(caseId, juror, family, r) {
   const of = (k) => { const v = r.samples.map((s) => s[k]).filter((x) => typeof x === 'number'); return v.length ? S.mean(v) : null; };
-  return { caseId, juror, family, score: r.score, pass: r.pass, rejudged: r.rejudged,
-    faithfulness: of('faithfulness'), citationPrecision: of('citationPrecision'), citationRecall: of('citationRecall'), recall: of('recall') };
+  const citations = r.citationMetrics
+    ? { goldOverlapShare: r.citationMetrics.goldOverlapShare, bestGoldIou: r.citationMetrics.bestGoldIou }
+    : { citationPrecision: of('citationPrecision'), citationRecall: of('citationRecall') };
+  return { caseId, juror, family, score: r.score, pass: r.pass, rejudged: r.rejudged, faithfulness: of('faithfulness'), recall: of('recall'), ...citations };
 }
 
 /**

@@ -1,5 +1,7 @@
 {
-  "version": "judge-v2.3",
+  "version": "judge-v2.4",
+  "citations": "gold-overlap",
+  "citationsWhy": "Answers carry no per-claim citation markers, so citation recall duplicated faithfulness and the judged precision was 1.000 by construction. v2.4 asks the judge for neither; it computes gold overlap and IoU in code. Run v2.3 with JUDGE_V2_SETTINGS=settings.v2.3.json.",
   "judge": {
     "family": "anthropic",
     "model": "claude-haiku-4-5-20251001",
@@ -29,7 +31,7 @@
     }
   },
   "prompts": {
-    "claims": "prompts/v2/claims.txt",
+    "claims": "prompts/v3/claims.txt",
     "nuggetsExtract": "prompts/v1/nuggets_extract.txt",
     "nuggetJudge": "prompts/v1/nugget_judge.txt",
     "pairwise": "prompts/v1/pairwise.txt"

@@ -36,13 +36,15 @@ async function judgeV2Item(judge, c, response, nuggets, { borderline = true } = 
       J.judgeNuggets(judge, { question: c.question, answer: response.answer, goldWindow: gold, nuggets }),
     ]);
     const parts = [cl.faithfulness, ng.recall].filter((x) => typeof x === 'number');
-    return { score: S.mean(parts), faithfulness: cl.faithfulness, citationPrecision: cl.citationPrecision, citationRecall: cl.citationRecall,
-      recall: ng.recall, vitalRecall: ng.vitalRecall, claims: cl.claims, supported: cl.supported, inconsistentClaims: cl.inconsistent,
+    return { score: S.mean(parts), faithfulness: cl.faithfulness,
+      ...(J.judgedCitations() ? { citationPrecision: cl.citationPrecision, citationRecall: cl.citationRecall, inconsistentClaims: cl.inconsistent } : {}),
+      recall: ng.recall, vitalRecall: ng.vitalRecall, claims: cl.claims, supported: cl.supported,
       nuggetCounts: { present: ng.present, partial: ng.partial, absent: ng.absent },
       claimList: cl.claims_list, nuggetList: ng.verdicts };
   };
   const out = await J.withBorderline(sample, borderline ? J.SETTINGS.scoring : { ...J.SETTINGS.scoring, borderlineBand: -1 });
-  return { score: out.score, pass: out.pass, rejudged: out.rejudged, samples: out.samples };
+  const citationMetrics = J.judgedCitations() ? {} : { citationMetrics: S.goldCitationMetrics(response.citations, D.goldIntervals(c.fixture, c.relevantEvidenceIds)) };
+  return { score: out.score, pass: out.pass, rejudged: out.rejudged, samples: out.samples, ...citationMetrics };
 }
 
 function loadGenAnswers(dir) {

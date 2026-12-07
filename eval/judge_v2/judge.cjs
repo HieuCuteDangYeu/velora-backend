@@ -11,7 +11,10 @@ const scoring = require('./lib/scoring.cjs');
 const { assertJurorAllowed, makeClaudeJudge } = require('./lib/llm.cjs');
 
 const ROOT = __dirname;
-const SETTINGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'settings.json'), 'utf8'));
+// JUDGE_V2_SETTINGS picks an older frozen version, e.g. settings.v2.3.json.
+const SETTINGS = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.JUDGE_V2_SETTINGS || 'settings.json'), 'utf8'));
+/** v2.3 and older asked the judge which citations support each claim; v2.4 does not. */
+const judgedCitations = () => (SETTINGS.citations ?? 'judged') === 'judged';
 
 /** The frozen Judge v2 client: pinned model, short system prompt, temperature 0. */
 const pinnedJudge = () => makeClaudeJudge({ model: SETTINGS.judge.model, systemPrompt: SETTINGS.judge.systemPrompt, temperature: SETTINGS.judge.temperature.requested });
@@ -43,6 +46,12 @@ const SCHEMAS = {
         supporting_citations: { type: 'array', items: { type: 'integer', minimum: 1 } },
       } } } },
   },
+  claimsUncited: {
+    type: 'object', additionalProperties: false, required: ['claims'],
+    properties: { claims: { type: 'array', maxItems: 40, items: {
+      type: 'object', additionalProperties: false, required: ['claim', 'reason', 'verdict'],
+      properties: { claim: { type: 'string', maxLength: 400 }, reason: { type: 'string', maxLength: 240 }, verdict: { type: 'string', enum: ['supported', 'not_supported'] } } } } },
+  },
   nuggetsExtract: {
     type: 'object', additionalProperties: false, required: ['nuggets'],
     properties: { nuggets: { type: 'array', minItems: 1, maxItems: 10, items: {
@@ -64,13 +73,19 @@ const SCHEMAS = {
 // ------------------------------------------------------------------ one judgement each
 
 async function judgeClaims(judge, { question, answer, ranges }) {
-  const out = await judge.json(buildPrompt('claims', { question, answer, citedRanges: ranges }), SCHEMAS.claims);
+  const judged = judgedCitations();
+  const out = await judge.json(buildPrompt('claims', { question, answer, citedRanges: ranges }), judged ? SCHEMAS.claims : SCHEMAS.claimsUncited);
   if (!Array.isArray(out?.claims)) throw new Error('claims judge returned no claims array');
   // A juror without schema enforcement can send strings or nulls here; keep integers only.
   const claims = out.claims.map((c) => ({ claim: String(c.claim), reason: String(c.reason), verdict: c.verdict,
     supporting_citations: (Array.isArray(c.supporting_citations) ? c.supporting_citations : []).map(Number).filter(Number.isInteger) }));
   if (claims.some((c) => c.verdict !== 'supported' && c.verdict !== 'not_supported')) throw new Error('claims judge returned an invalid verdict');
-  return { claims_list: claims, ...scoring.faithfulnessMetrics(claims, ranges.length), noCitations: ranges.length === 0 };
+  const metrics = scoring.faithfulnessMetrics(claims, ranges.length);
+  if (!judged) {
+    const { supported } = metrics;
+    return { claims_list: claims.map(({ supporting_citations, ...c }) => c), claims: metrics.claims, supported, faithfulness: metrics.faithfulness, noCitations: ranges.length === 0 };
+  }
+  return { claims_list: claims, ...metrics, noCitations: ranges.length === 0 };
 }
 
 async function judgeNuggets(judge, { question, answer, goldWindow, nuggets }) {
@@ -153,6 +168,6 @@ async function runJury(jurors, task) {
 }
 
 module.exports = {
-  SETTINGS, SCHEMAS, pinnedJudge, loadPrompt, promptHashes, buildPrompt,
+  SETTINGS, SCHEMAS, judgedCitations, pinnedJudge, loadPrompt, promptHashes, buildPrompt,
   judgeClaims, judgeNuggets, extractNuggets, judgePairwise, withBorderline, judgeItem, runJury,
 };

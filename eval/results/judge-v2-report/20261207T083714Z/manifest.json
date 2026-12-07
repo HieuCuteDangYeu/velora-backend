@@ -1,0 +1,57 @@
+{
+  "manifestVersion": 1,
+  "goal": "judge-v2-report",
+  "status": "complete",
+  "git": {
+    "commit": "c414461c2fb577813f480e86a691918faf6d3b47",
+    "branch": "paper/component-flags-and-stats",
+    "dirty": false
+  },
+  "flags": {
+    "fixed": "eval/results/judge-v2-noise/20261207T073144Z",
+    "gen": [
+      "eval/results/judge-v2-noise/20261207T075724Z",
+      "eval/results/judge-v2-noise/20261207T081713Z"
+    ],
+    "unseenWithout": "eval/results/judge-v2-noise/20261207T061505Z",
+    "identical": "eval/results/judge-v2-generation/20261207T061814Z",
+    "nuggets": {
+      "status": "draft",
+      "hash": "c00ad0b226a7074e"
+    }
+  },
+  "models": {
+    "judge": "claude-haiku-5-5",
+    "oldJudge": "claude-haiku-5-5",
+    "generator": null
+  },
+  "prompts": {
+    "prompts/v2/claims.txt": "5758a258675e5b75",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38",
+    "scripts/ops/rag-judge-prompts.cjs": "c9bf67056a94d31a"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/development.json",
+    "sha256": "d07d5ed23a9fa629fd99391dbf3c14a93b18af5361cdaed3a06e22ef0b44d0d8",
+    "rows": null,
+    "version": "v8-development"
+  },
+  "startedAt": "2026-12-07T08:37:14.098Z",
+  "endedAt": "2026-12-07T08:37:14.102Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T08:37:14.098Z",
+      "endedAt": "2026-12-07T08:37:14.102Z",
+      "commit": "c414461c2fb577813f480e86a691918faf6d3b47",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 0,
+    "done": 0,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

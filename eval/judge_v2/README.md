@@ -60,12 +60,13 @@ Add `--resume <run dir>` to continue a stopped run. A run stops by itself when t
 ## Jury and pairwise
 
 ```sh
-node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,copilot:gpt-4.1 --limit 100 --allow-draft \
-  --disable-mcp <your Copilot MCP server names>
+node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,codex:gpt-6-luna --limit 100 --allow-draft
+# copilot:<model> also works as a juror: add --disable-mcp <your Copilot MCP server names>
 node eval/judge_v2/compare.cjs pairwise --a <build A responses.jsonl> --b <build B responses.jsonl> --limit 20
 ```
 
-A juror that cannot be reached fails; it is never dropped silently. Copilot runs with every tool denied; it has no
+A juror that cannot be reached fails; it is never dropped silently. Codex needs its local bridge running; it runs
+with the user config ignored, in a read-only sandbox from an empty folder, and has no temperature setting. Copilot runs with every tool denied; it has no
 output-schema or temperature option and adds its own system prompt, so it does NOT run at temperature 0.
 
 ## Tests
@@ -78,6 +79,8 @@ node --test eval/judge_v2/
 
 - `eval/results/judge-v2-report/20261207T145005Z/`: Judge v2 on `claude-haiku-4-5-20251001` at temperature 0 (current).
 - `eval/results/judge-v2-report/20261207T083714Z/`: the earlier v2 on `claude-haiku-5-5` without temperature control.
-- `eval/results/judge-v2-jury/20261207T084106Z/`: two-family jury, partial (42 of 100 cases), on the earlier v2 model.
+- `eval/results/judge-v2-jury/20261207T185027Z/`: two-family jury, all 100 cases: the pinned Claude judge and
+  `codex:gpt-6-luna` (effort low, no temperature control, served by the local ChatGPT bridge).
+- `eval/results/judge-v2-jury/20261207T084106Z/`: an earlier partial jury with Copilot `gpt-4.1` (42 cases).
 
 All nugget scores so far use the draft nuggets.

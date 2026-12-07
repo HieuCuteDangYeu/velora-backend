@@ -1,0 +1,62 @@
+{
+  "manifestVersion": 1,
+  "goal": "judge-v2-jury",
+  "status": "complete",
+  "git": {
+    "commit": "63bd5aa4b80ecd36176c2ea31cdf6c0893c0af25",
+    "branch": "paper/component-flags-and-stats",
+    "dirty": false
+  },
+  "flags": {
+    "jurors": [
+      "claude:claude-haiku-4-5-20251001",
+      "codex:gpt-6-luna"
+    ],
+    "jurorSettings": {
+      "claude:claude-haiku-4-5-20251001": {
+        "family": "anthropic",
+        "effort": null
+      },
+      "codex:gpt-6-luna": {
+        "family": "openai",
+        "effort": "low"
+      }
+    },
+    "cases": 100,
+    "nuggets": "draft",
+    "reusedFrom": "20261207T181906Z",
+    "pinnedJurorFromNoiseRun": "20261207T093554Z"
+  },
+  "models": {
+    "claude:claude-haiku-4-5-20251001": "claude-haiku-4-5-20251001",
+    "codex:gpt-6-luna": "gpt-6-luna"
+  },
+  "prompts": {
+    "prompts/v2/claims.txt": "5758a258675e5b75",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/development.json",
+    "sha256": "d07d5ed23a9fa629fd99391dbf3c14a93b18af5361cdaed3a06e22ef0b44d0d8",
+    "rows": null,
+    "version": "v8-development"
+  },
+  "startedAt": "2026-12-07T18:50:27.815Z",
+  "endedAt": "2026-12-07T18:50:27.864Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T18:50:27.815Z",
+      "endedAt": "2026-12-07T18:50:27.864Z",
+      "commit": "63bd5aa4b80ecd36176c2ea31cdf6c0893c0af25",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 200,
+    "done": 200,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

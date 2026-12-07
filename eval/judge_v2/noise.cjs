@@ -4,7 +4,10 @@
  * Noise decomposition on 100 dev cases.
  *   judge noise       the saved replay answers (one fixed set) judged 5 times by the old judge and by Judge v2
  *   generation noise  answers regenerated 3 times (gen.cjs), each judged once by both judges
- * Usage: node eval/judge_v2/noise.cjs --gen <gen run dir> [--judge-reps 5] [--allow-draft] [--concurrency 8] [--resume <dir>] [--limit N]
+ * Usage: node eval/judge_v2/noise.cjs [--gen <gen run dir> --gen-condition t0.7] [--judge-reps 5] [--allow-draft]
+ *        [--reuse-old <earlier noise run dir>] [--concurrency 6] [--resume <dir>] [--limit N]
+ * --judge-reps 0 judges only the regenerated answers. Those are judged once each (no borderline re-judging).
+ * --reuse-old copies the old judge's finished items from an earlier run (same old prompts, model and answers).
  * Output: eval/results/judge-v2-noise/<timestamp>/ (manifest.json, items/); then run noise_report.cjs on that folder.
  */
 const fs = require('node:fs');
@@ -24,7 +27,7 @@ function parseArgs(argv) {
 }
 
 /** One Judge v2 judgement of an answer: claims + nuggets, then the borderline rule on the combined score. */
-async function judgeV2Item(judge, c, response, nuggets) {
+async function judgeV2Item(judge, c, response, nuggets, { borderline = true } = {}) {
   const ranges = D.citedRanges(c.fixture, response.citations);
   const gold = D.goldWindow(c.fixture, c.relevantEvidenceIds);
   const sample = async () => {
@@ -38,7 +41,7 @@ async function judgeV2Item(judge, c, response, nuggets) {
       nuggetCounts: { present: ng.present, partial: ng.partial, absent: ng.absent },
       claimList: cl.claims_list, nuggetList: ng.verdicts };
   };
-  const out = await J.withBorderline(sample);
+  const out = await J.withBorderline(sample, borderline ? J.SETTINGS.scoring : { ...J.SETTINGS.scoring, borderlineBand: -1 });
   return { score: out.score, pass: out.pass, rejudged: out.rejudged, samples: out.samples };
 }
 
@@ -55,7 +58,8 @@ async function main(argv) {
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 100) }).selected;
   for (const c of cases) if (!nuggetDoc.cases[c.id]) throw new Error(`no nuggets for ${c.id}`);
   const saved = D.loadResponses();
-  const gen = args.gen ? loadGenAnswers(path.resolve(args.gen)) : [];
+  const genCondition = args['gen-condition'] ? String(args['gen-condition']) : null;
+  const gen = (args.gen ? loadGenAnswers(path.resolve(args.gen)) : []).filter((g) => !genCondition || g.condition === genCondition);
   const byCase = new Map(cases.map((c) => [c.id, c]));
   const targets = [];
   for (const c of cases) for (let r = 1; r <= reps; r += 1) targets.push({ label: 'fixed', rep: r, c, response: saved.get(c.id) });
@@ -65,7 +69,8 @@ async function main(argv) {
   const fp = D.datasetFingerprint();
   const run = harness.openRun({
     goal: 'judge-v2-noise', resumeDir: args.resume,
-    flags: { judgeReps: reps, cases: cases.length, genRun: args.gen ? path.basename(path.resolve(args.gen)) : null, genAnswers: gen.length,
+    flags: { judgeReps: reps, cases: cases.length, genRun: args.gen ? path.basename(path.resolve(args.gen)) : null, genCondition, genAnswers: gen.length,
+      reusedOldFrom: args['reuse-old'] ? path.basename(path.resolve(String(args['reuse-old']))) : null, judgeVersion: J.SETTINGS.version, v2SystemPrompt: J.SETTINGS.judge.systemPrompt,
       fixedAnswers: 'saved replay answers cohort-v8-candidate', nuggets: { status: nuggetDoc.status, hash: harness.sha256(JSON.stringify(nuggetDoc.cases)).slice(0, 16) },
       borderline: { passThreshold: J.SETTINGS.scoring.passThreshold, band: J.SETTINGS.scoring.borderlineBand, extra: J.SETTINGS.scoring.extraSamples },
       temperatureNote: J.SETTINGS.judge.temperature },
@@ -73,12 +78,32 @@ async function main(argv) {
     prompts: { ...J.promptHashes(), 'scripts/ops/rag-judge-prompts.cjs': harness.sha256(fs.readFileSync(path.join(harness.REPO_ROOT, 'scripts/ops/rag-judge-prompts.cjs'))).slice(0, 16) },
     dataset: { ...harness.describeDataset(path.join(D.DATASET_DIR, 'development.json'), { version: 'v8-development' }), sha256: harness.sha256(fp.development + fp.fixtures) },
   });
-  const judge = L.makeClaudeJudge({ model });
+  // The old judge keeps its original transport (default CLI system prompt); Judge v2 uses its own short one.
+  const oldJudge = L.makeClaudeJudge({ model });
+  const v2Judge = L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+  if (args['reuse-old']) {
+    let copied = 0;
+    for (const p of planned.filter((x) => x.kind === 'old')) {
+      const from = path.join(path.resolve(String(args['reuse-old'])), 'items', `${harness.itemKey(p.id)}.json`);
+      if (!run.isDone(p.id) && fs.existsSync(from)) { fs.copyFileSync(from, path.join(run.dir, 'items', path.basename(from))); copied += 1; }
+    }
+    console.error(`reused ${copied} old-judge items`);
+  }
   const stats = await run.runItems(planned, async (p) => {
     const t0 = Date.now();
-    const result = p.kind === 'old' ? await oldJudgeOnce(judge, p.c, p.response) : await judgeV2Item(judge, p.c, p.response, nuggetDoc.cases[p.c.id].nuggets);
+    let result;
+    try {
+      result = p.kind === 'old' ? await oldJudgeOnce(oldJudge, p.c, p.response)
+        : await judgeV2Item(v2Judge, p.c, p.response, nuggetDoc.cases[p.c.id].nuggets, { borderline: p.label === 'fixed' });
+    } catch (error) {
+      if (!error.quota) throw error;
+      run.recordError(p.id, error);
+      console.error(`\nstopping: ${error.message}`);
+      console.error(JSON.stringify({ dir: run.dir, ...run.finish(planned.map((x) => x.id)), missingIds: undefined }));
+      process.exit(3);
+    }
     return { kind: p.kind, label: p.label, rep: p.rep, caseId: p.c.id, answerType: p.c.answerType, ms: Date.now() - t0, ...result };
-  }, { concurrency: Number(args.concurrency ?? 8), onProgress: ({ finished, todo }) => process.stderr.write(`\r${finished}/${todo}`) });
+  }, { concurrency: Number(args.concurrency ?? 6), onProgress: ({ finished, todo }) => process.stderr.write(`\r${finished}/${todo}`) });
   process.stderr.write('\n');
   console.log(JSON.stringify({ dir: run.dir, ...run.finish(planned.map((p) => p.id)), ...stats }, null, 2));
 }

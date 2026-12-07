@@ -49,25 +49,29 @@ function runProcess(cmd, args, { input, env, timeoutMs }) {
 async function withRetries(fn, { retries = 2, delayMs = 1500 } = {}) {
   for (let attempt = 0; ; attempt += 1) {
     try { return await fn(); } catch (error) {
-      if (attempt >= retries) throw error;
+      if (error.quota || attempt >= retries) throw error;
       await sleep(delayMs * (attempt + 1));
     }
   }
 }
 
-function makeClaudeJudge({ model, timeoutMs = 300_000, retries = 2, run = runProcess } = {}) {
+function makeClaudeJudge({ model, systemPrompt, timeoutMs = 300_000, retries = 2, run = runProcess } = {}) {
   if (!model) throw new Error('a pinned model id is required');
   return {
     id: `claude:${model}`, family: 'anthropic', model,
     async json(prompt, schema) {
       return withRetries(async () => {
         const res = await run('claude', ['-p', '--model', model, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
-          '--no-session-persistence', '--disable-slash-commands', '--tools', '', '--setting-sources', ''],
+          '--no-session-persistence', '--disable-slash-commands', '--tools', '', '--setting-sources', '',
+          ...(systemPrompt ? ['--system-prompt', systemPrompt] : [])],
         { input: prompt, env: claudeEnvironment(), timeoutMs });
         let envelope;
         try { envelope = JSON.parse(res.stdout); } catch { envelope = undefined; }
         if (res.code !== 0 || envelope?.is_error) {
-          throw new Error(`claude judge failed (exit ${res.code}): ${String(envelope?.result ?? res.stderr ?? '').slice(0, 200)}`);
+          const error = new Error(`claude judge failed (exit ${res.code}): ${String(envelope?.result ?? res.stderr ?? '').slice(0, 200)}`);
+          // A spent usage limit will not come back on retry: the runner stops instead of logging hundreds of failures.
+          error.quota = /hit your [^.]*limit|usage limit|limit[^.]*resets/i.test(error.message);
+          throw error;
         }
         if (!envelope?.structured_output || typeof envelope.structured_output !== 'object') throw new Error('claude judge returned no structured output');
         return envelope.structured_output;

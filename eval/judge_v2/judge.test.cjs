@@ -102,7 +102,7 @@ test('noise statistics: known answers', () => {
 test('prompt files are versioned, ask for the reason before the verdict, and are hashed', () => {
   const hashes = J.promptHashes();
   assert.equal(Object.keys(hashes).length, 4);
-  for (const name of Object.keys(J.SETTINGS.prompts)) assert.match(J.loadPrompt(name).text, /^prompt: [a-z-]+-v1\n/);
+  for (const name of Object.keys(J.SETTINGS.prompts)) assert.match(J.loadPrompt(name).text, /^prompt: [a-z-]+-v[0-9]+\n/);
   for (const [name, schema] of Object.entries({ claims: J.SCHEMAS.claims.properties.claims.items, nuggetJudge: J.SCHEMAS.nuggetJudge.properties.nuggets.items, pairwise: J.SCHEMAS.pairwise })) {
     const keys = Object.keys(schema.properties);
     assert.ok(keys.indexOf('reason') < keys.indexOf('verdict'), `${name}: reason must come before verdict`);
@@ -122,7 +122,7 @@ test('judgeClaims gives the judge the text inside each cited range and scores fr
   const r = await J.judgeClaims(judge, { question: c.question, answer: response.answer, ranges });
   assert.equal(r.faithfulness, 0.5);
   assert.ok(judge.calls[0].prompt.includes(ranges[0].textInRange.slice(0, 40)));
-  assert.ok(judge.calls[0].prompt.startsWith('prompt: claims-v1'));
+  assert.ok(judge.calls[0].prompt.startsWith('prompt: claims-v2'));
 });
 
 test('judgeNuggets refuses a reply that skips a nugget', async () => {
@@ -172,4 +172,30 @@ test('noise report: per-item SD and MAD, drops items missing a repeat, and finds
   assert.equal(v2Row.mean_mad, 0);
   assert.ok(rep.paired['single judgement v2 vs old (MAD v2 - old)'].mean < 0);
   assert.match(R.toCsv(rep.rows), /^row,items,/);
+});
+
+test('cited-range text keeps chunks mostly inside the range and drops a neighbour that only grazes it', () => {
+  const chunk = (id, startTime, endTime) => ({ id, reelId: 'r', evidenceType: 'TRANSCRIPT', startTime, endTime, evidenceText: id });
+  const fixture = { chunks: [chunk('before', 0, 36), chunk('exact', 33, 123), chunk('after', 120, 180)] };
+  const text = D.textInRange(fixture, { reelId: 'r', evidenceType: 'TRANSCRIPT', startTime: 33, endTime: 123 });
+  assert.ok(text.includes('exact') && !text.includes('before') && !text.includes('after'), text);
+  // a short range inside a long chunk, and a point range, still find their chunk
+  assert.ok(D.textInRange(fixture, { reelId: 'r', startTime: 50, endTime: 55 }).includes('exact'));
+  assert.ok(D.textInRange(fixture, { reelId: 'r', startTime: 150, endTime: 150 }).includes('after'));
+});
+
+test('a spent usage limit is not retried and is marked so the runner can stop', async () => {
+  let calls = 0;
+  const run = async () => { calls += 1; return { code: 1, stdout: JSON.stringify({ is_error: true, result: "You've hit your 5-hour limit · resets 4pm" }), stderr: '' }; };
+  await assert.rejects(() => L.makeClaudeJudge({ model: 'm', run }).json('p', {}), (e) => e.quota === true);
+  assert.equal(calls, 1);
+});
+
+test('the short system prompt is passed only when the judge is given one', async () => {
+  const seen = [];
+  const run = async (cmd, args) => { seen.push(args); return { code: 0, stdout: JSON.stringify({ structured_output: {} }), stderr: '' }; };
+  await L.makeClaudeJudge({ model: 'm', run }).json('p', {});
+  await L.makeClaudeJudge({ model: 'm', systemPrompt: 'S', run }).json('p', {});
+  assert.equal(seen[0].includes('--system-prompt'), false);
+  assert.equal(seen[1][seen[1].indexOf('--system-prompt') + 1], 'S');
 });

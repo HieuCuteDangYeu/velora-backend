@@ -27,7 +27,7 @@ function parseArgs(argv) {
 function makeJuror(spec) {
   const [kind, ...rest] = spec.split(':');
   const model = rest.join(':');
-  if (kind === 'claude') return L.makeClaudeJudge({ model });
+  if (kind === 'claude') return L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
   if (kind === 'codex') return L.makeCodexJudge({ model });
   throw new Error(`unknown juror kind ${kind}; use claude:<model> or codex:<model>`);
 }
@@ -65,7 +65,7 @@ async function jury(args) {
 
 async function pairwise(args) {
   const model = J.SETTINGS.judge.model;
-  const judge = L.makeClaudeJudge({ model });
+  const judge = L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
   const a = D.loadResponses(path.resolve(args.a));
   const b = D.loadResponses(path.resolve(args.b));
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected.filter((c) => a.has(c.id) && b.has(c.id));

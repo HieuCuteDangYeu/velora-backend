@@ -1,8 +1,9 @@
 {
-  "version": "judge-v2.1",
+  "version": "judge-v2.2",
   "judge": {
     "family": "anthropic",
     "model": "claude-haiku-5-5",
+    "systemPrompt": "You are a strict, consistent evaluator. Follow the instructions in the message and reply only with the requested JSON.",
     "transport": "claude -p, tool-less, settings-less, non-persistent (same as scripts/ops/run-claude-rag-judge.cjs)",
     "temperature": {
       "requested": 0,
@@ -19,7 +20,7 @@
     "nuggetWeight": { "vital": 2, "okay": 1 }
   },
   "prompts": {
-    "claims": "prompts/v1/claims.txt",
+    "claims": "prompts/v2/claims.txt",
     "nuggetsExtract": "prompts/v1/nuggets_extract.txt",
     "nuggetJudge": "prompts/v1/nugget_judge.txt",
     "pairwise": "prompts/v1/pairwise.txt"

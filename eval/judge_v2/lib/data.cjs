@@ -50,7 +50,11 @@ function loadResponses(file = DEFAULT_RESPONSES) {
 const num = (v) => (v === null || v === undefined || v === '' ? NaN : Number(v));
 const evidenceItems = (fixture) => [...(fixture?.chunks ?? []), ...(fixture?.scenes ?? [])];
 
-/** Evidence of the same reel and type whose time span overlaps [start, end] (a point range matches a span holding it). */
+/**
+ * Evidence of the same reel and type that lies mostly inside [start, end]: at least half of the shorter of the two spans
+ * must overlap, so a neighbouring chunk that only grazes the range is left out. A point range or point evidence (a frame)
+ * matches by containment.
+ */
 function textInRange(fixture, citation) {
   const start = num(citation.startTime);
   const end = num(citation.endTime ?? citation.startTime);
@@ -60,7 +64,9 @@ function textInRange(fixture, citation) {
     if (visual !== (e.evidenceType === 'VISUAL')) return false;
     const s = num(e.startTime);
     const t = num(e.endTime ?? e.startTime);
-    return Number.isFinite(s) && Number.isFinite(start) && s <= end && t >= start;
+    if (!Number.isFinite(s) || !Number.isFinite(start) || s > end || t < start) return false;
+    const shorter = Math.min(t - s, end - start);
+    return !(shorter > 0) || Math.min(end, t) - Math.max(start, s) >= 0.5 * shorter;
   });
   const text = hits.map((e) => `[${num(e.startTime)}s-${num(e.endTime)}s] ${String(e.evidenceText ?? e.chunkText ?? '').trim()}`).join('\n');
   return text.slice(0, MAX_RANGE_CHARS);

@@ -23,6 +23,12 @@ test('manifest is written before any item runs, with git, flags, models, prompts
   assert.match(path.relative(root, run.dir), /^demo[\\/]\d{8}T\d{6}Z$/);
 });
 
+test('a run without a checkout takes the git state it is given', () => {
+  const run = h.openRun(base(tmp(), { cwd: tmp(), git: { commit: 'a'.repeat(40), branch: 'x', dirty: false } }));
+  assert.equal(run.manifest.git.commit, 'a'.repeat(40));
+  assert.deepEqual(h.validateManifest({ ...run.manifest, endedAt: 'x', status: 'complete' }), []);
+});
+
 test('finish marks complete only when every expected item is on disk', async () => {
   const run = h.openRun(base(tmp()));
   await run.runItems(items, async (it) => ({ v: it.id }));

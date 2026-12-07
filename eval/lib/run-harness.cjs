@@ -86,8 +86,9 @@ function writeJsonAtomic(file, value) {
  * @param {object} o.models     model ids + versions actually used
  * @param {object} [o.prompts]  { name: version-or-hash }; use hashFiles() for source files
  * @param {object} o.dataset    from describeDataset()
+ * @param {object} [o.git]      { commit, branch, dirty } when there is no git checkout to read (a container)
  */
-function openRun({ goal, resumeDir, resultsRoot = RESULTS_ROOT, flags = {}, models = {}, prompts = {}, dataset, cwd = REPO_ROOT, now = () => new Date() }) {
+function openRun({ goal, resumeDir, resultsRoot = RESULTS_ROOT, flags = {}, models = {}, prompts = {}, dataset, cwd = REPO_ROOT, now = () => new Date(), git: gitOverride }) {
   if (!goal || !/^[a-z0-9][a-z0-9._-]*$/i.test(goal)) throw new Error(`goal must be a plain folder name, got ${JSON.stringify(goal)}`);
   if (!dataset || !dataset.sha256) throw new Error('dataset must come from describeDataset(): a result without a dataset version does not count');
 
@@ -96,7 +97,8 @@ function openRun({ goal, resumeDir, resultsRoot = RESULTS_ROOT, flags = {}, mode
   const resumed = fs.existsSync(manifestPath);
   fs.mkdirSync(path.join(dir, 'items'), { recursive: true });
 
-  const git0 = gitState(cwd);
+  // `git` is for a run started where there is no checkout (a container): pass the commit the files came from.
+  const git0 = gitOverride || gitState(cwd);
   let manifest;
   if (resumed) {
     manifest = readJson(manifestPath);

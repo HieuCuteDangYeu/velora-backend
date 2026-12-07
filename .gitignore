@@ -105,3 +105,5 @@ infra/qdrant/private/
 # Python bytecode from eval/stats
 /eval/stats/__pycache__/
 /eval/retrieval_ablation/__pycache__/
+# Candidate texts kept only until the rerank step has run
+/eval/results/**/texts/

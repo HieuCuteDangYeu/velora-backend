@@ -73,7 +73,10 @@ function joinRuns(dir) {
     }
   }
   for (const f of Object.values(files)) f.judgeModels = [...f.judgeModels];
-  return { rows: [...rows.values()], files };
+  // Run 101 answered 101 chapter questions, the oracle runs 48. Keep only questions every condition
+  // answered, so each condition row is a mean over the same questions.
+  const everyCondition = [...rows.values()].filter((r) => Object.keys(CONDITIONS).every((c) => r.scores[c]));
+  return { rows: everyCondition, files, droppedNotInAllRuns: rows.size - everyCondition.length };
 }
 
 function summarize(items, opts) {
@@ -102,7 +105,7 @@ async function main() {
   const dir = args.dir || path.join(h.REPO_ROOT, '.benchmarks');
   const boot = Number(args.boot || 5000);
   const seed = Number(args.seed || 20261207);
-  const { rows: all, files } = joinRuns(dir);
+  const { rows: all, files, droppedNotInAllRuns } = joinRuns(dir);
   assertVideoLevelSplit(all, { videoOf: (r) => r.video });
   const dev = selectSplit(all, 'dev'); // held-out dropped before any statistic
 
@@ -128,7 +131,7 @@ async function main() {
   await run.runItems(dev, async (r) => r);
   const status = run.finish(dev.map((r) => r.id));
   const items = run.readItems().sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  const summary = { status: status.status, devRows: dev.length, devVideos: new Set(dev.map((r) => r.video)).size, heldoutRowsExcluded: all.length - dev.length, barForCorrect: BAR, ...summarize(items, { boot, seed }) };
+  const summary = { status: status.status, devRows: dev.length, devVideos: new Set(dev.map((r) => r.video)).size, heldoutRowsExcluded: all.length - dev.length, rowsNotInEveryRunExcluded: droppedNotInAllRuns, barForCorrect: BAR, ...summarize(items, { boot, seed }) };
   fs.writeFileSync(path.join(run.dir, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(run.dir);
 }

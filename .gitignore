@@ -104,3 +104,4 @@ infra/qdrant/private/
 
 # Python bytecode from eval/stats
 /eval/stats/__pycache__/
+/eval/retrieval_ablation/__pycache__/

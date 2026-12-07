@@ -232,3 +232,27 @@ test('identical-regeneration noise uses only cases whose answers match word for 
   assert.equal(old.items, 1);
   near(old.mean_sd, 0.1);
 });
+
+test('copilot juror: tools denied, JSON parsed from the reply, a tool request rejects it', async () => {
+  const seen = [];
+  const reply = (data) => ({ code: 0, stderr: '', stdout: `${JSON.stringify({ type: 'assistant.message', data })}\n` });
+  const ok = L.makeCopilotJudge({ model: 'gpt-4.1', disabledMcpServers: ['x'], run: async (cmd, args) => { seen.push({ cmd, args }); return reply({ content: '```json\n{"verdict":"tie"}\n```', toolRequests: [] }); } });
+  assert.equal(ok.family, 'openai');
+  assert.deepEqual(await ok.json('p', {}), { verdict: 'tie' });
+  for (const flag of ['--available-tools=none', '--deny-tool=shell', '--deny-tool=write', '--disable-builtin-mcps', '--disable-mcp-server']) assert.ok(seen[0].args.includes(flag), flag);
+  assert.equal(seen[0].args.includes('--allow-all-tools'), false);
+  const bad = L.makeCopilotJudge({ model: 'gpt-4.1', retries: 0, run: async () => reply({ content: '{}', toolRequests: [{ name: 'shell' }] }) });
+  await assert.rejects(() => bad.json('p', {}), /asked for a tool/);
+  assert.equal(L.makeCopilotJudge({ model: 'claude-haiku-4.5' }).family, 'anthropic');
+});
+
+test('jury summary: each juror, the jury mean, and metrics only over cases every juror scored', () => {
+  const { summarizeJury } = require('./compare.cjs');
+  const item = (juror, caseId, score, faithfulness) => ({ juror, caseId, score, faithfulness, recall: score, citationPrecision: 1, citationRecall: 1, pass: score >= 0.7, rejudged: false });
+  const r = summarizeJury(['a', 'b'], ['x', 'y'], [item('a', 'x', 1, 1), item('b', 'x', 0.5, 0.5), item('a', 'y', 0.8, null), item('b', 'y', 0.8, 0.2)]);
+  near(r.metrics.score.perJuror.a, 0.9);
+  near(r.metrics.score.jury, (0.9 + 0.65) / 2);
+  assert.equal(r.metrics.faithfulness.cases, 1);
+  near(r.metrics.faithfulness.jury, 0.75);
+  assert.equal(r.passAgreement, 0.5);
+});

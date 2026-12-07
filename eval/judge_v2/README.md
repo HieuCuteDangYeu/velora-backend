@@ -58,11 +58,13 @@ Add `--resume <run dir>` to continue a stopped run. A run stops by itself when t
 ## Jury and pairwise
 
 ```sh
-node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,codex:<model> --limit 20 --allow-draft
+node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,copilot:gpt-4.1 --limit 100 --allow-draft \
+  --disable-mcp <your Copilot MCP server names>
 node eval/judge_v2/compare.cjs pairwise --a <build A responses.jsonl> --b <build B responses.jsonl> --limit 20
 ```
 
-A juror that cannot be reached fails; it is never dropped silently.
+A juror that cannot be reached fails; it is never dropped silently. Copilot runs with every tool denied; it has no
+output-schema or temperature option and adds its own system prompt, so its settings are less pinned than Claude's.
 
 ## Tests
 

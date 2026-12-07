@@ -2,7 +2,8 @@
 'use strict';
 /**
  *   jury      the same Judge v2 prompts on several jurors from different model families; reports each juror and the mean.
- *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,codex:<model> [--limit 20] [--allow-draft]
+ *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,copilot:gpt-4.1 [--limit 100] [--allow-draft]
+ *             [--disable-mcp name,name]  (Copilot MCP servers to switch off for the run)
  *   pairwise  two builds' answers, both orders, only consistent verdicts count.
  *             node eval/judge_v2/compare.cjs pairwise --a <responses.jsonl> --b <responses.jsonl> [--limit 20]
  * Gemma and Llama models are refused as jurors (they write the answers). A juror that cannot be reached fails the run
@@ -24,18 +25,54 @@ function parseArgs(argv) {
   return a;
 }
 
-function makeJuror(spec) {
+function makeJuror(spec, { disabledMcpServers = [] } = {}) {
   const [kind, ...rest] = spec.split(':');
   const model = rest.join(':');
   if (kind === 'claude') return L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
   if (kind === 'codex') return L.makeCodexJudge({ model });
-  throw new Error(`unknown juror kind ${kind}; use claude:<model> or codex:<model>`);
+  if (kind === 'copilot') return L.makeCopilotJudge({ model, disabledMcpServers });
+  throw new Error(`unknown juror kind ${kind}; use claude:<model>, codex:<model> or copilot:<model>`);
 }
 
 function datasetOf() { const fp = D.datasetFingerprint(); return { ...harness.describeDataset(path.join(D.DATASET_DIR, 'development.json'), { version: 'v8-development' }), sha256: harness.sha256(fp.development + fp.fixtures) }; }
 
+const METRICS = ['score', 'faithfulness', 'citationPrecision', 'citationRecall', 'recall'];
+const LABELS = { score: 'Combined', faithfulness: 'Claim faithfulness', citationPrecision: 'Citation precision', citationRecall: 'Citation recall', recall: 'Nugget recall' };
+
+/**
+ * Each juror's mean and the jury mean per metric. A metric is averaged over the cases where EVERY juror has a number
+ * (an answer one juror found no claim in is left out of faithfulness for all), and each metric says how many that is.
+ */
+function summarizeJury(jurorIds, caseIds, items) {
+  const get = new Map(items.map((i) => [`${i.juror}|${i.caseId}`, i]));
+  const metrics = {};
+  for (const m of METRICS) {
+    const ids = caseIds.filter((c) => jurorIds.every((j) => typeof get.get(`${j}|${c}`)?.[m] === 'number'));
+    const perJuror = Object.fromEntries(jurorIds.map((j) => [j, ids.length ? S.mean(ids.map((c) => get.get(`${j}|${c}`)[m])) : null]));
+    metrics[m] = { cases: ids.length, perJuror, jury: ids.length ? S.mean(Object.values(perJuror)) : null };
+  }
+  const passes = (c) => jurorIds.map((j) => get.get(`${j}|${c}`).pass);
+  return {
+    metrics,
+    passRate: Object.fromEntries(jurorIds.map((j) => [j, caseIds.length ? caseIds.filter((c) => get.get(`${j}|${c}`).pass).length / caseIds.length : null])),
+    passAgreement: caseIds.length ? caseIds.filter((c) => new Set(passes(c)).size === 1).length / caseIds.length : null,
+    rejudged: Object.fromEntries(jurorIds.map((j) => [j, caseIds.filter((c) => get.get(`${j}|${c}`).rejudged).length])),
+  };
+}
+
+function juryMarkdown(s) {
+  const ids = Object.keys(s.passRate);
+  const f = (x) => (typeof x === 'number' ? x.toFixed(3) : '');
+  const lines = [`| Metric | Cases | ${ids.join(' | ')} | Jury average |`, `|---|---|${ids.map(() => '---|').join('')}---|`];
+  for (const m of METRICS) lines.push(`| ${LABELS[m]} | ${s.metrics[m].cases} | ${ids.map((j) => f(s.metrics[m].perJuror[j])).join(' | ')} | ${f(s.metrics[m].jury)} |`);
+  lines.push(`| Pass rate (0.7) | ${s.cases} | ${ids.map((j) => f(s.passRate[j])).join(' | ')} | |`);
+  lines.push('', `Jurors agree on pass/fail for ${f(s.passAgreement)} of cases. Families: ${s.families.join(', ')}.`);
+  return `${lines.join('\n')}\n`;
+}
+
 async function jury(args) {
-  const jurors = String(args.jurors).split(',').map(makeJuror);
+  const disabledMcpServers = args['disable-mcp'] ? String(args['disable-mcp']).split(',') : [];
+  const jurors = String(args.jurors).split(',').map((s) => makeJuror(s, { disabledMcpServers }));
   for (const j of jurors) { L.assertJurorAllowed(j.model, J.SETTINGS.deniedJurorFamilies); }
   const nuggetDoc = N.loadNuggets({ allowDraft: Boolean(args['allow-draft']) });
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected;
@@ -46,19 +83,17 @@ async function jury(args) {
   const planned = cases.flatMap((c) => jurors.map((j) => ({ id: `${j.id}|${c.id}`, c, j })));
   await run.runItems(planned, async ({ c, j }) => {
     const r = await judgeV2Item(j, c, saved.get(c.id), nuggetDoc.cases[c.id].nuggets);
-    return { caseId: c.id, juror: j.id, family: j.family, score: r.score, pass: r.pass, rejudged: r.rejudged };
+    const of = (k) => { const v = r.samples.map((s) => s[k]).filter((x) => typeof x === 'number'); return v.length ? S.mean(v) : null; };
+    return { caseId: c.id, juror: j.id, family: j.family, score: r.score, pass: r.pass, rejudged: r.rejudged,
+      faithfulness: of('faithfulness'), citationPrecision: of('citationPrecision'), citationRecall: of('citationRecall'), recall: of('recall') };
   }, { concurrency: Number(args.concurrency ?? 4) });
   const fin = run.finish(planned.map((p) => p.id));
   const items = run.readItems().map((x) => x.result);
   const per = Object.fromEntries(jurors.map((j) => [j.id, items.filter((i) => i.juror === j.id)]));
   const complete = cases.filter((c) => jurors.every((j) => per[j.id].some((i) => i.caseId === c.id)));
-  const score = (j, c) => per[j.id].find((i) => i.caseId === c.id).score;
-  const summary = {
-    ...fin, families: [...new Set(jurors.map((j) => j.family))], cases: complete.length,
-    perJuror: Object.fromEntries(jurors.map((j) => [j.id, S.mean(complete.map((c) => score(j, c)))])),
-    juryAverage: S.mean(complete.map((c) => S.mean(jurors.map((j) => score(j, c))))),
-    passAgreement: complete.length ? complete.filter((c) => new Set(jurors.map((j) => score(j, c) >= 0.7)).size === 1).length / complete.length : null,
-  };
+  const report = summarizeJury(jurors.map((j) => j.id), complete.map((c) => c.id), items);
+  const summary = { ...fin, missingIds: undefined, families: [...new Set(jurors.map((j) => j.family))], cases: complete.length, ...report };
+  fs.writeFileSync(path.join(run.dir, 'table.md'), juryMarkdown(summary));
   fs.writeFileSync(path.join(run.dir, 'summary.json'), JSON.stringify(summary, null, 2));
   return { dir: run.dir, ...summary };
 }
@@ -89,4 +124,4 @@ if (require.main === module) {
   if (!go) { console.error('usage: compare.cjs jury|pairwise ...'); process.exit(2); }
   Promise.resolve().then(go).then((r) => console.log(JSON.stringify(r, null, 2))).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { jury, pairwise, makeJuror };
+module.exports = { jury, pairwise, makeJuror, summarizeJury, juryMarkdown };

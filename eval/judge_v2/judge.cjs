@@ -63,7 +63,9 @@ const SCHEMAS = {
 async function judgeClaims(judge, { question, answer, ranges }) {
   const out = await judge.json(buildPrompt('claims', { question, answer, citedRanges: ranges }), SCHEMAS.claims);
   if (!Array.isArray(out?.claims)) throw new Error('claims judge returned no claims array');
-  const claims = out.claims.map((c) => ({ claim: String(c.claim), reason: String(c.reason), verdict: c.verdict, supporting_citations: c.supporting_citations ?? [] }));
+  // A juror without schema enforcement can send strings or nulls here; keep integers only.
+  const claims = out.claims.map((c) => ({ claim: String(c.claim), reason: String(c.reason), verdict: c.verdict,
+    supporting_citations: (Array.isArray(c.supporting_citations) ? c.supporting_citations : []).map(Number).filter(Number.isInteger) }));
   if (claims.some((c) => c.verdict !== 'supported' && c.verdict !== 'not_supported')) throw new Error('claims judge returned an invalid verdict');
   return { claims_list: claims, ...scoring.faithfulnessMetrics(claims, ranges.length), noCitations: ranges.length === 0 };
 }

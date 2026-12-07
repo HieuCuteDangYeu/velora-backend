@@ -7,6 +7,7 @@
  *                     temperature-0 request in settings.json cannot be enforced; that is recorded, not hidden.
  *   makeCodexJudge    `codex exec` with --output-schema, for a non-Claude juror. Usable only when the Codex
  *                     endpoint in ~/.codex/config.toml answers; it is not started or reconfigured from here.
+ *   makeCopilotJudge  `copilot -p` with every tool denied, for a non-Claude juror (the model id picks the family).
  *   makeFakeJudge     for tests.
  *
  * A juror whose family wrote the answers being judged is refused (assertJurorAllowed).
@@ -31,9 +32,9 @@ function claudeEnvironment() {
   return env;
 }
 
-function runProcess(cmd, args, { input, env, timeoutMs }) {
+function runProcess(cmd, args, { input, env, timeoutMs, cwd }) {
   return new Promise((resolve, reject) => {
-    const child = spawn(cmd, args, { env, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(cmd, args, { env, cwd, stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '';
     let stderr = '';
     const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error(`${cmd} timed out after ${timeoutMs} ms`)); }, timeoutMs);
@@ -103,6 +104,48 @@ function makeCodexJudge({ model, timeoutMs = 300_000, retries = 1, run = runProc
   };
 }
 
+/** The JSON object in a free-text reply (code fences and surrounding words are dropped). */
+function parseJsonReply(text) {
+  const s = String(text);
+  const a = s.indexOf('{');
+  const b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('reply holds no JSON object');
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+// Judged text is untrusted: no tool is available, shell/write/url are denied as well, and MCP servers are off.
+const COPILOT_LOCKDOWN = ['--available-tools=none', '--deny-tool=shell', '--deny-tool=write', '--deny-tool=url',
+  '--disable-builtin-mcps', '--no-custom-instructions', '--no-ask-user', '--no-color'];
+
+/**
+ * GitHub Copilot CLI as a non-Claude juror. It has no output-schema or temperature option: the schema is stated in the
+ * prompt, the reply is parsed, and the judge functions validate the verdicts. A reply that asked for a tool is rejected.
+ */
+function makeCopilotJudge({ model, disabledMcpServers = [], timeoutMs = 300_000, retries = 2, run = runProcess } = {}) {
+  if (!model) throw new Error('a pinned model id is required');
+  const family = /^claude/i.test(model) ? 'anthropic' : /^gpt|^o[0-9]/i.test(model) ? 'openai' : 'unknown';
+  return {
+    id: `copilot:${model}`, family, model,
+    async json(prompt, schema) {
+      return withRetries(async () => {
+        const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-copilot-'));
+        try {
+          const full = `${prompt}\n\nReply with only one JSON object that matches this JSON schema, keys in this order, no other text:\n${JSON.stringify(schema)}`;
+          const res = await run('copilot', ['-p', full, '--output-format', 'json', '--model', model, ...COPILOT_LOCKDOWN,
+            ...disabledMcpServers.flatMap((s) => ['--disable-mcp-server', s])], { input: '', env: { ...process.env }, timeoutMs, cwd });
+          if (res.code !== 0) throw new Error(`copilot judge failed (exit ${res.code}): ${String(res.stderr || res.stdout).slice(-200)}`);
+          const messages = res.stdout.split('\n').flatMap((l) => { try { const e = JSON.parse(l); return e.type === 'assistant.message' ? [e.data] : []; } catch { return []; } });
+          if (!messages.length) throw new Error('copilot judge returned no message');
+          if (messages.some((m) => m.toolRequests?.length)) throw new Error('copilot judge asked for a tool; reply rejected');
+          return parseJsonReply(messages[messages.length - 1].content);
+        } finally {
+          fs.rmSync(cwd, { recursive: true, force: true });
+        }
+      }, { retries });
+    },
+  };
+}
+
 function makeFakeJudge(fn, { id = 'fake:judge', family = 'fake' } = {}) {
   const calls = [];
   return { id, family, model: id, calls, async json(prompt, schema) { calls.push({ prompt, schema }); return fn(prompt, schema, calls.length); } };
@@ -121,4 +164,4 @@ async function mapLimit(items, limit, fn) {
   return out;
 }
 
-module.exports = { assertJurorAllowed, claudeEnvironment, makeClaudeJudge, makeCodexJudge, makeFakeJudge, mapLimit, withRetries, runProcess };
+module.exports = { makeCopilotJudge, parseJsonReply, assertJurorAllowed, claudeEnvironment, makeClaudeJudge, makeCodexJudge, makeFakeJudge, mapLimit, withRetries, runProcess };

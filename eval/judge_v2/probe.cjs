@@ -4,7 +4,7 @@
  * Does Judge v2 still catch false statements? A stable judge that says "supported" to everything would also look quiet.
  * Appends a line taken from a DIFFERENT video to a saved answer and checks that the claim judge marks the planted line
  * not_supported. Only gross fabrications are tested, not subtle ones (a changed number or negation).
- *   node eval/judge_v2/probe.cjs [--limit 20]
+ *   node eval/judge_v2/probe.cjs [--limit 20] [--juror copilot:gpt-4.1 --disable-mcp name,name]
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -37,8 +37,12 @@ function findPlanted(claims, line) {
 
 async function main(argv) {
   const limit = Number(argv[argv.indexOf('--limit') + 1] && argv.includes('--limit') ? argv[argv.indexOf('--limit') + 1] : 20);
-  const model = J.SETTINGS.judge.model;
-  const judge = L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+  const opt = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : null);
+  const judge = opt('--juror')
+    ? require('./compare.cjs').makeJuror(opt('--juror'), { disabledMcpServers: opt('--disable-mcp')?.split(',') ?? [] })
+    : L.makeClaudeJudge({ model: J.SETTINGS.judge.model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+  L.assertJurorAllowed(judge.model, J.SETTINGS.deniedJurorFamilies);
+  const model = judge.model;
   const all = D.selectCases(D.loadDevCases()).selected;
   const saved = D.loadResponses();
   const transcript = all.filter((c) => c.answerType === 'SEMANTIC_FACTS');

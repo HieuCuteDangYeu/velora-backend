@@ -268,3 +268,11 @@ test('temperature is sent with thinking off, only for a judge that is given one'
   assert.equal(envs[1].CLAUDE_CODE_EXTRA_BODY, undefined);
   assert.equal(envs[1].MAX_THINKING_TOKENS, undefined);
 });
+
+test('jury items are reused only when prompts, dataset and nuggets match', () => {
+  const { assertSameInputs } = require('./compare.cjs');
+  const m = { prompts: { a: '1' }, dataset: { sha256: 'x' }, flags: { nuggets: 'draft' } };
+  assert.doesNotThrow(() => assertSameInputs(m, { ...m }));
+  assert.throws(() => assertSameInputs(m, { ...m, prompts: { a: '2' } }), /prompts differ/);
+  assert.throws(() => assertSameInputs(m, { ...m, flags: { nuggets: 'frozen' } }), /nuggets differ/);
+});

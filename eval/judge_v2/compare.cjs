@@ -4,6 +4,7 @@
  *   jury      the same Judge v2 prompts on several jurors from different model families; reports each juror and the mean.
  *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,copilot:gpt-4.1 [--limit 100] [--allow-draft]
  *             [--disable-mcp name,name]  (Copilot MCP servers to switch off for the run)
+ *             [--reuse-from <jury run dir>]  (copy finished items of jurors with the same id; same prompts and nuggets only)
  *   pairwise  two builds' answers, both orders, only consistent verdicts count.
  *             node eval/judge_v2/compare.cjs pairwise --a <responses.jsonl> --b <responses.jsonl> [--limit 20]
  * Gemma and Llama models are refused as jurors (they write the answers). A juror that cannot be reached fails the run
@@ -71,6 +72,13 @@ function juryMarkdown(s) {
   return `${lines.join('\n')}\n`;
 }
 
+/** Items may be reused only when what the juror was shown is the same. */
+function assertSameInputs(from, to) {
+  for (const [name, a, b] of [['prompts', from.prompts, to.prompts], ['dataset', from.dataset.sha256, to.dataset.sha256], ['nuggets', from.flags.nuggets, to.flags.nuggets]]) {
+    if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`cannot reuse jury items: ${name} differ`);
+  }
+}
+
 async function jury(args) {
   const disabledMcpServers = args['disable-mcp'] ? String(args['disable-mcp']).split(',') : [];
   const jurors = String(args.jurors).split(',').map((s) => makeJuror(s, { disabledMcpServers }));
@@ -79,9 +87,17 @@ async function jury(args) {
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected;
   const saved = D.loadResponses();
   const run = harness.openRun({ goal: 'judge-v2-jury', resumeDir: args.resume,
-    flags: { jurors: jurors.map((j) => j.id), cases: cases.length, nuggets: nuggetDoc.status }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
+    flags: { jurors: jurors.map((j) => j.id), cases: cases.length, nuggets: nuggetDoc.status, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
     prompts: J.promptHashes(), dataset: datasetOf() });
   const planned = cases.flatMap((c) => jurors.map((j) => ({ id: `${j.id}|${c.id}`, c, j })));
+  if (args['reuse-from']) {
+    const from = path.resolve(String(args['reuse-from']));
+    assertSameInputs(JSON.parse(fs.readFileSync(path.join(from, 'manifest.json'), 'utf8')), run.manifest);
+    for (const p of planned) {
+      const file = path.join(from, 'items', `${harness.itemKey(p.id)}.json`);
+      if (!run.isDone(p.id) && fs.existsSync(file)) fs.copyFileSync(file, path.join(run.dir, 'items', path.basename(file)));
+    }
+  }
   await run.runItems(planned, async ({ c, j }) => {
     const r = await judgeV2Item(j, c, saved.get(c.id), nuggetDoc.cases[c.id].nuggets);
     const of = (k) => { const v = r.samples.map((s) => s[k]).filter((x) => typeof x === 'number'); return v.length ? S.mean(v) : null; };
@@ -125,4 +141,4 @@ if (require.main === module) {
   if (!go) { console.error('usage: compare.cjs jury|pairwise ...'); process.exit(2); }
   Promise.resolve().then(go).then((r) => console.log(JSON.stringify(r, null, 2))).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { jury, pairwise, makeJuror, summarizeJury, juryMarkdown };
+module.exports = { jury, pairwise, makeJuror, summarizeJury, juryMarkdown, assertSameInputs };

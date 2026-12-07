@@ -638,7 +638,8 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     `;
     // Default: reciprocal rank fusion with k = 60, the original query. `fusion` is set only by ablation experiments.
     // rrfK is validated to an integer in normalizeFusion, so inlining it as a literal cannot inject SQL.
-    const convex = normalized.fusion?.mode === 'convex' ? normalized.fusion : undefined;
+    const convex =
+      normalized.fusion?.mode === 'convex' ? normalized.fusion : undefined;
     const rrfK = Prisma.raw(String(normalized.fusion?.rrfK ?? 60));
     const keywordScore = convex
       ? Prisma.sql`, ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) AS score`
@@ -1219,16 +1220,24 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     if (fusion.fusionMode !== 'rrf' && fusion.fusionMode !== 'convex') {
       throw new Error('fusion.fusionMode must be rrf or convex');
     }
-    if (!Number.isInteger(fusion.rrfK) || fusion.rrfK < 1 || fusion.rrfK > 1000) {
+    if (
+      !Number.isInteger(fusion.rrfK) ||
+      fusion.rrfK < 1 ||
+      fusion.rrfK > 1000
+    ) {
       throw new Error('fusion.rrfK must be an integer from 1 to 1000');
     }
     const { vector, keyword, tag } = fusion.convexWeights ?? {};
     const weights = [vector, keyword, tag];
     if (
-      !weights.every((w) => typeof w === 'number' && Number.isFinite(w) && w >= 0) ||
+      !weights.every(
+        (w) => typeof w === 'number' && Number.isFinite(w) && w >= 0,
+      ) ||
       (weights as number[]).reduce((a, b) => a + b, 0) <= 0
     ) {
-      throw new Error('fusion.convexWeights must be three non-negative numbers, not all zero');
+      throw new Error(
+        'fusion.convexWeights must be three non-negative numbers, not all zero',
+      );
     }
     return {
       mode: fusion.fusionMode,

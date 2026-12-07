@@ -69,6 +69,8 @@ interface SearchRow {
   vectorRank: bigint | null;
   keywordRank: bigint | null;
   metadataRank: bigint | null;
+  keywordScore?: number | null;
+  tagScore?: number | null;
 }
 
 interface ScopeRow {
@@ -641,10 +643,12 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     const convex =
       normalized.fusion?.mode === 'convex' ? normalized.fusion : undefined;
     const rrfK = Prisma.raw(String(normalized.fusion?.rrfK ?? 60));
-    const keywordScore = convex
+    const branchScores =
+      convex !== undefined || normalized.includeBranchScores === true;
+    const keywordScore = branchScores
       ? Prisma.sql`, ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) AS score`
       : Prisma.empty;
-    const metadataScore = convex
+    const metadataScore = branchScores
       ? Prisma.sql`, cardinality(ARRAY(
               SELECT unnest(t."tags") INTERSECT SELECT unnest(${normalized.queryTags}::text[])
             )) AS score`
@@ -664,6 +668,9 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       : Prisma.sql`(coalesce(1.0 / (${rrfK} + v.rank), 0) +
          coalesce(1.0 / (${rrfK} + k.rank), 0) +
          coalesce(1.0 / (${rrfK} + m.rank), 0))::double precision`;
+    const branchScoreColumns = normalized.includeBranchScores
+      ? Prisma.sql` k.score AS "keywordScore", m.score AS "tagScore",`
+      : Prisma.empty;
     return Prisma.sql`
       WITH vector_candidates AS (
         ${vectorCandidates}
@@ -709,7 +716,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         t."evidenceText", ${evidenceType}::text AS "evidenceType", t."tags",
         t."startTime", t."endTime", t."sourceDurationMs", t."sourceOrientation",
         t."sourceLengthClass", v.distance AS "vectorDistance", v.rank AS "vectorRank",
-        k.rank AS "keywordRank", m.rank AS "metadataRank",
+        k.rank AS "keywordRank", m.rank AS "metadataRank",${branchScoreColumns}
         ${fusedScore} AS "rrfScore"
       FROM candidates c
       JOIN ${table} t ON t."rowId" = c."rowId"
@@ -1166,6 +1173,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     limit: number;
     candidateLimit: number;
     fusion?: NormalizedFusion;
+    includeBranchScores?: boolean;
   } {
     const queryText = input.queryText?.trim() ?? '';
     const queryTags = this.cleanStrings(input.queryTags);
@@ -1210,6 +1218,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         this.boundedInt(input.candidateLimit, 100, 1, 1_000),
       ),
       ...(input.fusion ? { fusion: this.normalizeFusion(input.fusion) } : {}),
+      ...(input.includeBranchScores ? { includeBranchScores: true } : {}),
     };
   }
 
@@ -1372,6 +1381,8 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
         row.keywordRank === null ? undefined : Number(row.keywordRank),
       metadataRank:
         row.metadataRank === null ? undefined : Number(row.metadataRank),
+      keywordScore: row.keywordScore ?? undefined,
+      tagScore: row.tagScore ?? undefined,
     };
   }
 

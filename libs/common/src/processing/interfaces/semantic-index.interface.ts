@@ -56,6 +56,11 @@ export interface SemanticIndexSearchRequest {
    * built-in reciprocal rank fusion with k = 60; it is sent only when an experiment changes it.
    */
   fusion?: RagRetrievalFlagsForIndex;
+  /**
+   * Return the raw keyword and tag scores next to the ranks, so an experiment can re-fuse one candidate
+   * pool offline. Off by default; the query is unchanged without it.
+   */
+  includeBranchScores?: boolean;
 }
 
 export interface SemanticIndexSearchResult {
@@ -81,6 +86,9 @@ export interface SemanticIndexSearchResult {
   vectorRank?: number;
   keywordRank?: number;
   metadataRank?: number;
+  /** Raw keyword (ts_rank_cd) and tag-overlap scores; only present when the request set `includeBranchScores`. */
+  keywordScore?: number;
+  tagScore?: number;
 }
 
 export interface AdjacentChunkRequest {

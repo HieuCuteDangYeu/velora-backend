@@ -136,9 +136,13 @@ async function main() {
   const digest = (tags.models.find((m) => m.name === MODEL) || {}).digest;
 
   const items = [];
+  const notPlanned = [];
   for (const q of questions) {
     const ref = JSON.parse(fs.readFileSync(path.join(REF_DIR, `${q.fixtureId.replace(/^diverse-/, '')}.json`), 'utf8'));
+    const transcriptWords = ref.referenceSegments.reduce((n, g) => n + g.text.split(/\s+/).length, 0);
     for (const wb of WORD_BUDGETS) for (let rep = 1; rep <= reps; rep += 1) {
+      // A video whose captions are shorter than the budget cannot fill it; that cell is not planned (counted in `notPlanned`).
+      if (transcriptWords < wb) { notPlanned.push(`${q.fixtureId}|w${wb}|r${rep}`); continue; }
       items.push({ id: `${q.fixtureId}|w${wb}|r${rep}`, q, ref, wordBudget: wb, rep });
     }
   }
@@ -163,13 +167,13 @@ async function main() {
     ];
     const startedAt = new Date().toISOString();
     const r = await timedChat(url, messages);
-    if (r.promptTokens < 0.9 * (it.wordBudget * 1.2)) throw new Error(`prompt only ${r.promptTokens} tokens: cache hit or truncation, not recording`);
+    if (r.promptTokens < ctx.words) throw new Error(`prompt only ${r.promptTokens} tokens: cache hit or truncation, not recording`);
     return { video: it.q.fixtureId, questionId: it.q.id, wordBudget: it.wordBudget, rep: it.rep, contextWords: ctx.words, startedAt, ...r };
   }, { onProgress: ({ finished, todo }) => { if (finished % 10 === 0 || finished === todo) process.stderr.write(`${finished}/${todo}\n`); } });
 
   const status = run.finish(items.map((i) => i.id));
   const done = run.readItems().sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  const summary = { status: status.status, requestsPlanned: items.length, requestsDone: done.length, ...stats, ...summarize(done, { boot, seed }) };
+  const summary = { status: status.status, notPlannedBecauseTranscriptTooShort: notPlanned.length, requestsPlanned: items.length, requestsDone: done.length, ...stats, ...summarize(done, { boot, seed }) };
   fs.writeFileSync(path.join(run.dir, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(run.dir);
 }

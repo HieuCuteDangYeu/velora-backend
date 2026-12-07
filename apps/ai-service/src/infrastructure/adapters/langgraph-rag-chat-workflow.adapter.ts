@@ -53,6 +53,14 @@ import type {
   RagTelemetryTokenUsage,
 } from '@common/ai/dtos/rag-telemetry.dto';
 import { END, START, StateGraph, StateSchema } from '@langchain/langgraph';
+import {
+  DEFAULT_RAG_EXPERIMENT_FLAGS,
+  effectiveRagExperimentFlags,
+  nonDefaultFlagNames,
+  resolveRagExperimentFlags,
+  type RagExperimentFlags,
+} from '@common/ai/rag-experiment-flags';
+import { runWithExperimentFlags } from '@ai/domain/services/rag-experiment-scope';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ClientProxy } from '@nestjs/microservices';
@@ -101,6 +109,7 @@ const RagChatStateSchema = new StateSchema({
   /** Title of the Reel the answer is about when it was implied rather than named, to tell the user. */
   impliedReelTitle: z.string().optional(),
   images: z.array(z.any()).optional(),
+  experimentFlags: z.any().optional(),
   accessibleReelIds: z.array(z.string()).default([]),
   hasSharedReelContext: z.boolean().default(false),
 
@@ -172,6 +181,12 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       tokenUsage: RagTelemetryTokenUsage[];
       /** Evidence the guardrail dropped before the prompt (only when the evidence check enforces). */
       guardrailFindings: GuardrailFinding[];
+      /** Component flags of this turn. */
+      flags: RagExperimentFlags;
+      /** Steps this turn skipped because of a component flag, in the order they were reached. */
+      skippedNodes: string[];
+      /** Node label -> the flag that disables part or all of it; shown on the node's trace span. */
+      skipReasons: Map<string, string>;
     }
   >();
 
@@ -216,9 +231,22 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
 
   async execute(input: RagChatWorkflowInput): Promise<RagChatWorkflowResult> {
     const productionExecutionId = randomUUID();
+    // The flags this turn was asked to run with (environment unless the caller resolved a per-request set),
+    // and what the pipeline actually does under them (the naive baseline switches several steps off).
+    const requested =
+      input.experimentFlags ?? resolveRagExperimentFlags({}).flags;
+    const flags = effectiveRagExperimentFlags(requested);
+    const nonDefault = nonDefaultFlagNames(requested);
     const run = (root?: import('@langfuse/tracing').LangfuseSpan) =>
-      runTurnScope(() =>
-        this.executeWorkflow(input, productionExecutionId, root),
+      runWithExperimentFlags(requested, () =>
+        runTurnScope(() =>
+          this.executeWorkflow(
+            { ...input, experimentFlags: flags },
+            productionExecutionId,
+            root,
+            nonDefault,
+          ),
+        ),
       );
 
     return this.langfuseTracing
@@ -231,6 +259,9 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
             release: process.env.LANGFUSE_RELEASE || process.env.RELEASE_SHA,
             environment:
               process.env.LANGFUSE_TRACING_ENVIRONMENT || process.env.NODE_ENV,
+            ...(nonDefault.length
+              ? { experiment: { nonDefault, flags: { ...requested } } }
+              : {}),
           },
           run,
         )
@@ -241,8 +272,10 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
     input: RagChatWorkflowInput,
     productionExecutionId: string,
     root?: import('@langfuse/tracing').LangfuseSpan,
+    nonDefaultFlags: string[] = [],
   ): Promise<RagChatWorkflowResult> {
     const nodeTimings: Record<string, number> = {};
+    const flags = input.experimentFlags ?? DEFAULT_RAG_EXPERIMENT_FLAGS;
     const executionContext: {
       failedNode?: string;
       route?: RagChatRouteDecision;
@@ -250,9 +283,20 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       retrievalExecution?: RagRetrievalExecutionDiagnostics;
       tokenUsage: RagTelemetryTokenUsage[];
       guardrailFindings: GuardrailFinding[];
-    } = { tokenUsage: [], guardrailFindings: [] };
+      flags: RagExperimentFlags;
+      skippedNodes: string[];
+      skipReasons: Map<string, string>;
+    } = {
+      tokenUsage: [],
+      guardrailFindings: [],
+      flags,
+      skippedNodes: [],
+      skipReasons: new Map(),
+    };
     this.executionContexts.set(nodeTimings, executionContext);
-    const graph = this.buildGraph(nodeTimings);
+    const graph = flags.NAIVE_RAG
+      ? this.buildNaiveGraph(nodeTimings)
+      : this.buildGraph(nodeTimings);
     const startedAt = Date.now();
 
     const initialState: RagChatWorkflowState = {
@@ -262,6 +306,7 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       memory: input.memory,
       replyToReelId: input.replyToReelId,
       images: input.images,
+      experimentFlags: flags,
       accessibleReelIds: [],
       hasSharedReelContext: false,
       retrievedChunks: [],
@@ -329,6 +374,15 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
         citations: result.citations ?? [],
         recommendedReels: result.recommendedReels ?? [],
         suggestedQueries: result.suggestedQueries ?? [],
+        ...(nonDefaultFlags.length > 0
+          ? {
+              experiment: {
+                nonDefaultFlags,
+                skippedNodes: [...executionContext.skippedNodes],
+                ...(root?.traceId ? { langfuseTraceId: root.traceId } : {}),
+              },
+            }
+          : {}),
       };
     } catch (error: unknown) {
       const retrievalExecution = executionContext.retrievalExecution;
@@ -373,6 +427,14 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
             rerankedCount: result.rerankedChunks.length,
             fallbackUsed: Boolean(result.answerFallbackReason),
             ...(guardrail ? { guardrail } : {}),
+            ...(nonDefaultFlags.length > 0
+              ? {
+                  experiment: {
+                    nonDefaultFlags,
+                    skippedNodes: [...executionContext.skippedNodes],
+                  },
+                }
+              : {}),
           },
           result.answer,
           root
@@ -415,6 +477,14 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
     nodeTimings: Record<string, number>,
   ): T[] {
     if (!this.screenRagResultUseCase || chunks.length === 0) return chunks;
+    if (!this.flagsOf(nodeTimings).USE_EVIDENCE_GUARDRAIL) {
+      this.noteSkipped(
+        'evidenceGuardrail',
+        'USE_EVIDENCE_GUARDRAIL=false',
+        nodeTimings,
+      );
+      return chunks;
+    }
     try {
       const { kept, findings } =
         this.screenRagResultUseCase.filterEvidence(chunks);
@@ -664,6 +734,89 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       .addEdge('finalAnswerNode', END)
       .addEdge('reelRecommendationNode', END)
       .compile();
+  }
+
+  /**
+   * NAIVE_RAG baseline for ablations: the question goes straight to dense top-k retrieval and the top-k chunks
+   * to the draft. No router, planner, rerank, sufficiency check, verifier, evidence screening or repair loops.
+   * Access resolution, the draft, citations and the final answer step are the production ones, so answers stay
+   * comparable. The input and output guardrails around the whole turn are unchanged.
+   */
+  private buildNaiveGraph(nodeTimings: Record<string, number>) {
+    return new StateGraph(RagChatStateSchema)
+      .addNode(
+        'resolveReelContextNode',
+        this.createResolveReelContextNode(nodeTimings),
+      )
+      .addNode('naiveSetupNode', this.createNaiveSetupNode(nodeTimings))
+      .addNode('retrievalNode', this.createRetrievalNode(nodeTimings))
+      .addNode('neuralRerankerNode', this.createNeuralRerankerNode(nodeTimings))
+      .addNode('draftAnswerNode', this.createDraftAnswerNode(nodeTimings))
+      .addNode('citationNode', this.createCitationNode(nodeTimings))
+      .addNode('finalAnswerNode', this.createFinalAnswerNode(nodeTimings))
+      .addEdge(START, 'resolveReelContextNode')
+      .addEdge('resolveReelContextNode', 'naiveSetupNode')
+      .addEdge('naiveSetupNode', 'retrievalNode')
+      .addEdge('retrievalNode', 'neuralRerankerNode')
+      .addEdge('neuralRerankerNode', 'draftAnswerNode')
+      .addEdge('draftAnswerNode', 'citationNode')
+      .addEdge('citationNode', 'finalAnswerNode')
+      .addEdge('finalAnswerNode', END)
+      .compile();
+  }
+
+  private createNaiveSetupNode(nodeTimings: Record<string, number>) {
+    return (state: RagChatWorkflowState): Partial<RagChatWorkflowState> => {
+      const flags = this.flagsOf(nodeTimings);
+      for (const label of [
+        'queryRouterNode',
+        'retrievalPlannerNode',
+        'contextSufficiencyNode',
+        'verifierNode',
+        'retrievalRepairNode',
+      ]) {
+        this.noteSkipped(label, 'NAIVE_RAG=true', nodeTimings);
+      }
+      const frames = flags.USE_FRAME_EVIDENCE;
+      const route: RagChatRouteDecision = {
+        intent: 'REEL_VIDEO_QUESTION',
+        referenceTarget: state.hasSharedReelContext ? 'SHARED_REEL' : 'NONE',
+        needsRetrieval: true,
+        needsUserMemory: false,
+        needsConversationSummary: false,
+        needsVerification: false,
+        reelQuestionType: frames ? 'MULTIMODAL_CONTENT' : 'TRANSCRIPT_CONTENT',
+        transcriptRequestKind: 'NONE',
+        requiredEvidence: frames ? ['TRANSCRIPT', 'VISUAL'] : ['TRANSCRIPT'],
+        recommendationAction: { type: 'NONE', reason: 'NAIVE_RAG baseline.' },
+        reason: 'NAIVE_RAG baseline: fixed route, no router.',
+        diagnostics: {
+          modelRole: 'ROUTER',
+          providerStatus: 'NOT_CALLED',
+          decisionSource: 'STRUCTURAL',
+        },
+      };
+      const retrievalPlan: RagRetrievalPlan = {
+        mode: 'REEL_VECTOR',
+        query: state.userMessage,
+        queries: [state.userMessage],
+        searchLimit: flags.NAIVE_TOP_K,
+        rerankLimit: flags.NAIVE_TOP_K,
+        shouldRerank: false,
+        reason: `NAIVE_RAG baseline: dense top-${flags.NAIVE_TOP_K}.`,
+        diagnostics: {
+          modelRole: 'RETRIEVAL_PLANNER',
+          providerStatus: 'NOT_CALLED',
+          decisionSource: 'NOT_REQUIRED',
+        },
+      };
+      const executionContext = this.executionContexts.get(nodeTimings);
+      if (executionContext) {
+        executionContext.route = route;
+        executionContext.retrievalPlan = retrievalPlan;
+      }
+      return { route, retrievalPlan };
+    };
   }
 
   private createQueryRouterNode(nodeTimings: Record<string, number>) {
@@ -1011,6 +1164,14 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       const retrievalExecution =
         state.retrievalExecution ??
         this.createRetrievalExecutionDiagnostics(state.accessibleReelIds);
+      if (!this.flagsOf(nodeTimings).USE_RERANKER) {
+        // The engine then keeps the first rerankLimit chunks in retrieval order; the span says why there is no TEI call.
+        this.noteSkipped(
+          'neuralRerankerNode',
+          'USE_RERANKER=false',
+          nodeTimings,
+        );
+      }
       let rerankedChunks: TranscriptMatch[];
       try {
         rerankedChunks = await this.timed(
@@ -1069,6 +1230,15 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
     return async (
       state: RagChatWorkflowState,
     ): Promise<Partial<RagChatWorkflowState>> => {
+      if (!this.flagsOf(nodeTimings).USE_SUFFICIENCY_CHECK) {
+        // No verdict: the router treats a missing verdict as "enough" and goes on to the answer.
+        await this.skipNode(
+          'contextSufficiencyNode',
+          'USE_SUFFICIENCY_CHECK=false',
+          nodeTimings,
+        );
+        return {};
+      }
       const contextSufficiency = await this.timed(
         'contextSufficiencyNode',
         nodeTimings,
@@ -1310,6 +1480,33 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
     return async (
       state: RagChatWorkflowState,
     ): Promise<Partial<RagChatWorkflowState>> => {
+      if (!this.flagsOf(nodeTimings).USE_VERIFIER) {
+        await this.skipNode('verifierNode', 'USE_VERIFIER=false', nodeTimings);
+        return {
+          verification: {
+            passed: true,
+            confidence: 1,
+            issues: [],
+            requiresRevision: false,
+            answerQualityPassed: true,
+            supportedClaimMappings: [],
+            contradictions: [],
+            diagnostics: {
+              providerStatus: 'NOT_CALLED',
+              decisionSource: 'NOT_REQUIRED',
+              finalPassed: true,
+              confidence: 1,
+              issues: [],
+              requiresRevision: false,
+              escalated: false,
+              exactProvenance: {
+                supported: false,
+                supportingEvidenceIndexes: [],
+              },
+            },
+          },
+        };
+      }
       if (
         state.answerFallbackReason === 'UNUSABLE_SYNTHESIS' &&
         state.verification?.passed
@@ -2106,14 +2303,60 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       }
     };
 
+    const skippedBy = executionContext?.skipReasons.get(label);
     return this.langfuseTracing
       ? this.langfuseTracing.observe(
           label,
           run,
-          { node: label },
+          { node: label, ...(skippedBy ? { skippedBy } : {}) },
           this.langfuseObservationType(label),
         )
       : run();
+  }
+
+  private flagsOf(nodeTimings: Record<string, number>): RagExperimentFlags {
+    return (
+      this.executionContexts.get(nodeTimings)?.flags ??
+      DEFAULT_RAG_EXPERIMENT_FLAGS
+    );
+  }
+
+  /** Records that a step was skipped (or partly skipped) because of a component flag. */
+  private noteSkipped(
+    label: string,
+    reason: string,
+    nodeTimings: Record<string, number>,
+  ): void {
+    const context = this.executionContexts.get(nodeTimings);
+    if (!context) return;
+    // In the naive baseline the cause is the baseline itself, not the individual flag it folds in.
+    const why = context.flags.NAIVE_RAG ? 'NAIVE_RAG=true' : reason;
+    if (!context.skippedNodes.includes(label)) {
+      context.skippedNodes.push(label);
+      this.logger.log(`[RagGraph] ${label} skipped by ${why}`);
+    }
+    context.skipReasons.set(label, why);
+  }
+
+  /** A step that does not run at all: it still gets a span, marked skipped, so a trace shows the gap on purpose. */
+  private async skipNode(
+    label: string,
+    reason: string,
+    nodeTimings: Record<string, number>,
+  ): Promise<void> {
+    this.noteSkipped(label, reason, nodeTimings);
+    await this.langfuseTracing?.observe(
+      label,
+      () => Promise.resolve({ status: 'SKIPPED' }),
+      {
+        node: label,
+        skipped: true,
+        skippedBy:
+          this.executionContexts.get(nodeTimings)?.skipReasons.get(label) ??
+          reason,
+      },
+      this.langfuseObservationType(label),
+    );
   }
 
   private langfuseObservationType(

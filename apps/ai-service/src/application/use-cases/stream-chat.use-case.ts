@@ -7,8 +7,10 @@ import type { IChatAdmission } from '@ai/domain/interfaces/chat-admission.interf
 import type {
   IRagChatWorkflow,
   RagChatWorkflowInput,
+  RagChatWorkflowResult,
   RagCitation,
 } from '@ai/domain/interfaces/rag-chat-workflow.interface';
+import type { RagExperimentFlags } from '@common/ai/rag-experiment-flags';
 import type { AiRecommendedReel } from '@common/ai/dtos/ask-question-response.dto';
 import type { AiChatMemoryContext } from '@common/ai/interfaces/chat-memory-context.interface';
 import { DEFAULT_IMAGE_ONLY_QUESTION } from '@common/ai/chat-image';
@@ -23,6 +25,7 @@ export interface StreamChatResult {
   recommendedReels?: AiRecommendedReel[];
   suggestedQueries?: string[];
   imageDescription?: string;
+  experiment?: RagChatWorkflowResult['experiment'];
 }
 
 @Injectable()
@@ -48,6 +51,8 @@ export class StreamChatUseCase {
     memory?: AiChatMemoryContext;
     replyToReelId?: string;
     images?: AskQuestionImage[];
+    /** Already resolved and validated by the caller; absent means the process defaults. */
+    experimentFlags?: RagExperimentFlags;
   }): Promise<StreamChatResult> {
     const hasImages = (input.images?.length ?? 0) > 0;
     // A photo sent without words asks the one thing the bot is scoped to answer about photos.
@@ -95,6 +100,9 @@ export class StreamChatUseCase {
         memory: input.memory,
         ...(input.replyToReelId ? { replyToReelId: input.replyToReelId } : {}),
         ...(images ? { images } : {}),
+        ...(input.experimentFlags
+          ? { experimentFlags: input.experimentFlags }
+          : {}),
       } satisfies RagChatWorkflowInput),
     );
 
@@ -106,6 +114,7 @@ export class StreamChatUseCase {
       recommendedReels: result.recommendedReels ?? [],
       suggestedQueries: result.suggestedQueries ?? [],
       ...(imageDescription ? { imageDescription } : {}),
+      ...(result.experiment ? { experiment: result.experiment } : {}),
     };
   }
 }

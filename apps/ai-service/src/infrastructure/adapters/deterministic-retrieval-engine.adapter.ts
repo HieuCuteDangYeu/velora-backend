@@ -474,7 +474,7 @@ export class DeterministicRetrievalEngineAdapter implements IRetrievalEngine {
       const keepAll = isLongRangeTurn() && input.plan.sourceOrder === 'ASC';
       const reranked = keepAll
         ? input.retrievedChunks
-        : input.plan.shouldRerank
+        : input.plan.shouldRerank && currentExperimentFlags().USE_RERANKER
           ? await this.rerankerService.rerank({
               queryText: this.getQueries(input.plan).join('\n'),
               candidates: input.retrievedChunks,

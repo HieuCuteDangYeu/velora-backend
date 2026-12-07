@@ -38,6 +38,12 @@ export const AskQuestionPayloadSchema = z.object({
     .array(AskQuestionImageSchema)
     .max(MAX_CHAT_IMAGES_PER_AI_TURN)
     .optional(),
+  /**
+   * Component flags for this one turn (evaluation harness only). Honoured only while the service runs with
+   * AI_EVAL_OVERRIDES_ENABLED=true; otherwise ignored. Names and values are validated by
+   * resolveRagExperimentFlags, which rejects an unknown or malformed flag instead of running another config.
+   */
+  experimentFlags: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type AskQuestionImage = z.infer<typeof AskQuestionImageSchema>;

@@ -15,6 +15,10 @@ import { ChatBusyError } from '@ai/domain/errors/chat-busy.error';
 import { ChatImageUnreadableError } from '@ai/domain/errors/chat-image-unreadable.error';
 import { AskQuestionResponse } from '@common/ai/dtos/ask-question-response.dto';
 import { AskQuestionPayload } from '@common/ai/dtos/ask-question.dto';
+import {
+  resolveRagExperimentFlags,
+  type RagExperimentFlags,
+} from '@common/ai/rag-experiment-flags';
 import type { CountDocumentTokensRequest } from '@common/ai/interfaces/count-document-tokens.interface';
 import type {
   GenerateEmbeddingBatchRequest,
@@ -304,6 +308,29 @@ export class AiController {
       });
     }
 
+    // Per-request component flags (evaluation harness). Absent: nothing changes. Present but the gate is closed:
+    // ignored, and the response carries no `experiment` block, which is how the harness notices.
+    // Present and malformed: refused, so a run is never executed under a different configuration than its label.
+    let experimentFlags: RagExperimentFlags | undefined;
+    if (data.experimentFlags !== undefined) {
+      const resolved = resolveRagExperimentFlags({
+        override: data.experimentFlags,
+      });
+      if (resolved.overrideError) {
+        throw new RpcException({
+          statusCode: 400,
+          message: `Invalid experimentFlags: ${resolved.overrideError}`,
+        });
+      }
+      if (resolved.overrideIgnored) {
+        console.warn(
+          '[StreamQuestion] experimentFlags ignored: AI_EVAL_OVERRIDES_ENABLED is not true',
+        );
+      } else {
+        experimentFlags = resolved.flags;
+      }
+    }
+
     try {
       const result = await this.streamChatUseCase.execute({
         message: data.message,
@@ -312,6 +339,7 @@ export class AiController {
         memory: data.memory,
         ...(data.replyToReelId ? { replyToReelId: data.replyToReelId } : {}),
         ...(data.images?.length ? { images: data.images } : {}),
+        ...(experimentFlags ? { experimentFlags } : {}),
       });
 
       if (!result.answer || result.answer.trim() === '') {
@@ -331,6 +359,7 @@ export class AiController {
         ...(result.imageDescription
           ? { imageDescription: result.imageDescription }
           : {}),
+        ...(result.experiment ? { experiment: result.experiment } : {}),
       };
     } catch (err: unknown) {
       if (err instanceof ChatBusyError) {

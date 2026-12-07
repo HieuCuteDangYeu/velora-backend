@@ -14,6 +14,7 @@ import type {
 } from './structured-llm.service.interface';
 import type { RagImageContext } from '../services/rag-image-context';
 import type { ReelContextSearchResult } from '@common/content/interfaces/reel-context-search-result.interface';
+import type { RagExperimentFlags } from '@common/ai/rag-experiment-flags';
 
 export type RagChatIntent =
   | 'NORMAL_CHAT'
@@ -447,6 +448,11 @@ export interface RagChatWorkflowInput {
   replyToReelId?: string;
   /** What the vision model saw in photos attached to this turn (untrusted data). */
   images?: RagImageContext[];
+  /**
+   * Component flags for this turn (ablation experiments). Absent means the process environment, which is
+   * the defaults unless USE_* variables are set. Resolved and validated by the caller, never by the workflow.
+   */
+  experimentFlags?: RagExperimentFlags;
 }
 
 export interface RagGenerationEvidence {
@@ -471,6 +477,12 @@ export interface RagChatWorkflowResult {
   citations?: RagCitation[];
   recommendedReels?: AiRecommendedReel[];
   suggestedQueries?: string[];
+  /** Present only when the turn ran with non-default component flags. */
+  experiment?: {
+    nonDefaultFlags: string[];
+    skippedNodes: string[];
+    langfuseTraceId?: string;
+  };
 }
 
 export type RagStructuredCallFailureDiagnostic = Omit<
@@ -497,6 +509,8 @@ export interface RagChatWorkflowState {
   /** Title of the Reel the answer is about when it was implied, not named or replied to. */
   impliedReelTitle?: string;
   images?: RagImageContext[];
+  /** Effective component flags of this turn (the naive baseline already folded in). */
+  experimentFlags?: RagExperimentFlags;
 
   accessibleReelIds?: string[];
   hasSharedReelContext?: boolean;

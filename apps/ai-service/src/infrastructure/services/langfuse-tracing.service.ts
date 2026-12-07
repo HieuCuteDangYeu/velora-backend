@@ -22,6 +22,8 @@ export interface RagTraceRootMetadata {
   userMessage?: string;
   release?: string;
   environment?: string;
+  /** Set when the turn runs with non-default component flags (ablation experiments). */
+  experiment?: { nonDefault: string[]; flags: Record<string, unknown> };
 }
 
 type SafeSummary = Record<string, unknown>;
@@ -90,8 +92,32 @@ export class LangfuseTracingService {
             ? { sessionId: metadata.conversationId }
             : {}),
           version: metadata.release,
-          tags: ['velora', 'rag'],
+          tags: [
+            'velora',
+            'rag',
+            ...(metadata.experiment?.nonDefault.length
+              ? [
+                  'experiment',
+                  ...metadata.experiment.nonDefault.map(
+                    (name) =>
+                      `flag:${name}=${JSON.stringify(metadata.experiment!.flags[name])}`,
+                  ),
+                ]
+              : []),
+          ],
           metadata: {
+            ...(metadata.experiment?.nonDefault.length
+              ? {
+                  experimentFlags: JSON.stringify(
+                    Object.fromEntries(
+                      metadata.experiment.nonDefault.map((name) => [
+                        name,
+                        metadata.experiment!.flags[name],
+                      ]),
+                    ),
+                  ).slice(0, 190),
+                }
+              : {}),
             productionExecutionId: metadata.productionExecutionId,
             environment: metadata.environment || 'unknown',
             release: metadata.release || 'unknown',

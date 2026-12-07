@@ -48,6 +48,14 @@ export const AskQuestionResponseSchema = z.object({
   suggestedQueries: z.array(z.string()).optional(),
   /** One line saying what the photo sent with this turn shows, kept so a later question can recall it. */
   imageDescription: z.string().max(400).optional(),
+  /** Present only on a turn that ran with non-default component flags: which steps were skipped. */
+  experiment: z
+    .object({
+      nonDefaultFlags: z.array(z.string()),
+      skippedNodes: z.array(z.string()),
+      langfuseTraceId: z.string().optional(),
+    })
+    .optional(),
   error: z
     .object({
       code: z.enum([

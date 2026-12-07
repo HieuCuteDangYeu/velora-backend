@@ -48,22 +48,23 @@ export interface RagExperimentFlags {
   NAIVE_TOP_K: number;
 }
 
-export const DEFAULT_RAG_EXPERIMENT_FLAGS: Readonly<RagExperimentFlags> = Object.freeze({
-  USE_RERANKER: true,
-  USE_SUFFICIENCY_CHECK: true,
-  USE_VERIFIER: true,
-  USE_EVIDENCE_GUARDRAIL: true,
-  USE_SECTION_SUMMARIES: true,
-  USE_KEYWORD_BRANCH: true,
-  USE_TAG_BRANCH: true,
-  USE_VECTOR_BRANCH: true,
-  USE_FRAME_EVIDENCE: true,
-  FUSION_MODE: 'rrf',
-  RRF_K: 60,
-  CONVEX_WEIGHTS: Object.freeze({ vector: 0.6, keyword: 0.3, tag: 0.1 }),
-  NAIVE_RAG: false,
-  NAIVE_TOP_K: 8,
-});
+export const DEFAULT_RAG_EXPERIMENT_FLAGS: Readonly<RagExperimentFlags> =
+  Object.freeze({
+    USE_RERANKER: true,
+    USE_SUFFICIENCY_CHECK: true,
+    USE_VERIFIER: true,
+    USE_EVIDENCE_GUARDRAIL: true,
+    USE_SECTION_SUMMARIES: true,
+    USE_KEYWORD_BRANCH: true,
+    USE_TAG_BRANCH: true,
+    USE_VECTOR_BRANCH: true,
+    USE_FRAME_EVIDENCE: true,
+    FUSION_MODE: 'rrf',
+    RRF_K: 60,
+    CONVEX_WEIGHTS: Object.freeze({ vector: 0.6, keyword: 0.3, tag: 0.1 }),
+    NAIVE_RAG: false,
+    NAIVE_TOP_K: 8,
+  });
 
 export const RAG_EXPERIMENT_FLAG_NAMES = Object.keys(
   DEFAULT_RAG_EXPERIMENT_FLAGS,
@@ -198,7 +199,10 @@ export function readRagExperimentFlagsFromEnv(
   env: Record<string, string | undefined> = process.env,
 ): FlagParseResult {
   return apply(
-    { ...DEFAULT_RAG_EXPERIMENT_FLAGS, CONVEX_WEIGHTS: { ...DEFAULT_RAG_EXPERIMENT_FLAGS.CONVEX_WEIGHTS } },
+    {
+      ...DEFAULT_RAG_EXPERIMENT_FLAGS,
+      CONVEX_WEIGHTS: { ...DEFAULT_RAG_EXPERIMENT_FLAGS.CONVEX_WEIGHTS },
+    },
     env,
     { strictKeys: false },
   );
@@ -225,7 +229,9 @@ export function nonDefaultFlagNames(flags: RagExperimentFlags): string[] {
   );
 }
 
-export function isDefaultRagExperimentFlags(flags: RagExperimentFlags): boolean {
+export function isDefaultRagExperimentFlags(
+  flags: RagExperimentFlags,
+): boolean {
   return nonDefaultFlagNames(flags).length === 0;
 }
 
@@ -256,7 +262,10 @@ export function resolveRagExperimentFlags(input: {
   if (hasOverride) {
     if (parseBoolean(env[RAG_OVERRIDE_GATE_ENV]) !== true) {
       overrideIgnored = true;
-    } else if (typeof input.override !== 'object' || Array.isArray(input.override)) {
+    } else if (
+      typeof input.override !== 'object' ||
+      Array.isArray(input.override)
+    ) {
       overrideError = 'experimentFlags must be an object';
     } else {
       const merged = apply(flags, input.override as Record<string, unknown>, {

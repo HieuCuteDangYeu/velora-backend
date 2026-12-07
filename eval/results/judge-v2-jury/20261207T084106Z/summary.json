@@ -1,0 +1,63 @@
+{
+  "status": "partial",
+  "expected": 200,
+  "done": 142,
+  "missing": 58,
+  "errorLogLines": 58,
+  "families": [
+    "anthropic",
+    "openai"
+  ],
+  "cases": 42,
+  "metrics": {
+    "score": {
+      "cases": 42,
+      "perJuror": {
+        "claude:claude-haiku-5-5": 0.9002744802595993,
+        "copilot:gpt-4.1": 0.9059887780869923
+      },
+      "jury": 0.9031316291732958
+    },
+    "faithfulness": {
+      "cases": 41,
+      "perJuror": {
+        "claude:claude-haiku-5-5": 0.9428723940919064,
+        "copilot:gpt-4.1": 0.9415408439798684
+      },
+      "jury": 0.9422066190358873
+    },
+    "citationPrecision": {
+      "cases": 41,
+      "perJuror": {
+        "claude:claude-haiku-5-5": 0.975609756097561,
+        "copilot:gpt-4.1": 0.9512195121951219
+      },
+      "jury": 0.9634146341463414
+    },
+    "citationRecall": {
+      "cases": 41,
+      "perJuror": {
+        "claude:claude-haiku-5-5": 0.9428723940919064,
+        "copilot:gpt-4.1": 0.9415408439798684
+      },
+      "jury": 0.9422066190358873
+    },
+    "recall": {
+      "cases": 42,
+      "perJuror": {
+        "claude:claude-haiku-5-5": 0.8682211472390045,
+        "copilot:gpt-4.1": 0.8928543513364942
+      },
+      "jury": 0.8805377492877493
+    }
+  },
+  "passRate": {
+    "claude:claude-haiku-5-5": 0.9047619047619048,
+    "copilot:gpt-4.1": 0.9047619047619048
+  },
+  "passAgreement": 0.9047619047619048,
+  "rejudged": {
+    "claude:claude-haiku-5-5": 6,
+    "copilot:gpt-4.1": 5
+  }
+}

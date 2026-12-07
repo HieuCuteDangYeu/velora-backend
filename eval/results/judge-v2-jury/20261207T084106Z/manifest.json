@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "goal": "judge-v2-jury",
+  "status": "partial",
+  "git": {
+    "commit": "80f43c1c525e40c6e9b174a9a04ee111a3213f5e",
+    "branch": "paper/component-flags-and-stats",
+    "dirty": false
+  },
+  "flags": {
+    "jurors": [
+      "claude:claude-haiku-5-5",
+      "copilot:gpt-4.1"
+    ],
+    "cases": 100,
+    "nuggets": "draft"
+  },
+  "models": {
+    "claude:claude-haiku-5-5": "claude-haiku-5-5",
+    "copilot:gpt-4.1": "gpt-4.1"
+  },
+  "prompts": {
+    "prompts/v2/claims.txt": "5758a258675e5b75",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/development.json",
+    "sha256": "d07d5ed23a9fa629fd99391dbf3c14a93b18af5361cdaed3a06e22ef0b44d0d8",
+    "rows": null,
+    "version": "v8-development"
+  },
+  "startedAt": "2026-12-07T08:41:06.745Z",
+  "endedAt": "2026-12-07T08:57:00.747Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T08:41:06.745Z",
+      "endedAt": "2026-12-07T08:57:00.747Z",
+      "commit": "80f43c1c525e40c6e9b174a9a04ee111a3213f5e",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 200,
+    "done": 142,
+    "missing": 58,
+    "errorLogLines": 58
+  }
+}

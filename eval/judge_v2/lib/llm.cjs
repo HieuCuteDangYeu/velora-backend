@@ -5,8 +5,8 @@
  *   makeClaudeJudge   `claude -p` in a tool-less, settings-less, non-persistent session (the same transport the
  *                     existing judge uses). Pinned to a model id. Temperature, when given, goes in through the CLI's
  *                     extra-body variable with thinking off (see samplingEnvironment).
- *   makeCodexJudge    `codex exec` with --output-schema, for a non-Claude juror. Usable only when the Codex
- *                     endpoint in ~/.codex/config.toml answers; it is not started or reconfigured from here.
+ *   makeCodexJudge    `codex exec` with --output-schema and the user's Codex config ignored, for a non-Claude juror.
+ *                     Needs the local bridge in ~/.codex/config.toml to be running; it is not started from here.
  *   makeCopilotJudge  `copilot -p` with every tool denied, for a non-Claude juror (the model id picks the family).
  *   makeFakeJudge     for tests.
  *
@@ -85,19 +85,33 @@ function makeClaudeJudge({ model, systemPrompt, temperature, timeoutMs = 300_000
   };
 }
 
-function makeCodexJudge({ model, timeoutMs = 300_000, retries = 1, run = runProcess } = {}) {
+/** The `openai_base_url` line of ~/.codex/config.toml (the local bridge), so it survives --ignore-user-config. */
+function codexBaseUrl(file = path.join(os.homedir(), '.codex', 'config.toml')) {
+  try { return /^openai_base_url\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? null; } catch { return null; }
+}
+
+// The user's Codex config, rules, hooks, plugins, apps, memories, browser and web search are all left out. Codex cannot
+// switch its shell tool off; it runs in a read-only sandbox (no network) from an empty folder.
+const CODEX_LOCKDOWN = ['--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral',
+  '-c', 'features.hooks=false', '-c', 'features.plugins=false', '-c', 'features.apps=false', '-c', 'features.memories=false',
+  '-c', 'features.browser_use=false', '-c', 'features.multi_agent=false', '-c', 'web_search=disabled'];
+
+function makeCodexJudge({ model, effort = 'low', baseUrl = codexBaseUrl(), timeoutMs = 300_000, retries = 1, run = runProcess } = {}) {
   if (!model) throw new Error('a pinned model id is required');
   return {
-    id: `codex:${model}`, family: 'openai', model,
+    id: `codex:${model}`, family: 'openai', model, effort,
     async json(prompt, schema) {
       return withRetries(async () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-codex-'));
+        const work = path.join(dir, 'work');
+        fs.mkdirSync(work);
         const schemaFile = path.join(dir, 'schema.json');
         const outFile = path.join(dir, 'out.json');
         fs.writeFileSync(schemaFile, JSON.stringify(schema));
         try {
-          const res = await run('codex', ['exec', '-m', model, '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral',
-            '--output-schema', schemaFile, '-o', outFile, '-'], { input: prompt, env: { ...process.env }, timeoutMs });
+          const res = await run('codex', ['exec', '-m', model, ...CODEX_LOCKDOWN, '-c', `model_reasoning_effort=${effort}`,
+            ...(baseUrl ? ['-c', `openai_base_url=${baseUrl}`] : []), '-C', work, '--output-schema', schemaFile, '-o', outFile, '-'],
+          { input: prompt, env: { ...process.env }, timeoutMs, cwd: work });
           if (res.code !== 0 || !fs.existsSync(outFile)) throw new Error(`codex judge failed (exit ${res.code}): ${String(res.stderr).slice(-200)}`);
           return JSON.parse(fs.readFileSync(outFile, 'utf8'));
         } finally {
@@ -168,4 +182,4 @@ async function mapLimit(items, limit, fn) {
   return out;
 }
 
-module.exports = { makeCopilotJudge, parseJsonReply, assertJurorAllowed, claudeEnvironment, makeClaudeJudge, makeCodexJudge, makeFakeJudge, mapLimit, withRetries, runProcess };
+module.exports = { codexBaseUrl, makeCopilotJudge, parseJsonReply, assertJurorAllowed, claudeEnvironment, makeClaudeJudge, makeCodexJudge, makeFakeJudge, mapLimit, withRetries, runProcess };

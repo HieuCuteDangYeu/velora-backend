@@ -276,3 +276,20 @@ test('jury items are reused only when prompts, dataset and nuggets match', () =>
   assert.throws(() => assertSameInputs(m, { ...m, prompts: { a: '2' } }), /prompts differ/);
   assert.throws(() => assertSameInputs(m, { ...m, flags: { nuggets: 'frozen' } }), /nuggets differ/);
 });
+
+test('codex juror: user config ignored, bridge URL kept, pinned effort, read-only sandbox in an empty folder', async () => {
+  const seen = [];
+  const run = async (cmd, args, opts) => {
+    seen.push({ args, opts });
+    require('node:fs').writeFileSync(args[args.indexOf('-o') + 1], '{"verdict":"tie"}');
+    return { code: 0, stdout: '', stderr: '' };
+  };
+  const j = L.makeCodexJudge({ model: 'gpt-x', baseUrl: 'http://127.0.0.1:1/v1', run });
+  assert.deepEqual(await j.json('p', {}), { verdict: 'tie' });
+  const a = seen[0].args;
+  for (const flag of ['--ignore-user-config', '--ignore-rules', 'features.hooks=false', 'web_search=disabled', 'model_reasoning_effort=low', 'openai_base_url=http://127.0.0.1:1/v1']) assert.ok(a.includes(flag), flag);
+  assert.equal(a[a.indexOf('--sandbox') + 1], 'read-only');
+  assert.equal(a[a.indexOf('-C') + 1], seen[0].opts.cwd);
+  assert.deepEqual(require('node:fs').readdirSync(require('node:os').tmpdir()).filter((f) => seen[0].opts.cwd.includes(f)), []); // removed after the call
+  assert.equal(j.family, 'openai');
+});

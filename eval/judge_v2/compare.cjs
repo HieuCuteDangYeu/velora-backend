@@ -2,7 +2,7 @@
 'use strict';
 /**
  *   jury      the same Judge v2 prompts on several jurors from different model families; reports each juror and the mean.
- *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,copilot:gpt-4.1 [--limit 100] [--allow-draft]
+ *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,codex:gpt-6-luna[,copilot:gpt-4.1] [--limit 100] [--allow-draft]
  *             [--disable-mcp name,name]  (Copilot MCP servers to switch off for the run)
  *             [--reuse-from <jury run dir>]  (copy finished items of jurors with the same id; same prompts and nuggets only)
  *   pairwise  two builds' answers, both orders, only consistent verdicts count.
@@ -87,7 +87,7 @@ async function jury(args) {
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected;
   const saved = D.loadResponses();
   const run = harness.openRun({ goal: 'judge-v2-jury', resumeDir: args.resume,
-    flags: { jurors: jurors.map((j) => j.id), cases: cases.length, nuggets: nuggetDoc.status, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
+    flags: { jurors: jurors.map((j) => j.id), jurorSettings: Object.fromEntries(jurors.map((j) => [j.id, { family: j.family, effort: j.effort ?? null }])), cases: cases.length, nuggets: nuggetDoc.status, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
     prompts: J.promptHashes(), dataset: datasetOf() });
   const planned = cases.flatMap((c) => jurors.map((j) => ({ id: `${j.id}|${c.id}`, c, j })));
   if (args['reuse-from']) {

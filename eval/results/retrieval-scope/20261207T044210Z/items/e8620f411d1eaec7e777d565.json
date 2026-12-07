@@ -1,0 +1,26 @@
+{
+  "id": "div-02285b4b118f",
+  "result": {
+    "id": "div-02285b4b118f",
+    "split": "dev",
+    "video": "diverse-Cnnq1ShPKvQ",
+    "type": "detail",
+    "band": "3-10min",
+    "genre": "sports",
+    "reel": {
+      "rr": 0.3333333333333333,
+      "recall1": 0,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 0.3333333333333333,
+      "recall1": 0,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.124Z"
+}

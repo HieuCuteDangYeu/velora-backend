@@ -1,0 +1,26 @@
+{
+  "id": "div-e33307e6de4c",
+  "result": {
+    "id": "div-e33307e6de4c",
+    "split": "dev",
+    "video": "diverse-jIZSM8XJlTw",
+    "type": "opening",
+    "band": "10-30min",
+    "genre": "vlog-travel",
+    "reel": {
+      "rr": 0.0625,
+      "recall1": 0,
+      "recall5": 0,
+      "recall10": 0,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 0,
+      "recall1": 0,
+      "recall5": 0,
+      "recall10": 0,
+      "reelRecall5": 0
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.124Z"
+}

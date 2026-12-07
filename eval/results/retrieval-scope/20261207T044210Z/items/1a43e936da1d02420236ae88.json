@@ -1,0 +1,26 @@
+{
+  "id": "div-b1037b2d600a",
+  "result": {
+    "id": "div-b1037b2d600a",
+    "split": "dev",
+    "video": "diverse-8oL03cm1kMc",
+    "type": "chapter",
+    "band": "60-120min",
+    "genre": "podcast",
+    "reel": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.127Z"
+}

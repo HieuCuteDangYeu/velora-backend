@@ -1,0 +1,26 @@
+{
+  "id": "div-2827bddadbb4",
+  "result": {
+    "id": "div-2827bddadbb4",
+    "split": "dev",
+    "video": "diverse-XXGSO0pySps",
+    "type": "detail",
+    "band": "3-10min",
+    "genre": "vlog-travel",
+    "reel": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.118Z"
+}

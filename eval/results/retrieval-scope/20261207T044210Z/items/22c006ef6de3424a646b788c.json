@@ -1,0 +1,26 @@
+{
+  "id": "div-578990c8d206",
+  "result": {
+    "id": "div-578990c8d206",
+    "split": "dev",
+    "video": "diverse-qX3I9o6SQbY",
+    "type": "opening",
+    "band": "10-30min",
+    "genre": "news-interview",
+    "reel": {
+      "rr": 0.5,
+      "recall1": 0,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 0,
+      "recall1": 0,
+      "recall5": 0,
+      "recall10": 0,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.122Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "div-0fc140a8b270",
+  "result": {
+    "id": "div-0fc140a8b270",
+    "split": "dev",
+    "video": "diverse-NNTzPbHtlRY",
+    "type": "detail",
+    "band": "3-10min",
+    "genre": "news-interview",
+    "reel": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.123Z"
+}

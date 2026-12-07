@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 1,
+  "goal": "retrieval-scope",
+  "status": "complete",
+  "git": {
+    "commit": "73579ddd05a7970053d9bf84abded2d00cececa4",
+    "branch": "paper/eval-harness",
+    "dirty": false
+  },
+  "flags": {
+    "boot": 5000,
+    "seed": 20261207,
+    "split": "dev",
+    "source": "saved-runs",
+    "searchLimit": 30,
+    "rerankTop": 12
+  },
+  "models": {
+    "calledByThisExperiment": "none",
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "note": "retrieval models are those of the saved runs; their meta records only indexVersions"
+  },
+  "prompts": {},
+  "dataset": {
+    "path": ".benchmarks/diverse-run6-whole.json",
+    "sha256": "499dd7574a7add075556a1051345b1c99dd27e01ffa3d2133dc512e6a0248438",
+    "rows": 264,
+    "version": "diverse-run6 cases 9e7fcd858c44",
+    "companion": {
+      "path": ".benchmarks/diverse-run6-reel.json",
+      "sha256": "364f6fca331ae2e404f1d4a4752a95e4c08faed1760dcd0cdd4288b29ce5f80b"
+    },
+    "casesSha256": "9e7fcd858c44327274a533f16d3128d9049e4f48ad982ab7f440d71e61f29b38",
+    "saved": {
+      "reelStartedAt": "2026-11-22T09:00:54.771Z",
+      "wholeStartedAt": "2026-11-22T09:14:04.414Z"
+    }
+  },
+  "startedAt": "2026-12-07T04:42:10.110Z",
+  "endedAt": "2026-12-07T04:42:10.566Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T04:42:10.110Z",
+      "endedAt": "2026-12-07T04:42:10.131Z",
+      "commit": "73579ddd05a7970053d9bf84abded2d00cececa4",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-07T04:42:10.551Z",
+      "endedAt": "2026-12-07T04:42:10.566Z",
+      "commit": "73579ddd05a7970053d9bf84abded2d00cececa4",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 170,
+    "done": 170,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

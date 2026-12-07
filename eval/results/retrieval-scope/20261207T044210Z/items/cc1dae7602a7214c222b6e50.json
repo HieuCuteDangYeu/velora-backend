@@ -1,0 +1,26 @@
+{
+  "id": "div-4e7c557e4141",
+  "result": {
+    "id": "div-4e7c557e4141",
+    "split": "dev",
+    "video": "diverse-AWNWRM4nERQ",
+    "type": "detail",
+    "band": "30-60min",
+    "genre": "news-interview",
+    "reel": {
+      "rr": 0.07692307692307693,
+      "recall1": 0,
+      "recall5": 0,
+      "recall10": 0,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 0.07692307692307693,
+      "recall1": 0,
+      "recall5": 0,
+      "recall10": 0,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.126Z"
+}

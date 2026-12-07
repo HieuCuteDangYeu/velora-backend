@@ -1,0 +1,26 @@
+{
+  "id": "div-faca82d9f99f",
+  "result": {
+    "id": "div-faca82d9f99f",
+    "split": "dev",
+    "video": "diverse-_xqul0kAnCc",
+    "type": "detail",
+    "band": "30-60min",
+    "genre": "lecture-slides",
+    "reel": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    },
+    "whole": {
+      "rr": 1,
+      "recall1": 1,
+      "recall5": 1,
+      "recall10": 1,
+      "reelRecall5": 1
+    }
+  },
+  "savedAt": "2026-12-07T04:42:10.119Z"
+}

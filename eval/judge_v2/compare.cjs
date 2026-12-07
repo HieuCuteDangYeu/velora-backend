@@ -5,6 +5,7 @@
  *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,codex:gpt-6-luna[,copilot:gpt-4.1] [--limit 100] [--allow-draft]
  *             [--disable-mcp name,name]  (Copilot MCP servers to switch off for the run)
  *             [--reuse-from <jury run dir>]  (copy finished items of jurors with the same id; same prompts and nuggets only)
+ *             [--reuse-noise <noise run dir>]  (the pinned juror's first repeat on the same answers is the same judgement)
  *   pairwise  two builds' answers, both orders, only consistent verdicts count.
  *             node eval/judge_v2/compare.cjs pairwise --a <responses.jsonl> --b <responses.jsonl> [--limit 20]
  * Gemma and Llama models are refused as jurors (they write the answers). A juror that cannot be reached fails the run
@@ -79,6 +80,23 @@ function assertSameInputs(from, to) {
   }
 }
 
+/** One jury item from one Judge v2 result (the borderline samples are averaged). */
+function juryItem(caseId, juror, family, r) {
+  const of = (k) => { const v = r.samples.map((s) => s[k]).filter((x) => typeof x === 'number'); return v.length ? S.mean(v) : null; };
+  return { caseId, juror, family, score: r.score, pass: r.pass, rejudged: r.rejudged,
+    faithfulness: of('faithfulness'), citationPrecision: of('citationPrecision'), citationRecall: of('citationRecall'), recall: of('recall') };
+}
+
+/**
+ * A noise run's `v2|fixed|<case>|1` is the pinned judge on the saved answer with the borderline rule: exactly what the
+ * jury would ask again. Reused only when model, prompts, dataset and nuggets are the same.
+ */
+function assertNoiseReusable(noise, jury, { model, nuggetHash }) {
+  const checks = [['judge model', noise.models.judge, model], ['dataset', noise.dataset.sha256, jury.dataset.sha256], ['nuggets', noise.flags.nuggets?.hash, nuggetHash],
+    ...Object.entries(jury.prompts).map(([file, hash]) => [file, noise.prompts[file], hash])];
+  for (const [name, a, b] of checks) if (a !== b) throw new Error(`cannot reuse noise results: ${name} differs`);
+}
+
 async function jury(args) {
   const disabledMcpServers = args['disable-mcp'] ? String(args['disable-mcp']).split(',') : [];
   const jurors = String(args.jurors).split(',').map((s) => makeJuror(s, { disabledMcpServers }));
@@ -87,9 +105,21 @@ async function jury(args) {
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected;
   const saved = D.loadResponses();
   const run = harness.openRun({ goal: 'judge-v2-jury', resumeDir: args.resume,
-    flags: { jurors: jurors.map((j) => j.id), jurorSettings: Object.fromEntries(jurors.map((j) => [j.id, { family: j.family, effort: j.effort ?? null }])), cases: cases.length, nuggets: nuggetDoc.status, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
+    flags: { jurors: jurors.map((j) => j.id), jurorSettings: Object.fromEntries(jurors.map((j) => [j.id, { family: j.family, effort: j.effort ?? null }])), cases: cases.length, nuggets: nuggetDoc.status, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}), ...(args['reuse-noise'] ? { pinnedJurorFromNoiseRun: path.basename(String(args['reuse-noise'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
     prompts: J.promptHashes(), dataset: datasetOf() });
   const planned = cases.flatMap((c) => jurors.map((j) => ({ id: `${j.id}|${c.id}`, c, j })));
+  if (args['reuse-noise']) {
+    const from = path.resolve(String(args['reuse-noise']));
+    const pinned = jurors.find((j) => j.model === J.SETTINGS.judge.model);
+    if (!pinned) throw new Error('--reuse-noise needs the pinned Claude juror');
+    assertNoiseReusable(JSON.parse(fs.readFileSync(path.join(from, 'manifest.json'), 'utf8')), run.manifest,
+      { model: pinned.model, nuggetHash: harness.sha256(JSON.stringify(nuggetDoc.cases)).slice(0, 16) });
+    for (const c of cases) {
+      const file = path.join(from, 'items', `${harness.itemKey(`v2|fixed|${c.id}|1`)}.json`);
+      const id = `${pinned.id}|${c.id}`;
+      if (!run.isDone(id) && fs.existsSync(file)) run.saveItem(id, juryItem(c.id, pinned.id, pinned.family, JSON.parse(fs.readFileSync(file, 'utf8')).result));
+    }
+  }
   if (args['reuse-from']) {
     const from = path.resolve(String(args['reuse-from']));
     assertSameInputs(JSON.parse(fs.readFileSync(path.join(from, 'manifest.json'), 'utf8')), run.manifest);
@@ -100,9 +130,7 @@ async function jury(args) {
   }
   await run.runItems(planned, async ({ c, j }) => {
     const r = await judgeV2Item(j, c, saved.get(c.id), nuggetDoc.cases[c.id].nuggets);
-    const of = (k) => { const v = r.samples.map((s) => s[k]).filter((x) => typeof x === 'number'); return v.length ? S.mean(v) : null; };
-    return { caseId: c.id, juror: j.id, family: j.family, score: r.score, pass: r.pass, rejudged: r.rejudged,
-      faithfulness: of('faithfulness'), citationPrecision: of('citationPrecision'), citationRecall: of('citationRecall'), recall: of('recall') };
+    return juryItem(c.id, j.id, j.family, r);
   }, { concurrency: Number(args.concurrency ?? 4) });
   const fin = run.finish(planned.map((p) => p.id));
   const items = run.readItems().map((x) => x.result);
@@ -141,4 +169,4 @@ if (require.main === module) {
   if (!go) { console.error('usage: compare.cjs jury|pairwise ...'); process.exit(2); }
   Promise.resolve().then(go).then((r) => console.log(JSON.stringify(r, null, 2))).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { jury, pairwise, makeJuror, summarizeJury, juryMarkdown, assertSameInputs };
+module.exports = { juryItem, assertNoiseReusable, jury, pairwise, makeJuror, summarizeJury, juryMarkdown, assertSameInputs };

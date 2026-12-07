@@ -293,3 +293,15 @@ test('codex juror: user config ignored, bridge URL kept, pinned effort, read-onl
   assert.deepEqual(require('node:fs').readdirSync(require('node:os').tmpdir()).filter((f) => seen[0].opts.cwd.includes(f)), []); // removed after the call
   assert.equal(j.family, 'openai');
 });
+
+test('noise results are reused for the jury only when model, prompts, dataset and nuggets match', () => {
+  const { assertNoiseReusable, juryItem } = require('./compare.cjs');
+  const noise = { models: { judge: 'm' }, dataset: { sha256: 'd' }, flags: { nuggets: { hash: 'n' } }, prompts: { 'p.txt': '1', extra: '9' } };
+  const juryManifest = { dataset: { sha256: 'd' }, prompts: { 'p.txt': '1' } };
+  assert.doesNotThrow(() => assertNoiseReusable(noise, juryManifest, { model: 'm', nuggetHash: 'n' }));
+  assert.throws(() => assertNoiseReusable(noise, juryManifest, { model: 'other', nuggetHash: 'n' }), /judge model differs/);
+  assert.throws(() => assertNoiseReusable(noise, juryManifest, { model: 'm', nuggetHash: 'x' }), /nuggets differs/);
+  assert.throws(() => assertNoiseReusable(noise, { ...juryManifest, prompts: { 'p.txt': '2' } }, { model: 'm', nuggetHash: 'n' }), /p.txt differs/);
+  const item = juryItem('c', 'j', 'f', { score: 0.7, pass: true, rejudged: true, samples: [{ recall: 1, faithfulness: null }, { recall: 0.5, faithfulness: 0.5 }] });
+  assert.deepEqual([item.recall, item.faithfulness, item.citationRecall], [0.75, 0.5, null]);
+});

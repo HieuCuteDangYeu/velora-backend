@@ -11,6 +11,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const harness = require('../lib/run-harness.cjs');
 const S = require('./lib/scoring.cjs');
 
 const PASS = 0.7;
@@ -53,6 +54,8 @@ function summarize(name, stats, extra = {}) {
   const sorted = items.map((i) => i.sd).sort((a, b) => a - b);
   return { row: name, items: items.length, mean_score: items.length ? S.mean(items.map((i) => i.mean)) : null,
     mean_sd: sd.mean, sd_lo: sd.lo, sd_hi: sd.hi, mean_mad: mad.mean, mad_lo: mad.lo, mad_hi: mad.hi,
+    // root-mean-square SD weighs rare large jumps; it is what sets the standard error of a build comparison
+    rms_sd: items.length ? Math.sqrt(S.mean(items.map((i) => i.sd ** 2))) : null,
     median_sd: sorted.length ? sorted[Math.floor(sorted.length / 2)] : null,
     items_with_any_change: items.length ? items.filter((i) => i.varied).length / items.length : null,
     pass_flip_rate: items.length ? items.filter((i) => i.flip).length / items.length : null, ...extra };
@@ -136,12 +139,12 @@ function buildReport({ fixed, gen = [], judgeReps = 5, genReps = 3, only = null 
 
 const f = (x, d = 3) => (num(x) ? x.toFixed(d) : '');
 function toCsv(rows) {
-  const cols = ['row', 'items', 'mean_score', 'mean_sd', 'sd_lo', 'sd_hi', 'mean_mad', 'mad_lo', 'mad_hi', 'median_sd', 'items_with_any_change', 'pass_flip_rate'];
+  const cols = ['row', 'items', 'mean_score', 'mean_sd', 'sd_lo', 'sd_hi', 'mean_mad', 'mad_lo', 'mad_hi', 'rms_sd', 'median_sd', 'items_with_any_change', 'pass_flip_rate'];
   return `${cols.join(',')}\n${rows.map((r) => cols.map((c) => (c === 'row' ? `"${r[c]}"` : num(r[c]) ? (Number.isInteger(r[c]) ? r[c] : r[c].toFixed(4)) : '')).join(',')).join('\n')}\n`;
 }
 function toMarkdown(rep) {
-  const lines = ['| Row | Items | Mean score | Mean SD [95% CI] | Mean abs. difference [95% CI] | Items that changed | Pass/fail flips |', '|---|---|---|---|---|---|---|'];
-  for (const r of rep.rows) lines.push(`| ${r.row} | ${r.items} | ${f(r.mean_score)} | ${f(r.mean_sd)} [${f(r.sd_lo)}, ${f(r.sd_hi)}] | ${f(r.mean_mad)} [${f(r.mad_lo)}, ${f(r.mad_hi)}] | ${f(r.items_with_any_change, 2)} | ${f(r.pass_flip_rate, 2)} |`);
+  const lines = ['| Row | Items | Mean score | Mean SD [95% CI] | Mean abs. difference [95% CI] | RMS SD | Items that changed | Pass/fail flips |', '|---|---|---|---|---|---|---|---|'];
+  for (const r of rep.rows) lines.push(`| ${r.row} | ${r.items} | ${f(r.mean_score)} | ${f(r.mean_sd)} [${f(r.sd_lo)}, ${f(r.sd_hi)}] | ${f(r.mean_mad)} [${f(r.mad_lo)}, ${f(r.mad_hi)}] | ${f(r.rms_sd)} | ${f(r.items_with_any_change, 2)} | ${f(r.pass_flip_rate, 2)} |`);
   lines.push('', 'Paired difference in per-item mean absolute difference (negative = Judge v2 is less noisy):');
   for (const [k, v] of Object.entries(rep.paired)) lines.push(`- ${k}: ${f(v.mean)} [95% CI ${f(v.lo)}, ${f(v.hi)}] over ${v.items} items`);
   if (rep.rejudged?.judgements) lines.push('', `Borderline re-judging: ${rep.rejudged.rejudged} of ${rep.rejudged.judgements} fixed-answer judgements were re-judged (${rep.rejudged.casesEverRejudged} of ${rep.rejudged.cases} cases at least once).`);
@@ -164,7 +167,15 @@ function main(argv) {
     const seen = new Set(readItems(a['unseen-without']).filter((r) => r.kind === 'v2').map((r) => r.caseId));
     unseen = buildReport({ fixed, gen, only: new Set(fixed.map((r) => r.caseId).filter((id) => !seen.has(id))) });
   }
-  const out = path.resolve(a.out ?? path.join(a.fixed, 'report'));
+  // Default output: eval/results/judge-v2-report/<timestamp>/ with a manifest naming the source runs.
+  let run = null;
+  if (!a.out) {
+    const source = JSON.parse(fs.readFileSync(path.join(a.fixed, 'manifest.json'), 'utf8'));
+    const rel = (d) => path.relative(harness.REPO_ROOT, path.resolve(d));
+    run = harness.openRun({ goal: 'judge-v2-report', flags: { fixed: rel(a.fixed), gen: a.gen ? a.gen.split(',').map(rel) : [], unseenWithout: a['unseen-without'] ? rel(a['unseen-without']) : null, nuggets: source.flags.nuggets },
+      models: source.models, prompts: source.prompts, dataset: source.dataset });
+  }
+  const out = run ? run.dir : path.resolve(a.out);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'table.csv'), toCsv(rep.rows));
   fs.writeFileSync(path.join(out, 'table.md'), toMarkdown(rep));
@@ -175,6 +186,7 @@ function main(argv) {
   }
   console.log(toMarkdown(rep));
   if (unseen) console.log(`--- cases not inspected while the prompt was changed ---\n${toMarkdown(unseen)}`);
+  if (run) run.finish([]);
   console.log(`written to ${out}`);
 }
 

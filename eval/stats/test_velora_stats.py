@@ -4,6 +4,7 @@ import random
 import unittest
 
 from velora_stats import (
+    cohen_kappa,
     chi2_sf_df1,
     format_ci,
     holm_correction,
@@ -185,6 +186,23 @@ class Format(unittest.TestCase):
 
     def test_digit_options(self):
         self.assertEqual(format_ci(0.5, 0.25, 0.75, digits=1, ci_digits=3), "0.5 [0.250, 0.750]")
+
+
+class Kappa(unittest.TestCase):
+    def test_known_answer(self):
+        # 40 both pass, 30 both fail, 20 and 10 disagreements: observed 0.7, expected 0.5, kappa 0.4
+        a = [True] * 40 + [False] * 30 + [True] * 20 + [False] * 10
+        b = [True] * 40 + [False] * 30 + [False] * 20 + [True] * 10
+        r = cohen_kappa(a, b)
+        self.assertAlmostEqual(r["observed"], 0.7)
+        self.assertAlmostEqual(r["expected"], 0.5)
+        self.assertAlmostEqual(r["kappa"], 0.4)
+
+    def test_perfect_and_undefined(self):
+        self.assertAlmostEqual(cohen_kappa([1, 0, 1], [1, 0, 1])["kappa"], 1.0)
+        self.assertIsNone(cohen_kappa([1, 1], [1, 1])["kappa"])
+        with self.assertRaises(ValueError):
+            cohen_kappa([1], [])
 
 
 if __name__ == "__main__":

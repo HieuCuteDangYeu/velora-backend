@@ -6,6 +6,7 @@
     holm_correction          adjusted p-values for many comparisons
     wilson_interval          interval for a proportion
     format_ci                "0.864 [0.84, 0.88]" for tables
+    cohen_kappa              chance-corrected agreement of two raters on the same items
 
 Convention: "a" and "b" are the SAME items scored under two configurations, in the same order;
 every effect is a minus b. Resamples are over items, or over `clusters` (for example videos)
@@ -188,3 +189,14 @@ def format_ci(value: float, lo: float, hi: float, *, digits: int = 3, ci_digits:
         s = f"{x:.{d}f}"
         return s[1:] if s.startswith("-") and float(s) == 0 else s  # never print "-0.00"
     return f"{fix(value, digits)} [{fix(lo, ci_digits)}, {fix(hi, ci_digits)}]"
+
+
+def cohen_kappa(a: Sequence, b: Sequence) -> dict:
+    """Cohen's kappa for two raters' labels on the same items. kappa is None when chance agreement is 1
+    (both raters used one and the same label throughout), where it is undefined."""
+    _check_paired(a, b)
+    n = len(a)
+    observed = sum(1 for x, y in zip(a, b) if x == y) / n
+    expected = sum((sum(1 for x in a if x == label) / n) * (sum(1 for y in b if y == label) / n) for label in set(a) | set(b))
+    kappa = None if math.isclose(expected, 1.0) else (observed - expected) / (1.0 - expected)
+    return {"kappa": kappa, "observed": observed, "expected": expected, "n": n}

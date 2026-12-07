@@ -73,6 +73,21 @@ node eval/judge_v2/probe.cjs --limit 20
 
 Add `--resume <run dir>` to continue a stopped run. A run stops by itself when the Claude usage limit is spent.
 
+## The one rerun on frozen nuggets (judge-v2.4)
+
+```sh
+node eval/judge_v2/noise.cjs --judge-reps 5 --old-control                      # fixed answers, old, v2 and control
+node eval/judge_v2/noise.cjs --judge-reps 0 --gen <generation run> --gen-condition t0
+node eval/judge_v2/noise.cjs --judge-reps 0 --gen <generation run> --gen-condition t0.7
+node eval/judge_v2/noise_report.cjs --fixed <fixed run> --gen <t0 run>,<t0.7 run> --identical <generation run>
+node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,codex:gpt-6-luna --limit 100
+node eval/judge_v2/probe.cjs --limit 20 && node eval/judge_v2/probe.cjs --limit 20 --juror codex:gpt-6-luna
+node eval/judge_v2/citation_probe.cjs
+node eval/judge_v2/push_langfuse.cjs <jury run>            # dry run; add --apply to send
+```
+
+No `--allow-draft` and no `--reuse-*`: the prompts and nuggets changed.
+
 ## Jury and pairwise
 
 ```sh

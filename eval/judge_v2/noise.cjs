@@ -5,7 +5,8 @@
  *   judge noise       the saved replay answers (one fixed set) judged 5 times by the old judge and by Judge v2
  *   generation noise  answers regenerated 3 times (gen.cjs), each judged once by both judges
  * Usage: node eval/judge_v2/noise.cjs [--gen <gen run dir> --gen-condition t0.7] [--judge-reps 5] [--allow-draft]
- *        [--reuse-old <earlier noise run dir>] [--concurrency 6] [--resume <dir>] [--limit N]
+ *        [--reuse-old <earlier noise run dir>] [--concurrency 6] [--resume <dir>] [--limit N] [--old-control]
+ * --old-control adds the old judge's prompts on Judge v2's model (fixed answers only), to separate method from model.
  * --judge-reps 0 judges only the regenerated answers. Those are judged once each (no borderline re-judging).
  * --reuse-old copies the old judge's finished items from an earlier run (same old prompts, model and answers).
  * Output: eval/results/judge-v2-noise/<timestamp>/ (manifest.json, items/); then run noise_report.cjs on that folder.
@@ -47,6 +48,8 @@ async function judgeV2Item(judge, c, response, nuggets, { borderline = true } = 
   return { score: out.score, pass: out.pass, rejudged: out.rejudged, samples: out.samples, ...citationMetrics };
 }
 
+const kindsFor = (label, control) => (control && label === 'fixed' ? ['old', 'v2', 'oldctl'] : ['old', 'v2']);
+
 function loadGenAnswers(dir) {
   const run = { dir, items: fs.readdirSync(path.join(dir, 'items')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, 'items', f), 'utf8'))) };
   return run.items.map((x) => ({ key: x.id, ...x.result }));
@@ -66,7 +69,8 @@ async function main(argv) {
   const targets = [];
   for (const c of cases) for (let r = 1; r <= reps; r += 1) targets.push({ label: 'fixed', rep: r, c, response: saved.get(c.id) });
   for (const g of gen) if (byCase.has(g.caseId)) targets.push({ label: `gen:${g.key.split('|').slice(0, 2).join(':')}`, rep: 1, c: byCase.get(g.caseId), response: { answer: g.answer, citations: g.citations } });
-  const planned = targets.flatMap((t) => ['old', 'v2'].map((kind) => ({ id: `${kind}|${t.label}|${t.c.id}|${t.rep}`, kind, ...t })));
+  const control = Boolean(args['old-control']);
+  const planned = targets.flatMap((t) => kindsFor(t.label, control).map((kind) => ({ id: `${kind}|${t.label}|${t.c.id}|${t.rep}`, kind, ...t })));
 
   const fp = D.datasetFingerprint();
   const run = harness.openRun({
@@ -76,13 +80,15 @@ async function main(argv) {
       fixedAnswers: 'saved replay answers cohort-v8-candidate', nuggets: { status: nuggetDoc.status, hash: harness.sha256(JSON.stringify(nuggetDoc.cases)).slice(0, 16) },
       borderline: { passThreshold: J.SETTINGS.scoring.passThreshold, band: J.SETTINGS.scoring.borderlineBand, extra: J.SETTINGS.scoring.extraSamples },
       temperature: J.SETTINGS.judge.temperature },
-    models: { judge: model, oldJudge: J.SETTINGS.oldJudge.model, generator: gen.length ? 'see the generation run manifest' : null },
+    models: { judge: model, oldJudge: J.SETTINGS.oldJudge.model, ...(control ? { oldPromptsControl: model } : {}), generator: gen.length ? 'see the generation run manifest' : null },
     prompts: { ...J.promptHashes(), 'scripts/ops/rag-judge-prompts.cjs': harness.sha256(fs.readFileSync(path.join(harness.REPO_ROOT, 'scripts/ops/rag-judge-prompts.cjs'))).slice(0, 16) },
     dataset: { ...harness.describeDataset(path.join(D.DATASET_DIR, 'development.json'), { version: 'v8-development' }), sha256: harness.sha256(fp.development + fp.fixtures) },
   });
   // The old judge keeps its original transport (default CLI system prompt); Judge v2 uses its own short one.
   const oldJudge = L.makeClaudeJudge({ model: J.SETTINGS.oldJudge.model });
   const v2Judge = J.pinnedJudge();
+  // The control keeps the old judge's transport (default system prompt and sampling) and changes only the model.
+  const controlJudge = control ? L.makeClaudeJudge({ model }) : null;
   if (args['reuse-old']) {
     let copied = 0;
     for (const p of planned.filter((x) => x.kind === 'old')) {
@@ -95,7 +101,7 @@ async function main(argv) {
     const t0 = Date.now();
     let result;
     try {
-      result = p.kind === 'old' ? await oldJudgeOnce(oldJudge, p.c, p.response)
+      result = p.kind !== 'v2' ? await oldJudgeOnce(p.kind === 'old' ? oldJudge : controlJudge, p.c, p.response)
         : await judgeV2Item(v2Judge, p.c, p.response, nuggetDoc.cases[p.c.id].nuggets, { borderline: p.label === 'fixed' });
     } catch (error) {
       if (!error.quota) throw error;
@@ -111,4 +117,4 @@ async function main(argv) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { judgeV2Item, loadGenAnswers };
+module.exports = { judgeV2Item, loadGenAnswers, kindsFor };

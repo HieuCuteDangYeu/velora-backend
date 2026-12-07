@@ -13,6 +13,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const harness = require('../lib/run-harness.cjs');
 const D = require('./lib/data.cjs');
 const L = require('./lib/llm.cjs');
@@ -84,6 +85,44 @@ function juryMarkdown(s) {
   return `${lines.join('\n')}\n`;
 }
 
+/** Cohen's kappa from eval/stats (one implementation for every report). */
+function cohenKappa(a, b) {
+  const code = 'import json,sys\nfrom velora_stats import cohen_kappa\nd=json.load(sys.stdin)\nprint(json.dumps(cohen_kappa(d["a"],d["b"])))';
+  return JSON.parse(execFileSync('python3', ['-c', code], { cwd: path.join(harness.REPO_ROOT, 'eval', 'stats'), input: JSON.stringify({ a, b }), encoding: 'utf8' }));
+}
+
+/** Item-level agreement of every pair of jurors: agreement of the two means says nothing about this. */
+function agreement(jurorIds, caseIds, items, kappa = cohenKappa) {
+  const get = new Map(items.map((i) => [`${i.juror}|${i.caseId}`, i]));
+  const pairs = jurorIds.flatMap((a, i) => jurorIds.slice(i + 1).map((b) => [a, b]));
+  return pairs.map(([a, b]) => {
+    const both = (m) => caseIds.map((c) => [get.get(`${a}|${c}`)?.[m], get.get(`${b}|${c}`)?.[m]]).filter((p) => p.every((v) => typeof v === 'number'));
+    const absDiff = Object.fromEntries(['score', 'faithfulness', 'recall'].map((m) => { const p = both(m); return [m, { cases: p.length, meanAbsDiff: p.length ? S.mean(p.map(([x, y]) => Math.abs(x - y))) : null }]; }));
+    const passes = (j) => caseIds.map((c) => get.get(`${j}|${c}`).pass);
+    return { jurors: [a, b], cases: caseIds.length, absDiff,
+      exactScoreAgreement: both('score').filter(([x, y]) => Math.abs(x - y) < 1e-12).length,
+      passAgreement: caseIds.filter((c) => get.get(`${a}|${c}`).pass === get.get(`${b}|${c}`).pass).length,
+      kappa: caseIds.length ? kappa(passes(a), passes(b)) : null };
+  });
+}
+
+function agreementMarkdown(rows) {
+  const f = (x) => (typeof x === 'number' ? x.toFixed(3) : 'undefined');
+  const lines = ['', 'Item-level agreement (similar means above do not mean the jurors agree on items):', ''];
+  for (const r of rows) {
+    lines.push(`- ${r.jurors.join(' vs ')}, ${r.cases} cases: per-item mean abs. difference combined ${f(r.absDiff.score.meanAbsDiff)}, claim faithfulness ${f(r.absDiff.faithfulness.meanAbsDiff)} (${r.absDiff.faithfulness.cases}), nugget recall ${f(r.absDiff.recall.meanAbsDiff)};`
+      + ` identical combined score on ${r.exactScoreAgreement} of ${r.cases}; same pass/fail on ${r.passAgreement} of ${r.cases}; Cohen's kappa on pass/fail ${f(r.kappa?.kappa)}.`);
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+/** What is and is not pinned for each juror, for the manifest. */
+function jurorSettings(j) {
+  const pinned = j.id === `claude:${J.SETTINGS.judge.model}`;
+  return { family: j.family, effort: j.effort ?? null,
+    temperature: pinned ? '0, enforced' : 'cannot be set or verified', modelVersionVerified: pinned };
+}
+
 /** Items may be reused only when what the juror was shown is the same. */
 function assertSameInputs(from, to) {
   for (const [name, a, b] of [['prompts', from.prompts, to.prompts], ['dataset', from.dataset.sha256, to.dataset.sha256], ['nuggets', from.flags.nuggets, to.flags.nuggets]]) {
@@ -118,7 +157,8 @@ async function jury(args) {
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected;
   const saved = D.loadResponses();
   const run = harness.openRun({ goal: 'judge-v2-jury', resumeDir: args.resume,
-    flags: { jurors: jurors.map((j) => j.id), jurorSettings: Object.fromEntries(jurors.map((j) => [j.id, { family: j.family, effort: j.effort ?? null }])), cases: cases.length, nuggets: nuggetDoc.status, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}), ...(args['reuse-noise'] ? { pinnedJurorFromNoiseRun: path.basename(String(args['reuse-noise'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
+    flags: { judgeVersion: J.SETTINGS.version, jurors: jurors.map((j) => j.id), jurorSettings: Object.fromEntries(jurors.map((j) => [j.id, jurorSettings(j)])), cases: cases.length,
+      nuggets: { status: nuggetDoc.status, hash: harness.sha256(JSON.stringify(nuggetDoc.cases)).slice(0, 16) }, ...(args['reuse-from'] ? { reusedFrom: path.basename(String(args['reuse-from'])) } : {}), ...(args['reuse-noise'] ? { pinnedJurorFromNoiseRun: path.basename(String(args['reuse-noise'])) } : {}) }, models: Object.fromEntries(jurors.map((j) => [j.id, j.model])),
     prompts: J.promptHashes(), dataset: datasetOf() });
   const planned = cases.flatMap((c) => jurors.map((j) => ({ id: `${j.id}|${c.id}`, c, j })));
   if (args['reuse-noise']) {
@@ -141,8 +181,16 @@ async function jury(args) {
       if (!run.isDone(p.id) && fs.existsSync(file)) fs.copyFileSync(file, path.join(run.dir, 'items', path.basename(file)));
     }
   }
-  await run.runItems(planned, async ({ c, j }) => {
-    const r = await judgeV2Item(j, c, saved.get(c.id), nuggetDoc.cases[c.id].nuggets);
+  await run.runItems(planned, async ({ id, c, j }) => {
+    let r;
+    try { r = await judgeV2Item(j, c, saved.get(c.id), nuggetDoc.cases[c.id].nuggets); } catch (error) {
+      if (!error.quota) throw error;
+      // a spent usage limit does not come back on retry: stop and resume later instead of logging every case as failed
+      run.recordError(id, error);
+      console.error(`stopping: ${error.message}\nresume with --resume ${path.relative(harness.REPO_ROOT, run.dir)}`);
+      run.finish(planned.map((p) => p.id));
+      process.exit(3);
+    }
     return juryItem(c.id, j.id, j.family, r);
   }, { concurrency: Number(args.concurrency ?? 4) });
   const fin = run.finish(planned.map((p) => p.id));
@@ -150,8 +198,9 @@ async function jury(args) {
   const per = Object.fromEntries(jurors.map((j) => [j.id, items.filter((i) => i.juror === j.id)]));
   const complete = cases.filter((c) => jurors.every((j) => per[j.id].some((i) => i.caseId === c.id)));
   const report = summarizeJury(jurors.map((j) => j.id), complete.map((c) => c.id), items);
-  const summary = { ...fin, missingIds: undefined, families: [...new Set(jurors.map((j) => j.family))], cases: complete.length, ...report };
-  fs.writeFileSync(path.join(run.dir, 'table.md'), juryMarkdown(summary));
+  const pairs = agreement(jurors.map((j) => j.id), complete.map((c) => c.id), items);
+  const summary = { ...fin, missingIds: undefined, families: [...new Set(jurors.map((j) => j.family))], cases: complete.length, ...report, agreement: pairs };
+  fs.writeFileSync(path.join(run.dir, 'table.md'), juryMarkdown(summary) + agreementMarkdown(pairs));
   fs.writeFileSync(path.join(run.dir, 'summary.json'), JSON.stringify(summary, null, 2));
   return { dir: run.dir, ...summary };
 }
@@ -182,4 +231,4 @@ if (require.main === module) {
   if (!go) { console.error('usage: compare.cjs jury|pairwise ...'); process.exit(2); }
   Promise.resolve().then(go).then((r) => console.log(JSON.stringify(r, null, 2))).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { juryItem, assertNoiseReusable, jury, pairwise, makeJuror, summarizeJury, juryMarkdown, assertSameInputs };
+module.exports = { agreement, agreementMarkdown, cohenKappa, jurorSettings, juryItem, assertNoiseReusable, jury, pairwise, makeJuror, summarizeJury, juryMarkdown, assertSameInputs };

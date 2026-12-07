@@ -15,14 +15,23 @@
     "apps/ai-service/src/infrastructure/adapters/deterministic-retrieval-engine.adapter.ts",
     "apps/ai-service/src/infrastructure/adapters/llm/conversation-summary.prompt.ts",
     "apps/ai-service/src/infrastructure/adapters/remote-evidence-answer-check.adapter.ts",
-    "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts"
+    "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts",
+    "eval/judge_v2/prompts/v1/nugget_judge.txt",
+    "eval/judge_v2/prompts/v1/nuggets_extract.txt",
+    "eval/judge_v2/prompts/v1/pairwise.txt",
+    "eval/judge_v2/prompts/v3/claims.txt",
+    "eval/judge_v2/settings.json"
   ],
   "judge": [
     { "name": "judge model (answer benchmark and diverse e2e)", "file": "scripts/ops/run-claude-rag-judge.cjs", "pattern": "const model = '([^']+)'" },
-    { "name": "evaluator contract version", "file": "scripts/ops/rag-evaluation-contract.cjs", "pattern": "EVALUATOR_VERSION = '([^']+)'" }
+    { "name": "evaluator contract version", "file": "scripts/ops/rag-evaluation-contract.cjs", "pattern": "EVALUATOR_VERSION = '([^']+)'" },
+    { "name": "Judge v2 version", "file": "eval/judge_v2/settings.json", "pattern": "\"version\": \"([^\"]+)\"" },
+    { "name": "Judge v2 model", "file": "eval/judge_v2/settings.json", "pattern": "\"model\": \"([^\"]+)\"" },
+    { "name": "Judge v2 nugget content hash (present only after the nugget freeze)", "file": "eval/nuggets/dev-100.json", "pattern": "\"contentHash\": \"([^\"]+)\"" }
   ],
   "datasets": [
     { "name": "eval/rag datasets (all tracked fixtures)", "dir": "eval/rag/datasets" },
+    { "name": "Judge v2 nuggets", "dir": "eval/nuggets", "only": ["dev-100.json"] },
     { "name": "answer benchmark v8 (400 cases; untracked, in .benchmarks)", "dir": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01", "only": ["development.json", "held_out.json", "operational.json", "manifest.json"] },
     { "name": "diverse retrieval raw runs used by saved-run analyses", "dir": ".benchmarks", "only": ["diverse-run6-reel.json", "diverse-run6-whole.json"] }
   ]

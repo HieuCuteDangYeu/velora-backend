@@ -361,3 +361,66 @@ test('citation probe moves one citation to a range of the same reel and type tha
   assert.deepEqual(moveCitation(fixture, [cite(0, 10)], 'salt'), moved);
   assert.equal(moveCitation(fixture, [cite(0, 100)], 'salt'), null);
 });
+
+test('juror agreement: item-level differences, exact and pass/fail agreement, kappa from eval/stats', () => {
+  const { agreement, agreementMarkdown, jurorSettings } = require('./compare.cjs');
+  const item = (juror, caseId, score, pass) => ({ juror, caseId, score, pass, faithfulness: score, recall: score });
+  const cases = ['1', '2', '3', '4'];
+  const items = [...cases.map((c, i) => item('a', c, [1, 1, 0.2, 0.2][i], i < 2)), ...cases.map((c, i) => item('b', c, [1, 0.2, 0.2, 1][i], [true, false, false, true][i]))];
+  const [r] = agreement(['a', 'b'], cases, items);
+  near(r.absDiff.score.meanAbsDiff, 0.4); // both jurors average 0.6, yet they differ by 0.4 per item
+  assert.deepEqual([r.exactScoreAgreement, r.passAgreement], [2, 2]);
+  near(r.kappa.kappa, 0);
+  assert.match(agreementMarkdown([r]), /Cohen's kappa on pass\/fail 0\.000/);
+  assert.deepEqual(jurorSettings({ id: 'codex:x', family: 'openai', effort: 'low' }), { family: 'openai', effort: 'low', temperature: 'cannot be set or verified', modelVersionVerified: false });
+  assert.equal(jurorSettings({ id: `claude:${J.SETTINGS.judge.model}`, family: 'anthropic' }).temperature, '0, enforced');
+});
+
+test('noise headline: the paired difference leads, and every measure where Judge v2 is worse is listed', () => {
+  const R = require('./noise_report.cjs');
+  const stat = (sd, mad, flip) => ({ sd, mad, flip });
+  const v2 = new Map([['x', stat(0.2, 0.01, true)], ['y', stat(0, 0, false)]]);
+  const old = new Map([['x', stat(0.05, 0.05, false)], ['y', stat(0.05, 0.05, false)]]);
+  const c = R.pairedMeasures(v2, old);
+  near(c.mad.diff, -0.045);
+  near(c.rmsSd.diff, Math.sqrt(0.02) - 0.05);
+  near(c.flipRate.diff, 0.5);
+  assert.deepEqual(R.worseThan({ 'Judge v2 minus old': c }).map((w) => w.measure), ['RMS SD', 'pass/fail flip rate']);
+  const md = R.headline({ comparisons: { 'fixed answers: Judge v2 (with re-judging) minus old': c } }, { oldJudge: 'old-m', judge: 'new-m' });
+  assert.match(md, /^# Judge noise[^\n]*\n\n\*\*Paired difference[^\n]*-0\.045/);
+  assert.match(md, /No control row was run, so this is a limitation/);
+  assert.match(md, /pass\/fail flip rate, fixed answers/);
+  assert.doesNotMatch(md, /0\.078/);
+});
+
+test('the control row adds the old prompts on the v2 model to the fixed answers only', () => {
+  const { kindsFor } = require('./noise.cjs');
+  assert.deepEqual(kindsFor('fixed', true), ['old', 'v2', 'oldctl']);
+  assert.deepEqual(kindsFor('gen:t0:rep1', true), ['old', 'v2']);
+  assert.deepEqual(kindsFor('fixed', false), ['old', 'v2']);
+});
+
+test('Langfuse push: new configs once, numbers only, judge-free values once per case, draft nuggets refused', async () => {
+  const P = require('./push_langfuse.cjs');
+  const manifest = { flags: { judgeVersion: 'judge-v2.4', nuggets: { status: 'frozen', hash: 'h' } } };
+  const items = ['a', 'b'].map((juror) => ({ caseId: 'c', juror, score: 0.5, faithfulness: 1, recall: null, goldOverlapShare: 1, bestGoldIou: 0.5 }));
+  const scores = P.scoresOf(manifest, items, 'r1');
+  assert.equal(scores.length, 2 * 2 + 2); // combined and faithfulness per juror, the two code metrics once
+  assert.deepEqual(scores.map((s) => s.id), P.scoresOf(manifest, items, 'r1').map((s) => s.id));
+  assert.deepEqual(Object.keys(scores[0].metadata).sort(), ['caseId', 'juror', 'nuggetHash', 'run']);
+  assert.throws(() => P.scoresOf({ flags: { judgeVersion: 'judge-v2.4', nuggets: { status: 'draft' } } }, items, 'r1'), /not frozen/);
+  assert.throws(() => P.scoresOf({ flags: { judgeVersion: 'judge-v2.3' } }, items, 'r1'), /judge-v2.4/);
+  const calls = [];
+  const result = await P.push(scores, async (method, url, body) => {
+    calls.push({ method, url, body });
+    if (method === 'GET') return { data: [{ name: 'judge_v2_4_combined', id: 'existing' }], meta: { totalPages: 1 } };
+    return { id: `new-${body.name}` };
+  });
+  assert.equal(result.configsCreated.length, 3);
+  const written = calls.filter((c) => c.url === '/api/public/scores');
+  assert.equal(written.length, scores.length);
+  assert.equal(written.find((c) => c.body.name === 'judge_v2_4_combined').body.configId, 'existing');
+  await assert.rejects(async () => P.httpRequest({})('GET', '/x'), /are required/);
+  await assert.rejects(P.httpRequest({ LANGFUSE_BASE_URL: 'http://x', LANGFUSE_PUBLIC_KEY: 'p', LANGFUSE_SECRET_KEY: 'top-secret' }, async () => ({ ok: false, status: 401 }))('GET', '/api/public/score-configs?page=1'),
+    (e) => e.message === 'Langfuse GET /api/public/score-configs answered 401');
+});

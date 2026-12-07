@@ -1,0 +1,94 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0024|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10733,
+    "score": 0.46153846153846156,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.46153846153846156,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A hundred thousand people in the stadium and millions more are watching live.",
+            "reason": "Cited text says \"More than a hundred thousand people\" in the stadium, so the answer drops the lower-bound qualifier and states an exact number.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The text mentions \"Que padre! Que padre? Miren! Gringos! You're all alive. What happened? How did you escape? Harold, he saved us. So he's dead? Hey. I was worried about you. What about you? Me too. But I promised you, I always come back. What the hell? I th-I thought that was the vibe. Guys, behave. Come with me. Try not to kill each other.\"",
+            "reason": "The cited text runs only up to \"Me too.\"; the words \"But I promised you, I always come back\" through \"Try not to kill each other\" do not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'A hundred thousand people in the stadium', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states 'millions more are watching live', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes 'Que padre! Que padre?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes 'Miren! Gringos!' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'You're all alive.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes 'What happened?' and 'How did you escape?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes 'Harold, he saved us.', stating that Harold saved them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer quotes 'So he's dead?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer never says the segment ends mid-sentence; it instead continues past 'Hey. I' with 'I was worried about you', contradicting the stated endpoint.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:18.075Z"
+}

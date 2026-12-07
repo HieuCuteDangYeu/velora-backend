@@ -1,0 +1,123 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0020|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7412,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says \"they control us through the media\".",
+            "reason": "The cited text includes \"They control us through the media.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges listeners to \"believe only your own eyes.\"",
+            "reason": "The cited text includes \"Believe only your own eyes.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker states \"I'm here to see one of your patients.\"",
+            "reason": "The cited text includes \"I'm here to see one of your patients.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker adds \"Follow me.\"",
+            "reason": "The cited text includes \"Follow me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker addresses someone as \"Mom?\"",
+            "reason": "The cited text includes \"Mom?\"; the addressee attribution is generic and not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"I have been waiting for you.\"",
+            "reason": "The cited text includes \"I have been waiting for you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker mentions \"He was right in my...\"",
+            "reason": "The cited text within 1.5–49.06s contains \"He was right in my\", matching the truncated quoted line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes \"they control us through the media\", matching the nugget with the same wording and meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes \"believe only your own eyes\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states \"I'm here to see one of your patients\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"Follow me.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker addresses someone as \"Mom?\" and says \"I have been waiting for you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER ends with \"He was right in my...\" using an ellipsis, which implies truncation, but never explicitly says the segment ends mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:36.960Z"
+}

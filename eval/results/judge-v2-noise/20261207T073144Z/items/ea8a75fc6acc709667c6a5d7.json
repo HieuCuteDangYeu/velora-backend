@@ -1,0 +1,314 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0089|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0089",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 23441,
+    "score": 0.7063492063492062,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7063492063492063,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.5555555555555556,
+        "vitalRecall": 0.5,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Two men are visible.",
+            "reason": "Cited text says 'Two men in a bedroom, one lying in bed and the other standing beside him.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bedroom is visible.",
+            "reason": "Cited text says 'Two men in a bedroom'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bed is visible.",
+            "reason": "Cited text says 'one lying in bed' and lists 'bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window with curtains is visible.",
+            "reason": "Cited text lists 'window curtains'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pillow is visible.",
+            "reason": "Cited text lists 'pillow'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A blanket is visible.",
+            "reason": "Cited text lists 'blanket'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes objects and people but never states that no text appears, so the absence of text is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer lists 'two men, a bedroom', which states two men in a bedroom.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer mentions a bed and two men but never says one man is lying in bed.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer does not say the other man is standing beside him or describe any man's position.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists 'a bed, a window with curtains', which matches the bed, window and curtains.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists 'a pillow, and a blanket' as visible objects.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.7063492063492063,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.5555555555555556,
+        "vitalRecall": 0.5,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Two men are visible.",
+            "reason": "Cited text says 'Two men in a bedroom'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bedroom is visible.",
+            "reason": "Cited text says 'Two men in a bedroom'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bed is visible.",
+            "reason": "Cited text says 'lying in bed' and lists 'bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window with curtains is visible.",
+            "reason": "Cited text lists 'window curtains', which entails a window with curtains.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pillow is visible.",
+            "reason": "Cited text lists 'pillow'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A blanket is visible.",
+            "reason": "Cited text lists 'blanket'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes objects and says nothing about text, so the absence of readable text is not stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer lists 'two men' and 'a bedroom', which states that two men are in a bedroom.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer mentions a bed but never says that one man is lying in it.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer does not say that the other man is standing beside the first.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists 'a bed' and 'a window with curtains', covering the bed, window and curtains.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists 'a pillow, and a blanket' as objects.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.7063492063492063,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.5555555555555556,
+        "vitalRecall": 0.5,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Two men are visible.",
+            "reason": "Cited text says 'Two men in a bedroom, one lying in bed and the other standing beside him.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bedroom is visible.",
+            "reason": "Cited text says 'Two men in a bedroom.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bed is visible.",
+            "reason": "Cited text says one man is 'lying in bed' and lists 'bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window with curtains is visible.",
+            "reason": "Cited text lists 'window curtains' as visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pillow is visible.",
+            "reason": "Cited text lists 'pillow' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A blanket is visible.",
+            "reason": "Cited text lists 'blanket' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text lists only objects and people and never states that no readable text appears, so the absence claim is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'two men, a bedroom', which matches that two men are in a bedroom.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists two men and a bed but never says one man is lying in bed.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention either man standing beside the other.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists 'a bed, a window with curtains', covering the bed, window and curtains.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly lists 'a pillow, and a blanket' as visible objects.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:42:15.112Z"
+}

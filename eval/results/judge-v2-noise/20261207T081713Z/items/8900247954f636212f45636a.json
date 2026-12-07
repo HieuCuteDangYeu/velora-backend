@@ -1,0 +1,165 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0017|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10829,
+    "score": 0.9772727272727273,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9772727272727273,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 11,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Shhhhhh.\" occurs in the video.",
+            "reason": "Cited text begins with \"Shhhhhh.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Why have you brought me beyond the wards?\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I thought we were to discuss the contract terms.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"This is my sanctuary since I was an elfling of 30 summers.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You are the first soul I have ever led here.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Why-why would you show me this?\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I am only your contracted bondmate.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"For a thousand years I have navigated the venomous politics of the Silver Council.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Every smile hides a blade.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Every alliance conceals treachery.\" occurs in the video.",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I\" occurs in the video as the final word of the quoted passage.",
+            "reason": "Cited text ends with the word \"I\" as the answer does.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer opens with the quoted line \"Shhhhhh.\", matching the hushed opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer includes \"Why have you brought me beyond the wards? I thought we were to discuss the contract terms.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer includes \"This is my sanctuary since I was an elfling of 30 summers.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer includes \"You are the first soul I have ever led here.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer includes \"I am only your contracted bondmate\" and \"Why-why would you show me this?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer includes \"For a thousand years I have navigated the venomous politics of the Silver Council.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer includes \"Every smile hides a blade. Every alliance conceals treachery.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer's quote ends mid-sentence at \"I\", which reflects the truncation, but it never explicitly states that the segment is incomplete.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:20:47.950Z"
+}

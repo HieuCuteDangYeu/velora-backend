@@ -1,0 +1,138 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0137|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0137",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 17009,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a black and white uniform is gesturing with her hands.",
+            "reason": "Citation 1 at 33.6s states the same visual description.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing a bow tie and apron.",
+            "reason": "Citation 1 at 33.6s lists 'bow tie apron' as visible.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment includes instructions to get \"Hors Bessie\" out of her blanket, make sure she showers properly, and bring her downstairs to have dinner with the speaker, along with getting her clean clothes and handling her with care.",
+            "reason": "Citation 2 contains each instruction; 'with me' is the speaker, and 'Hors Bessie' is the named addressee.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "There is dialogue expressing feelings about the Alpha, such as \"Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one,\"",
+            "reason": "Citation 2 contains the quoted line verbatim, and it expresses the speaker's reaction to the Alpha.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech includes a demand, \"Don't touch me.\"",
+            "reason": "Citation 2 contains the exact line \"Don't touch me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker mentions someone giving the maids a hard time.",
+            "reason": "Citation 2 has \"hear you're giving the maids a hard time\", which is the same content with a mishearing of 'hear'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker asks, \"Would you like me to do what they're supposed to do instead? What? Should I bathe you? No! How dare you say that to me! Why can't I? Aren't you the one who works at a brothel? She calms his ass. Owned by the Alpha? They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?\"",
+            "reason": "Citation 2 contains the full quoted passage verbatim; the reporting word 'asks' is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states the sampled frame at 33.6 s shows a woman in a black and white uniform gesturing with her hands.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says she is wearing a bow tie and apron, which matches the listed visible-frame items, though it is phrased as clothing worn rather than frame text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the speech includes instructions to get the woman out of her blanket and make sure she showers properly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says the speech tells them to bring her downstairs for dinner with the speaker and to get her clean clothes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer explicitly says the speech includes handling her with care.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes 'Don't touch me' but omits the staff reply that they only want to remove the blanket and follow the Alpha's instructions.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes the offer to do the maids' job and the bathing question, followed by 'No! How dare you say that'; the refusal is implied, and the speaker is not identified as staff.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer quotes her saying she knew werewolves existed, never been this close to one, and been kidnapped by one.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer quotes the werewolves described as creatures with fangs and claws and ends with 'Could I really feel safe, Tear?'.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:06.760Z"
+}

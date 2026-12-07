@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0083|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0083",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7801,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "reason": "The cited text states the same woman, the bead curtain, the smile and the hands held together at 45.533s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects visible are a wooden beads woman scarf.",
+            "reason": "The phrase 'wooden beads woman scarf' appears verbatim as a line in the cited text, though the text does not label it as an object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer opens by stating an elderly woman stands in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says the woman stands behind a curtain of wooden beads.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the woman is smiling.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says the woman is holding her hands together.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists a scarf among the visible objects, though the phrasing 'a wooden beads woman scarf' is garbled.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:57:46.569Z"
+}

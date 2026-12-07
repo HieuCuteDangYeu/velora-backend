@@ -1,0 +1,50 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0004|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "answerType": "QUOTE",
+    "ms": 4308,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The words \"grew up here\" occur in the video.",
+            "reason": "Citation 1's text contains \"grew up here\" (e.g., \"he grew up here.\" and \"grew up here. Get away from me.\") within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER gives \"grew up here.\" as the first sentence, while the nugget requires \"Get away from me.\"; the ANSWER names a different sentence and does not mention the nugget's sentence.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:32:06.214Z"
+}

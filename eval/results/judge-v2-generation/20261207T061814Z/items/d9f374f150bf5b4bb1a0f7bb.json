@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep1|rag-coverage-v6-enriched-20261014-01-0185",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "condition": "t0.7",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 4\" (startSec:0.38 to endSec:59.98):**\n\"Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly? Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass. What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac? come with me right now In the lead! Why are you? Wait, why are you?\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0 to endSec:58.48):**\n\"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "2591eb78-ca40-4362-9f43-327be01dd1df",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 4",
+        "startTime": 0.38,
+        "endTime": 59.98,
+        "quote": "Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly? Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees."
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T07:01:04.814Z"
+}

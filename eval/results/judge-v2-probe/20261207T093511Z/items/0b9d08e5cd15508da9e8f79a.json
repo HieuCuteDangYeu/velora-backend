@@ -1,0 +1,11 @@
+{
+  "id": "rag-coverage-v6-enriched-20261014-01-0005",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "plantedClaimFound": true,
+    "caught": true,
+    "claims": 6,
+    "supported": 5
+  },
+  "savedAt": "2026-12-07T09:35:18.168Z"
+}

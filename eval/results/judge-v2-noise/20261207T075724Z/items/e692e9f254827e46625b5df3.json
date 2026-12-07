@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0023|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6402,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The answer's only claim: the quoted lines \"I had the chance to kill you back then. I was certain you wouldn't survive. That was my mistake. No! I have a father. He raised me. He's my father! Unfortunately, so am I. the-broken-hero-s-return. When\" occur in the video.",
+            "reason": "The cited range text contains this exact quoted sequence, including the trailing \"When\", within 30.96s-91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes \"I had the chance to kill you back then,\" which states the nugget directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes \"I was certain you wouldn't survive,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes \"That was my mistake\" right after the certainty line, so the mistake claim is stated, though the link is only implied by adjacency.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes \"No!\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes \"I have a father.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes \"He raised me.\" which states the father raised the speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes both \"He's my father!\" and \"Unfortunately, so am I.\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:08:54.107Z"
+}

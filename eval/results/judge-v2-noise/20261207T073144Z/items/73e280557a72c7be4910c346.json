@@ -1,0 +1,352 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0084|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0084",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 32495,
+    "score": 0.878968253968254,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8194444444444444,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.8888888888888888,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Two men are in a jewelry store.",
+            "reason": "The cited text states 'Two men in a jewelry store.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One man is showing the other a necklace.",
+            "reason": "The cited text states 'one showing the other a necklace.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The necklace is in a jewelry display case.",
+            "reason": "The text lists 'jewelry display case' as a visible object but does not state that the necklace is inside it.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Nearby there are necklaces.",
+            "reason": "The text lists 'necklace' as an object, but does not state plural necklaces or that they are nearby.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "There are shoes on shelves.",
+            "reason": "The cited text lists 'shoes on shelves.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a black coat.",
+            "reason": "The cited text lists 'black coat.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a gray jacket.",
+            "reason": "The cited text lists 'gray jacket.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a watch.",
+            "reason": "The cited text lists 'watch.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states that two men are in a jewelry store, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says one man is showing the other a necklace, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the man is showing the necklace in a jewelry display case, so the case is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states shoes on shelves.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions a black coat but does not say one man wears it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions a gray jacket but does not say the other man wears it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states a watch is visible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.9444444444444444,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8888888888888888,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Two men are in a jewelry store.",
+            "reason": "Cited text says \"Two men in a jewelry store\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One man is showing the other a necklace in a jewelry display case.",
+            "reason": "Cited text says \"one showing the other a necklace\" and lists \"jewelry display case\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nearby there are necklaces.",
+            "reason": "Cited text lists \"necklace\" among visible objects; plural and the spatial word \"nearby\" are a fair reading of the same frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nearby there are shoes on shelves.",
+            "reason": "Cited text lists \"shoes on shelves\" among visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nearby there is a black coat.",
+            "reason": "Cited text lists \"black coat\" among visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nearby there is a gray jacket.",
+            "reason": "Cited text lists \"gray jacket\" among visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nearby there is a watch.",
+            "reason": "Cited text lists \"watch\" among visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states two men are in a jewelry store, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says one man is showing the other a necklace.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says one man shows a necklace 'in a jewelry display case', so the case is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says shoes are on shelves.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions 'a black coat' only as a nearby object and does not attribute it to one of the men.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions 'a gray jacket' only as a nearby object and does not attribute it to the other man.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer lists 'a watch' among visible items.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.873015873015873,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.8888888888888888,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Two men are in a jewelry store",
+            "reason": "Cited text says \"Two men in a jewelry store.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "one man is showing the other a necklace in a jewelry display case",
+            "reason": "Cited text says one is showing the other a necklace and separately lists a jewelry display case, but never places the necklace inside the case.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Nearby there are necklaces",
+            "reason": "Cited text lists a necklace as a visible object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "shoes on shelves",
+            "reason": "Cited text lists \"shoes on shelves.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "a black coat",
+            "reason": "Cited text lists \"black coat.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "a gray jacket",
+            "reason": "Cited text lists \"gray jacket.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "a watch",
+            "reason": "Cited text lists \"watch.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states two men are in a jewelry store, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states one man is showing the other a necklace.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER mentions a jewelry display case where the necklace is shown.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states shoes are on shelves.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER mentions a black coat only as a nearby object and does not say one man wears it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER mentions a gray jacket only as a nearby object and does not say the other man wears it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states a watch is visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:41:08.129Z"
+}

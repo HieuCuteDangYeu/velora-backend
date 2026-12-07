@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0039|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5760,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line: \"system. Yes, my lord. planet overheating level 14% Stop this! There are billions of people down Neil! there! Children, families, don't do this! all of this just to kill him. You're willing to destroy an entire\" occurs in the video.",
+            "reason": "The exact quoted text appears verbatim in citation 1's [12.42s-69.58s] transcript line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes \"planet overheating level 14%\", matching the 14% figure exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes \"Stop this!\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"There are billions of people down Neil! there!\", which states the billions-of-people line (the nugget's 'down there' is the same words split by an interjection).",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"Children, families, don't do this!\", addressing children and families and telling them not to do this.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes \"all of this just to kill him.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes \"system. Yes, my lord.\" which gives the reply to the system prompt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer ends with \"You're willing to destroy an entire\", cut off mid-sentence as the nugget describes.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:38.720Z"
+}

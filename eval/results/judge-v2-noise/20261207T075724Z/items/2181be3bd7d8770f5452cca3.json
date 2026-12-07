@@ -1,0 +1,88 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8766,
+    "score": 0.4791666666666667,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4791666666666667,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted passage (\"heart. You will live. ... Saving your life counts as disobeying.\") occurs in the video.",
+            "reason": "The answer is only a quoted passage, so it is one claim; it includes \"I gave you one Healer! You need a healer!\", which does not appear in the cited text (the transcript reads \"I gave you one order\").",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer names 'Episode 23 of The Silver Bind' explicitly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer contains the line 'You will live.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer contains 'Oh, come on.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains 'Stay alive.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer contains 'That's enough!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains 'You spent everything you have!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains 'You need a healer!' (appears twice).",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer contains 'You reckless, impossible, infuriating woman.' as a direct address.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes 'I gave you one' but continues the line to 'order, one order...', so it does not present the line as cut off or unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:07:05.272Z"
+}

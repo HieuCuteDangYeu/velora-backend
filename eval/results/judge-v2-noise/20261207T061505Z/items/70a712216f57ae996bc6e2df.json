@@ -1,0 +1,139 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0072|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0072",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 18755,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman is visible in the frame at 13.32 s.",
+            "reason": "Cited text opens with \"An older woman\" at 13.32s, so a woman is stated to be present.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is older.",
+            "reason": "Cited text says \"An older woman\" at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman has red hair.",
+            "reason": "Cited text says \"red hair\" for the woman at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman has gray roots in her hair.",
+            "reason": "Cited text says \"gray roots\" in the same description at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman wears a purple dress.",
+            "reason": "Cited text says she is \"wearing a purple dress\" at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The dress has black lace trim.",
+            "reason": "Cited text says \"purple dress with black lace trim\" at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman wears a pearl headband.",
+            "reason": "The second text line lists \"pearl headband\" among the frame's details at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman wears gold hoop earrings.",
+            "reason": "Cited text lists \"gold hoop earrings\" for the woman at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman wears multiple gold necklaces.",
+            "reason": "Cited text says \"multiple gold necklaces\" at 13.32s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER opens with 'Older woman', so the older woman being visible is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says 'red hair and gray roots', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says 'purple dress with black lace trim', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'gold hoop earrings', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER lists 'multiple gold necklaces', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER lists 'a pearl headband', matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:24:27.159Z"
+}

@@ -1,0 +1,286 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0002|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 43614,
+    "score": 0.861111111111111,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers wonder whether more twists await tonight.",
+            "reason": "Cited text asks 'are there even more twists waiting for us tonight?' which the claim restates.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speakers declare, \"Let the real game begin.\"",
+            "reason": "The exact phrase appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They mention the title \"The Broken Hero's Return.\"",
+            "reason": "The cited text contains 'The Broken Hero's Return' as a spoken phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker asks, \"Are you sure he'll come?\"",
+            "reason": "The quoted question is in the text, but the transcript has no speaker labels, so 'one speaker' is not stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The other speaker answers confidently, \"Absolutely, he won't be able to resist.\"",
+            "reason": "The quoted words are present, but the text has no speaker labels and does not say the answer was confident.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "He is addicted to their admiration.",
+            "reason": "The cited text says 'He's addicted to their admiration.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speakers wonder whether more twists await tonight, which matches the nugget's question about more twists tonight.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes the speakers declaring \"Let the real game begin.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER mentions the title \"The Broken Hero's Return\" exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says one speaker asks \"Are you sure he'll come?\", which states the same question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the other speaker answers \"Absolutely, he won't be able to resist,\" matching the nugget's answer and negation.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers wonder whether more twists await tonight.",
+            "reason": "Cited text asks whether there are even more twists waiting for us tonight.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speakers declare, \"Let the real game begin.\"",
+            "reason": "Cited text contains the exact line \"Let the real game begin.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speakers mention the title \"The Broken Hero's Return.\"",
+            "reason": "Cited text contains \"The Broken Hero's Return\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Someone asks, \"Are you sure he'll come?\"",
+            "reason": "Cited text contains the question \"Are you sure he'll come?\" (no speaker labels given).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A different speaker replies, \"Absolutely, he won't be able to resist,\" and does so confidently.",
+            "reason": "The quoted reply is in the cited text, but the transcript has no speaker labels, so a distinct second speaker is not stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The reply says he is addicted to something (the answer is cut off after \"addicted to\").",
+            "reason": "Cited text states \"He's addicted to their admiration.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the speakers wonder whether more twists await tonight, which paraphrases the question about even more twists waiting tonight.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Let the real game begin.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer mentions the title \"The Broken Hero's Return\" exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says one speaker asks \"Are you sure he'll come?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says \"Absolutely, he won't be able to resist,\" matching the affirmative answer and the negation.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers wonder whether more twists await tonight.",
+            "reason": "Cited text asks whether there are even more twists waiting tonight; the plural 'speakers' is generic framing, not a speaker attribution.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speakers declare \"Let the real game begin.\"",
+            "reason": "The exact phrase appears in the cited text; no speaker is named there, so the declaration is stated without attribution.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They mention the title \"The Broken Hero's Return.\"",
+            "reason": "The cited text contains the title 'The Broken Hero's Return'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker asks, \"Are you sure he'll come?\"",
+            "reason": "The question wording appears in the cited text, but the transcript has no speaker labels, so attributing it to 'one' speaker is not stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The other speaker answers confidently, \"Absolutely, he won't be able to resist.\"",
+            "reason": "The quoted answer appears, but the cited text gives no speaker identity and does not describe the answer as confident.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The speaker adds that he is addicted to (their admiration).",
+            "reason": "The cited text states 'He's addicted to their admiration' right after the answer.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speakers wonder whether more twists await tonight, matching the question about even more twists waiting tonight.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes \"Let the real game begin.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says they mention the title \"The Broken Hero's Return\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says one speaker asks \"Are you sure he'll come?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER gives the reply \"Absolutely, he won't be able to resist\" with the negation intact; the trailing 'addicted to' is cut off but the nugget's content is fully stated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:48.844Z"
+}

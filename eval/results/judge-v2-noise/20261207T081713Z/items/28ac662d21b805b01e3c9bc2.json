@@ -1,0 +1,261 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0179|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12315,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 23,
+        "supported": 23,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Darius D'Avina Wait...you're serious? do i look like a witch to you?",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Then explain to me why Zeus listens to you.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Ssorea-Dude, I just saw Ssorea storming out. She looked really upset. Her eyes were watery.",
+            "reason": "Cited text 1 contains this exact line, including all three sentences.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Ssorea-Dame-It's nothing. We just had a little talk.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Ssorea-Dame-That girl is your mate, Darius. And from what I've seen, she's a good girl. More than that,",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I have to do this. For her.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to see her.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to understand.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Miranda, what are you doing here?",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Cornelius, please.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I've brought your child.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She's our baby.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Let's raise her together.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I can't do it alone.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What child?",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I told you to abort that thing.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Get out of here.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "You're a monster!",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What sort of man abandons his own child?",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Shut up.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She calms his savage wolf.. narto-drama.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'do i look like a witch to you?' and 'Then explain to me why Zeus listens to you' in the Episode 17 segment, with Darius D'Avina named.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'Soryea, although you are my mate' followed by 'you're some girl from a brothel... to me and to everybody else' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes Ssorea 'storming out' and 'She looked really upset. Her eyes were watery.' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'That girl is your mate, Darius. And from what I've seen, she's a good girl.' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 segment opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'I've brought your child' and 'She's our baby. Let's raise her together. I can't do it alone.' in Episode 1; speaker and addressee are implied rather than stated, but the lines match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'I told you to abort that thing.' and 'Get out of here.' in the Episode 1 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'You're a monster!' and 'What sort of man abandons his own child?' but never names Cornelius as the target.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:17:44.234Z"
+}

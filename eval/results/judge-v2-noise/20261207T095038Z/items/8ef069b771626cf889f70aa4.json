@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0007|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0007",
+    "answerType": "QUOTE",
+    "ms": 7581,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 10.3–48.6 seconds is \"Hero's Return Wait... you're Outrider?\"",
+            "reason": "The cited text shows 'Hero's Return' is a label/title prefix; the first complete sentence is 'Wait... you're Outrider?' without the prefix.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The nugget claims the first sentence is \"you're Outrider?\" but the actual first complete sentence is \"Hero's Return Wait... you're Outrider?\" The ANSWER contradicts this.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:53:50.444Z"
+}

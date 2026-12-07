@@ -1,0 +1,122 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0031|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0031",
+    "answerType": "QUOTE",
+    "ms": 25862,
+    "score": 0.9166666666666666,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The text \"the insult is unforgivable.\" appears within the cited range 30.6–81.38s of The Silver Bind Episode 8.",
+            "reason": "Citation 1 contains the exact sentence \"the insult is unforgivable.\" in its 30.6s–81.38s block.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"the insult is unforgivable.\" is the first complete sentence in the segment spanning 30.6–81.38s.",
+            "reason": "The 30.6s–81.38s block begins with \"House Dawn Weaver.\", which precedes the quoted sentence, so it is not the first sentence in that range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'the insult is unforgivable.', which matches the nugget's wording exactly (case differences only).",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the 30.6–81.38 s segment is \"the insult is unforgivable.\"",
+            "reason": "The cited 30.6s–81.38s text reads \"House Dawn Weaver. the insult is unforgivable.\"; the only preceding item is the fragment \"House Dawn Weaver.\", so the quoted sentence is the first full sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states 'the insult is unforgivable.', which matches the nugget's wording and meaning exactly, with no changed detail.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The insult is unforgivable.",
+            "reason": "Citation 1 contains the verbatim sentence \"the insult is unforgivable.\" inside the 30.6s-81.38s text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states 'the insult is unforgivable.', which matches the nugget verbatim apart from capitalization.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:21:09.377Z"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0129|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0129",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5854,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 84.92 seconds shows three women sweeping leaves on a grassy area",
+            "reason": "Citation 1 explicitly states this visual description for the 84.92s timestamp",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The sampled frame at 84.92 seconds shows a broom apron dress building trees leaves",
+            "reason": "Citation 1 includes this phrase in the textInRange for the 84.92s visual evidence",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment from 62.88–114.9 seconds includes the quoted dialogue starting with 'Oh, Kifana. You know we were like....' and ending with 'I'm heading to work. Ss.'",
+            "reason": "Citation 2 provides the complete transcript text for this time range, matching the quoted speech in the answer",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Three women sweeping leaves on a grassy area' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'broom apron dress building trees leaves' which covers all objects mentioned in the nugget (broom, apron, dress, trees, leaves).",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'at the orphanage, we worked everyday' which matches the nugget's claim about working every day at an orphanage.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'when I turned 19, the woman who ran it loaded some of us into a van and we were at the brothel' which matches all details in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'it wasn't by choice' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Kifana what's happened?' which matches the nugget's claim that the speaker addresses Kifana and asks what has happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'hey, you're not gonna say anything' which matches the nugget's statement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'I feel much better now, I'm heading to work' which matches the nugget's claim about feeling better and heading to work.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:52:31.655Z"
+}

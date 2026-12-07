@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0025|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0025",
+    "answerType": "QUOTE",
+    "ms": 6323,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": null,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The words \"What happened? How did you escape? Harold, he saved us. So he's dead?\" occur in the video.",
+            "reason": "The answer is only a quoted multi-sentence line, so it is one claim; citation 1 contains that exact sequence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The nugget claims the reference contains no facts and is only the question 'What happened?'. The ANSWER makes no such claim about the reference; it gives dialogue lines instead, so this is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:08:04.766Z"
+}

@@ -1,0 +1,126 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0088|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0088",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 9508,
+    "score": 0.8125,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8125,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.625,
+        "vitalRecall": 0.5,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "reason": "The cited text states an older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The younger woman has brown hair and a pink top.",
+            "reason": "The cited text states the younger woman has brown hair and a pink top.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A TV is visible.",
+            "reason": "The cited text lists 'TV' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A fireplace is visible.",
+            "reason": "The cited text lists 'fireplace' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl necklace is visible.",
+            "reason": "The cited text lists 'pearl necklace' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl bracelet is visible.",
+            "reason": "The cited text lists 'pearl bracelet' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A lace collar is visible.",
+            "reason": "The cited text lists 'lace collar' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gold ring is visible.",
+            "reason": "The cited text lists 'gold ring' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer gives gray hair and a purple dress and pearl necklace/bracelet, but describes a lace collar rather than a purple lace dress; the lace detail is changed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the older woman sits and speaks to a younger woman in a pink top, which matches facing a younger woman in pink.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists a TV among visible objects; the 'partly visible' qualifier is not stated but is not a number, name, or negation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists a fireplace among visible objects; the 'partly visible' qualifier is not stated but does not change the core fact.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists objects and never states that no readable text is legible in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:02:55.829Z"
+}

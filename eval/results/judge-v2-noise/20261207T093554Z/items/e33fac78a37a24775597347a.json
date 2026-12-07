@@ -1,0 +1,134 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0039|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7712,
+    "score": 0.8920454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8920454545454546,
+        "faithfulness": 0.875,
+        "citationPrecision": 1,
+        "citationRecall": 0.875,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A system addresses a lord",
+            "reason": "The text shows 'Yes, my lord' but does not establish that a system is the speaker addressing the lord.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Reports the planet's overheating level as 14%",
+            "reason": "The exact phrase 'planet overheating level 14%' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Urges 'Stop this!'",
+            "reason": "The exact phrase 'Stop this!' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Says there are billions of people down",
+            "reason": "The phrase 'There are billions of people down' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Mentions Neil",
+            "reason": "The name 'Neil' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Calls on children and families not to act",
+            "reason": "The phrase 'Children, families, don't do this!' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Claims the actions are solely to kill him",
+            "reason": "The phrase 'all of this just to kill him' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Accuses the listener of being willing to destroy an entire (unspecified) entity",
+            "reason": "The phrase 'You're willing to destroy an entire' appears in the cited text, with the entity unspecified within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'reports the planet's overheating level as 14%' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'urges \"Stop this!\"' which matches the nugget's quoted phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'says there are billions of people down' which matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'calls on children and families not to act' which conveys the same meaning as the nugget's 'tells them not to do this'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'claims the actions are solely to kill him' which paraphrases the nugget's quoted phrase 'all of this just to kill him'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'a system addresses a lord' but does not mention the specific reply 'Yes, my lord' to a system prompt.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'accuses the listener of being willing to destroy an entire (unspecified) entity' which captures the cut-off line but adds interpretation of 'entity' rather than leaving it unspecified as the nugget requires.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:39:50.006Z"
+}

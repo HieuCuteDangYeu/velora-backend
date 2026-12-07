@@ -1,0 +1,41 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0025|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0025",
+    "answerType": "QUOTE",
+    "ms": 5920,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": null,
+        "citationPrecision": null,
+        "citationRecall": null,
+        "recall": 0,
+        "vitalRecall": null,
+        "claims": 0,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER is only the question \"What happened?\" and does not state that the reference has no facts or is just a question.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:19:56.939Z"
+}

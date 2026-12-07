@@ -1,0 +1,70 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0014|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7572,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"Hero's Return It's... Outrider Oh, finally that's not a good idea. Shiroffs Yee-ah! ... Impressive. Yee-ah! I see the powers really are hereditary. Unfortunately, I'm going to have to end\" occur in the video.",
+            "reason": "The cited 2.42s-94.5s transcript line contains this exact sequence, including the Yee-ah repetitions, Impressive, hereditary and 'have to end'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Outrider Oh, finally that's not a good idea' directly after 'Hero's Return It's...', matching the label and quote.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER shows 'Yee-ah!' repeated many times right after 'Shiroffs', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the word 'Impressive.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'I see the powers really are hereditary.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'Unfortunately, I'm going to have to end' and it stops there, but never states that the sentence is cut off or that the segment does not show how it ends; this is only implied.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:02.249Z"
+}

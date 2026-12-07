@@ -1,0 +1,146 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0125|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 11126,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.875,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "reason": "Citation 1 states an older woman with gray hair and purple dress sits and speaks to a younger woman.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The younger woman has brown hair and a pink top.",
+            "reason": "Citation 1 states the younger woman has brown hair and a pink top.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A TV fireplace is visible.",
+            "reason": "Citation 1 lists a TV fireplace among visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl necklace is visible.",
+            "reason": "Citation 1 lists a pearl necklace among visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl bracelet is visible.",
+            "reason": "Citation 1 lists a pearl bracelet among visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A lace collar is visible.",
+            "reason": "Citation 1 lists a lace collar among visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gold ring is visible.",
+            "reason": "Citation 1 lists a gold ring among visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line \"The Patriarch again. I'm sorry, Mrs. Opaline. ... Please, stick by\" occurs in the video.",
+            "reason": "Citation 2 contains the quoted sequence verbatim, including the garbled interleaved caption text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer gives an older gray-haired woman in a purple dress facing a younger brown-haired woman in a pink top, but it describes a lace collar rather than a lace dress.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer lists 'TV fireplace' among the visible details, which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists pearl necklace, pearl bracelet, lace collar, and gold ring as visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The speech quote includes 'I'm sorry, Mrs. Opaline. I'm sure the police will find him soon.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The quoted speech states 'The Patriarch killed my husband, Darius's father.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The quoted speech states werewolves take the Alpha throne at 20 and Darius had to take it at 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The quote says Darius has a problem with his wolf, it was untamed and restless from the first shift, and he cannot control his wolf.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The quote says 'I hate the patriarch so much,' 'I am glad Darius has taken that path too,' and 'He hates the patriarch more than anything.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The quote says 'I remembered accusing him of going to a brothel.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:17:43.656Z"
+}

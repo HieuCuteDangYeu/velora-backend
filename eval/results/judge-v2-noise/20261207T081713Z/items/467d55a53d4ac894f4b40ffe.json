@@ -1,0 +1,81 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0097|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0097",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6440,
+    "score": 0.6785714285714286,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6785714285714286,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.35714285714285715,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A humanoid lizard is standing next to a copper device.",
+            "reason": "Citation 1 states a humanoid lizard standing next to a copper device at 8.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green humanoid woman is lying down.",
+            "reason": "Citation 1 states a green humanoid woman lying down at 8.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone archway is in the background.",
+            "reason": "Citation 1 states a stone archway in the background at 8.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer gives a humanoid lizard beside a copper device, but omits the 'light robe' detail from the nugget.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer places the stone archway in the background; it does not say the humanoid stands beneath it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer has a green humanoid woman lying down, but does not state she is in the foreground.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not mention any readable text such as 'Stay still'.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:20:54.390Z"
+}

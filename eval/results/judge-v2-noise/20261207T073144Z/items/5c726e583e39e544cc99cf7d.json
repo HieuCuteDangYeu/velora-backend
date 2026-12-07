@@ -1,0 +1,141 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0021|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0021",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7259,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "you have a son",
+            "reason": "The cited text states \"You have a son.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "you violated the Empire's most sacred law",
+            "reason": "The cited text states \"You violated the Empire's most sacred law.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "only the Emperor may produce offspring",
+            "reason": "The cited text states \"Only the Emperor may produce offspring.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "throw him in prison",
+            "reason": "The cited text states \"Throw him in prison.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "fascinating",
+            "reason": "The cited text states \"Fascinating.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "take her to purification",
+            "reason": "The cited text states \"Take her... to purification.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Spanx-Blo-sat",
+            "reason": "The cited text contains \"Spanx-Blo-sat.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Vogar Planet, Quantum Jump Distance Three Stellar Spans displaying",
+            "reason": "The cited text contains the phrase \"Vogar Planet, Quantum Jump Distance Three Stellar Spans displaying\" in the 32.08s line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"you have a son\", matching the nugget's line of dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"you violated the Empire's most sacred law\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states \"only the Emperor may produce offspring\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"throw him in prison\", matching the command in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states \"fascinating\", matching the nugget's line of dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states \"take her to purification\", matching the command in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER names \"Vogar Planet\", which is the planet Vogar as the nugget states.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states \"Quantum Jump Distance Three Stellar Spans displaying\", matching the on-screen text nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:36.824Z"
+}

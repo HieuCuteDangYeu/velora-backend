@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7290,
+    "score": 0.4772727272727273,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4772727272727273,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted dialogue, from \"me. You'll be alright. I got you.\" through \"How the hell did you know that was gonna happen?\", occurs in the video.",
+            "reason": "The cited text is cut off at \"What did\" (~69 s); the quote's later lines (\"Don't talk about Outrider...\" onward) are not in the provided cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states \"Comm power 33%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states \"Combat power 32%\" as a consecutive phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"You seriously think you're gonna replace Outrider with numbers like that?\", which is the same question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"You shouldn't try to replace Outrider.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes \"You'll be alright. I got you.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer's quoted text includes \"32?\" with the question mark.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer gives the opening \"For all his power, he\" but runs on to \"still couldn't protect the people who mattered most,\" so it does not convey that the segment cuts off mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:51.170Z"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0004|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "answerType": "QUOTE",
+    "ms": 6657,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The quoted words \"grew up here. Get away from me. No one is coming to save you, EVE. So right now, you're mine. Man, this is so weird. Why would you eat that? I know, right? Don't\" occur in the video.",
+            "reason": "Citation 1 contains this exact passage verbatim, in the same order, within its cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer opens with the fragment grew up here. as the first sentence and never identifies Get away from me. as the first complete sentence; the phrase appears only later in the quote.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:23:29.233Z"
+}

@@ -1,0 +1,354 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0182|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 18272,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 34,
+        "supported": 34,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 2 contains: \"She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three.\"",
+            "reason": "Citation 1 text contains this exact sequence with minor caption artifacts (\"She-human\" and \"She-\" prefixes).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- Look at your arm. You have two more.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- Was the man a monster?\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- Well, I guess he couldn't get enough of me.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- You seem to really love this.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- Are you really going to let them use your body this way?\"",
+            "reason": "Citation 1 text contains \"Are you really going to let them use your body this way?\" without the \"She-\" prefix shown in answer.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- Wake up, Sariah. This is our life now.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- No.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- There was no way I was gonna let that be my reality.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- spread my legs for a stranger?\"",
+            "reason": "Citation 1 text contains \"spread my legs for a stranger?\" without the \"She-\" prefix shown in answer.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She- let just any man shove him side me like I was some toy?\"",
+            "reason": "Citation 1 text contains \"let just any man shove him side me like I was some toy?\" without the \"She-\" prefix shown in answer.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"no way.\"",
+            "reason": "Citation 1 text contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"Sariah, step up. please.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"I can't attend to a client.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"what do you mean?\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"you're in a brothel, you work.\"",
+            "reason": "Citation 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 2 contains: \"She calms his savage wolf-race-human-temptation.\"",
+            "reason": "Citation 1 text contains this exact line twice.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"I have to do this.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"For her.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"He has to see her.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"He has to understand.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"Miranda, what are you doing here?\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"Cornelius, please.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"I've brought your child.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"She's our baby.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"Let's raise her together.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"I can't do it alone.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"What child?\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"I told you to abort that thing.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"Get out of here.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"You're a monster!\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"What sort of man abandons his own child?\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"Shut up.\"",
+            "reason": "Citation 2 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains: \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 text contains \"She calms his savage wolf.. narto-drama.\" exactly as stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states the exact exchange: \"why are there so many hickeys on your neck? It's not that many. Just about three.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains the exact line: \"Look at your arm. You have two more.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes both lines: \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states the exact line: \"Wake up, Sariah. This is our life now.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the refusal: \"There was no way I was gonna let that be my reality.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes both statements: \"I can't attend to a client.\" and \"you're in a brothel, you work.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states the exact opening: \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER contains Miranda's lines: \"I've brought your child. She's our baby. Let's raise her together.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes both statements: \"I told you to abort that thing.\" and \"What sort of man abandons his own child?\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:57:42.496Z"
+}

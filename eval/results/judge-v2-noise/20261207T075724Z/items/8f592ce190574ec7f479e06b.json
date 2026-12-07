@@ -1,0 +1,96 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0078|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0078",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5960,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.75,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 3,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with blonde hair and bangs wearing a black shirt and white apron is visible.",
+            "reason": "Cited text states a woman with blonde hair and bangs wearing a black shirt and white apron.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A cup tray is visible.",
+            "reason": "Cited text lists 'cup tray' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "Cited text lists 'curtains' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a woman with blonde hair and bangs is visible, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the woman wears a black shirt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the woman wears a white apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions curtains but never mentions a window or the person being in front of them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says a cup is visible but does not place it at the lower edge of the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says a cup tray is visible, but does not state it is a serving tray at the lower edge.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not state that no readable text is visible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:31.781Z"
+}

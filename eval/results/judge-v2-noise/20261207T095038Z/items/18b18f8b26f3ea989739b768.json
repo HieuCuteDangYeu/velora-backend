@@ -1,0 +1,110 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 16739,
+    "score": 0.5606060606060607,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5606060606060607,
+        "faithfulness": 0.16666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.16666666666666666,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript contains \"me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he still couldn't protect the people who mattered most.\"",
+            "reason": "This exact sequence appears in the cited text range 46.26s-115.96669s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"What did you say? Don't talk about Outrider like you knew him. He And saved the world.\"",
+            "reason": "The cited text ends at 115.96669s and does not include these lines; they fall outside the specified time range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"who are you? The cook? The janitor? Don't you have toilets to swab?\"",
+            "reason": "These lines do not appear in the cited text for the 46.26–115.96669 second range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"Pick it up. We're training. You'll never reach 40%.\"",
+            "reason": "These lines do not appear in the cited text for the 46.26–115.96669 second range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"Your footwork's wrong. You're gonna plant your foot at the wrong angle. You'll lose your balance. Shut up.\"",
+            "reason": "These lines do not appear in the cited text for the 46.26–115.96669 second range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"How the hell did you know that was gonna happen?\"",
+            "reason": "This line does not appear in the cited text for the 46.26–115.96669 second range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states \"Comm power 33%\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states \"Combat power 32%\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains \"You seriously think you're gonna replace Outrider with numbers like that?\" which directly matches the nugget's paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"You shouldn't try to replace Outrider\" which matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact reassurance \"You'll be alright. I got you.\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains \"32?\" as a standalone question line, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes \"For all his power, he\" but continues with \"And saved the world\" rather than ending mid-sentence as the nugget claims.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:56:55.001Z"
+}

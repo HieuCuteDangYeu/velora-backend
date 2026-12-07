@@ -1,0 +1,70 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0005|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9743,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker finds the situation strange, questions why someone would eat something, urges not to kill the characters because they need to stay alive, notes that it was tough but claims it will be easy.",
+            "reason": "Cited text has 'this is so weird', 'Why would you eat that?', 'Don't kill them! We need them alive!', and 'That was tough. I told you it's gonna be easy.' All attach to the same speaker, so one claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer urges not to kill the characters because they need to stay alive, matching the must-not-kill and keep-alive points.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speaker finds it strange and questions why someone would eat something, which matches 'very weird, why would you eat that'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention another speaker agreeing with 'I know, right?'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says it was tough, which matches the speaker saying that was tough.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the speaker claims it will be easy, but omits that this was said to another person as a past statement ('I told you').",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:32:17.398Z"
+}

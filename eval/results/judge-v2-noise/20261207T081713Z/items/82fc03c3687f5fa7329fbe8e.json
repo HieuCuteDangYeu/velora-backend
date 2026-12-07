@@ -1,0 +1,93 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0131|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0131",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 10276,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 41.88 seconds shows \"A man and woman standing in a luxurious bedroom. bed nightstand lamp dress high heels\".",
+            "reason": "The visual text at 41.88s contains the same description and object list, so the frame shows these items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment 40.74–87.08s includes the full quoted passage from \"You're right. Sam suggested the idea.\" through \"...get your horned self out of this house!\"",
+            "reason": "The quoted passage matches the transcript text in the 40.74–87.08s range word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a man and woman stand in a luxurious bedroom but omits the black suit, pink dress and ornate description.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists bed, nightstand, lamp and high heels as visible items, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"You're right\", says Sam suggested the idea, and says \"But I bought them\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains the exchange \"What happened?\" followed by \"I kissed Soria.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes the speaker saying the other man was \"coming out of Soria's room\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes the forced trip to the brothel that night and finding his beloved mate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes hearing about gifts for \"that girl\" and the instruction to respect her name.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes the names Tarius and Darius, the order to come out right now, return the gifts and leave the house.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:48.996Z"
+}

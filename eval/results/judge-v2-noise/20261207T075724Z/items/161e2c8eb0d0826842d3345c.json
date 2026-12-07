@@ -1,0 +1,172 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 16501,
+    "score": 0.8541666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8541666666666667,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 12,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"heart.\" occur in the video.",
+            "reason": "Cited text in the 38.5–85.26 segment begins with \"heart. You will live.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"You will live.\" occur in the video.",
+            "reason": "Cited text contains \"You will live.\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"Episode 23 of The Silver Bind Oh, come on.\" occur in the video.",
+            "reason": "Cited text contains \"Episode 23 of The Silver Bind Oh, come on.\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"Stay alive.\" occur in the video.",
+            "reason": "Cited text contains \"Stay alive.\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"That's enough!\" occur in the video.",
+            "reason": "Cited text contains \"That's enough!\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"You spent everything you have!\" occur in the video.",
+            "reason": "Cited text contains \"You spent everything you have!\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The word \"Healer!\" occurs in the video.",
+            "reason": "Cited text contains \"Healer!\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"You need a healer!\" occur in the video.",
+            "reason": "Cited text contains \"You need a healer!\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"You reckless, impossible, infuriating woman.\" occur in the video.",
+            "reason": "Cited text contains \"You reckless, impossible, infuriating woman.\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"I gave you one order, one order, and you disobeyed it.\" occur in the video.",
+            "reason": "Cited segment ends at \"I gave you one\"; \"order, and you disobeyed it\" appears only in a segment running past 85.26 s.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The word \"Again.\" occurs in the video.",
+            "reason": "\"Again.\" appears only in a segment that extends past the cited end time of 85.26 s.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The words \"Saving your life counts as disobeying.\" occur in the video.",
+            "reason": "These words appear only in a segment ending at 94.04 s, beyond the cited range end of 85.26 s.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer names 'Episode 23 of The Silver Bind' directly, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes 'heart. You will live.' which matches someone telling another person 'You will live.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer contains 'Oh, come on.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains 'Stay alive.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer contains 'That's enough!' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains 'You spent everything you have!' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains 'You need a healer!' verbatim, which is the call for a healer.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer contains 'reckless, impossible, infuriating woman' as a direct address.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes 'I gave you one order' but never says the line is cut off or that its meaning is unclear; the truncation claim is missing.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:23.573Z"
+}

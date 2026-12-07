@@ -1,0 +1,88 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 14260,
+    "score": 0.4230769230769231,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4230769230769231,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.8461538461538461,
+        "vitalRecall": 0.875,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "\"you wanna do, sweetheart? Are you okay? ... Comm power 33% Combat power 32% 32? You seriously think you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he still couldn't protect the people who mattered most. What did you say? Don't talk about Outrider like\"",
+            "reason": "Cited text stops at \"replace Outrider with numbers like\"; \"that?\", \"You shouldn't try to replace Outrider\", \"For all his power...\" and \"Don't talk about Outrider like\" never appear.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states \"Comm power 33%\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states \"Combat power 32%\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer includes the \"32?\" question mark but never says the value is doubtful or unconfirmed, so only the surface cue is stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer states \"You're dead, bitch!\", which includes the nugget's \"You're dead\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer opens with \"you wanna do, sweetheart?\", which asks what the listener wants to do and uses the term sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer contains the question \"Are you okay?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer contains \"Hey, stay with me. You'll be alright. I got you.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer begins with \"The Broken Hero's Return\", so the phrase is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer gives the full continuation \"...think you're gonna replace Outrider with numbers like that?\" and does not flag the sentence as cut off, so it contradicts the nugget that the thought is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:36.940Z"
+}

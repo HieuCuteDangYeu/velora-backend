@@ -1,0 +1,324 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0125|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 35110,
+    "score": 0.685897435897436,
+    "pass": false,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.6730769230769231,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.34615384615384615,
+        "vitalRecall": 0.25,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "reason": "Citation 1 (VISUAL at 41.6s) describes an older woman with gray hair and a purple dress sitting and speaking to a younger woman.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The younger woman has brown hair and a pink top.",
+            "reason": "Citation 1 (VISUAL at 41.6s) states the younger woman has brown hair and a pink top.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame shows a TV, fireplace, pearl necklace, pearl bracelet, lace collar and gold ring.",
+            "reason": "Citation 1 (VISUAL at 41.6s) lists these exact items as visible in the frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders.",
+            "reason": "Citation 2 (TRANSCRIPT 0.02-44.78s) contains this sentence nearly verbatim, with only a duplicated word dropped.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "From the first time he shifted, his wolf didn't seem normal.",
+            "reason": "Citation 2 (TRANSCRIPT 0.02-44.78s) states this sentence verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visible line states an older gray-haired woman in a purple dress speaking to a younger brown-haired woman in a pink top; 'lace' is attached to the collar, not the dress, but the core description matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's Visible line lists 'TV fireplace' among the visible items, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer's Visible line lists pearl necklace, pearl bracelet, lace collar, and gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's Spoken line says nothing about apologizing to Mrs. Opaline or the police finding him soon.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer never states that the Patriarch killed the speaker's husband, Darius's father.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention the age-20 Alpha throne rule or Darius taking it at 16; it only says 'He was still a boy'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says Darius's wolf 'didn't seem normal' from the first shift, but omits that it is untamed/restless and that he cannot control it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention the speaker's hatred of the Patriarch or Darius hating him more than anything.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer does not mention accusing Darius of going to a brothel.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.6730769230769231,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.34615384615384615,
+        "vitalRecall": 0.25,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.",
+            "reason": "Citation 1 states this same visual description of the frame at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame shows a TV, fireplace, pearl necklace, pearl bracelet, lace collar and gold ring.",
+            "reason": "Citation 1 lists these same visual items in the frame text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He was still a boy, and suddenly the weight of everything was shoved.",
+            "reason": "Citation 2 contains this exact spoken sentence fragment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She calms his wulf onto his shoulders.",
+            "reason": "Citation 2 contains 'She calms his wulf onto on his his shoulders', an evident garbled version of the same words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "From the first time he shifted, his wolf didn't seem normal.",
+            "reason": "Citation 2 contains this exact spoken sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says older woman in purple dress speaks to younger brown-haired woman in pink top, but omits the lace detail on the dress.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists 'TV fireplace' among the visible items, which states the TV/fireplace nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists pearl necklace, pearl bracelet, lace collar and gold ring as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's spoken segment has no apology to Mrs. Opaline and no statement that police will find him soon.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not state that the Patriarch killed the speaker's husband, Darius's father.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer only says 'He was still a boy' with weight shoved onto him; it gives no age-20 norm or age-16 figure.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says his wolf 'didn't seem normal' from the first shift, but omits untamed/restless and that he cannot control it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not state the speaker's hatred of the Patriarch or that Darius hates him more than anything.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer does not mention accusing Darius of going to a brothel.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7115384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4230769230769231,
+        "vitalRecall": 0.375,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 2,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.",
+            "reason": "Citation 1 states this description of the frame at 41.6s almost verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "TV, fireplace, pearl necklace, pearl bracelet, lace collar and gold ring are visible.",
+            "reason": "Citation 1 lists these same objects and details in its text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders.",
+            "reason": "Citation 2 contains this caption text verbatim within the 0.02–44.78s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "From the first time he shifted, his wolf didn't seem normal.",
+            "reason": "Citation 2 states this line verbatim within the 0.02–44.78s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's visible line states an older gray-haired woman in a purple dress speaking to a younger brown-haired woman in a pink top; 'lace' and 'pearl' jewelry are listed separately, so the core match holds.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's visible line lists 'TV fireplace', matching the nugget's partly visible TV or fireplace.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer's visible line explicitly lists pearl necklace, pearl bracelet, lace collar, and gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's spoken line never mentions apologizing to Mrs. Opaline or the police finding him soon.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's spoken line does not state that the Patriarch killed the speaker's husband.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says only 'he was still a boy' and the weight was shoved onto him; the ages 20 and 16 are not stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says his wolf 'didn't seem normal' from the first shift, but omits untamed, restless, and that he cannot control it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not state that the speaker hates the Patriarch or that Darius hates him more than anything.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer does not mention accusing Darius of going to a brothel.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:47:00.163Z"
+}

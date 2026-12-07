@@ -1,0 +1,56 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0004|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "answerType": "QUOTE",
+    "ms": 10668,
+    "score": 0.25,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.25,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The answer quotes the words \"grew up here.\" as they appear at the start of the 9.52–62.28 s range.",
+            "reason": "Citation 1 text in range begins \"grew up here. Get away from me...\" at 9.52s, so the quoted words are present.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"grew up here.\" is the first complete sentence in the 9.52–62.28 s segment.",
+            "reason": "The in-range text starts mid-sentence (\"grew up here.\" follows an earlier clause); the full sentence \"I discovered that he grew up here.\" lies before 9.52 s, so the fragment is not a complete sentence in range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER is only \"grew up here.\" and never mentions \"Get away from me.\"; the nugget's required sentence is absent.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:52.708Z"
+}

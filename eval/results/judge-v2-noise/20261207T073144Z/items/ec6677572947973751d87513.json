@@ -1,0 +1,144 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0035|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12153,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers exchange several lines.",
+            "reason": "The cited transcript shows a multi-line exchange of dialogue between speakers.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One replies \"Uh, yes, Commander,\"",
+            "reason": "The cited text contains \"Uh, yes, Commander.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Then asks \"Then what's a servant doing here?\"",
+            "reason": "The cited text contains \"Then what's a servant doing here?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Expresses uncertainty with \"I..thought maybe..I could join the Kingsguard.\"",
+            "reason": "The cited text contains \"I..thought maybe..I could join the Kingsguard.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other asks \"You? The Kingsguard?\"",
+            "reason": "The cited text contains \"You? The Kingsguard?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other answers \"Yes, Commander.\"",
+            "reason": "The cited text contains \"Yes, Commander.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The first then demands \"Then prove it!\"",
+            "reason": "The cited text contains \"Then prove it!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Followed by an exclamation \"What the fuck?\"",
+            "reason": "The cited text contains \"What the fuck?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Compliments \"You've got guts. And you've got talent. You're accepted into.\"",
+            "reason": "The cited text contains \"You've got guts. And you've got talent. You're accepted into\" (the answer's trailing period is only sentence punctuation).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"I..thought maybe..I could join the Kingsguard\" after \"Uh, yes, Commander,\", keeping the hedge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Then what's a servant doing here?\" as a question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"You? The Kingsguard?\" as the other speaker's line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains \"Then prove it!\" but attributes it to \"the first\" speaker, the servant, not the Commander, so the speaker detail is changed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes the exclamation \"What the fuck?\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes \"You've got guts. And you've got talent.\" as a compliment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes the fragment \"You're accepted into.\" but adds a closing period and never says the segment cuts off or that the destination is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:36:10.355Z"
+}

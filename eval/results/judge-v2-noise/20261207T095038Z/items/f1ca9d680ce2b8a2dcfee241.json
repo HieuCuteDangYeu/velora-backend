@@ -1,0 +1,94 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0080|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0080",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5681,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Three humanoid alien figures are visible",
+            "reason": "Directly stated in the cited visual evidence text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One figure is a green female in the center",
+            "reason": "Directly stated in the cited visual evidence text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Two other figures are on either side",
+            "reason": "Directly stated in the cited visual evidence text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The green female figure has golden jewelry",
+            "reason": "Directly stated in the cited visual evidence text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'one green female in the center', directly confirming a green-skinned humanoid figure at center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'two others on either side' but does not specify they are pale-skinned; color is unspecified.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER makes no mention of an ornate room or any room setting; this detail is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'The green female figure has golden jewelry', confirming gold-colored accessories are visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not address readable text at all; the nugget requires explicit confirmation that no readable text is legible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:54:21.546Z"
+}

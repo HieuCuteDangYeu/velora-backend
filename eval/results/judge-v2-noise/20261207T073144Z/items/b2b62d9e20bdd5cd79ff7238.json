@@ -1,0 +1,137 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0095|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7109,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Readable text: \"My lord\" occurs in the video.",
+            "reason": "The cited text contains the line \"My lord,\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a white outfit is standing beside a desk.",
+            "reason": "The cited text says \"A man in a white outfit stands beside a desk.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A holographic projection of another man's head is visible.",
+            "reason": "The cited text says the man is \"looking at a holographic projection of another man's head.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A desk lamp is visible.",
+            "reason": "The cited text lists \"desk lamp\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A phone is visible.",
+            "reason": "The cited text lists \"phone\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tablet is visible.",
+            "reason": "The cited text lists \"tablet\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A chair is visible.",
+            "reason": "The cited text lists \"chair\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A bookshelf is visible.",
+            "reason": "The cited text lists \"bookshelf\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "The cited text lists \"curtains\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A hologram is visible.",
+            "reason": "The cited text lists \"hologram\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states a man in a white outfit standing beside a desk, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states a holographic projection of another man's head, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists readable text \"My lord\"; the only difference from \"My lord,\" is the trailing comma, which is minor.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists desk lamp, phone, tablet, chair, bookshelf and curtains as objects, all matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:43:43.444Z"
+}

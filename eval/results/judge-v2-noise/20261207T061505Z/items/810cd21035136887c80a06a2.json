@@ -1,0 +1,141 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0033|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0033",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10452,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment states that there is a beautiful body in a death-drama.",
+            "reason": "Cited text reads \"Your beautiful body a death-drama.\" The \"in\" is an inferred preposition in garbled ASR text, so this is a close but loose reading.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment mentions a firm ass wearing too much.",
+            "reason": "Cited text reads \"firm ass are wearing too much.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment tells someone they cannot do it or expose themselves.",
+            "reason": "Cited text reads \"You can't do it. You can't expose yourself.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment comments that something looks good.",
+            "reason": "Cited text reads \"Looking good!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment says to deal with the rest.",
+            "reason": "Cited text reads \"Now, let's deal with the rest.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment repeats \"EVE pul...\".",
+            "reason": "Cited text reads \"EVE pul... EVE pul...\" (repeated).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment remarks that it is ironic.",
+            "reason": "Cited text reads \"How ironic.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment refers to humanity's great savior.",
+            "reason": "Cited text reads \"Humanity's great savior,\" within the 72.52–134.17 s window.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER says the segment tells someone they cannot do it, which paraphrases \"You can't do it.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER says the segment tells someone they cannot expose themselves, which paraphrases \"You can't expose yourself.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER says the segment comments that something looks good, which matches \"Looking good!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER says the segment says to deal with the rest, which matches \"Now, let's deal with the rest.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER says the segment repeats \"EVE pul…\", which matches the repeated fragment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER says the segment remarks that it is ironic, which matches \"How ironic.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER says the segment refers to a humanity's great savior, which matches the phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER includes the fragments \"beautiful body\", \"death-drama\" and \"firm ass wearing too much\" but presents them as clear statements and never says they are garbled or unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:21:11.114Z"
+}

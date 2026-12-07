@@ -1,0 +1,105 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 14545,
+    "score": 0.8,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "Cited text says \"Under Imperial law, only the Emperor may produce offspring.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "Cited text says \"Lord Jade, you are under arrest.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is mention of the \"Planet overheating level 46%\".",
+            "reason": "The exact phrase \"Planet overheating level 46%\" occurs in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't.\"",
+            "reason": "The quoted words occur in sequence in the cited text; the added full stop after \"don't\" is punctuation only, not a changed word or fact.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Later, another character says, \"Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return\".",
+            "reason": "The cited text has \"Who? My father. Lord Jade. Your father? Only you can help me.\" and then \"This\" cut off; \"This is what you need. What is this? Press the button. The Broken Hero's Return\" never appears.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states that Imperial law says only the Emperor may produce offspring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'Lord Jade is under arrest'; the 'told' nuance is minor and the arrest claim matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'Planet overheating level 46%', matching the number and subject.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'Mom, I'm sorry. It's not your fault.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'My son. My boy.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer reproduces 'We don't.' as a complete quote and never says the segment cuts off mid-sentence or that the rest of the statement is unstated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:44.912Z"
+}

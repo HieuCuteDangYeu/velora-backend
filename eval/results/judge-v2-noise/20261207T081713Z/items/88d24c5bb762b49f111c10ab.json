@@ -1,0 +1,118 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0088|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0088",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8415,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 3,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "reason": "Cited text states an older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The younger woman has brown hair and a pink top.",
+            "reason": "Cited text states the younger woman has brown hair and a pink top.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A TV fireplace is a visible object.",
+            "reason": "Cited text lists 'TV fireplace' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl necklace is a visible object.",
+            "reason": "Cited text lists 'pearl necklace' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl bracelet is a visible object.",
+            "reason": "Cited text lists 'pearl bracelet' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A lace collar is a visible object.",
+            "reason": "Cited text lists 'lace collar' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gold ring is a visible object.",
+            "reason": "Cited text lists 'gold ring' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer gives gray hair, purple dress, pearl necklace and bracelet, but attributes the lace to a collar rather than the dress.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the older woman sits and speaks to a younger woman with a pink top, which matches facing her.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists a 'TV fireplace' object but never says a TV screen is partly visible.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions a fireplace only within 'TV fireplace' and does not say it is partly visible.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer never addresses readable text or states that none is legible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:41.788Z"
+}

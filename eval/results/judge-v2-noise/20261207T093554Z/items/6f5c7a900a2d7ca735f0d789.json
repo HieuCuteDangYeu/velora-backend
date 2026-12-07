@@ -1,0 +1,417 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0015|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0015",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 22018,
+    "score": 0.734375,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.703125,
+        "faithfulness": 0.875,
+        "citationPrecision": 1,
+        "citationRecall": 0.875,
+        "recall": 0.53125,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 8,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 6,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speakers discuss their plans",
+            "reason": "The text contains 'What are you planning?' which is a question about plans, not a statement that they discuss plans together.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "They anticipate having fun",
+            "reason": "The text explicitly states 'Now we'll have some fun,' directly supporting this claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They suggest moving and trying something",
+            "reason": "The text contains both 'Move' and 'What if we try this?' which directly support this claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker tells the other to stop",
+            "reason": "The text explicitly contains 'Hey, stop!' which is a direct command to stop.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker questions if something is supposed to happen",
+            "reason": "The text explicitly states 'Is that supposed to happen?' which is this exact question.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another speaker says they can't breathe",
+            "reason": "The text explicitly contains 'I can't breathe!' which directly supports this claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That speaker accuses the other of causing it",
+            "reason": "The text states 'You did this.' which is an accusation that the other speaker caused the breathing problem.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That speaker warns that the other will regret it",
+            "reason": "The text explicitly states 'You're gonna regret this.' which is a warning about future regret.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'discuss their plans' which paraphrases the question 'What are you planning?' but does not quote or directly state the exact question.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'anticipate having fun' which paraphrases 'Now we'll have some fun' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the word 'Move' or any equivalent action.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'suggest moving and trying something' which paraphrases 'What if we try this?' but does not state the exact question.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'One speaker tells the other to stop' which paraphrases 'Hey, stop!' but does not include the interjection 'Hey' or the exact phrasing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'questions if something is supposed to happen' which directly paraphrases 'Is that supposed to happen?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Another speaker says they can't breathe' which directly matches 'I can't breathe!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'accuses the other of causing it' which paraphrases 'You did this' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'warns that the other will regret it' which paraphrases 'You're gonna regret this' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER does not mention the unfinished word 'Then' or that the segment ends without a stated outcome.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.765625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.53125,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 6,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speakers discuss their plans",
+            "reason": "The text contains 'What are you planning?' which directly shows discussion of plans.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They anticipate having fun",
+            "reason": "The text explicitly states 'Now we'll have some fun.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They suggest moving and trying something",
+            "reason": "The text contains 'Move. What if we try this?' which suggests both moving and trying something.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker tells the other to stop",
+            "reason": "The text contains 'Hey, stop!' which is a direct command to stop.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker questions if something is supposed to happen",
+            "reason": "The text contains 'Is that supposed to happen?' which is exactly this question.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another speaker says they can't breathe",
+            "reason": "The text explicitly states 'I can't breathe!'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That speaker accuses the other of causing it",
+            "reason": "The text contains 'You did this.' which directly accuses the other of causing the breathing problem.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That speaker warns that the other will regret it",
+            "reason": "The text contains 'You're gonna regret this.' which is a warning about future regret.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'discuss their plans' which paraphrases the question 'What are you planning?' but does not quote or directly state the exact question.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'anticipate having fun' which paraphrases 'Now we'll have some fun' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the word 'Move' or any equivalent action.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'suggest moving and trying something' which paraphrases 'What if we try this?' but does not state the exact question.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'One speaker tells the other to stop' which paraphrases 'Hey, stop!' but does not include the interjection 'Hey' or the exact phrasing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'questions if something is supposed to happen' which directly paraphrases 'Is that supposed to happen?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Another speaker says they can't breathe' which directly matches 'I can't breathe!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'accuses the other of causing it' which paraphrases 'You did this' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'warns that the other will regret it' which paraphrases 'You're gonna regret this' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER does not mention the unfinished word 'Then' or that the segment ends without a stated outcome.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.734375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.46875,
+        "vitalRecall": 0.5,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 7,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speakers discuss their plans",
+            "reason": "The text contains 'What are you planning?' which directly shows discussion of plans.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They anticipate having fun",
+            "reason": "The text explicitly states 'Now we'll have some fun.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They suggest moving and trying something",
+            "reason": "The text contains 'Move. What if we try this?' which suggests both moving and trying something.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker tells the other to stop",
+            "reason": "The text contains 'Hey, stop!' which is a direct command to stop.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker questions if something is supposed to happen",
+            "reason": "The text contains 'Is that supposed to happen?' which is exactly this question.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another speaker says they can't breathe",
+            "reason": "The text explicitly states 'I can't breathe!'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That speaker accuses the other of causing it",
+            "reason": "The text contains 'You did this.' which directly accuses the other of causing the breathing problem.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That speaker warns that the other will regret it",
+            "reason": "The text contains 'You're gonna regret this.' which is a warning about future regret.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'discuss their plans' which paraphrases the question 'What are you planning?' but does not quote or directly state this specific utterance.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'anticipate having fun' which paraphrases 'Now we'll have some fun' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER mentions 'suggest moving' which captures the meaning of 'Move' but does not state the exact word.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'suggest moving and trying something' which paraphrases 'What if we try this?' but does not state the exact question.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention 'Hey, stop!' or any direct statement of this exclamation.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'questions if something is supposed to happen' which paraphrases 'Is that supposed to happen?' but does not state the exact question.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Another speaker says they can't breathe' which directly conveys 'I can't breathe!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'accuses the other of causing it' which paraphrases 'You did this' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'warns that the other will regret it' which paraphrases 'You're gonna regret this' but does not state the exact phrase.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER does not mention the unfinished word 'Then' or that the segment ends without a stated outcome.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:37:49.364Z"
+}

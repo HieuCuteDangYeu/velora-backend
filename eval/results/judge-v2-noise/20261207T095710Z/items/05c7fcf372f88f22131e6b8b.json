@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0039|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6096,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The indexed transcript segment spanning 12.42–69.58 seconds of \"The Broken Hero's Return Episode 39\" says: \"system. Yes, my lord. planet overheating level 14% Stop this! There are billions of people down Neil! there! Children, families, don't do this! all of this just to kill him. You're willing to destroy an entire\"",
+            "reason": "The cited text at [12.42s-69.58s] contains exactly this quoted passage.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'planet overheating level 14%' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the exact phrase 'Stop this!' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'There are billions of people down' which matches the nugget's core claim about billions of people.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Children, families, don't do this!' which directly matches the nugget's description of addressing children and families with this directive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact phrase 'all of this just to kill him' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER begins with 'system. Yes, my lord.' which matches the nugget's description of a 'Yes, my lord' reply to a system prompt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER ends with 'You're willing to destroy an entire' which exactly matches the nugget's description of a line cut off mid-sentence.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:03.217Z"
+}

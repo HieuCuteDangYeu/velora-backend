@@ -1,0 +1,98 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0188|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0188",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6324,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first indexed transcript segment of \"Owned by the Alpha: His Human Temptation Episode 7\" (0-59.94s) contains the quoted dialogue starting with \"Darius's Okay, dinner is ready...\" and ending with \"...all this drama for nothing.\"",
+            "reason": "The exact quoted text appears in the cited transcript range for Episode 7.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The first indexed transcript segment of \"Owned by the Alpha: His Human Temptation Episode 1\" (0-58.48s) contains the quoted dialogue starting with \"I have to do this. For her...\" and ending with \"...narto-drama.\"",
+            "reason": "The exact quoted text appears in the cited transcript range for Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Darius's Okay, dinner is ready they're waiting for you at the table Have a seat' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains 'Isn't this the whore Darius brought home?' and 'Emily, don't say things like that' matching both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'She's Darius guest' then 'She's not his guest aunt. She's his mate his mate' matching the nugget's description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains 'you don't have to use the cutlery, you can just use the spoon' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'for a few blissful seconds i forgot where i was. just lost in how delicious the food tasted' matching the nugget's description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains 'I have to do this. For her. He has to see her. He has to understand' as the opening of Episode 1's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Miranda, what are you doing here?' and 'I've brought your child. She's our baby. Let's raise her together' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER contains both 'I told you to abort that thing' and 'Get out of here' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'You're a monster! What sort of man abandons his own child?' matching both parts of the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:45:32.936Z"
+}

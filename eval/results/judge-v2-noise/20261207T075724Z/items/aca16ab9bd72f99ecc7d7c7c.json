@@ -1,0 +1,75 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6596,
+    "score": 0.95,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.95,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9,
+        "vitalRecall": 0.875,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"Imperial law, only the Emperor may produce offspring. Lord Jade, you are under arrest. Really? Planet overheating level 46% Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't\" occurs in the video's transcript segment.",
+            "reason": "Citation 1's 0.54s-54.82s text contains this exact line, word for word, ending at \"We don't\"; the framing sentence is excluded as question framing.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'Imperial law, only the Emperor may produce offspring' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes 'Lord Jade, you are under arrest.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes 'Planet overheating level 46%' with the matching number, though it does not reword it as a sentence about the planet.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes 'Mom, I'm sorry. It's not your fault.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'My son. My boy.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer ends its quote at 'We don't' but never says the segment is cut off mid-sentence or that the rest of the statement and its negation are unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:57:38.767Z"
+}

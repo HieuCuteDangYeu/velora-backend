@@ -1,0 +1,75 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0020|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7633,
+    "score": 0.46875,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.46875,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment from 1.5 to 49.06 seconds includes the quoted text ending with 'He was right in my hands. Every time I corner him, something goes wrong. is wrong. no. I have been chasing him? that's the mistake. if he's the protector of humanity, then I will simply erase humanity. prepare the weapon. I want this miserable planet destroyed.'",
+            "reason": "The citation at [1.5s-49.06s] ends at 'He was right in my'; the extended text quoted in the answer appears only in time ranges that exceed 49.06 seconds.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER contains the exact phrase \"They control us through the media.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER contains the exact phrase \"Believe only your own eyes.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER contains the exact phrase \"I'm here to see one of your patients.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER contains the exact phrase \"Follow me.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER contains the exact phrase \"Mom? I have been waiting for you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER ends with \"He was right in my hands\" rather than mid-sentence at \"He was right in my\"; the segment continues beyond the gold window endpoint.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:57:25.956Z"
+}

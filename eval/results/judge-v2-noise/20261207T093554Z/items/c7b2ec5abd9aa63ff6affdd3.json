@@ -1,0 +1,50 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0028|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0028",
+    "answerType": "QUOTE",
+    "ms": 6198,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The phrase \"Where is he?\" occurs in the indexed transcript segment spanning 31.34–76.3 seconds.",
+            "reason": "The phrase appears multiple times in the cited text, including in the final range [31.34s-76.3s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states 'Where is he?' which is the second complete sentence in the segment, not the first; 'the people of God!' is the first complete sentence.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:38:54.182Z"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0176|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 14435,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The Episode 14 clip contains the quoted line beginning \"She calms his asses Mr. Ken\" and ending \"I'll take you to the hospital. Just hold on.\" (the full quoted line in the answer).",
+            "reason": "Citation 1's text in the 0-44.88s range contains this quoted line word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Episode 1 clip contains the quoted line beginning \"I have to do this. For her.\" and ending \"She calms his savage wolf.. narto-drama.\" (the full quoted line in the answer).",
+            "reason": "Citation 2's text in the 0-58.48s range contains this quoted line word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Episode 14 quote opens with 'She calms his asses Mr. Ken', matching the garbled caption in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Episode 14 quote says 'Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Episode 14 quote says 'You can barely hold them in a sickle. The Patriarch's signature weapon.' with 'look at your claws dude'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Episode 14 quote says 'Dammit, Darius. I'll take you to the hospital. Just hold on.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Episode 1 quote says 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'I've brought your child. She's our baby. Let's raise her together' addressed to Cornelius, with Miranda named; speaker is implied rather than explicitly tagged.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'I can't do it alone' in the Episode 1 clip; speaker not explicitly tagged as Miranda, but the line is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'What child? I told you to abort that thing. Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes 'You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:08:15.657Z"
+}

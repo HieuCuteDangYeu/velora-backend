@@ -1,0 +1,290 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0096|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0096",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 25636,
+    "score": 0.852579365079365,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8375,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A young man with brown hair and a beige collared shirt is visible.",
+            "reason": "Citation 1 states a close-up of a young man with brown hair and a beige collared shirt.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "His face is visible.",
+            "reason": "Citation 1 lists 'face' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The shirt collar is visible.",
+            "reason": "Citation 1 lists 'shirt collar' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A button is visible.",
+            "reason": "Citation 1 lists 'button' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Citation 1 lists only objects and never mentions text, so it neither states nor entails that no readable text appears.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a young man is visible but never says the frame is a close-up, so only part of the nugget is stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists brown hair as a visible detail of the young man.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists a beige collared shirt among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists his face as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists the shirt collar and a button as visible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8541666666666667,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A young man with brown hair is visible.",
+            "reason": "Cited text says 'A close-up of a young man with brown hair', which states the claim directly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A beige collared shirt is visible.",
+            "reason": "Cited text says 'a beige collared shirt' in the frame description.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "His face is visible.",
+            "reason": "Cited text has the word 'face' and describes a close-up of a young man, so a face is shown.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The shirt collar is visible.",
+            "reason": "Cited text includes the term 'shirt collar' in its object list.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A button is visible.",
+            "reason": "Cited text includes the term 'button' in its object list.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes objects and people but never states that no text appears, so the absence of text is not entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer names a young man as a visible object but never says the frame is a close-up, so only part of the nugget is stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states the young man has brown hair, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists a beige collared shirt, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists 'his face' as a visible object, which states that a face is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists 'the shirt collar' and 'a button' as visible objects.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8660714285714286,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "a young man",
+            "reason": "Cited text says 'A close-up of a young man with brown hair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "brown hair",
+            "reason": "Cited text says 'a young man with brown hair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "a beige collared shirt",
+            "reason": "Cited text says 'a beige collared shirt'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "his face",
+            "reason": "Cited text lists 'face' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "the shirt collar",
+            "reason": "Cited text lists 'shirt collar' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "a button",
+            "reason": "Cited text lists 'button' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text never states whether text is or is not visible, so the absence of readable text is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says 'a young man' but never says the frame is a close-up, so only part of the nugget is stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists 'brown hair' for the visible person, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists 'a beige collared shirt', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists 'his face' as a visible object, matching 'a face is visible'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists 'the shirt collar' and 'a button' as visible objects.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:44:12.774Z"
+}

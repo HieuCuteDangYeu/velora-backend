@@ -1,0 +1,144 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0023|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7039,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says \"I had the chance to kill you back then.\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"I was certain you wouldn't survive.\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"That was my mistake.\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"No! I have a father.\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"He raised me.\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"He's my father!\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"Unfortunately, so am I.\"",
+            "reason": "This exact phrase appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "This is followed by \"the-broken-hero-s-return. When\"",
+            "reason": "The text \"the-broken-hero-s-return. When\" appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Then \"the chance to kill you back then. I was certain you wouldn't survive. That was my mistake. No! I have a father. He raised me. He's my father! Unfortunately, so am I. the-broken-hero-s-return. When Eve pul.. narto-drama.\"",
+            "reason": "This extended text sequence appears in the cited transcript range 30.96–91.38s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'I had the chance to kill you back then' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'I was certain you wouldn't survive' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'That was my mistake' following the certainty claim, matching the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains 'No!' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have a father' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'He raised me' which directly matches the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states both 'He's my father!' and 'Unfortunately, so am I.' in sequence as specified.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:41.117Z"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0100|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0100",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6203,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress standing in a doorway",
+            "reason": "This exact phrase appears in the cited visual evidence text at 44 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The doorway is described as 'doorway woman red dress high heels'",
+            "reason": "This exact phrase appears in the cited visual evidence text at 44 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'A woman in a red dress standing in a doorway', confirming a woman is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'A woman in a red dress', directly matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states the woman is 'standing in a doorway', directly matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "High heels appear only in the metadata tag, not in the main narrative description of visible details.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:47:24.131Z"
+}

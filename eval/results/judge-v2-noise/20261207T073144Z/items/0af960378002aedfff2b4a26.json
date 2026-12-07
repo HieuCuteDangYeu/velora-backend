@@ -1,0 +1,113 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0077|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8824,
+    "score": 0.8712121212121212,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8712121212121212,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.9,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The video shows a woman with long blonde hair.",
+            "reason": "Cited text states 'A woman with long blonde hair standing outside' at 43.491s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The video shows a tree.",
+            "reason": "Cited text lists 'tree' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The video shows grass.",
+            "reason": "Cited text lists 'grass' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The video shows the sun.",
+            "reason": "Cited text mentions 'shielding her eyes from the sun' and lists 'sun'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is standing outside and shielding her eyes from the sun.",
+            "reason": "Cited text states 'A woman ... standing outside, shielding her eyes from the sun.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes objects and people but never states that no readable text is present.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman with long blonde hair is in the frame, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the woman is standing outside, which matches the nugget that the person stands outdoors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says she is shielding her eyes from the sun, which implies a hand near the face, but does not state one arm raised to the forehead.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists 'a tree' among the visible objects, which covers the nugget that trees are visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists grass among the visible objects, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states 'No readable text is visible,' matching the nugget that no readable text is legible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:51.870Z"
+}

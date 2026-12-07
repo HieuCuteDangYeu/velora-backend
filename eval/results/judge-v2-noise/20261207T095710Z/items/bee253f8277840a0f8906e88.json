@@ -1,0 +1,94 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0038|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7902,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment contains the phrase \"Hero's Return These kids... Ragees Are gonna take\"",
+            "reason": "This exact phrase appears in the textInRange at multiple timestamps within the 1–70.94 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment contains the phrase \"Now that his sweetheart is here, I'm sure he'll be here any second.\"",
+            "reason": "This exact phrase appears in the textInRange at multiple timestamps within the 1–70.94 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment contains the phrase \"Te salvaron para que algún día tú salvarás a otros.\"",
+            "reason": "This exact phrase appears in the textInRange at multiple timestamps within the 1–70.94 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment contains the phrase \"Igual que tu madre decidió\"",
+            "reason": "This exact phrase appears in the textInRange at the [1s-70.94s] timestamp, which is within the requested range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER directly states 'Now that his sweetheart is here, I'm sure he'll be here any second,' which matches the nugget's claim about the speaker's expectation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER includes 'I'm sure he'll be here any second,' which explicitly conveys confidence and expectation rather than a confirmed fact, matching the nugget's point about uncertainty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER contains the exact Spanish line 'Te salvaron para que algún día tú salvarás a otros,' which translates to 'They saved you so that someday you would save others,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states 'Ragees Are gonna take' but the sentence is incomplete with no object specified, matching the nugget's description of an unclear, cut-off sentence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER includes 'Igual que tu madre decidió' at the end, which is cut off exactly as the nugget describes, with the decision not stated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:58:14.970Z"
+}

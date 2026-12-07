@@ -1,0 +1,178 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8561,
+    "score": 0.7662337662337663,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7662337662337663,
+        "faithfulness": 0.7142857142857143,
+        "citationPrecision": 1,
+        "citationRecall": 0.7857142857142857,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 14,
+        "supported": 10,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Uh, yes, Commander.",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Then what's a servant doing here?",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I..thought maybe..I could join the Kingsguard.",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You? The Kingsguard?",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Yes, Commander.",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Then prove it!",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "What the fuck?",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You've got guts.",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "And you've got talent.",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You're accepted into it!",
+            "reason": "Transcript shows 'You're accepted into' but continues to 'the Royal Guard Training Program as a prison guard', not 'into it'.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You're accepted into the Royal Guard Training Program as a prison guard.",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "That place is gonna eat you alive.",
+            "reason": "This phrase does not appear in the provided transcript text, which ends before this point.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Especially with our new prisoner.",
+            "reason": "This phrase does not appear in the provided transcript text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Our former former commander. commander, Lord Jade.",
+            "reason": "This phrase does not appear in the provided transcript text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'I..thought maybe..I could join the Kingsguard' with the exact hedging preserved, matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'Then what's a servant doing here?' which directly states someone asking this question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains 'You? The Kingsguard?' which matches the surprised question in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Then prove it!' which matches the Commander's reply in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'What the fuck?' exclamation, appearing twice in the text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'You've got guts. And you've got talent.' which matches the Commander's words in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER continues past the gold window cutoff with 'You're accepted into the Royal Guard Training Program as a prison guard', contradicting the nugget's claim that the segment ends mid-sentence without stating the group/role.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:51:22.035Z"
+}

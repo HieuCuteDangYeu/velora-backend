@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0028|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0028",
+    "answerType": "QUOTE",
+    "ms": 5868,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 31.34–76.3 seconds is \"the people of God! Where is he?\"",
+            "reason": "The cited text shows the segment begins with \"the people of God! Where is he?\" but this is two sentences, not one complete sentence. The first complete sentence is \"the people of God!\" alone.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER includes 'Where is he?' but this is the second complete sentence; 'the people of God!' is the first complete sentence in the segment.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:54:00.673Z"
+}

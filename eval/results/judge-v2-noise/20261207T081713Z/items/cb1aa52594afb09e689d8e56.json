@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8068,
+    "score": 0.4772727272727273,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4772727272727273,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? ... What did you say? Don't talk about Outrider like you knew him. ... Shut up. How the hell did you know that was gonna happen?\" occur in the video.",
+            "reason": "The cited text is cut off at \"What did\", and the later quoted lines (e.g. \"Don't talk about Outrider like you knew him\", \"Pick it up\", \"We're training\") do not appear in any cited range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states \"Comm power 33%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states \"Combat power 32%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes \"You seriously think you're gonna replace Outrider with numbers like that?\", which matches the nugget's question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes \"You shouldn't try to replace Outrider.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER opens with \"me. You'll be alright. I got you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER includes \"32?\" followed by the question about replacing Outrider.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER includes \"For all his power, he\" but goes on to complete the sentence (\"still couldn't protect the people who mattered most\") and never states that the segment ends before the sentence finishes.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:23:20.068Z"
+}

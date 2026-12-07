@@ -1,0 +1,292 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0023|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 30137,
+    "score": 0.8901515151515152,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8068181818181819,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says they once had the chance to kill the other person and were certain the other would not survive.",
+            "reason": "Cited text states \"I had the chance to kill you back then. I was certain you wouldn't survive.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker calls that a mistake.",
+            "reason": "Cited text states \"That was my mistake.\" directly after the kill-chance statement.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they have a father who raised them and is their father.",
+            "reason": "Cited text states \"I have a father. He raised me. He's my father!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they themselves are also a father.",
+            "reason": "Cited text says only \"Unfortunately, so am I.\" with the predicate elided; it most plausibly means the speaker is the other's father, not that the speaker is a father generally, so the stated claim is not clearly contained.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker once had the chance to kill the other person, matching 'had the chance to kill ... back then'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker was certain the other would not survive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker called the certainty that the other would not survive a mistake.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER never mentions anyone responding with 'No!'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker exclaims that they have a father, matching 'I have a father.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER says the father raised them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER conveys that the father is theirs and that they are also a father, but drops the 'Unfortunately' tone and does not reproduce the quoted wording.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says they once had the chance to kill the other person.",
+            "reason": "The cited text says \"I had the chance to kill you back then.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker was certain the other person would not survive.",
+            "reason": "The cited text says \"I was certain you wouldn't survive.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker calls that a mistake.",
+            "reason": "The cited text says \"That was my mistake.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker exclaims that they have a father who raised them and is their father.",
+            "reason": "The cited text says \"No! I have a father. He raised me. He's my father!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker adds that they themselves are also a father.",
+            "reason": "The cited text says \"Unfortunately, so am I\" right after \"He's my father!\", which most naturally means the speaker is also a father; the wording is terse but the reading is direct.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker once had the chance to kill the other person, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker was certain the other would not survive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker calls that certainty a mistake; the referent of \"that\" is slightly loose but the claim is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not mention anyone responding with \"No!\".",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker exclaims they have a father, matching \"I have a father.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER says the father raised them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER conveys \"He's my father\" and that the speaker is also a father, but drops the \"Unfortunately\" qualifier.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says they once had the chance to kill the other person.",
+            "reason": "Cited text: \"I had the chance to kill you back then.\" States the same fact.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker was certain the other person would not survive.",
+            "reason": "Cited text: \"I was certain you wouldn't survive.\" Matches the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker calls having the chance to kill the other person a mistake.",
+            "reason": "Cited text: \"That was my mistake,\" referring to the earlier chance to kill.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker exclaims that they have a father who raised them and is their father.",
+            "reason": "Cited text: \"No! I have a father. He raised me. He's my father!\" States the same fact.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker adds that they themselves are also a father.",
+            "reason": "Cited text: \"Unfortunately, so am I.\" directly after \"He's my father!\" literally says the speaker is a father too; the wording is terse but the entailment is direct.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker once had the chance to kill the other person, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker was certain the other would not survive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the certainty that the other would not survive was a mistake.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER never mentions anyone responding with \"No!\"; it only says the speaker exclaims about having a father.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker exclaims that they have a father, matching \"I have a father.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER says the father who raised them, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER conveys that the father is the speaker's father and that the speaker is also a father, but drops the quoted wording and the \"Unfortunately\" tone.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:19:53.975Z"
+}

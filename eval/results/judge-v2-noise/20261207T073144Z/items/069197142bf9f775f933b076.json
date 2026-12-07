@@ -1,0 +1,98 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0137|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0137",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 8855,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a black and white uniform is gesturing with her hands, wearing a bow tie apron.",
+            "reason": "Citation 1 states a woman in a black and white uniform gesturing with her hands and a bow tie apron, both attributes of the same person.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted words \"Hors Bessie. Get her out of that blanket. ... Could I really feel safe, Tear?\" occur in the video.",
+            "reason": "Citation 2's transcript text matches the full quoted passage word for word; the generic 'The speaker says' framing is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visual line states a woman in a black and white uniform gesturing with her hands, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says she is wearing a bow tie apron, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the speaker saying 'Get her out of that blanket' and 'Make sure she showers properly.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'bring her downstairs to have dinner with me' and 'Get her clean clothes.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'handle her with care' in the speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains 'Don't touch me.' followed by 'We just want to remove the blanket and do as the alpha instructed.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes the offer 'Would you like me to do what they're supposed to do instead?', 'Should I bathe you?', and the refusal 'No!'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes 'creatures with fangs and claws' and closes with 'Could I really feel safe, Tear?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:50:56.089Z"
+}

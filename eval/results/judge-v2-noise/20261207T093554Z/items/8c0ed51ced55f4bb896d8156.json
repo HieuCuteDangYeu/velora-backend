@@ -1,0 +1,157 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0017|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5430,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker hushes.",
+            "reason": "The transcript begins with 'Shhhhhh' which directly indicates the speaker is hushing.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker asks why they were taken beyond the wards.",
+            "reason": "The transcript contains the direct question 'Why have you brought me beyond the wards?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes they expected to discuss contract terms.",
+            "reason": "The transcript states 'I thought we were to discuss the contract terms.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker describes the place as their sanctuary.",
+            "reason": "The transcript explicitly states 'This is my sanctuary'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they have lived there since being an elfling of 30 summers.",
+            "reason": "The transcript states 'since I was an elfling of 30 summers.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says the listener is the first soul they have ever led there.",
+            "reason": "The transcript states 'You are the first soul I have ever led here.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker identifies themselves as only the listener's contracted bondmate.",
+            "reason": "The transcript states 'I am only your contracted bondmate.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims they have navigated the Silver Council's venomous politics for a thousand years.",
+            "reason": "The transcript states 'For a thousand years I have navigated the venomous politics of the Silver Council.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker asserts that every smile hides a blade.",
+            "reason": "The transcript states 'Every smile hides a blade.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker asserts that every alliance conceals treachery.",
+            "reason": "The transcript states 'Every alliance conceals treachery.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'The speaker hushes' which conveys the hushed opening, though it paraphrases 'Shhhhhh' rather than quoting it directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer directly states the speaker asks why they were taken beyond the wards and notes they expected to discuss contract terms.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer states 'They describe the place as their sanctuary' and 'they have lived there since being an elfling of 30 summers', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer states 'the listener is the first soul they have ever led there', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer states 'They identify themselves as only the listener's contracted bondmate' but does not include the 'why would you show me this' question that is part of the nugget.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer states 'they have navigated the Silver Council's venomous politics for a thousand years', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer states 'every smile hides a blade and every alliance conceals treachery', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer does not mention that the reference cuts off mid-sentence or that the segment's final statement is incomplete.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:37:58.605Z"
+}

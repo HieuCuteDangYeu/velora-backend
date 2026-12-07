@@ -1,0 +1,314 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0172|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0172",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12401,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 29,
+        "supported": 29,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 10 clip: \"She-human Temptation She-human Temptation Miss! Darius is back!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"Darius! You've been away for so long!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"She-human Temptation Mom, it was just one week.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"It's I needed to clear my head.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"Your your wolf again.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"mate hasn't come out of her room once, Darius.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"There's You a way you look at her.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"don't look at her like she's your mate.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"You look at her indifferently.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"Nothing.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"Why is that?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 clip: \"She's That's human. not\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"I have to do this.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"For her.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"He has to see her.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"He has to understand.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"Miranda, what are you doing here?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"Cornelius, please.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"I've brought your child.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"She's our baby.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"Let's raise her together.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"I can't do it alone.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"What child?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"I told you to abort that thing.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"Get out of here.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"You're a monster!\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"What sort of man abandons his own child?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"Shut up.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip: \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer has 'Darius is back!', 'Mom, it was just one week.' and 'It's I needed to clear my head.' under Episode 10.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer has 'mate hasn't come out of her room once, Darius.' under Episode 10.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer has 'don't look at her like she's your mate.' and 'You look at her indifferently.' under Episode 10.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer has 'Why is that?' under Episode 10.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer has 'I've brought your child.' and 'Let's raise her together.' under Episode 1, though it does not explicitly say Miranda is at the door.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has 'She's our baby.' and 'I can't do it alone.' under Episode 1 without explicit speaker labels.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer has 'I told you to abort that thing.' and 'Get out of here.' under Episode 1, without explicit speaker labels.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer has 'You're a monster!' and 'What sort of man abandons his own child?' under Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer has 'Shut up.' under Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:16.979Z"
+}

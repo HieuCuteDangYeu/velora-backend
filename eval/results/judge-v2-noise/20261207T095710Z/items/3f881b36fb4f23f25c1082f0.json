@@ -1,0 +1,277 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12799,
+    "score": 0.9423076923076923,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9423076923076923,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.9,
+        "claims": 25,
+        "supported": 25,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"If you don't accept them, it means you don't forgive Sareia- me.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"My heart was pounding so fast.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"To Soraya, I'm really sorry for the things I said to you.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"I know I can't unsay it, but I can at least make things better.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"Net. Darius. Why are you blushing, Soria?\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"Did Stop it.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 19 (0-38.12s), Sareia says: \"you like the gifts? It wasn't your idea to get the gifts, was it?\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"I have to do this. For her.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"He has to see her.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"He has to understand.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"Miranda, what are you doing here?\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"Cornelius, please.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"I've brought your child.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"She's our baby.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"Let's raise her together.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"I can't do it alone.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"What child?\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"I told you to abort that thing.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"Get out of here.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"You're a monster!\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"What sort of man abandons his own child?\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"Shut up.\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1 (0-58.48s), a character says: \"She calms his savage wolf..\"",
+            "reason": "Exact quote appears in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Sareia opens Episode 19 with 'Oh, thank you, Prince Charming, for saving me from your arrogant little cousin,' matching exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes Sareia saying 'I got them for you. To apologize for what I said two days ago' and 'Won't you hear me out?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'To Soraya, I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the lines but attributes them vaguely to 'A character' rather than explicitly to Miranda asking Cornelius.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'I told you to abort that thing,' 'You're a monster!', and 'What sort of man abandons his own child?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER attributes 'Why are you blushing, Soria?' and gift questions to Sareia, not Darius as the nugget states.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER labels Episode 1 speakers as 'A character:' with no actual names, confirming no speaker labels are stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact sequence 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:48:08.998Z"
+}

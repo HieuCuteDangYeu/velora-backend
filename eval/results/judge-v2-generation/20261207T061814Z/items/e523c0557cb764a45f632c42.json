@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0009",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "condition": "t0",
+    "answer": "Leyen says, \"seize her.\" He states that \"Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment.\" He claims that the person tried to murder his bondmate under his own roof. He states that she is \"nothing!\" and a \"lowborn weed choking the legacy of House Silverthorn.\" He declares that he would do it again, \"a thousand times!\" He states that by the authority vested in him as Lord of House Silverthorn, he is stripping the person of their seat on the Silver Council, revoking access to the family wards, and placing them under house arrest pending trial for attempted murder of a bondmate to this house. He also states, \"She was going to kill me. She was gonna pour that into my mouth and watch me die.\" He swears this on his mother's soul, on the undying stars, and on the blood that binds them.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "2c902c34-f2c3-48fe-89b3-c3b35640ef28",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Silver Bind Episode 12",
+        "startTime": 41.66,
+        "endTime": 96.48,
+        "quote": "breachwaith poison, forged in the sanded lands, punishable by eternal banishment. You just tried to murder my bondmate, under my own roof. She is nothing! A lowborn weed choking the legacy of House Silverthorn! I would do it again, a"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T06:22:31.894Z"
+}

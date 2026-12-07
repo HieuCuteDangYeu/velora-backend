@@ -1,0 +1,120 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0078|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0078",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6778,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.75,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 3,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with blonde hair is visible",
+            "reason": "Explicitly stated in the cited visual evidence at 28 seconds",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman has bangs",
+            "reason": "Explicitly stated in the cited visual evidence at 28 seconds",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is wearing a black shirt",
+            "reason": "Explicitly stated in the cited visual evidence at 28 seconds",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is wearing a white apron",
+            "reason": "Explicitly stated in the cited visual evidence at 28 seconds",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A cup tray is visible",
+            "reason": "Explicitly stated in the cited visual evidence at 28 seconds",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible",
+            "reason": "Explicitly stated in the cited visual evidence at 28 seconds",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A woman with blonde hair and bangs' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'wearing a black shirt' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states 'white apron' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER mentions 'curtains' but does not state the person is in front of a window; window is mentioned in GOLD_WINDOW but not in the ANSWER.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER mentions 'a cup tray' but does not specify that a cup is visible at the lower edge of the frame; location detail is absent.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER mentions 'cup tray' but does not specify that part of a serving tray is visible at the lower edge of the frame; location detail is absent.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not state whether readable text is visible or absent; this claim is not made in the ANSWER.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:58:21.284Z"
+}

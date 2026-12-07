@@ -1,0 +1,124 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0036|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7292,
+    "score": 0.8571428571428572,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8571428571428572,
+        "faithfulness": 0.7142857142857143,
+        "citationPrecision": 1,
+        "citationRecall": 0.7142857142857143,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment says: \"Then prove it!\"",
+            "reason": "The cited text contains the line \"Then prove it!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment says: \"What the fuck?\"",
+            "reason": "The cited text contains the line \"What the fuck?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment says: \"You've got guts.\"",
+            "reason": "The cited text contains the line \"You've got guts.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment says: \"And you've got talent.\"",
+            "reason": "The cited text contains the line \"And you've got talent.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment says: \"You're accepted into the Royal Guard Training Program as a prison guard.\"",
+            "reason": "The cited text contains the line \"You're accepted into the Royal Guard Training Program as a prison guard.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment says: \"That place is gonna eat you alive.\"",
+            "reason": "The cited text does not contain this line or any equivalent statement.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The segment says: \"Especially with our new prisoner.\"",
+            "reason": "The cited text does not contain this line or any equivalent statement.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes “Then prove it!” verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes “What the fuck?” verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes “You’ve got guts.”, stating the listener has guts.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes “And you’ve got talent.”, stating the listener has talent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes “You’re accepted into the Royal Guard Training Program as a prison guard.”, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes “That place is gonna eat you alive.”, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes “Especially with our new prisoner.”; it omits the word “hard” but the stated meaning matches, so this is a faithful paraphrase.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:21:47.696Z"
+}

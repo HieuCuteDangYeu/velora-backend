@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0040|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0040",
+    "answerType": "QUOTE",
+    "ms": 7175,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The answer's quoted line \"going to cry. Miss me? When are you finally gonna get rid of that little chihuahua that follows you everywhere?\" occurs in the video.",
+            "reason": "The cited text contains this exact sequence verbatim: \"going to cry. Miss me? When are you finally gonna get rid of that little chihuahua that follows you everywhere?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes the span \"going to cry. Miss me? When are you...\" which includes \"Miss me?\" but does not identify it as the first complete sentence, and presents a longer multi-sentence span as the answer.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:46.944Z"
+}

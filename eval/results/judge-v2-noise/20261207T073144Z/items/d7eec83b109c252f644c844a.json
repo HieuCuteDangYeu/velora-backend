@@ -1,0 +1,118 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0093|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0093",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6820,
+    "score": 0.9166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8333333333333334,
+        "vitalRecall": 0.5,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman is visible in the frame.",
+            "reason": "Citation 1 says 'A woman and a man sitting at a dinner table' and lists 'woman'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man is visible in the frame.",
+            "reason": "Citation 1 says 'A woman and a man sitting at a dinner table' and lists 'man'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A dinner table is visible in the frame.",
+            "reason": "Citation 1 says 'sitting at a dinner table' and lists 'dinner table'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wine glass is visible in the frame.",
+            "reason": "Citation 1 lists 'wine glass' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A plate is visible in the frame.",
+            "reason": "Citation 1 lists 'plate' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A suit jacket is visible in the frame.",
+            "reason": "Citation 1 lists 'suit jacket' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl necklace is visible in the frame.",
+            "reason": "Citation 1 lists 'pearl necklace' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists a woman, a man, and a dinner table, but never states they are sitting at the table.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer explicitly lists a wine glass among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer explicitly lists a plate among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly lists a suit jacket among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly lists a pearl necklace among the visible objects.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:43:12.370Z"
+}

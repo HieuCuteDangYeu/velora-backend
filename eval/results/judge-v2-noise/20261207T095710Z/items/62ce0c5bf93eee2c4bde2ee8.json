@@ -1,0 +1,85 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0017|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7937,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript contains the quoted passage beginning \"Shhhhhh. Why have you brought me beyond the wards?\" and ending \"Every alliance conceals treachery. I\"",
+            "reason": "The cited transcript text [0.02s-44.9s] contains this exact quoted passage.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER begins with 'Shhhhhh.' exactly as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER contains 'Why have you brought me beyond the wards? I thought we were to discuss the contract terms.' matching the nugget's content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states 'This is my sanctuary since I was an elfling of 30 summers.' exactly as described in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER says 'You are the first soul I have ever led here.' which matches the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER contains 'I am only your contracted bondmate' and 'Why-why would you show me this?' matching the nugget's content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states 'For a thousand years I have navigated the venomous politics of the Silver Council.' exactly as in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER includes 'Every smile hides a blade. Every alliance conceals treachery.' matching the nugget verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER ends with 'I' mid-sentence, confirming the segment cuts off incomplete as stated in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:47:10.548Z"
+}

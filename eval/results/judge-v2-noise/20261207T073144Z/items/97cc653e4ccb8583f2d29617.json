@@ -1,0 +1,109 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12924,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The Episode 4 clip contains the quoted line: \"Was this really happening? ... Wait, why are you?\" (the full quoted sequence from \"Was this really happening?\" through \"Wait, why are you?\")",
+            "reason": "Citation 1 contains the quoted sequence word for word, from \"Was this really happening?\" to \"Wait, why are you?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Episode 1 clip contains the quoted line: \"I have to do this. ... She calms his savage wolf.. narto-drama.\" (the full quoted sequence from \"I have to do this.\" through \"narto-drama.\")",
+            "reason": "Citation 2 contains the quoted sequence word for word, from \"I have to do this.\" to \"narto-drama.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 4 opens with a series of questions and commands about a sexual encounter.",
+            "reason": "Citation 1 has commands like \"Get your clothes off\" and \"Turn around\" plus questions, and refers to losing virginity, which directly entails a sexual encounter.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a dialogue about a child and parental responsibility.",
+            "reason": "Citation 2 is a dialogue about \"your child\", \"our baby\", \"abort that thing\" and \"abandons his own child\", which covers a child and parental responsibility.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes Episode 4 opening with 'Was this really happening? Was this really how I was gonna lose my virginity?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'To a stranger in a cold room I didn't walk into willingly?' from Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'Get your clothes off... Turn around. I want you on your hands and knees.' from Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'was he.. British? but his accent wasn't British. what did he mean? was this man a maniac?' from Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes Episode 1 opening 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'Miranda, what are you doing here?' and 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'I told you to abort that thing', 'What sort of man abandons his own child?' and 'You're a monster!' but does not attribute the abort line to Miranda or state the monster link explicitly.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes both captions ('She calms his savage wolf mate' and '...narto-drama') but does not state that both episodes end with them; Episode 4's caption is mid-text.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:53:51.540Z"
+}

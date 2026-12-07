@@ -1,0 +1,70 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0014|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8735,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"Hero's Return It's... Outrider Oh, finally that's not a good idea. Shiroffs Yee-ah! ... Impressive. Yee-ah! I see the powers really are hereditary. Unfortunately, I'm going to have to end\" occur in the video.",
+            "reason": "The [2.42s-94.5s] transcript line contains this same phrase verbatim, including the eight Yee-ah repetitions and ending at \"have to end\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer contains \"Outrider Oh, finally that's not a good idea.\" which matches the nugget's quote after the label Outrider.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer has \"Shiroffs Yee-ah!\" followed by Yee-ah! repeated about eight times, matching the repetition after Shiroffs.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer includes \"Impressive.\" in the sequence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer includes \"I see the powers really are hereditary.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes \"Unfortunately, I'm going to have to end\" and stops there, but never states that the sentence is cut off or that the segment does not say how it ends.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:25.884Z"
+}

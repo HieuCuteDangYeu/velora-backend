@@ -1,0 +1,346 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0006|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0006",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 23585,
+    "score": 0.8273809523809524,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8035714285714286,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.75,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker questions if something is powerful.",
+            "reason": "The transcript contains 'Robin, how did you become this powerful?' which is a direct question about power.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They express surprise.",
+            "reason": "The transcript contains 'What the fuck? Rerr!' which expresses surprise and shock.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state they have wanted to renovate the dump for years.",
+            "reason": "The transcript explicitly states 'I've wanted to renovate at this dump for years.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They thank the listener.",
+            "reason": "The transcript states 'So, thank you.' in direct address to the listener.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They say they do not care who the listener is.",
+            "reason": "The transcript states 'I don't care who you are.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim that with the listener's power they could conquer any nation they wanted.",
+            "reason": "The transcript states 'With power like yours, I could conquer any nation I wanted.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim they could crush it.",
+            "reason": "The transcript contains 'Crush' and continues with 'Crush anyone who' but does not complete the thought within the cited range; the object of 'crush' is not fully specified as 'it' (the nation).",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'They state they have wanted to renovate the dump for years' which matches the nugget's claim about renovating 'this dump' for years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'They say they do not care who the listener is' which directly conveys the nugget's exact quote 'I don't care who you are.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'They claim that with the listener's power they could conquer any nation they wanted and crush it' which matches the nugget's content about conquering any nation with power like yours.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'thank the listener' but does not include the exact phrase 'So, thank you' as stated in the gold window.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'The speaker questions if something is powerful' which captures the question 'powerful?' from the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the exclamation 'What the fuck?' despite it being in the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the sound 'Rerr!' despite it being in the gold window.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8035714285714286,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.75,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker questions if something is powerful.",
+            "reason": "The transcript contains 'Robin, how did you become this powerful?' which is a direct question about power.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They express surprise.",
+            "reason": "The transcript contains 'What the fuck? Rerr!' which expresses surprise and shock.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state they have wanted to renovate the dump for years.",
+            "reason": "The transcript explicitly states 'I've wanted to renovate at this dump for years.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They thank the listener.",
+            "reason": "The transcript states 'So, thank you.' in direct address to the listener.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They say they do not care who the listener is.",
+            "reason": "The transcript states 'I don't care who you are.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim that with the listener's power they could conquer any nation they wanted.",
+            "reason": "The transcript states 'With power like yours, I could conquer any nation I wanted.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim they could crush it.",
+            "reason": "The transcript contains 'Crush' and continues with 'Crush anyone who' but does not complete the thought within the cited range; the object of 'crush' is not fully specified in the excerpt.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'They state they have wanted to renovate the dump for years' which matches the nugget's claim about renovating 'this dump' for years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'They say they do not care who the listener is' which directly conveys the nugget's exact quote 'I don't care who you are.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'They claim that with the listener's power they could conquer any nation they wanted and crush it' which matches the nugget's content about conquering any nation with power like yours.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not mention the phrase 'So, thank you' explicitly; it only says 'thank the listener' without the 'So' or the exact phrasing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'The speaker questions if something is powerful' which captures the question 'powerful?' from the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the exclamation 'What the fuck?' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the sound 'Rerr!' at all.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.75,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker questions if something is powerful.",
+            "reason": "The transcript contains 'Robin, how did you become this powerful?' which is a direct question about power.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They express surprise.",
+            "reason": "The transcript contains 'What the fuck? Rerr!' which expresses surprise and shock.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state they have wanted to renovate the dump for years.",
+            "reason": "The transcript explicitly states 'I've wanted to renovate at this dump for years.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They thank the listener.",
+            "reason": "The transcript states 'So, thank you.' in response to the listener's power.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They say they do not care who the listener is.",
+            "reason": "The transcript states 'I don't care who you are.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim that with the listener's power they could conquer any nation they wanted.",
+            "reason": "The transcript states 'With power like yours, I could conquer any nation I wanted.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim they could crush it.",
+            "reason": "The word 'Crush' appears in the cited range at 77.82s, though the full statement continues beyond the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'They state they have wanted to renovate the dump for years' which matches the nugget's claim about renovating 'this dump' for years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'They say they do not care who the listener is' which directly conveys the nugget's exact quote 'I don't care who you are.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'They claim that with the listener's power they could conquer any nation they wanted and crush it' which matches the nugget's content about conquering any nation with power like yours.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not mention the phrase 'So, thank you' explicitly; it only says 'thank the listener' without the 'So' or the exact phrasing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'The speaker questions if something is powerful' which captures the question 'powerful?' from the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the exclamation 'What the fuck?' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the sound 'Rerr!' at all.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:36:38.526Z"
+}

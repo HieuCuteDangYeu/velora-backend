@@ -1,0 +1,120 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0023|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8841,
+    "score": 0.9318181818181819,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says they once had the chance to kill the other person.",
+            "reason": "Cited text states \"I had the chance to kill you back then.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker was certain the other person would not survive.",
+            "reason": "Cited text states \"I was certain you wouldn't survive.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker calls having been certain the other would not survive a mistake.",
+            "reason": "Cited text states \"That was my mistake\" directly after the survival remark.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker exclaims that they have a father who raised them.",
+            "reason": "Cited text states \"No! I have a father. He raised me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker exclaims that the father they have is their father.",
+            "reason": "Cited text states \"He's my father!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they themselves are also a father.",
+            "reason": "Cited text states \"Unfortunately, so am I,\" continuing from \"He's my father!\", which means they are a father.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker once had the chance to kill the other person, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker was certain the other would not survive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker called that certainty a mistake.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER never mentions anyone responding with \"No!\".",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker has a father who raised them, which states \"I have a father.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER explicitly says the father raised them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER conveys \"so am I\" as \"they themselves are also a father\" and \"He's my father\" as \"is their father\", but drops the word \"Unfortunately\" and the exclamatory tone.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:19:36.595Z"
+}

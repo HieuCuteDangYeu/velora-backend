@@ -1,0 +1,128 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0084|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0084",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8486,
+    "score": 0.9444444444444444,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9444444444444444,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8888888888888888,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Two men are in a jewelry store, one showing the other a necklace.",
+            "reason": "The cited text states two men in a jewelry store, one showing the other a necklace.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A jewelry display case is visible.",
+            "reason": "The cited text lists 'jewelry display case'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A necklace is visible.",
+            "reason": "The cited text lists 'necklace'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Shoes on shelves are visible.",
+            "reason": "The cited text lists 'shoes on shelves'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A black coat is visible.",
+            "reason": "The cited text lists 'black coat'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gray jacket is visible.",
+            "reason": "The cited text lists 'gray jacket'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A watch is visible.",
+            "reason": "The cited text lists 'watch'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER opens with 'Two men in a jewelry store', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says 'one showing the other a necklace', which states the same action.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists 'Jewelry display case' as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'shoes on shelves'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER mentions a 'black coat' but does not say one of the men wears it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER mentions a 'gray jacket' but does not say the other man wears it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER lists 'watch' as visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:17:52.720Z"
+}

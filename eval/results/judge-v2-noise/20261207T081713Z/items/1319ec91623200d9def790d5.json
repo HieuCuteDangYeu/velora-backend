@@ -1,0 +1,112 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0136|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 9473,
+    "score": 0.8958333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8958333333333333,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7916666666666666,
+        "vitalRecall": 0.9,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A close-up shot of a man with gray hair and a black shirt.",
+            "reason": "Citation 1 (VISUAL at 16s) states the same visual description of a close-up of a man with gray hair and a black shirt.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Darius asks if there is a problem, if the person didn't like the service, and offers to get another girl, someone more compliant.",
+            "reason": "Citation 2 contains the questions 'is there a problem?', 'you didn't like our service?' and 'we can get you another girl, someone more... compliant?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius states, \"I want this one. pardon? i said i want this one. i'm taking why? her with me.\"",
+            "reason": "The quoted line appears verbatim in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius then offers to \"depot at two million dollars\"",
+            "reason": "The phrase \"depot at two million dollars\" appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "confirms, \"Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?\"",
+            "reason": "The quoted line appears verbatim in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the sampled frame is a close-up of a man with gray hair and a black shirt, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer covers the problem question, the service complaint, and the offer of another compliant girl, but says Darius is the one asking, while the nugget frames Darius as the one being asked.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"I want this one\" and \"her with me\" (taking her with him) from the speech segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes the \"depot at two million dollars\" line, stating the two-million price.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"Of course, Mr. Darius. Absolutely. She's yours. Take her.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes \"What is wrong with you? Who are you?\" but omits the \"what the hell was going on?\" line.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer never mentions the \"you can't\" line.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:20:47.551Z"
+}

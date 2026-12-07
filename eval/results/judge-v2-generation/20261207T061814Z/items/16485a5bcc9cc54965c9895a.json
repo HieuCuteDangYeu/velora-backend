@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep2|rag-coverage-v6-enriched-20261014-01-0076",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0076",
+    "condition": "t0.7",
+    "answer": "A man in a black suit stands behind a woman in a red dress. Visible details include a window and black suit and red dress.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "2591eb78-ca40-4362-9f43-327be01dd1df",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 4",
+        "startTime": 56.92,
+        "endTime": 56.92,
+        "quote": "A man in a black suit stands behind a woman in a red dress. red dress black suit window curtains"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:35:43.869Z"
+}

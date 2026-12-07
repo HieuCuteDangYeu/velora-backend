@@ -1,0 +1,89 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0095|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5651,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.",
+            "reason": "Directly stated in the cited visual evidence at 69.575s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The readable text includes \"My lord,\"",
+            "reason": "The phrase \"My lord,\" appears explicitly in the cited text range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The readable text includes \"desk lamp phone tablet chair bookshelf curtains hologram\"",
+            "reason": "This exact text string appears in the cited evidence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects visible are a desk, a lamp, a phone, a tablet, a chair, a bookshelf, and curtains.",
+            "reason": "These objects are listed in the cited text as visible elements in the frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man in a white outfit stands beside a desk' - exact match to nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'looking at a holographic projection of another man's head' - exact match to nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Readable text includes: \"My lord,\"' - the quoted text matches the nugget requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'a desk, a lamp, a phone, a tablet, a chair, a bookshelf, and curtains' but nugget specifies 'desk lamp' as a single object; ANSWER separates them as 'desk' and 'lamp', which is a changed detail from the nugget's compound noun.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:25.880Z"
+}

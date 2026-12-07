@@ -1,0 +1,285 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0179|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 22037,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 26,
+        "supported": 26,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 17 clip contains the line: Darius D'Avina Wait...you're serious? do i look like a witch to you?",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: Then explain to me why Zeus listens to you.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: Ssorea-Dude, I just saw Ssorea storming out. She looked really upset.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: Her eyes were watery.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: Ssorea-Dame-It's nothing. We just had a little talk.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: Ssorea-Dame-That girl is your mate, Darius.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the line: And from what I've seen, she's a good girl.",
+            "reason": "Cited Episode 17 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 17 clip contains the phrase: More than that,",
+            "reason": "Cited Episode 17 text ends with this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: I have to do this. For her.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: He has to see her.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: He has to understand.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: Miranda, what are you doing here?",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: Cornelius, please.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: I've brought your child.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: She's our baby.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: Let's raise her together.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: I can't do it alone.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: What child?",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: I told you to abort that thing.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: Get out of here.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: You're a monster!",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: What sort of man abandons his own child?",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: Shut up.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the line: She calms his savage wolf.. narto-drama.",
+            "reason": "Cited Episode 1 text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Episode 17 section quotes 'do i look like a witch to you?' and 'Then explain to me why Zeus listens to you' with Darius D'Avina named, attributed to Episode 17.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'you're some girl from a brothel...to me and to everybody else' immediately after 'although you are my mate', both in the Episode 17 list.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes Ssorea 'storming out', 'She looked really upset', and 'Her eyes were watery' in the Episode 17 list.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'That girl is your mate, Darius' and 'she's a good girl' in the Episode 17 list.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Episode 1 list opens with 'I have to do this. For her.' followed by 'He has to see her.' and 'He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'I've brought your child', 'She's our baby. Let's raise her together.', and 'I can't do it alone.' in the Episode 1 list; Cornelius is the addressee only by context.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'I told you to abort that thing' and 'Get out of here.' in the Episode 1 list.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'You're a monster!' and 'What sort of man abandons his own child?' in Episode 1; the answer does not explicitly name Cornelius as the addressee of 'monster'.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:05:09.435Z"
+}

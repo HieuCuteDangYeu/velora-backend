@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0028|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0028",
+    "answerType": "QUOTE",
+    "ms": 8064,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 31.34–76.3 seconds is \"the people of God! Where is he?\"",
+            "reason": "The phrase appears in the cited text, but it is not a complete sentence—it is followed by 'Come on' which appears to be part of the same utterance, making the actual first complete sentence longer.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer includes both 'the people of God!' and 'Where is he?' but the nugget claims only 'Where is he?' is the first complete sentence, which contradicts the gold window where 'the people of God!' appears first.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:58:26.828Z"
+}

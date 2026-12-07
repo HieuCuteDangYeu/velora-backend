@@ -1,0 +1,116 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0010|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0010",
+    "answerType": "QUOTE",
+    "ms": 19172,
+    "score": 0.9166666666666666,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "It's been a long time, my old friend.",
+            "reason": "The exact phrase appears in the cited transcript text at 0.82s-51.6s and is the first complete sentence in that range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'It's been a long time, my old friend' which is the second complete sentence in the segment, not the first; the first complete sentence is 'him with everything you've got!'",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "It's been a long time, my old friend.",
+            "reason": "The exact phrase appears in the cited transcript text at 0.82s-51.6s and is the first complete sentence in that range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states the exact first complete sentence from the transcript segment as specified in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "It's been a long time, my old friend.",
+            "reason": "The exact phrase appears in the cited transcript text at 0.82s-51.6s and is the first complete sentence in that range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states the exact first complete sentence from the transcript segment as specified in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:37:19.262Z"
+}

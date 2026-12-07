@@ -1,0 +1,93 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0129|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0129",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 11867,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Three women are sweeping leaves on a grassy area with a broom, wearing aprons and dresses, near a building and trees.",
+            "reason": "Citation 1 names three women sweeping leaves on a grassy area with a broom, apron, dress, building and trees, so the visual description is supported.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line \"Oh, Kifana. You know we were like.... I'm here for something from the present and the future. Kifana what's happened? Kifana is what's Hidulee a jerk. happening. at the orphanage, we worked everyday. [...] I feel much better now, I'm heading to work. Ss.\" occurs in the video.",
+            "reason": "Every sentence of the full quoted line, including the elided middle, appears word for word in the citation 2 transcript text within 62.88–114.9 s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Visual line states 'Three women sweeping leaves on a grassy area with a broom', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer names a broom, aprons, dresses, building and trees; leaves appear via 'sweeping leaves', so all listed objects are covered.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Quoted speech includes 'at the orphanage, we worked everyday', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Quote says 'when I turned 19, the woman who ran it loaded some of us into a van and we were at the brothel', matching all parts.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Quote includes 'it wasn't by choice', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Quote includes 'Kifana what's happened?', addressing Kifana and asking what happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Quote includes 'hey, you're not gonna say anything.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Quote includes 'I feel much better now, I'm heading to work.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:48:23.453Z"
+}

@@ -1,0 +1,437 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0126|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0126",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 35118,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A humanoid figure with a wolf's head and body covered in black fur stands in a hospital room.",
+            "reason": "Citation 1 (71.88s) describes a humanoid figure with a wolf's head and black-furred body standing in a hospital room.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The figure is surrounded by four black dogs.",
+            "reason": "Citation 1 states the figure stands in a hospital room surrounded by four black dogs.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says: \"I'll take you to the hospital. Just hold on. Don't shift. Don't lose it here. I'm taking Darius to the hospital. He's bleeding out, man. One of the Patriarch's men attacked him. Sam, how is Darius? Nothra's Daria. I-I don't know what is wrong with Mr. Darius. He's-he's-he's acting like a lunatic. Seuss? that's the name of his wolf!\"",
+            "reason": "Every quoted sentence appears in citation 2's transcript text, differing only in hyphen/punctuation variants of the same words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a humanoid with a wolf's head and black fur in a hospital room surrounded by four black dogs, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Nugget says the chest and abdomen are exposed; the answer says the body is covered in black fur, which contradicts it.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer never mentions a wound on the humanoid's arm.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions a hospital room and four black dogs but not a hospital bed; the medical room is only implied by 'hospital room'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states the speaker is taking Darius to the hospital, bleeding out, after one of the Patriarch's men attacked him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has the speaker telling someone to hold on and not shift, and saying he doesn't know what is wrong with Mr. Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states Darius is acting like a lunatic.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer's line 'Seuss? that's the name of his wolf!' states Seuss is the name of Darius's wolf.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 14,
+        "supported": 14,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A humanoid figure with a wolf's head and body covered in black fur stands in a hospital room.",
+            "reason": "Citation 1 states the figure has a wolf's head and black-fur body and stands in a hospital room.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The figure is surrounded by four black dogs.",
+            "reason": "Citation 1 states the room has four black dogs surrounding the figure.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I'll take you to the hospital.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Just hold on.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Don't shift.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Don't lose it here.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I'm taking Darius to the hospital.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He's bleeding out, man.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"One of the Patriarch's men attacked him.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Sam, how is Darius?\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Nothra's Daria.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I-I don't know what is wrong with Mr. Darius.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line, with the same stutter.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He's-he's-he's acting like a lunatic.\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Seuss? that's the name of his wolf!\" occurs in the video.",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer describes a humanoid with wolf's head and black-furred body in a hospital room with four black dogs, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says nothing about fur placement on shoulders/arms or the exposed chest and abdomen.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention any wound on the humanoid's arm.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions a hospital room and dogs but never mentions a hospital bed; the bed detail is missing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states the speaker is taking Darius to the hospital, bleeding out, after one of the Patriarch's men attacked him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has the speaker saying 'Just hold on. Don't shift' and 'I don't know what is wrong with Mr. Darius.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes the speaker saying Darius is 'acting like a lunatic.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'Seuss? that's the name of his wolf!', which states Seuss is the wolf's name; the owner is implied by 'his' rather than named outright.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 13,
+        "supported": 13,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Visual: A humanoid figure with a wolf's head and body covered in black fur stands in a hospital room surrounded by four black dogs.",
+            "reason": "Citation 1 states the same visual description word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"I'll take you to the hospital.\"",
+            "reason": "Citation 2 contains the sentence \"I'll take you to the hospital.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"Just hold on.\"",
+            "reason": "Citation 2 contains the sentence \"Just hold on.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"Don't shift.\"",
+            "reason": "Citation 2 contains the sentence \"Don't shift.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"Don't lose it here.\"",
+            "reason": "Citation 2 contains the sentence \"Don't lose it here.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"I'm taking Darius to the hospital.\"",
+            "reason": "Citation 2 contains the sentence \"I'm taking Darius to the hospital.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"He's bleeding out, man.\"",
+            "reason": "Citation 2 contains the sentence \"He's bleeding out, man.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"One of the Patriarch's men attacked him.\"",
+            "reason": "Citation 2 contains the sentence \"One of the Patriarch's men attacked him.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"Sam, how is Darius?\"",
+            "reason": "Citation 2 contains the sentence \"Sam, how is Darius?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"Nothra's Daria.\"",
+            "reason": "Citation 2 contains the phrase \"Nothra's Daria.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"I‑I don't know what is wrong with Mr. Darius.\"",
+            "reason": "Citation 2 has \"I-I don't know what is wrong with Mr. Darius.\"; the only difference is the hyphen character, which is the same stutter.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"He's‑he's‑he's acting like a lunatic.\"",
+            "reason": "Citation 2 has \"He's-he's-he's acting like a lunatic.\"; the only difference is the hyphen character.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Speech: The speaker says \"Seuss? that's the name of his wolf!\"",
+            "reason": "Citation 2 contains \"Seuss? that's the name of his wolf!\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a humanoid with a wolf's head and black fur in a hospital room with four black dogs, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer does not describe fur placement on shoulders/arms or exposed chest and abdomen.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer never mentions a wound on the humanoid's arm.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions a hospital room and dogs but not a hospital bed; the medical room is only implied by the hospital setting.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the speaker is taking Darius to the hospital because he is bleeding out after one of the Patriarch's men attacked him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has the speaker telling someone to hold on and not shift, and saying he doesn't know what is wrong with Mr. Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states that Darius is acting like a lunatic.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer says 'Seuss? that's the name of his wolf!', which conveys Seuss as the wolf's name, with the owner implied as Darius from context.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:47:33.221Z"
+}

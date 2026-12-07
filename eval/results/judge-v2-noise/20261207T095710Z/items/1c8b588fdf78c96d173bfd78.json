@@ -1,0 +1,81 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0076|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0076",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5984,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a black suit stands behind a woman in a red dress.",
+            "reason": "Directly stated in the cited visual evidence at 56.92s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include a window and black suit.",
+            "reason": "Both 'window' and 'black suit' are listed in the cited visual evidence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include a red dress.",
+            "reason": "'Red dress' is explicitly mentioned in the cited visual evidence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'A man in a black suit stands behind a woman in a red dress' and lists 'black suit' as a visible object.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'A man in a black suit stands behind a woman in a red dress' and lists 'red dress' as a visible object.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states 'A man in a black suit stands behind a woman in a red dress', directly confirming the spatial relationship.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'window' as a visible object but does not mention curtains, which is a specific detail in the nugget.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:57:31.940Z"
+}

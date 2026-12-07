@@ -1,0 +1,110 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0002|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 13234,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers wonder whether more twists await tonight.",
+            "reason": "Cited text asks whether there are even more twists waiting for us tonight.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speakers declare, \"Let the real game begin.\"",
+            "reason": "Cited text contains the exact line \"Let the real game begin.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They mention the title \"The Broken Hero's Return.\"",
+            "reason": "Cited text contains the phrase \"The Broken Hero's Return\" as a title.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker asks, \"Are you sure he'll come?\"",
+            "reason": "Cited text contains the exact question \"Are you sure he'll come?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other speaker answers confidently, \"Absolutely, he won't be able to resist.\"",
+            "reason": "The quote matches the cited text exactly, and \"Absolutely\" directly conveys the confident tone.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker adds that he is addicted to something.",
+            "reason": "Cited text states \"He's addicted to their admiration,\" so the addiction is stated (the answer omits the object).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speakers wonder whether more twists await tonight, a paraphrase of the nugget's question about even more twists tonight.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes \"Let the real game begin.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER mentions the title \"The Broken Hero's Return\" exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says one speaker asks \"Are you sure he'll come?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says \"Absolutely, he won't be able to resist,\" matching the affirmative answer and the negation.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:26.406Z"
+}

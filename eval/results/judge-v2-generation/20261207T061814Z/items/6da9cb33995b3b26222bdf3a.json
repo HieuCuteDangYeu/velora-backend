@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0176",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "condition": "t0",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 14\" (startSec:0, endSec:44.88):** \"She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon. Dammit, Darius. I'll take you to the hospital. Just hold on.\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0, endSec:58.48):** \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b4f75840-b0b8-4031-b843-95f434b5b069",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 14",
+        "startTime": 0,
+        "endTime": 44.88,
+        "quote": "She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-07T06:53:30.155Z"
+}

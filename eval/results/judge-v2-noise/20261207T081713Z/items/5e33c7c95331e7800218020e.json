@@ -1,0 +1,357 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 15044,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 35,
+        "supported": 35,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 4: the line \"Was this really happening?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"Was this really happening?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"Was this really how I was gonna lose my virginity?\" occurs in the video.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"To a stranger in a cold room I didn't walk into willingly?\" occurs in the video.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"Get your clothes off.\" occurs in the video.",
+            "reason": "Cited text 1 contains \"Get your clothes off.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"I said get your clothes off.\" occurs in the video.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"Turn around.\" occurs in the video.",
+            "reason": "Cited text 1 contains \"Turn around.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"I want you on your hands and knees.\" occurs in the video.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"Face me with your ass.\" occurs in the video.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"What?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"What?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"She calms his savage wolf mate.\" occurs in the video.",
+            "reason": "Cited text 1 contains \"She calms his savage wolf mate.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"what?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"what?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"was he.. British?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"was he.. British?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"but his accent wasn't British.\" occurs in the video.",
+            "reason": "Cited text 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"what did he mean?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"what did he mean?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"was this man a maniac?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"was this man a maniac?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"come with me right now In the lead!\" occurs in the video.",
+            "reason": "Cited text 1 contains \"come with me right now In the lead!\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"Why are you?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"Why are you?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4: the line \"Wait, why are you?\" occurs in the video.",
+            "reason": "Cited text 1 contains \"Wait, why are you?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"I have to do this.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"I have to do this.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"For her.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"For her.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"He has to see her.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"He has to see her.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"He has to understand.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"He has to understand.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"Miranda, what are you doing here?\" occurs in the video.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"Cornelius, please.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"Cornelius, please.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"I've brought your child.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"I've brought your child.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"She's our baby.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"She's our baby.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"Let's raise her together.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"Let's raise her together.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"I can't do it alone.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"I can't do it alone.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"What child?\" occurs in the video.",
+            "reason": "Cited text 2 contains \"What child?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"I told you to abort that thing.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"I told you to abort that thing.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"Get out of here.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"Get out of here.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"You're a monster!\" occurs in the video.",
+            "reason": "Cited text 2 contains \"You're a monster!\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"What sort of man abandons his own child?\" occurs in the video.",
+            "reason": "Cited text 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"Shut up.\" occurs in the video.",
+            "reason": "Cited text 2 contains \"Shut up.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1: the line \"She calms his savage wolf..\" occurs in the video.",
+            "reason": "Cited text 2 contains \"She calms his savage wolf..\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Episode 4 list includes 'Was this really happening?' and 'Was this really how I was gonna lose my virginity?', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Episode 4 list includes 'To a stranger in a cold room I didn't walk into willingly?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Episode 4 list has 'Get your clothes off', 'Turn around', and 'I want you on your hands and knees'; the man is not named as speaker, but the commands are stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Episode 4 list includes 'was he.. British?', 'but his accent wasn't British.', 'what did he mean?', and 'was this man a maniac?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Episode 1 list opens with 'I have to do this.', 'For her.', 'He has to see her.', 'He has to understand.', matching the nugget's content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Episode 1 list has 'Miranda, what are you doing here?', 'I've brought your child.', 'She's our baby.', 'Let's raise her together.', 'I can't do it alone.'; the explicit 'Cornelius's child' attribution is only implied by 'Cornelius, please.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Episode 1 list includes 'I told you to abort that thing.', 'Get out of here.', 'You're a monster!', and 'What sort of man abandons his own child?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Both captions appear (Episode 4 with 'mate', Episode 1 as 'She calms his savage wolf..'), but the answer never shows either as the ending and omits the 'narto-drama' detail.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:22:22.303Z"
+}

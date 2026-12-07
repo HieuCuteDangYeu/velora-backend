@@ -1,0 +1,130 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5998,
+    "score": 0.8958333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8958333333333333,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7916666666666666,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker tells the listener they will live",
+            "reason": "The cited text explicitly states 'You will live'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges them to stay alive",
+            "reason": "The cited text explicitly states 'Stay alive'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they have spent everything they have",
+            "reason": "The cited text explicitly states 'You spent everything you have!'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker demands a healer",
+            "reason": "The cited text explicitly states 'Healer! You need a healer!'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker calls the listener a reckless, impossible, infuriating woman",
+            "reason": "The cited text explicitly states 'You reckless, impossible, infuriating woman'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes that they gave her one",
+            "reason": "The cited text explicitly states 'I gave you one'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'The Silver Bind Episode 23' in the opening phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states 'The speaker tells the listener they will live' which directly conveys this nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER does not mention the phrase 'Oh, come on' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly states 'urges them to stay alive' which conveys the 'Stay alive' statement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER does not mention the phrase 'That's enough!' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states 'says they have spent everything they have' which matches this nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states 'demands a healer' which conveys the call for a healer, though it paraphrases rather than quoting the exact phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER states 'calls the listener a reckless, impossible, infuriating woman' which exactly matches this nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER states 'notes that they gave her one' but does not convey that the meaning is unclear or cut off.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:38:41.008Z"
+}

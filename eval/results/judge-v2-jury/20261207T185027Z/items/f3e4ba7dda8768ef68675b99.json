@@ -1,0 +1,16 @@
+{
+  "id": "codex:gpt-6-luna|rag-coverage-v6-enriched-20261014-01-0187",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "juror": "codex:gpt-6-luna",
+    "family": "openai",
+    "score": 0.8106060606060606,
+    "pass": true,
+    "rejudged": true,
+    "faithfulness": 1,
+    "citationPrecision": 1,
+    "citationRecall": 1,
+    "recall": 0.6212121212121212
+  },
+  "savedAt": "2026-12-07T18:26:08.704Z"
+}

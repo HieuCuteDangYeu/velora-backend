@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep1|rag-coverage-v6-enriched-20261014-01-0085",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0085",
+    "condition": "t0.7",
+    "answer": "A young man with short brown hair and a beige striped shirt looks to the left.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "716eb3eb-d019-4011-831d-54b75a96d247",
+        "evidenceType": "VISUAL",
+        "title": "The Broken Hero's Return Episode 16",
+        "startTime": 62.95,
+        "endTime": 62.95,
+        "quote": "A young man with short brown hair and a beige striped shirt looks to the left. face shirt hair"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:36:40.384Z"
+}

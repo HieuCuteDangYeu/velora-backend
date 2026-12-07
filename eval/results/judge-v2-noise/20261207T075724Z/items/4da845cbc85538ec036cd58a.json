@@ -1,0 +1,85 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0008|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0008",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6895,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"bitch. What do you say? Should I cut her neck now, or after you refuse? When Eve pul... When Eve pul-drama. Wake the commander. Now. Qtar! Give Lord Jade. We it to me. found the crystal.\" occur in the video.",
+            "reason": "Citation 1 text contains this entire quoted string verbatim, including the same ellipsis fragments, so the words occur in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'Should I cut her neck now, or after you refuse?', which states the question about cutting her neck now or after refusal.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes 'Now.' verbatim in the dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes 'Wake the commander.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes 'Give Lord Jade.' and does not name an object, consistent with the nugget's unclear object.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'found the crystal.' but the nugget asks for someone saying they found it; the quote is the same line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer keeps the truncated 'When Eve pul...' fragment, leaving its meaning unclear as the nugget describes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes 'Qtar!' as a called-out term without assigning it a meaning, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer reproduces the fragmentary text with '...' but never states that the segment is fragmentary, mis-heard, or that its meaning cannot be confirmed.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:05:01.008Z"
+}

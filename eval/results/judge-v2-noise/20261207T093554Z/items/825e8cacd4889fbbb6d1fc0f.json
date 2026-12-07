@@ -1,0 +1,121 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0077|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5543,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible",
+            "reason": "Directly stated in the cited text: 'A woman with long blonde hair'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tree is visible",
+            "reason": "Directly stated in the cited text: 'tree' listed in the visual elements",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Grass is visible",
+            "reason": "Directly stated in the cited text: 'grass' listed in the visual elements",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The sun is visible",
+            "reason": "Directly stated in the cited text: 'sun' listed in the visual elements",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is standing outside",
+            "reason": "Directly stated in the cited text: 'standing outside'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is shielding her eyes from the sun",
+            "reason": "Directly stated in the cited text: 'shielding her eyes from the sun'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible",
+            "reason": "The cited text does not mention readable text or confirm its absence; this claim goes beyond what the evidence states",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a woman with long blonde hair' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The woman is standing outside' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'shielding her eyes from the sun' which describes the arm raised to forehead action.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly lists 'a tree' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER explicitly lists 'grass' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'No readable text is visible' which directly matches the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:40:42.800Z"
+}

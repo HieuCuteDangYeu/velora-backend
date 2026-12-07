@@ -1,0 +1,18 @@
+{
+  "id": "rag-coverage-v6-enriched-20261014-01-0074",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0074",
+    "answerType": "SCENE_DESCRIPTION",
+    "verdict": "A",
+    "consistent": true,
+    "reasons": [
+      "Answer 1 covers the same gold objects and follows the requested text-vs-objects separation, though its \"no readable text\" claim is not stated in the gold window; Answer 2 omits the text-vs-objects split the question asked for.",
+      "Answer 2 separates objects from readable text as the question asks, and its \"no readable text\" matches the gold window, which lists none; answer 1 blends them together."
+    ],
+    "verdicts": [
+      "1",
+      "2"
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:05.271Z"
+}

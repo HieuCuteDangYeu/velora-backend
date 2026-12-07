@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep2|rag-coverage-v6-enriched-20261014-01-0125",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "condition": "t0.7",
+    "answer": "**Sampled Frame at 41.6 seconds:**\nAn older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top. Visible items include a TV fireplace, a pearl necklace, a pearl bracelet, a lace collar, and a gold ring.\n\n**Summary of Indexed Speech Segment (0.02–44.78 seconds):**\nThe speaker mentions \"The Patriarch again,\" apologizes to \"Mrs. Opaline,\" and refers to the death of \"Darius's father\" by the \"Patriarch.\" The speaker notes that werewolves are supposed to take the throne of Alpha at 20, but Darius took it at 16. The speaker expresses hatred for the patriarch and that Darius hates him more than anything. Darius has a problem with his wolf, which is \"grustless, untamed, restless\" and cannot be controlled. The speaker recalls accusing Darius of going to a brothel and asks someone to stick by Darius's side, suggesting he could use a supportive and loving mate. Another character asks \"What happened to Darius?\" and mentions that one of the patriarch's men was lingering there, and Darius got injured badly. A call from Sam informed the speaker that Darius was being taken to Starlike Hospital, and it is noted that werewolves can surface their wolf when stressed.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "99b3b96b-6fe4-4b5b-a998-c694934c0d6d",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 13",
+        "startTime": 41.6,
+        "endTime": 41.6,
+        "quote": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top. TV fireplace pearl necklace pearl bracelet lace collar gold ring"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "99b3b96b-6fe4-4b5b-a998-c694934c0d6d",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 13",
+        "startTime": 0.02,
+        "endTime": 44.78,
+        "quote": "my husband, Darius's father. Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders."
+      }
+    ],
+    "evidenceItems": 3
+  },
+  "savedAt": "2026-12-07T06:42:22.393Z"
+}

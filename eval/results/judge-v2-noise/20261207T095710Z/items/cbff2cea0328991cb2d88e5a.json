@@ -1,0 +1,127 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8381,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "The transcript states 'Under Imperial law, only the Emperor may produce offspring.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "The transcript states 'Lord Jade, you are under arrest.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a mention of 'Planet overheating level 46%'.",
+            "reason": "The exact phrase 'Planet overheating level 46%' appears in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Someone says 'Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't.'",
+            "reason": "This sequence appears in the transcript segments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He's already started.",
+            "reason": "This phrase appears in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Who? My father. Lord Jade. Your father? Only you can help me.",
+            "reason": "This dialogue sequence appears in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "This is what you need. What is this? Press the button.",
+            "reason": "These phrases do not appear in the cited transcript text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The Broken Hero's Return is quoted from the video.",
+            "reason": "This is the video title, not a quote from the transcript content in the cited range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law states that only the Emperor may produce offspring' - exact match to nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Lord Jade is under arrest' which matches the nugget's meaning that he is told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'There is a mention of \"Planet overheating level 46%\"' which preserves the exact quantity and fact.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the exact quotes 'Mom, I'm sorry' and 'It's not your fault' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both 'My son' and 'My boy' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes the incomplete statement 'We don't' at the end, correctly preserving the mid-sentence cutoff and the uncertainty about what follows.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:48:36.388Z"
+}

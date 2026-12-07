@@ -1,0 +1,63 @@
+{
+  "status": "partial",
+  "expected": 200,
+  "done": 104,
+  "missing": 96,
+  "errorLogLines": 96,
+  "families": [
+    "anthropic",
+    "openai"
+  ],
+  "cases": 4,
+  "metrics": {
+    "score": {
+      "cases": 4,
+      "perJuror": {
+        "claude:claude-haiku-4-5-20251001": 0.7162698412698413,
+        "codex:gpt-6-luna": 0.8412698412698413
+      },
+      "jury": 0.7787698412698413
+    },
+    "faithfulness": {
+      "cases": 4,
+      "perJuror": {
+        "claude:claude-haiku-4-5-20251001": 0.75,
+        "codex:gpt-6-luna": 1
+      },
+      "jury": 0.875
+    },
+    "citationPrecision": {
+      "cases": 4,
+      "perJuror": {
+        "claude:claude-haiku-4-5-20251001": 1,
+        "codex:gpt-6-luna": 1
+      },
+      "jury": 1
+    },
+    "citationRecall": {
+      "cases": 4,
+      "perJuror": {
+        "claude:claude-haiku-4-5-20251001": 1,
+        "codex:gpt-6-luna": 1
+      },
+      "jury": 1
+    },
+    "recall": {
+      "cases": 4,
+      "perJuror": {
+        "claude:claude-haiku-4-5-20251001": 0.6825396825396826,
+        "codex:gpt-6-luna": 0.6825396825396826
+      },
+      "jury": 0.6825396825396826
+    }
+  },
+  "passRate": {
+    "claude:claude-haiku-4-5-20251001": 0.75,
+    "codex:gpt-6-luna": 0.75
+  },
+  "passAgreement": 1,
+  "rejudged": {
+    "claude:claude-haiku-4-5-20251001": 0,
+    "codex:gpt-6-luna": 0
+  }
+}

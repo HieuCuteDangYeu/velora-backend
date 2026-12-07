@@ -1,0 +1,60 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0022|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0022",
+    "answerType": "QUOTE",
+    "ms": 4491,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"this realm. As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos.\" occur in the video.",
+            "reason": "The quoted line appears verbatim in citation 1's text within its cited range (35.28s-81.14s).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER quotes the sentence \"As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos.\" verbatim, apart from a leading fragment \"this realm.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states \"it shall be scattered to the winds\", where \"it\" refers to her immortal essence, which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states the essence will be \"never to reform in the halls of Mandos\", matching the nugget's negated claim.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:05:19.831Z"
+}

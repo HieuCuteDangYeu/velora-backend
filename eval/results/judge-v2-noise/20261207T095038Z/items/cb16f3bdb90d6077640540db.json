@@ -1,0 +1,105 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0073|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5789,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible",
+            "reason": "The cited text explicitly states 'A woman with long blonde hair'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is wearing a gold armor outfit",
+            "reason": "The cited text explicitly states the woman is 'wearing a gold armor outfit'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A group of people is visible in the background",
+            "reason": "The cited text explicitly states 'with a group of people in the background'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text 'A woman with long blonde hair wearing a gold armor outfit with a group of people in the background' is visible",
+            "reason": "This exact phrase appears in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text 'She's going to give him his offspring' is visible",
+            "reason": "This phrase appears in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text 'gold armor woman people in background' is visible",
+            "reason": "This phrase appears in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer explicitly states 'A woman with long blonde hair' is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer explicitly states the woman is 'wearing a gold armor outfit'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer explicitly states 'a group of people in the background' is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer includes the line 'She's going to give him his offspring' but presents it as visible text rather than clarifying it is not visible on screen as the nugget requires.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:54:19.526Z"
+}

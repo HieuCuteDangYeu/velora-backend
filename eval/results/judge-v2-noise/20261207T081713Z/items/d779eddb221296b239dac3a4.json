@@ -1,0 +1,85 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0017|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5741,
+    "score": 0.9772727272727273,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9772727272727273,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"Shhhhhh. Why have you brought me beyond the wards? ... Every alliance conceals treachery. I\" occurs in the video.",
+            "reason": "The answer is a single quoted line, so it is one claim; every sentence of it appears in citation 1's text in the same order, ending with \"I\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER opens with \"Shhhhhh.\" as the first word of the quoted speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER has \"Why have you brought me beyond the wards? I thought we were to discuss the contract terms.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER says \"This is my sanctuary since I was an elfling of 30 summers.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER says \"You are the first soul I have ever led here.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER includes \"I am only your contracted bondmate\" and \"Why-why would you show me this?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states \"For a thousand years I have navigated the venomous politics of the Silver Council.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states \"Every smile hides a blade. Every alliance conceals treachery.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER ends on the dangling \"I\" so the truncation is reproduced, but it never states that the segment's final statement is incomplete.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:48.103Z"
+}

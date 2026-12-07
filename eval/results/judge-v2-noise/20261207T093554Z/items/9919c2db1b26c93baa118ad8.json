@@ -1,0 +1,131 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0041|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7375,
+    "score": 0.975,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.975,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.95,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with a statement about Imperial law that only the Emperor may produce offspring.",
+            "reason": "The cited text contains this exact statement at the beginning.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "An arrest declaration to Lord Jade follows.",
+            "reason": "The cited text contains 'Lord Jade, you are under arrest.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character reacts with 'Really?'",
+            "reason": "The word 'Really?' appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character mentions a planet overheating level of 46%.",
+            "reason": "The cited text contains 'Planet overheating level 46%'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A mother apologizes, saying it is not her fault.",
+            "reason": "The cited text contains 'Mom, I'm sorry. It's not your fault.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The mother refers to her child as 'my son' and 'my boy'.",
+            "reason": "The cited text contains both 'My son' and 'My boy'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The mother urges him to listen.",
+            "reason": "The cited text contains 'Mom, listen to me.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment ends with an unfinished statement 'We don't'.",
+            "reason": "The cited range [0.54s-54.82s] ends with 'We don't'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law that only the Emperor may produce offspring' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'arrest declaration to Lord Jade' which conveys that Lord Jade is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'planet overheating level of 46%' matching the nugget's quantity exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'A mother apologizes, saying it is not her fault' but attributes these statements to the mother, not to the speaker who says 'Mom, I'm sorry'; the nugget requires both phrases from the same speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'refers to her child as \"my son\" and \"my boy\"' matching the nugget's quoted phrases.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'ending with an unfinished statement \"We don't\"' which correctly identifies the mid-sentence cutoff and the negation marker 'don't' without completing the statement.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:40:02.849Z"
+}

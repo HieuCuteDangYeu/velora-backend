@@ -1,0 +1,90 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7659,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"heart. You will live. Episode 23 of The Silver Bind Oh, come on. Stay alive. That's enough! You spent everything you have! Healer! You need a healer! You reckless, impossible, infuriating woman. I gave you one order, one order, and you disobeyed it. Again. Saving your life counts as disobeying.\" occur in the video.",
+            "reason": "The cited transcript text contains all these words across the overlapping ranges within and near the 38.5–85.26 second window.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'Episode 23 of The Silver Bind', confirming the segment source.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER contains the exact phrase 'You will live' spoken to another person.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes the exact phrase 'Oh, come on' as a spoken line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER contains the exact phrase 'Stay alive' as a spoken line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER includes the exact phrase 'That's enough!' as a spoken line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER contains the exact phrase 'You spent everything you have!' as a spoken line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER includes both 'Healer!' and 'You need a healer!' expressing the call for a healer.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER contains the exact phrase 'You reckless, impossible, infuriating woman' describing someone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER includes 'I gave you one' but continues with 'order, one order, and you disobeyed it', so the full meaning is clear, not cut off.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:47:33.653Z"
+}

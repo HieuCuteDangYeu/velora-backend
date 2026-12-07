@@ -1,0 +1,293 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0179|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 17775,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 27,
+        "supported": 27,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Darius D'Avina Wait...you're serious? do i look like a witch to you?\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Then explain to me why Zeus listens to you.\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing.\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else.\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Ssorea-Dude, I just saw Ssorea storming out.\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She looked really upset. Her eyes were watery.\"",
+            "reason": "Both sentences appear verbatim in citation 1 as attributes of one person.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Ssorea-Dame-It's nothing. We just had a little talk.\"",
+            "reason": "Quoted lines appear verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Ssorea-Dame-That girl is your mate, Darius.\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"And from what I've seen, she's a good girl.\"",
+            "reason": "Quoted line appears verbatim in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"More than that,\"",
+            "reason": "Quoted phrase appears verbatim at the end of citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I have to do this.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"For her.\"",
+            "reason": "Quoted phrase appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Quoted line appears verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Quoted line appears verbatim at the end of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'do i look like a witch to you?' and 'explain to me why Zeus listens to you' in the Episode 17 segment and names Darius D'Avina.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'some girl from a brothel' and 'what you are to me and to everybody else' right after 'although you are my mate'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists 'storming out', 'She looked really upset', and 'Her eyes were watery' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'That girl is your mate, Darius' and 'she's a good girl' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 segment list begins with 'I have to do this.', 'For her.', 'He has to see her.', 'He has to understand.' in that order.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains 'I've brought your child', 'She's our baby', 'Let's raise her together', 'I can't do it alone', but does not state the speaker as a woman or the addressee as Cornelius.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains 'I told you to abort that thing' and 'Get out of here.' verbatim in the Episode 1 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer contains 'You're a monster!' and 'What sort of man abandons his own child?' without explicitly naming Cornelius as the target.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:04:08.850Z"
+}

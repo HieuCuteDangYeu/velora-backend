@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0188",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0188",
+    "condition": "t0",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 7\" (startSec:0, endSec:59.94):**\n*   \"Darius's Okay, dinner is ready they're waiting for you at the table\"\n*   \"Have a seat\"\n*   \"Isn't this the whore Darius brought home?\"\n*   \"Why is she having dinner with us?\"\n*   \"Emily, don't say things like that.\"\n*   \"She's Darius guest.\"\n*   \"She's not his guest aunt.\"\n*   \"She's his mate his mate.\"\n*   \"What his mate is a whore?\"\n*   \"that's enough.\"\n*   \"you don't have to use the cutlery, you can just use the spoon.\"\n*   \"mmm.\"\n*   \"for a few blissful seconds i forgot where i was.\"\n*   \"just lost in how delicious the food tasted.\"\n*   \"what the hell was that?\"\n*   \"all this drama for nothing.\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0, endSec:58.48):**\n*   \"I have to do this.\"\n*   \"For her.\"\n*   \"He has to see her.\"\n*   \"He has to understand.\"\n*   \"Miranda, what are you doing here?\"\n*   \"Cornelius, please.\"\n*   \"I've brought your child.\"\n*   \"She's our baby.\"\n*   \"Let's raise her together.\"\n*   \"I can't do it alone.\"\n*   \"What child?\"\n*   \"I told you to abort that thing.\"\n*   \"Get out of here.\"\n*   \"You're a monster!\"\n*   \"What sort of man abandons his own child?\"\n*   \"Shut up.\"\n*   \"She calms his savage wolf..\"\n*   \"narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b7b8ee3a-7b57-4c16-bd7b-6c2a5af91e7d",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 7",
+        "startTime": 0,
+        "endTime": 59.94,
+        "quote": "Darius's Okay, dinner is ready they're waiting for you at the table Have a seat Isn't this the whore Darius brought home? Why is she having dinner with us? Emily, don't say things like that. She's Darius guest. She's not his guest aunt."
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T07:04:01.056Z"
+}

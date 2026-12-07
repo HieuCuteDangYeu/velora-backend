@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0039|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6394,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted words \"system. Yes, my lord. planet overheating level 14% Stop this! There are billions of people down Neil! there! Children, families, don't do this! all of this just to kill him. You're willing to destroy an entire\" occur in the video.",
+            "reason": "Citation 1's range [12.42s-69.58s] contains this exact sequence of words, matching the quoted line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes \"planet overheating level 14%\", which matches the nugget's 14% overheating level.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes \"Stop this!\" as spoken in the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"There are billions of people down Neil!\", which states the billions-of-people line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"Children, families, don't do this!\", which addresses children and families and tells them not to do this.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes \"all of this just to kill him.\" verbatim within the segment text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer includes \"system. Yes, my lord.\" but does not state that the reply responds to a system prompt beyond the word 'system' in the quote, so the link is only vaguely conveyed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer's quote ends at \"destroy an entire\" mid-sentence, but it never explicitly says the line is cut off.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:05:28.986Z"
+}

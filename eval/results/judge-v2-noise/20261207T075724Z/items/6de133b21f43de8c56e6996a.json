@@ -1,0 +1,93 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0179|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 11591,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 17 clip contains the quoted line: \"Wait...you're serious? do i look like a witch to you? ... Ssorea-Dame-That girl is your mate, Darius. And from what I've seen, she's a good girl. More than that,\" (attributed to Darius D'Avina)",
+            "reason": "The cited text contains this quoted line verbatim, including the 'Darius D'Avina' label, within the 0-44.92s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the quoted line: \"I have to do this. For her. ... Get out of here. You're a monster! ... She calms his savage wolf.. narto-drama.\" (attributed to Speaker 1)",
+            "reason": "The cited text contains this quoted line verbatim within the 0-58.48s range; 'Speaker 1' is generic attribution and is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'do i look like a witch to you?' and 'why Zeus listens to you' in the Episode 17 segment, with Darius D'Avina named.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer has 'Soryea, although you are my mate... you're some girl from a brothel and that's what you are to me and to everybody else' in the Episode 17 quote.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes Ssorea 'storming out', 'She looked really upset. Her eyes were watery.' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'That girl is your mate, Darius' and 'she's a good girl' in the Episode 17 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 segment opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer's Episode 1 quote includes 'I've brought your child', 'She's our baby. Let's raise her together. I can't do it alone.' (speaker labelled 'Speaker 1', not explicitly a woman, but the lines match).",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer's Episode 1 quote includes 'I told you to abort that thing' and 'Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer's Episode 1 quote includes 'You're a monster!' and 'What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:11.358Z"
+}

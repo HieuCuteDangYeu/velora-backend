@@ -1,0 +1,325 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 13835,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 31,
+        "supported": 31,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 4 transcript includes the line \"Was this really happening?\"",
+            "reason": "Citation 1 contains \"Was this really happening?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"Was this really how I was gonna lose my virginity?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"To a stranger in a cold room I didn't walk into willingly?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"Get your clothes off.\"",
+            "reason": "Citation 1 contains \"Get your clothes off.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"I said get your clothes off.\"",
+            "reason": "Citation 1 contains \"I said get your clothes off.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"Turn around.\"",
+            "reason": "Citation 1 contains \"Turn around.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"I want you on your hands and knees.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"Face me with your ass.\"",
+            "reason": "Citation 1 contains \"Face me with your ass.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"What?\"",
+            "reason": "Citation 1 contains \"What?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"She calms his savage wolf mate.\"",
+            "reason": "Citation 1 contains \"She calms his savage wolf mate.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"what?\"",
+            "reason": "Citation 1 contains \"what?\" after the previous line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"was he.. British? but his accent wasn't British.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"what did he mean?\"",
+            "reason": "Citation 1 contains \"what did he mean?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"was this man a maniac?\"",
+            "reason": "Citation 1 contains \"was this man a maniac?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"come with me right now In the lead!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 transcript includes the line \"Why are you?\"",
+            "reason": "Citation 1 contains \"Why are you?\" (in \"Wait, why are you?\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"I have to do this.\"",
+            "reason": "Citation 2 contains \"I have to do this.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"For her.\"",
+            "reason": "Citation 2 contains \"For her.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"He has to see her.\"",
+            "reason": "Citation 2 contains \"He has to see her.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"He has to understand.\"",
+            "reason": "Citation 2 contains \"He has to understand.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"Miranda, what are you doing here?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"Cornelius, please.\"",
+            "reason": "Citation 2 contains \"Cornelius, please.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"I've brought your child.\"",
+            "reason": "Citation 2 contains \"I've brought your child.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"She's our baby.\"",
+            "reason": "Citation 2 contains \"She's our baby.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"Let's raise her together.\"",
+            "reason": "Citation 2 contains \"Let's raise her together.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"I can't do it alone.\"",
+            "reason": "Citation 2 contains \"I can't do it alone.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"What child?\"",
+            "reason": "Citation 2 contains \"What child?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"I told you to abort that thing.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"Get out of here.\"",
+            "reason": "Citation 2 contains \"Get out of here.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"You're a monster!\"",
+            "reason": "Citation 2 contains \"You're a monster!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript includes the line \"What sort of man abandons his own child?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists Episode 4 lines \"Was this really happening?\" and \"Was this really how I was gonna lose my virginity?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes \"To a stranger in a cold room I didn't walk into willingly?\" for Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes \"Get your clothes off\", \"Turn around\", and \"I want you on your hands and knees\" for Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes \"was he.. British? but his accent wasn't British\", \"what did he mean?\", and \"was this man a maniac?\" for Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists Episode 1 lines \"I have to do this.\", \"For her.\", \"He has to see her.\", \"He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes \"Miranda, what are you doing here?\", \"I've brought your child.\", \"She's our baby.\", \"Let's raise her together.\", \"I can't do it alone.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes \"I told you to abort that thing.\", \"Get out of here.\", and \"What sort of man abandons his own child?\" for Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer gives Episode 4's ending caption \"She calms his savage wolf mate.\" but never gives Episode 1's caption or the \"narto-drama\" tag.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:20.595Z"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "rag-coverage-v6-enriched-20261014-01-0122",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0122",
+    "answerType": "MULTIMODAL_FACTS",
+    "verdict": "B",
+    "consistent": true,
+    "reasons": [
+      "Answer 2 correctly describes the 40s visual (close-up of a man, dark hair, black shirt) and summarizes the 0–44.8s speech as GOLD_WINDOW supports; Answer 1 wrongly says no visual sample exists.",
+      "Answer 1 gives the visible close-up of a dark-haired man in a black shirt and quotes the indexed speech, matching GOLD_WINDOW; Answer 2 refuses to describe the frame that the gold visual entry supports."
+    ],
+    "verdicts": [
+      "2",
+      "1"
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:10.379Z"
+}

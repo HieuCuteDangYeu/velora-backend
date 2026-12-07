@@ -1,0 +1,128 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0012|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8659,
+    "score": 0.9318181818181819,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker reassures someone with \"You'll be alright.\"",
+            "reason": "The cited text contains \"Hey, stay with me. You'll be alright.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker reassures someone with \"I got you.\"",
+            "reason": "The cited text contains \"I got you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Comm power 33%.\"",
+            "reason": "The cited text contains \"Comm power 33%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Combat power 32%.\"",
+            "reason": "The cited text contains \"Combat power 32%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment questions the idea of replacing Outrider with numbers.",
+            "reason": "The cited text has \"You seriously think you're gonna replace Outrider with numbers like that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment advises against trying to replace Outrider.",
+            "reason": "The cited text has \"You shouldn't try to replace Outrider.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment notes \"For all his power, he\".",
+            "reason": "The cited text contains \"For all his power, he still couldn't protect the people who mattered most.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Comm power 33%\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Combat power 32%\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker questions the idea of replacing Outrider with numbers, a paraphrase of asking whether the listener seriously thinks so.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker advises against trying to replace Outrider, matching the negation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes the reassurance \"You'll be alright\" and \"I got you,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER never mentions the \"32?\" line or its question form.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes \"For all his power, he\" but does not state that the segment ends before the sentence is finished.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:33:38.738Z"
+}

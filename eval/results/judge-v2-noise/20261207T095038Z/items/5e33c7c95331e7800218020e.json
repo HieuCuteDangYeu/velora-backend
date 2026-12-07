@@ -1,0 +1,357 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 10806,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 35,
+        "supported": 35,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 4 contains the line \"Was this really happening?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"Was this really how I was gonna lose my virginity?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"To a stranger in a cold room I didn't walk into willingly?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"Get your clothes off.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"I said get your clothes off.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"Turn around.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"I want you on your hands and knees.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"Face me with your ass.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"What?\"",
+            "reason": "This phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"She calms his savage wolf mate.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"what?\"",
+            "reason": "This phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"was he.. British?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"but his accent wasn't British.\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"what did he mean?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"was this man a maniac?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"come with me right now In the lead!\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"Why are you?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 4 contains the line \"Wait, why are you?\"",
+            "reason": "This exact phrase appears in citation 1's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"I have to do this.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"For her.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"He has to see her.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"He has to understand.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"Miranda, what are you doing here?\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"Cornelius, please.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"I've brought your child.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"She's our baby.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"Let's raise her together.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"I can't do it alone.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"What child?\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"I told you to abort that thing.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"Get out of here.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"You're a monster!\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"What sort of man abandons his own child?\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"Shut up.\"",
+            "reason": "This exact phrase appears in citation 2's transcript text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains the line \"She calms his savage wolf..\"",
+            "reason": "This phrase appears in citation 2's transcript text (shown as \"She calms his savage wolf..\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states both questions: 'Was this really happening?' and 'Was this really how I was gonna lose my virginity?' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes all three elements: 'To a stranger in a cold room I didn't walk into willingly?' matching the nugget's description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Get your clothes off,' 'Turn around,' and 'I want you on your hands and knees' matching the nugget's description of orders.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'was this man a maniac?' and 'was he.. British?' and 'but his accent wasn't British?' and 'what did he mean?' covering all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this,' 'For her,' 'He has to see her,' and 'He has to understand' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes all elements: Miranda's arrival, 'I've brought your child,' 'She's our baby,' 'Let's raise her together,' and 'I can't do it alone' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I told you to abort that thing' and 'You're a monster! What sort of man abandons his own child?' covering both statements in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER shows Episode 4 ending with 'She calms his savage wolf mate' and Episode 1 with 'She calms his savage wolf..' but does not include 'narto-drama' for Episode 1 as stated in the nugget.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:53:04.496Z"
+}

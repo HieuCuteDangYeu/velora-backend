@@ -1,0 +1,191 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0042|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0042",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12778,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 13,
+        "supported": 13,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker has waited a very long time for this day.",
+            "reason": "Cited text: \"Because I've waited for this day for a very long time.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker asks why the other person is so gentle with them.",
+            "reason": "Cited text: \"Why are you so gentle with me?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker answers that the gentleness is because of the other person.",
+            "reason": "Cited text answers the question with \"Because it's you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker states that the marriage is only a matter of convenience.",
+            "reason": "Cited text: \"Count this marriage is only a matter of convenience\"; \"Count\" is an evident mishearing of the opening word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker states that the other person owes them nothing.",
+            "reason": "Cited text: \"You don't owe me anything.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker promises to be an obedient wife.",
+            "reason": "Cited text: \"I'll be an obedient wife who stays out of trouble.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker promises to stay out of trouble.",
+            "reason": "Cited text: \"I'll be an obedient wife who stays out of trouble.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker promises never to overstep.",
+            "reason": "Cited text: \"Never overstepping\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker promises never to covet the other person's heart.",
+            "reason": "Cited text: \"never coveting What your heart\"; the garbled \"What\" is an evident mishearing of \"your heart\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they want the other person's heart, not their obedience.",
+            "reason": "Cited text: \"I want from you is never your obedience. It's your heart.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes that they have only known each other for a day.",
+            "reason": "Cited text: \"we've only known each other a day.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they want the other person.",
+            "reason": "Cited text: \"I want you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "From night on, the other person belongs only to the speaker.",
+            "reason": "Cited text: \"From night on, you belong only to me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker has waited a very long time for this day, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says they ask why the other person is gentle and answer 'because of the other person', which is a paraphrase of 'because it's you'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states the marriage is only a matter of convenience.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the other person owes them nothing, matching 'you don't owe me anything'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says they promise to be an obedient wife who stays out of trouble.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER says they promise never to overstep and never to covet the other person's heart, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER says they want the other person's heart, not their obedience, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER says they have only known each other for a day.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER says they want the other person, which is a paraphrase of 'I want you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER says from night on the other person belongs only to them, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:23:57.263Z"
+}

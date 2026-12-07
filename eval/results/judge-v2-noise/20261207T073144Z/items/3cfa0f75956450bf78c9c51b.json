@@ -1,0 +1,94 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0005|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9435,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker finds the situation strange.",
+            "reason": "The cited transcript has \"Man, this is so weird.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions why someone would eat something.",
+            "reason": "The cited transcript has \"Why would you eat that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges not to kill the characters because they need to stay alive.",
+            "reason": "The cited transcript has \"Don't ... kill them! We need them alive!\"; \"them\" is glossed as the characters, which is an evident reading.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes that it was tough but claims it will be easy.",
+            "reason": "The cited transcript has \"That was tough. I told you it's gonna be easy.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker urges not to kill the characters because they need to stay alive, which matches the nugget's no-kill, keep-alive meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker finds the situation strange and questions why someone would eat something, matching 'very weird' and 'why would you eat that'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention another speaker agreeing or replying 'I know, right?'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker notes it was tough, matching 'that was tough'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker claims it will be easy, but omits that this was said to another person as a prior statement.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:32:18.579Z"
+}

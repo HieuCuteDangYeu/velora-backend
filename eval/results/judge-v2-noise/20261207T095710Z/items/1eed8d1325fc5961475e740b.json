@@ -1,0 +1,89 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0073|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6370,
+    "score": 0.8392857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8392857142857143,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible.",
+            "reason": "Directly stated in the visual description of the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is wearing a gold armor outfit.",
+            "reason": "Directly stated in the visual description of the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In the background, there is a group of people.",
+            "reason": "Directly stated in the visual description of the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Text reads \"She's going to give him his offspring gold armor woman people in background\".",
+            "reason": "The cited text shows these as separate text elements, not one continuous quoted line as presented.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'A woman with long blonde hair' is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states the woman is 'wearing a gold armor outfit'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'In the background, there is a group of people'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the line 'She's going to give him his offspring' within the text that reads section, presenting it as visible text rather than distinguishing it as non-visible dialogue.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:09.587Z"
+}

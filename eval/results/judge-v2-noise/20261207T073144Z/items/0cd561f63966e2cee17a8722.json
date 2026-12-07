@@ -1,0 +1,96 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0023|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 11080,
+    "score": 0.9318181818181819,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker once had the chance to kill the other person, was certain the other would not survive, and called that a mistake.",
+            "reason": "Cited text says \"I had the chance to kill you back then. I was certain you wouldn't survive. That was my mistake.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker has a father who raised them and is their father.",
+            "reason": "Cited text says \"I have a father. He raised me. He's my father!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker themselves is also a father.",
+            "reason": "Cited text says \"He's my father! Unfortunately, so am I,\" where \"so am I\" parallels \"He's my father\" and so reads as \"I am a father\"; the elliptical wording is the only basis.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the speaker once had the chance to kill the other person, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speaker was certain the other would not survive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says being certain the other would not survive was a mistake.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not mention anyone responding with \"No!\".",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the speaker has a father who raised them, which conveys \"I have a father.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer explicitly says the father raised them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says the speaker is \"their father\" and \"also a father\", which only loosely matches the quoted \"He's my father!\" and \"Unfortunately, so am I.\" and changes the detail.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:53.197Z"
+}

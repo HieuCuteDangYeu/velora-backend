@@ -1,0 +1,106 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0176|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6013,
+    "score": 0.9666666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9666666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9333333333333333,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 14 (0-44.88s) contains the quoted text starting with \"She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch.\"",
+            "reason": "Citation 1 text confirms this exact phrase appears in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 14 (0-44.88s) contains the quoted text \"I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon. Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "reason": "Citation 1 text confirms this exact phrase appears in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 (0-58.48s) contains the quoted text starting with \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here?\" and ending with \"Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 text confirms this exact phrase appears in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Episode 14 opens with 'She calms his asses Mr. Ken' with the caption garbled note implied.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'any scrap of information could put me one step closer to the Patriarch' and 'I need to pass Darius'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Dammit, Darius. I'll take you to the hospital. Just hold on.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'I've brought your child. She's our baby. Let's raise her together.' but does not explicitly state 'daughter'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I can't do it alone.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'What child? I told you to abort that thing. Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:29.257Z"
+}

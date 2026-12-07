@@ -1,0 +1,83 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0008|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0008",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6463,
+    "score": 0.4791666666666667,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4791666666666667,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted words \"bitch. What do you say? ... There won't be anyone left to regret it.\" occur in the video.",
+            "reason": "The quote runs past the cited text: the lines 'If they're smart...', 'If they refuse...' and 'There won't be anyone left to regret it' never appear in any cited range, and the cited text ends at 'Wake the co'.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Should I cut her neck now, or after you refuse?', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the standalone line 'Now.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Wake the commander.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Give Lord Jade.' with no object, matching the nugget's note that the object is unclear.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'found the crystal.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER reproduces the truncated 'When Eve pul...' fragment, leaving its meaning unclear.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Qtar!' as a called-out term with no explained meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER shows the fragments but never states that the reference is fragmentary, mis-heard, or that its meaning is uncertain.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:38.244Z"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "expected": 10,
+  "done": 10,
+  "missing": 0,
+  "errorLogLines": 0,
+  "missingIds": [],
+  "n": 10,
+  "A": 3,
+  "B": 4,
+  "tie": 1,
+  "inconsistent": 2,
+  "consistentRate": 0.8,
+  "decided": 7
+}

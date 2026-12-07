@@ -1,0 +1,101 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0017|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7738,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker hushes and asks why they were taken beyond the wards, noting they expected to discuss contract terms.",
+            "reason": "Cited text has 'Shhhhhh', 'Why have you brought me beyond the wards?' and 'I thought we were to discuss the contract terms.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They describe the place as their sanctuary, saying they have lived there since being an elfling of 30 summers, and that the listener is the first soul they have ever led there.",
+            "reason": "Cited text has 'This is my sanctuary since I was an elfling of 30 summers' and 'You are the first soul I have ever led here.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They identify themselves as only the listener's contracted bondmate, claim they have navigated the Silver Council's venomous politics for a thousand years, and assert that every smile hides a blade and every alliance conceals treachery.",
+            "reason": "Cited text has 'I am only your contracted bondmate', 'For a thousand years I have navigated the venomous politics of the Silver Council', and 'Every smile hides a blade. Every alliance conceals treachery.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the speaker hushes, a paraphrase of the hushed opening; the literal \"Shhhhhh\" is not quoted but the hushing is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speaker asks why they were taken beyond the wards and notes they expected to discuss contract terms.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the place is their sanctuary and they have lived there since being an elfling of 30 summers.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the listener is the first soul the speaker has ever led there.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states they are only the listener's contracted bondmate but omits the question of why the listener would show them this.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says they have navigated the Silver Council's venomous politics for a thousand years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says every smile hides a blade and every alliance conceals treachery.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention that the reference cuts off mid-sentence after \"I\".",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:11.641Z"
+}

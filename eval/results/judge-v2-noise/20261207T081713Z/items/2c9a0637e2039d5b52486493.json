@@ -1,0 +1,112 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0078|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0078",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6391,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.75,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 3,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with blonde hair and bangs wearing a black shirt and white apron is visible.",
+            "reason": "Citation 1 states a woman with blonde hair and bangs wearing a black shirt and white apron at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A cup is visible.",
+            "reason": "Citation 1 lists 'cup' among the visible items at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tray is visible.",
+            "reason": "Citation 1 lists 'tray' among the visible items at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "Citation 1 lists 'curtains' among the visible items at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible.",
+            "reason": "Citation 1 lists 'window' among the visible items at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman with blonde hair and bangs, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the woman wears a black shirt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states the woman wears a white apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists curtains and a window as visible but does not say the person is in front of them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions a cup but does not place it at the lower edge of the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions a tray but not that it is part of a serving tray at the lower edge.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not state that no readable text is visible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:18:50.456Z"
+}

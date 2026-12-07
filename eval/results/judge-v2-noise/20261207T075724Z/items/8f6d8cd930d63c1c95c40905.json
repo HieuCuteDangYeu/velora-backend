@@ -1,0 +1,269 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 11695,
+    "score": 0.9038461538461539,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9038461538461539,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8076923076923077,
+        "vitalRecall": 0.8,
+        "claims": 24,
+        "supported": 24,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Sareia- Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "If you don't accept them, it means you don't forgive Sareia- me.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "My heart was pounding so fast.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- To Soraya, I'm really sorry for the things I said to you.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I know I can't unsay it, but I can at least make things better.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Net. Darius. Why are you blushing, Soria? Did Stop it.",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "you like the gifts? It wasn't your idea to get the gifts, was it?",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I have to do this. For her.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to see her.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to understand.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Miranda, what are you doing here?",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Cornelius, please.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I've brought your child.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She's our baby.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Let's raise her together.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I can't do it alone.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What child?",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I told you to abort that thing.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Get out of here.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "You're a monster!",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What sort of man abandons his own child?",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Shut up.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She calms his savage wolf.. narto-drama.",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Episode 19 first bullet quotes Sareia thanking Prince Charming for saving her from his arrogant little cousin.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes Sareia in Episode 19 asking to be heard out, saying she got them to apologize for what she said two days ago.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes Sareia apologizing to Soraya and saying 'I know I can't unsay it, but I can at least make things better.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists 'I've brought your child', 'Let's raise her together' and 'I can't do it alone' for Episode 1 but never attributes them to Miranda.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes 'I told you to abort that thing', 'You're a monster!' and 'What sort of man abandons his own child?' but does not say who is addressed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes Darius asking why Soria is blushing, whether she liked the gifts, and whether the gifts were her idea.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer gives Episode 1 lines without speaker labels but never explicitly states that the transcript lacks speaker labels.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer's Episode 1 bullets include 'I have to do this. For her.', 'He has to see her.' and 'He has to understand.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:08:16.461Z"
+}

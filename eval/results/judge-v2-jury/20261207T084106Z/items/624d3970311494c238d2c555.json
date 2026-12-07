@@ -1,0 +1,16 @@
+{
+  "id": "copilot:gpt-4.1|rag-coverage-v6-enriched-20261014-01-0032",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0032",
+    "juror": "copilot:gpt-4.1",
+    "family": "openai",
+    "score": 0.9,
+    "pass": true,
+    "rejudged": false,
+    "faithfulness": 1,
+    "citationPrecision": 1,
+    "citationRecall": 1,
+    "recall": 0.8
+  },
+  "savedAt": "2026-12-07T08:44:54.316Z"
+}

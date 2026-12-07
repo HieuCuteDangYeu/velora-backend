@@ -1,0 +1,120 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0032|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0032",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9394,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.75,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Compassion is at 90%.",
+            "reason": "The cited text shows 'Compassion 90%' in the on-screen header.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The crystal hasn't measured compassion since Outrider.",
+            "reason": "The cited text says 'The crystal hasn't measured compassion since Outrider.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A girl defeated you, which is embarrassing.",
+            "reason": "The cited text says 'A girl defeated you. Embarrassing.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they must do everything themselves.",
+            "reason": "The cited text says 'I have to do everything myself.', which directly entails the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They repeatedly mention Robin.",
+            "reason": "The cited text repeats 'Robin' several times, e.g. 'Robin, Robin' and 'Robin, a death-drama. Robin,'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They repeatedly mention a death-drama.",
+            "reason": "The cited text repeats 'a death-drama' several times, e.g. 'a death-drama. a death-drama.' and 'Robin, a death-drama.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'Compassion is at 90%', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer gives no question mark or questioned reading of 'Compassion'; the uncertainty is not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the crystal hasn't measured compassion since Outrider, matching the negation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says 'A girl defeated you', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says 'A girl defeated you, which is embarrassing', so the speaker's embarrassment is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says the speaker must do everything themselves, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer notes repeated mentions of Robin and a death-drama but does not say the rest of the caption is garbled.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:38.287Z"
+}

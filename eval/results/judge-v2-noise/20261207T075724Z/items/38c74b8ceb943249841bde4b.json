@@ -1,0 +1,98 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0182|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7998,
+    "score": 0.9666666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9666666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9333333333333333,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 2 video says: \"She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three. ... what do you mean? you're in a brothel, you work. She calms his savage wolf-race-human-temptation.\"",
+            "reason": "Citation 1 (Episode 2) contains the quoted lines in the same order, verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 video says: \"I have to do this. For her. He has to see her. ... What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 (Episode 1) contains the quoted lines in the same order, verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes the Episode 2 hickeys question and the reply \"It's not that many. Just about three.\" as the opening lines.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes \"She- Look at your arm. You have two more.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes both \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes \"She- Wake up, Sariah. This is our life now.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes \"There was no way I was gonna let that be my reality.\" in Episode 2 as the refusal line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes \"I can't attend to a client.\" and \"you're in a brothel, you work.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer opens Episode 1 with \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer gives the exact lines \"I've brought your child. She's our baby. Let's raise her together.\" under Episode 1 but never attributes them to Miranda, so the speaker detail is missing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes \"I told you to abort that thing\" and \"What sort of man abandons his own child?\" in Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:57:43.595Z"
+}

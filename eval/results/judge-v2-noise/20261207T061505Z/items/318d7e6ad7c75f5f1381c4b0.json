@@ -1,0 +1,330 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0012|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 24762,
+    "score": 0.7734487734487735,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7196969696969697,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 0.7727272727272727,
+        "vitalRecall": 0.875,
+        "claims": 6,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker reassures someone with \"You'll be alright\" and \"I got you.\"",
+            "reason": "Cited text contains \"You'll be alright. I got you.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Comm power 33%.\"",
+            "reason": "Cited text contains \"Comm power 33%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Combat power 32%.\"",
+            "reason": "Cited text contains \"Combat power 32%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions the idea of replacing Outrider with numbers.",
+            "reason": "Cited text says \"You seriously think you're gonna replace Outrider with numbers like that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker advises against trying to replace Outrider.",
+            "reason": "Cited text is cut off at \"You should\"; no advice against replacing Outrider is stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The segment notes \"For all his power, he\".",
+            "reason": "The phrase \"For all his power, he\" does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Comm power 33%\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Combat power 32%\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker \"questions the idea of replacing Outrider with numbers\" but omits the point that the listener seriously thinks they can do it; the vague paraphrase loses the question's sense.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker \"advises against trying to replace Outrider,\" which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes the reassurance \"You'll be alright\" and \"I got you,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the line \"32?\" or that it is a question.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes the fragment \"For all his power, he\" but never says the sentence is cut off or that the segment ends before it is finished.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.788961038961039,
+        "faithfulness": 0.7142857142857143,
+        "citationPrecision": 1,
+        "citationRecall": 0.7142857142857143,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker reassures someone with \"You'll be alright.\"",
+            "reason": "Cited text contains \"Hey, stay with me. You'll be alright.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker reassures someone with \"I got you.\"",
+            "reason": "Cited text contains \"You'll be alright. I got you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Comm power 33%.\"",
+            "reason": "Cited text contains \"Comm power 33%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Combat power 32%.\"",
+            "reason": "Cited text contains \"Combat power 32%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions the idea of replacing Outrider with numbers.",
+            "reason": "Cited text contains \"You seriously think you're gonna replace Outrider with numbers like that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker advises against trying to replace Outrider.",
+            "reason": "Cited text stops at \"You should\" with no stated advice against replacing Outrider.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The segment notes \"For all his power, he\".",
+            "reason": "The phrase \"For all his power, he\" does not appear anywhere in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Comm power 33%\" directly, matching the nugget's number.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Combat power 32%\" directly, matching the nugget's number.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker \"questions the idea of replacing Outrider with numbers\", a paraphrase of asking whether the listener can do so; no negation or number is involved.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker \"advises against trying to replace Outrider\", which matches the nugget's \"shouldn't try to replace Outrider\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes \"You'll be alright\" and \"I got you,\" matching the nugget's reassurance.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER never mentions the line \"32?\" or its reading as a question.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes the fragment \"For all his power, he\" but does not say the sentence is unfinished or that the segment ends before it is completed.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.8116883116883117,
+        "faithfulness": 0.7142857142857143,
+        "citationPrecision": 1,
+        "citationRecall": 0.7142857142857143,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker reassures someone with \"You'll be alright\".",
+            "reason": "The cited text contains \"Hey, stay with me. You'll be alright.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker reassures someone with \"I got you\".",
+            "reason": "The cited text contains \"I got you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Comm power 33%\".",
+            "reason": "The cited text contains \"Comm power 33%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Combat power 32%\".",
+            "reason": "The cited text contains \"Combat power 32%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions the idea of replacing Outrider with numbers.",
+            "reason": "The cited text contains \"You seriously think you're gonna replace Outrider with numbers like that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker advises against trying to replace Outrider.",
+            "reason": "The cited text stops at \"You should\", so no advice against replacing Outrider is stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The segment notes \"For all his power, he\".",
+            "reason": "The phrase \"For all his power, he\" does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Comm power 33%\" exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Combat power 32%\" exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the speaker \"questions the idea of replacing Outrider with numbers,\" a paraphrase of asking whether the listener seriously thinks so.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker \"advises against trying to replace Outrider,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes \"You'll be alright\" and \"I got you,\" matching the reassurance.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER never mentions the \"32?\" line or reads anything as a question apart from the reassurance and power figures.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER notes the fragment \"For all his power, he\" as the segment's final words, so the unfinished sentence is conveyed.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:17:47.464Z"
+}

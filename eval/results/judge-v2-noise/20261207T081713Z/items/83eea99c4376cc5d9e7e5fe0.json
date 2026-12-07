@@ -1,0 +1,91 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0092|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0092",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6751,
+    "score": 0.84375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.84375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6875,
+        "vitalRecall": 0.5,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A person wearing black pants and shoes stands next to a scythe.",
+            "reason": "Cited text states a person wearing black pants and shoes stands next to a scythe.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The ground is wet and blood-stained.",
+            "reason": "Cited text describes the ground as a wet, blood-stained ground.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a yellow evidence marker.",
+            "reason": "Cited text states the scene has a yellow evidence marker.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a person stands next to a scythe; the 'curved' detail is not stated but the core object matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says 'black pants and shoes', matching black trousers and black shoes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the ground is 'wet' but does not say glossy or dark, so only part of the nugget is covered.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says 'blood-stained' ground, which conveys dark red stains.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states a yellow evidence marker, so a yellow marker is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says nothing about readable text or its absence, so the negative claim is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:23:37.488Z"
+}

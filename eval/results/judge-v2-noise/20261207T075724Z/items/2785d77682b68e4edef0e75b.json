@@ -1,0 +1,114 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0125|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 12963,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 41.6 seconds shows an older woman with gray hair and a purple dress sitting and speaking to a younger woman.",
+            "reason": "Citation 1 states an older woman with gray hair and a purple dress sits and speaks to a younger woman.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The younger woman in the frame has brown hair and a pink top.",
+            "reason": "Citation 1 states the younger woman has brown hair and a pink top.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The visible details include a TV fireplace, a pearl necklace, a pearl bracelet, a lace collar, and a gold ring.",
+            "reason": "Citation 1 lists TV fireplace, pearl necklace, pearl bracelet, lace collar, and gold ring as visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment contains the quoted text: \"The Patriarch again. I'm sorry, Mrs. Opaline. ... Please, stick by\".",
+            "reason": "The quoted passage matches the transcript text in citation 2 word for word, including the garbled caption fragments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer describes an older gray-haired woman in a purple dress speaking to a younger brown-haired woman in a pink top; lace is attributed to the collar rather than the dress, a minor wording difference.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists 'TV fireplace' among the visible details of the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer explicitly lists pearl necklace, pearl bracelet, lace collar, and gold ring as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Quoted speech includes \"I'm sorry, Mrs. Opaline. I'm sure the police will find him soon.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Quoted speech includes \"The Patriarch killed my husband, Darius's father.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Quoted speech includes werewolves taking the Alpha throne at 20 and Darius having to take it at 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Quoted speech includes Darius's problem with his wolf, it being untamed and restless since his first shift, and that he cannot control it.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Quoted speech includes the speaker hating the Patriarch, being glad Darius took that path too, and Darius hating the Patriarch more than anything.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Quoted speech includes \"I remembered accusing him of going to a brothel.\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:27.025Z"
+}

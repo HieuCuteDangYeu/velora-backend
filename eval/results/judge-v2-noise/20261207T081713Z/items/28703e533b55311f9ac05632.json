@@ -1,0 +1,89 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0076|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0076",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6560,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a black suit stands behind a woman in a red dress.",
+            "reason": "Citation 1 states this exact scene: a man in a black suit stands behind a woman in a red dress.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Window curtains are visible.",
+            "reason": "Citation 1 lists 'window curtains' among the visual details of the frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A red dress is visible.",
+            "reason": "Citation 1 states a woman in a red dress and lists 'red dress' as a visual detail.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A black suit is visible.",
+            "reason": "Citation 1 states a man in a black suit and lists 'black suit' as a visual detail.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states a man in a black suit stands in the frame, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states a woman in a red dress is present, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the man stands behind the woman, matching the nugget's spatial relation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists window curtains among the visible details, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:12.386Z"
+}

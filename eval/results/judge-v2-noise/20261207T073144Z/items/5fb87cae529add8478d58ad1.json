@@ -1,0 +1,162 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0075|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0075",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 17706,
+    "score": 0.8000000000000002,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6,
+        "vitalRecall": 0.5,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters are in the frame.",
+            "reason": "Citation 1 states 'A group of fantasy characters in a stone room with arches', so the group and its fantasy character attribute are in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The group is in a stone room with arches.",
+            "reason": "Citation 1 states 'in a stone room with arches', and 'archways' also appears in the range text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer says a group of fantasy characters is visible, which matches the nugget's costumed humanoid figures.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says the characters are in a stone room with arches, matching the arched stone interior.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer mentions no readable text, so the quoted line 'This pathetic creature' is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters are in a stone room with arches.",
+            "reason": "Citation 1 states 'A group of fantasy characters in a stone room with arches' at 80s, which directly matches the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a group of fantasy characters is present, which paraphrases the costumed humanoid figures nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the characters are in a stone room with arches, matching the arched stone interior nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer mentions no readable on-screen text; the phrase \"This pathetic creature\" is never stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6,
+        "vitalRecall": 0.5,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters are in a stone room.",
+            "reason": "Citation 1 states \"A group of fantasy characters in a stone room with arches.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The stone room has arches.",
+            "reason": "Citation 1 says the stone room has arches, and the OCR line lists \"archways\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says 'a group of fantasy characters', which matches the nugget's costumed humanoid figures.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the characters are 'in a stone room with arches', matching an arched stone interior.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer mentions no readable text at all, so the 'This pathetic creature' text is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:25.739Z"
+}

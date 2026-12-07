@@ -1,0 +1,16 @@
+{
+  "id": "claude:claude-haiku-5-5|rag-coverage-v6-enriched-20261014-01-0187",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "juror": "claude:claude-haiku-5-5",
+    "family": "anthropic",
+    "score": 0.8636363636363636,
+    "pass": true,
+    "rejudged": false,
+    "faithfulness": 1,
+    "citationPrecision": 1,
+    "citationRecall": 1,
+    "recall": 0.7272727272727273
+  },
+  "savedAt": "2026-12-07T08:56:35.686Z"
+}

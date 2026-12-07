@@ -1,0 +1,73 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0073|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8237,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair wearing a gold armor outfit is visible with a group of people in the background.",
+            "reason": "Citation 1 describes a woman with long blonde hair in a gold armor outfit with a group of people in the background, so the attributes and the setting match.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text visible is \"A woman with long blonde hair wearing a gold armor outfit with a group of people in the background. She's going to give him his offspring gold armor woman people in background\" (these words occur in the video).",
+            "reason": "Citation 1 contains each quoted sentence and fragment in order (split only by line breaks), so the quoted words occur in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'A woman with long blonde hair wearing a gold armor outfit is visible', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer explicitly says the woman is wearing a gold armor outfit.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer states a group of people is in the background.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer presents the 'She's going to give him his offspring' line as visible on-screen text, which contradicts the nugget's point that the reference does not say it is visible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:06.807Z"
+}

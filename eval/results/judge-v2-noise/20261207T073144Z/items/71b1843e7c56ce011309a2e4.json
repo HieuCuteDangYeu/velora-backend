@@ -1,0 +1,333 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0124|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0124",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 33890,
+    "score": 0.681818181818182,
+    "pass": false,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.6818181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.36363636363636365,
+        "vitalRecall": 0.5,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress is visible in the sampled frame at 21.48 seconds.",
+            "reason": "Citation 1 states 'A woman in a pink dress' at 21.48s, so the visible detail is stated directly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A maid with a tray of pastries and a teapot is visible in the sampled frame.",
+            "reason": "Citation 1 states 'a maid with a tray of pastries and a teapot' at 21.48s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words tray, teapot, pastries, apron and dress occur in the visible description.",
+            "reason": "Citation 1 contains the line 'tray teapot pastries apron dress', so all five words occur in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech includes the words \"He just stayed there, his eyes locked Why on me\".",
+            "reason": "Citation 2 contains 'He just stayed there, his eyes locked Why on me.' within the 0.56–84.02s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech says Alpha Darius is the speaker's master.",
+            "reason": "Citation 2 contains 'Alpha Darius is my master' in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech says the addressee is also the speaker's master because the addressee is Darius's mate.",
+            "reason": "Citation 2 contains 'since you're his mate, you're also my master' in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman in a pink dress and a maid with a tray of pastries and a teapot, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer only has 'He just stayed there, his eyes locked [on] me'; it omits the 'did not touch me like the others' contrast.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention wondering why they were chosen as mate or mates being sacred like a soulmate.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says 'Alpha Darius is my master, and since you're his mate, you're also my master', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not mention eight days in the room or urging the listener to step out and explore the gardens.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention asking whether the listener saw Emily's treatment or never wanting to step out again.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not mention Mrs. Opeon asking to see Miss Soraya or the speaker wondering why Darius's mom wants to see them.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention Mrs. Opeon's remarks about the listener's room or her apology for Emily.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.6818181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.36363636363636365,
+        "vitalRecall": 0.5,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress is visible.",
+            "reason": "Citation 1 (VISUAL at 21.48s) states a woman in a pink dress.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A maid with a tray of pastries and a teapot is visible.",
+            "reason": "Citation 1 (VISUAL at 21.48s) states a maid with a tray of pastries and a teapot.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The visible items include tray, teapot, pastries, apron and dress.",
+            "reason": "Citation 1 (VISUAL at 21.48s) contains the keyword line 'tray teapot pastries apron dress'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech says: \"He just stayed there, his eyes locked Why on me.\"",
+            "reason": "Citation 2 (TRANSCRIPT 0.56-84.02s) contains the line 'He just stayed there, his eyes locked Why on me.' verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech says: \"Alpha Darius is my master, and since you're his mate, you're also my master.\"",
+            "reason": "Citation 2 (TRANSCRIPT 0.56-84.02s) contains this sentence verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visible line states a woman in a pink dress and a maid with a tray of pastries and a teapot, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'He just stayed there, his eyes locked' on me but omits that he did not touch the speaker as others would have.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention the speaker wondering why they were chosen as mate or mates being sacred like a soulmate.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says Alpha Darius is my master and that since the listener is his mate, the listener is also master, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not mention eight days in the room or the urging to step out and explore the gardens.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention asking whether the listener saw how Emily treated them or never wanting to step out again.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not mention Mrs. Opeon asking to see Miss Soraya or the speaker wondering why Darius's mom wants to see them.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention Mrs. Opeon noting the listener has not left their room or apologizing for Emily's rudeness.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.6818181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.36363636363636365,
+        "vitalRecall": 0.5,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress is visible in the sampled frame at 21.48 seconds.",
+            "reason": "Citation 1 visual text states 'A woman in a pink dress' at 21.48s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A maid with a tray of pastries and a teapot is visible in the sampled frame.",
+            "reason": "Citation 1 visual text states 'a maid with a tray of pastries and a teapot' at 21.48s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words 'tray teapot pastries apron dress' occur in the video at the cited frame.",
+            "reason": "Citation 1 text contains exactly this word list.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words 'He just stayed there, his eyes locked Why on me' are spoken in the indexed segment.",
+            "reason": "Citation 2 transcript contains 'He just stayed there, his eyes locked Why on me.' within 0.56–84.02s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Alpha Darius is my master.",
+            "reason": "Citation 2 transcript states 'Alpha Darius is my master' within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Since you're his mate, you're also my master.",
+            "reason": "Citation 2 transcript states 'since you're his mate, you're also my master' within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman in a pink dress and a maid with a tray of pastries and a teapot at the frame, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'He just stayed there, his eyes locked' but omits that he did not touch the speaker the way others would have.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer contains nothing about wondering why the speaker was chosen as mate or mates being sacred like a soulmate.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says Alpha Darius is the speaker's master and that since the listener is his mate, the listener is also the speaker's master; the speaker is not named Soria but the content matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer has no mention of eight days in the room or urging the listener to step out and explore the gardens.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has no mention of asking about Emily's treatment or saying they never want to step out again.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer has no mention of Mrs. Opeon asking to see Miss Soraya or the speaker wondering why Darius's mom wants to see them.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer has no mention of Mrs. Opeon noting the listener has not left the room or apologizing for Emily.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:46:36.388Z"
+}

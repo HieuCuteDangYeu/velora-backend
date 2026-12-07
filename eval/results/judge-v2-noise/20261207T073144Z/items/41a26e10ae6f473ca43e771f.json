@@ -1,0 +1,123 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0020|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8966,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says \"they control us through the media\".",
+            "reason": "Citation 1 contains \"They control us through the media.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges listeners to \"believe only your own eyes\".",
+            "reason": "Citation 1 contains \"Believe only your own eyes.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker states \"I'm here to see one of your patients\".",
+            "reason": "Citation 1 contains \"I'm here to see one of your patients.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker adds \"Follow me\".",
+            "reason": "Citation 1 contains \"Follow me.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker addresses someone as \"Mom?\".",
+            "reason": "Citation 1 contains \"Mom?\" as spoken text; the generic attribution 'someone' is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"I have been waiting for you.\"",
+            "reason": "Citation 1 contains \"I have been waiting for you.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker mentions \"He was right in my...\".",
+            "reason": "Citation 1 contains \"He was right in my\" within the range; the ellipsis marks truncation of the quoted words, which do occur.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes \"they control us through the media\", which matches the nugget's wording in paraphrase form.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes \"believe only your own eyes\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes \"I'm here to see one of your patients\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes \"Follow me.\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker addresses someone as \"Mom?\" and says \"I have been waiting for you\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER ends with \"He was right in my...\" using an ellipsis, which implies truncation, but never states the segment ends mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:31.769Z"
+}

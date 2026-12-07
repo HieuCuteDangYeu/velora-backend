@@ -1,0 +1,118 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0014|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12090,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with the phrase \"Hero's Return\" followed by the word \"Outrider\".",
+            "reason": "Citation 1's 2.42s-94.5s text opens \"Hero's Return It's... Outrider\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A remark \"Oh, finally that's not a good idea.\"",
+            "reason": "The cited text contains \"Oh, finally that's not a good idea.\" right after Outrider.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character named Shiroffs is mentioned.",
+            "reason": "The cited text includes the name \"Shiroffs\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The chant \"Yee-ah!\" is repeated many times.",
+            "reason": "The cited text repeats \"Yee-ah!\" about eight times before the later lines.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker says \"Impressive.\"",
+            "reason": "The cited text contains \"Impressive.\" after the Yee-ah repetitions.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker observes that \"the powers really are hereditary.\"",
+            "reason": "The cited text says \"I see the powers really are hereditary.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment concludes with \"Unfortunately, I'm going to have to end.\"",
+            "reason": "The 2.42s-94.5s line ends with \"Unfortunately, I'm going to have to end\", so the quoted phrase is in the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes \"Oh, finally that's not a good idea.\" right after \"Outrider\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the chant \"Yee-ah!\" is repeated many times after Shiroffs is mentioned.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says one speaker says \"Impressive,\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER paraphrases the speaker as observing that \"the powers really are hereditary\"; the \"I see\" wording is dropped but the claim is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER gives the quote \"Unfortunately, I'm going to have to end\" but calls it a conclusion and never says the sentence is cut off or that the segment does not show how it ends.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:33:53.063Z"
+}

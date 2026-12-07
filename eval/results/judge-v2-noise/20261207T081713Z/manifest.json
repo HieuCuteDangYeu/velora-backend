@@ -1,0 +1,69 @@
+{
+  "manifestVersion": 1,
+  "goal": "judge-v2-noise",
+  "status": "complete",
+  "git": {
+    "commit": "1c6d0a85f89a91f7d2d60be863050ce7181c53f3",
+    "branch": "paper/component-flags-and-stats",
+    "dirty": false
+  },
+  "flags": {
+    "judgeReps": 0,
+    "cases": 100,
+    "genRun": "20261207T061814Z",
+    "genCondition": "t0",
+    "genAnswers": 300,
+    "reusedOldFrom": null,
+    "judgeVersion": "judge-v2.2",
+    "v2SystemPrompt": "You are a strict, consistent evaluator. Follow the instructions in the message and reply only with the requested JSON.",
+    "fixedAnswers": "saved replay answers cohort-v8-candidate",
+    "nuggets": {
+      "status": "draft",
+      "hash": "c00ad0b226a7074e"
+    },
+    "borderline": {
+      "passThreshold": 0.7,
+      "band": 0.15,
+      "extra": 2
+    },
+    "temperatureNote": {
+      "requested": 0,
+      "enforced": false,
+      "why": "The claude CLI has no temperature option and this environment has no Anthropic API key, so the request cannot be pinned to 0. The model id, prompt files and output schema are pinned; sampling noise is what the noise experiment measures."
+    }
+  },
+  "models": {
+    "judge": "claude-haiku-5-5",
+    "oldJudge": "claude-haiku-5-5",
+    "generator": "see the generation run manifest"
+  },
+  "prompts": {
+    "prompts/v2/claims.txt": "5758a258675e5b75",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38",
+    "scripts/ops/rag-judge-prompts.cjs": "c9bf67056a94d31a"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/development.json",
+    "sha256": "d07d5ed23a9fa629fd99391dbf3c14a93b18af5361cdaed3a06e22ef0b44d0d8",
+    "rows": null,
+    "version": "v8-development"
+  },
+  "startedAt": "2026-12-07T08:17:13.763Z",
+  "endedAt": "2026-12-07T08:29:37.950Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T08:17:13.763Z",
+      "endedAt": "2026-12-07T08:29:37.950Z",
+      "commit": "1c6d0a85f89a91f7d2d60be863050ce7181c53f3",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 600,
+    "done": 600,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

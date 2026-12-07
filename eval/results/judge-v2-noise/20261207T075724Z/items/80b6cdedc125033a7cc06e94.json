@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0032|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0032",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6645,
+    "score": 0.925,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.925,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.85,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment contains the quoted line: \"Compassion 90% Compassion? The crystal hasn't measured compassion since Outrider. A girl defeated you. Embarrassing. I have to do everything myself. Robin, Robin, a death-drama. a death-drama. Robin, a death-drama. Robin, Now you'll a have death-drama.\"",
+            "reason": "The quoted line matches the full-range transcript line [8.46s-58.94s] word for word, so the words occur in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'Compassion 90% Compassion?' which states the 90% figure next to Compassion.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer includes the question mark in the quoted 'Compassion?' but never says the reading is questioned or uncertain.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer states 'The crystal hasn't measured compassion since Outrider.' with the negation intact.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer states 'A girl defeated you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer states 'Embarrassing.' as the speaker's remark.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer states 'I have to do everything myself.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer repeats 'Robin' and 'death-drama' inside its quote but never says the caption is garbled or describes the repetition as a problem.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:05:30.633Z"
+}

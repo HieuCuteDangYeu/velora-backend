@@ -1,0 +1,73 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0076|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0076",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4849,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a black suit stands behind a woman in a red dress.",
+            "reason": "Citation 1 states the same thing almost verbatim: a man in a black suit stands behind a woman in a red dress.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible details include a window and black suit and red dress.",
+            "reason": "Citation 1 lists red dress, black suit and window among its visual details, so the window, suit and dress are all in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that a man in a black suit is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states that a woman in a red dress is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the man stands behind the woman.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer mentions a window but does not mention curtains, so only part of the nugget is stated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:57.677Z"
+}

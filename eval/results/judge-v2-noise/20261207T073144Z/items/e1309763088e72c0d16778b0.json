@@ -1,0 +1,194 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0083|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0083",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 17386,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "reason": "Citation 1 states this directly: an elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing a scarf.",
+            "reason": "Citation 1 only lists 'scarf' as a bare keyword tag ('wooden beads woman scarf') and never states that she is wearing one.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states an elderly woman stands in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says she stands behind a curtain of wooden beads.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says she is smiling.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says she is holding her hands together.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says she is wearing a scarf; the nugget says a scarf is visible, which matches.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "reason": "Citation 1 states the same thing almost verbatim: an elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing a scarf.",
+            "reason": "Citation 1 lists 'scarf' only as a bare keyword tag ('wooden beads woman scarf') and never states that the woman is wearing one.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states an elderly woman stands in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says she stands behind a curtain of wooden beads.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says she is smiling.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says she is holding her hands together.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer states she is wearing a scarf, which makes the scarf visible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "reason": "Citation 1 states this almost verbatim: an elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing a scarf.",
+            "reason": "Citation 1 only lists 'scarf' as a keyword tag next to 'woman'; it does not state she is wearing a scarf, so the attribute is not entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states an elderly woman stands in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says she stands behind a curtain of wooden beads.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says she is smiling.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says she is holding her hands together.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says she is wearing a scarf; scarf visible is stated, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:40:32.524Z"
+}

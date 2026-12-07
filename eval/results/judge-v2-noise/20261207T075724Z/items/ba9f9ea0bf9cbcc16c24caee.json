@@ -1,0 +1,118 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8653,
+    "score": 0.65625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.65625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.3125,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a dark room with a fireplace, surrounded by wolf skins and holding a knife.",
+            "reason": "Citation 1 states the man is in a dark room with a fireplace, surrounded by wolf skins and holding a knife.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Fireplace is visible.",
+            "reason": "Citation 1 names a fireplace in the scene.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Knife is visible.",
+            "reason": "Citation 1 names a knife, both in the sentence and in the object list.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Wolf skins are visible.",
+            "reason": "Citation 1 names wolf skins, both in the sentence and in the object list.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nooses are visible.",
+            "reason": "Citation 1's object list includes nooses.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone wall is visible.",
+            "reason": "Citation 1's object list includes stone wall.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wooden floor is visible.",
+            "reason": "Citation 1's object list includes wooden floor.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer mentions a man and a fireplace, but not dark clothing, bending, or a lit stone fireplace.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists wolf skins and a wooden floor as separate objects but never says the pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists nooses as objects, but does not say ropes hang overhead.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions wolf skins but no wall banners or wolf imagery on banners.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says nothing about whether readable text is legible in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:22.263Z"
+}

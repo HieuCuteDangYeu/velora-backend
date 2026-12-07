@@ -1,0 +1,141 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0099|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0099",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7879,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of people is in a room with a staircase.",
+            "reason": "Citation 1 states 'A group of people in a room with a staircase' directly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a wheelchair is in the frame.",
+            "reason": "Citation 1 states 'including a man in a wheelchair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A woman in a pink dress is in the frame.",
+            "reason": "Citation 1 states 'a woman in a pink dress'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A woman in a purple dress is in the frame.",
+            "reason": "Citation 1 states 'a woman in a purple dress'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a gray jacket is in the frame.",
+            "reason": "Citation 1 states 'a man in a gray jacket'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame also shows a staircase.",
+            "reason": "Citation 1 includes 'with a staircase' and its keyword list includes 'staircase'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame also shows a wheelchair.",
+            "reason": "Citation 1 includes 'a man in a wheelchair' and its keyword list includes 'wheelchair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame also shows curtains.",
+            "reason": "Citation 1's keyword list includes 'curtains'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a group of people in a room with a staircase', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer explicitly includes 'a man in a wheelchair' among the people.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer explicitly includes 'a woman in a pink dress'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly includes 'a woman in a purple dress'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly includes 'a man in a gray jacket'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states 'The frame also shows a staircase'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer mentions staircase, wheelchair and curtains but never a window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states 'curtains' are in the frame.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:16.012Z"
+}

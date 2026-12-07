@@ -1,0 +1,152 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0024|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 15470,
+    "score": 0.9252136752136753,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9252136752136753,
+        "faithfulness": 0.8888888888888888,
+        "citationPrecision": 1,
+        "citationRecall": 0.8888888888888888,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says there are a hundred thousand people in the stadium and millions more watching live.",
+            "reason": "Cited text says \"More than a hundred thousand people in the stadium and millions more watching live.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript includes the exclamations \"Que padre!\" and \"Que padre?\".",
+            "reason": "Cited text contains \"Que padre! Que padre?\" in that order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The exclamations are followed by \"Miren! Gringos!\".",
+            "reason": "Cited text has \"Miren! Gringos!\" immediately after the two \"Que padre\" lines.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript includes the statement \"You're all alive.\"",
+            "reason": "Cited text contains \"You're all alive.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript asks \"What happened?\"",
+            "reason": "Cited text contains the question \"What happened?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript asks \"How did you escape?\"",
+            "reason": "Cited text contains the question \"How did you escape?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A speaker says \"Harold, he saved us.\"",
+            "reason": "Cited text contains \"Harold, he saved us.\" with no speaker named, so the generic attribution holds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another speaker asks \"So he's dead?\"",
+            "reason": "The text contains \"So he's dead?\" but has no speaker labels, so asserting a different speaker is not in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The segment ends with the words \"Hey. I\".",
+            "reason": "The caption line for the exact 28.52–88.30 span ends with \"Hey. I\"; longer overlapping captions continue beyond it.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a hundred thousand people in the stadium', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'millions more watching live', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exclamations 'Que padre!' and 'Que padre?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Miren! Gringos!'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states the line 'You're all alive.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes both 'What happened?' and 'How did you escape?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER says 'Harold, he saved us.' (saved us rather than saved them, a paraphrase of the same claim), so the fact is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes the question 'So he's dead?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER gives the ending words 'Hey. I' but never says the segment ends mid-sentence, so that characterization is missing.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:19:52.066Z"
+}

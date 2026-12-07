@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0136",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "condition": "t0",
+    "answer": "**Sampled Frame at 16 seconds:**\nA close-up shot of a man with gray hair and a black shirt.\n\n**Summary of Indexed Speech Segment (0–59.38 seconds):**\nDarius asks if there is a problem, if the person didn't like the service, and offers to get another girl, someone more compliant. Darius states, \"I want this one. pardon? i said i want this one. i'm taking why? her with me.\" Darius then offers to \"depot at two million dollars\" and confirms, \"Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "0df99daa-ccd5-4a28-939e-7538032dbad7",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 5",
+        "startTime": 16,
+        "endTime": 16,
+        "quote": "A close-up shot of a man with gray hair and a black shirt. man face shirt hair"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "0df99daa-ccd5-4a28-939e-7538032dbad7",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 5",
+        "startTime": 0,
+        "endTime": 59.38,
+        "quote": "Darius Darius is there a problem? you didn't like our service? we can get you another girl, someone more... compliant? i want this one. pardon? i said i want this one. i'm taking why? her with me. what the hell was going you... on? you"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T06:48:05.609Z"
+}

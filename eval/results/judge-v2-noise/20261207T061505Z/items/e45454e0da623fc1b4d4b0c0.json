@@ -1,0 +1,134 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0037|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0037",
+    "answerType": "QUOTE",
+    "ms": 37527,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The text in the 14.54–60.76 s range contains the words \"you're protecting this place.\"",
+            "reason": "Citation 1's range text includes \"...how well you're protecting this place.\" and the 14.54s entry opens with \"you're protecting this place.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"you're protecting this place.\" is the first complete sentence in the 14.54–60.76 s range.",
+            "reason": "The cited text shows this is a fragment: it is the tail of \"Sir, I'll make sure your commander hears exactly how well you're protecting this place.\", which starts before 14.54 s, so it is not a complete sentence.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states exactly \"you're protecting this place.\", which is the first complete sentence the nugget names, with no changed words or numbers.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript text at 14.54s of \"The Broken Hero's Return Episode 44\" contains the words \"you're protecting this place.\"",
+            "reason": "Citation 1's line at [14.54s-60.76s] begins with \"you're protecting this place.\", so the words appear in the cited text at that time.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"you're protecting this place.\" is the first complete sentence in the 14.54–60.76 s segment.",
+            "reason": "The cited text shows this is the tail of \"Sir, I'll make sure your commander hears exactly how well you're protecting this place.\", which begins before 14.54 s, so it is not a complete sentence within the segment.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER gives \"you're protecting this place.\" verbatim, which matches the nugget's sentence exactly.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The cited range contains the text \"you're protecting this place.\"",
+            "reason": "Citation 1 contains the exact phrase \"...how well you're protecting this place.\" within the 14.54–60.76s window.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"you're protecting this place.\" is the first complete sentence in the transcript segment spanning 14.54–60.76 seconds.",
+            "reason": "The cited text shows this sentence is a fragment: it begins mid-sentence after \"Sir, I'll make sure your commander hears exactly how well\", which is before 14.54s, so it is not a complete sentence in that segment.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER gives \"you're protecting this place.\" verbatim, which is the nugget's stated first complete sentence, with no changed detail.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:22:30.433Z"
+}

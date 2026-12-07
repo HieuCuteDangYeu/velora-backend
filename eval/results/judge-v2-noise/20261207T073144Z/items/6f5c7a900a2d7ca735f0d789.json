@@ -1,0 +1,111 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0015|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0015",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 11118,
+    "score": 0.921875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.921875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.84375,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speakers discuss their plans, anticipate having fun, and suggest moving and trying something.",
+            "reason": "The text has \"What are you planning?\", \"Now we'll have some fun.\", \"Move.\" and \"What if we try this?\", which cover all four parts.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker tells the other to stop and questions if something is supposed to happen.",
+            "reason": "The text has \"Hey, stop!\" followed by \"Is that supposed to happen?\", matching both parts.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another speaker says they can't breathe, accuses the other of causing it, and warns that the other will regret it.",
+            "reason": "The text has \"I can't breathe!\", \"You did this.\" and \"You're gonna regret this.\", matching all three parts.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says speakers discuss their plans but never states a speaker asks \"What are you planning?\"; vague paraphrase only.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speakers anticipate having fun, which paraphrases \"Now we'll have some fun.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the speakers suggest moving, which paraphrases \"Move.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says speakers suggest trying something, which is vague and does not state the question \"What if we try this?\"",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says one speaker tells the other to stop, which matches \"Hey, stop!\" in substance.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says one speaker questions whether something is supposed to happen, matching \"Is that supposed to happen?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says another speaker says they can't breathe, matching \"I can't breathe!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer says the speaker accuses the other of causing it, matching \"You did this.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer says the speaker warns the other will regret it, matching \"You're gonna regret this.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer never mentions that the segment ends mid-sentence on the unfinished word \"Then\".",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:04.272Z"
+}

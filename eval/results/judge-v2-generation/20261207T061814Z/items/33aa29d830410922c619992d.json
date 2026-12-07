@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0131",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0131",
+    "condition": "t0",
+    "answer": "The sampled frame at 41.88 seconds shows \"A man and woman standing in a luxurious bedroom. bed nightstand lamp dress high heels\".\n\nThe indexed speech segment from 40.74 to 87.08 seconds includes: \"You're right. Sam suggested the idea. But I bought them. Tarius, Darius, what are you? what are you? You were coming out of Soria's room. What happened? I kissed Soria. You did? You should really be thanking me, bro. If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate. happened to hear that you got gifts for that girl. I've told you to respect her name. Come out! Right now! Return all the gifts and get your horned self out of this house!\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "7698c6cd-e4a1-4dca-8799-d9abbb7e614a",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 19",
+        "startTime": 41.88,
+        "endTime": 41.88,
+        "quote": "A man and woman standing in a luxurious bedroom. bed nightstand lamp dress high heels"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "7698c6cd-e4a1-4dca-8799-d9abbb7e614a",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 19",
+        "startTime": 40.74,
+        "endTime": 87.08,
+        "quote": "are you? what are you? You were coming out of Soria's room. What happened? I kissed Soria. You did? You should really be thanking me, bro. If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate."
+      }
+    ],
+    "evidenceItems": 3
+  },
+  "savedAt": "2026-12-07T06:45:27.802Z"
+}

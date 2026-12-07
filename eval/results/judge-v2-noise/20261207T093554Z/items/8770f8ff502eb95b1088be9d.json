@@ -1,0 +1,428 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0123|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 21585,
+    "score": 0.7333333333333334,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7333333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4666666666666667,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A bed with a dark blue comforter and pillows is visible in the frame at 61.4 seconds.",
+            "reason": "Citation 1 explicitly describes this visual element at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gray upholstered headboard is visible in the frame at 61.4 seconds.",
+            "reason": "Citation 1 explicitly describes the gray upholstered headboard at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame contains bed, headboard, comforter, pillows, curtains, and window.",
+            "reason": "Citation 1 lists these visual elements in the frame at 61.4 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'my permission'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'She-I-I didn't get She-You it'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'look displeased'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'I'm just... confused'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'You know how I always feel restless, like my wolf is always hungry for blood'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'But the moment she touched me, it stopped'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the question and affirmative response but omits 'he says he does not understand why' (only says 'I'm just... confused').",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not include the list of attempted remedies (spells, shamans, potions, chains).",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the news report about the Patriarch striking again or killing four werewolves on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the victims' hearts being ripped out or heads not being found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not state that the patriarch loathed werewolves or the distinction between hating and loathing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7333333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4666666666666667,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A bed with a dark blue comforter and pillows is visible in the frame at 61.4 seconds.",
+            "reason": "Citation 1 explicitly describes this visual element at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gray upholstered headboard is visible in the frame at 61.4 seconds.",
+            "reason": "Citation 1 explicitly describes the gray upholstered headboard at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame contains bed, headboard, comforter, pillows, curtains, and window.",
+            "reason": "Citation 1 lists these visual elements in the frame at 61.4 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'my permission'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'She-I-I didn't get She-You it'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'look displeased'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes the phrase 'I'm just... confused'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'You know how I always feel restless, like my wolf is always hungry for blood'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'But the moment she touched me, it stopped'.",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the question and affirmative response but omits 'he says he does not understand why' (only says 'I'm just... confused').",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER omits the full list; only 'spells, shamas, potions, chains' appear in gold_window but not in the ANSWER text provided.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER omits the news report content; the speech segment in ANSWER ends before the Patriarch news report begins.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include details about hearts ripped out or heads not found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not state that the patriarch loathed werewolves or the distinction between hate and loathing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not state that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7333333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4666666666666667,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A bed with a dark blue comforter and pillows is visible at 61.4 seconds.",
+            "reason": "Citation 1 explicitly describes this visual element at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gray upholstered headboard is visible at 61.4 seconds.",
+            "reason": "Citation 1 explicitly describes the gray upholstered headboard at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame contains bed, headboard, comforter, pillows, curtains, and window.",
+            "reason": "Citation 1 lists these elements in the visual description at 61.4 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'my permission.'",
+            "reason": "Citation 2 contains this phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'She-I-I didn't get She-You it.'",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'look displeased.'",
+            "reason": "Citation 2 contains this phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'I'm just... confused.'",
+            "reason": "Citation 2 contains this phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'But the moment she touched me, it stopped.'",
+            "reason": "Citation 2 contains this exact phrase within the 21.9–81.48 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the question and affirmative response but omits 'he says he does not understand why' (only says 'I'm just... confused').",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER omits the full list; only 'spells, shamas, potions, chains' appear in gold_window but not in the ANSWER text provided.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER omits the news report content; the speech segment in ANSWER ends before the Patriarch news report begins.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include details about hearts ripped out or heads not found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not state that the patriarch loathed werewolves or the distinction between hate and loathing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not state that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:47:13.392Z"
+}

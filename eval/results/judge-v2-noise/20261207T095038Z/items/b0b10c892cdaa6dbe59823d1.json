@@ -1,0 +1,101 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0121|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0121",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5600,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 16 seconds, a woman is holding a baby in her arms.",
+            "reason": "Citation 1 explicitly states this visual detail at the 16-second mark.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is wearing a gray shirt.",
+            "reason": "Citation 1 includes 'gray shirt' in the visual description at 16 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment at 0–58.48 seconds includes the dialogue from 'I have to do this' through 'narto-drama'.",
+            "reason": "Citation 2 provides the full transcript text matching the quoted dialogue in the answer.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'At 16 seconds, a woman is holding a baby in her arms,' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The woman is wearing a gray shirt' but omits the tags 'woman' and 'baby' as explicit tags; only the gray shirt is mentioned as a visible detail.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'I have to do this. For her. He has to see her. He has to understand,' which matches all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Miranda, what are you doing here? Cornelius, please,' which matches both the question to Miranda and the plea to Cornelius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'I've brought your child. She's our baby,' which matches the nugget's claim about bringing the child and it being their baby.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Let's raise her together. I can't do it alone,' which matches both the proposal to raise her together and the statement about not being able to do it alone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'What child? I told you to abort that thing. Get out of here,' which matches all three quoted phrases in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'You're a monster! What sort of man abandons his own child?' which matches both the 'monster' call and the question about abandoning his child.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:53:11.188Z"
+}

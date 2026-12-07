@@ -1,0 +1,93 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0122|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0122",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 10040,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Visual: A close-up of a man's face with dark hair, wearing a black shirt.",
+            "reason": "Citation 1 describes a close-up of a man's face with dark hair and a black shirt at 40s, matching every attribute.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted speech line occurs in the video: \"She-human Temptation Miss! Darius is back! ... She's That's human. not.\" (the full quote in the answer, from 'She-human Temptation Miss!' to 'not.')",
+            "reason": "The quoted line matches the citation 2 transcript word for word and in the same order, including the garbled fragments; the speaker attribution is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visual line states a close-up of a man's face with dark hair, wearing a black shirt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer never mentions frame tags such as 'face', 'hair' and 'shirt' as tags.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the speaker saying 'Darius is back!' and 'You've been away for so long!'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer has 'it was just one week' and 'I needed to clear my head', matching the nugget's one-week absence and clearing-head reason.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states 'mate hasn't come out of her room once, Darius', matching the claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states 'You look at her indifferently' and 'don't look at her like she's your mate'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer ends with 'Why is that?', so the speaker asks why.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer's final words are garbled ('She's That's human. not.') and include 'human' and 'not', matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:45:22.302Z"
+}

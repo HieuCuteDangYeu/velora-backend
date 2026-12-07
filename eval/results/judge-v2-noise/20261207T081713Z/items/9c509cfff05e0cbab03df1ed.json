@@ -1,0 +1,104 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0024|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 11079,
+    "score": 0.8333333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A hundred thousand people in the stadium are watching live.",
+            "reason": "The cited text says \"More than a hundred thousand people in the stadium\"; the answer drops the \"more than\" qualifier and states the number as exact.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Millions more are watching live.",
+            "reason": "The cited text says \"millions more watching live.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text says: \"Que padre! Que padre? Miren! Gringos! You're all alive. What happened? How did you escape? Harold, he saved us. So he's dead? Hey. I\"",
+            "reason": "The full quoted sequence appears verbatim in the cited text ending at \"Hey. I\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A hundred thousand people in the stadium', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'millions more are watching live', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes the text as containing 'Que padre! Que padre?', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes 'Miren! Gringos!' within the text, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'You're all alive.' within the text, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes 'What happened?' and 'How did you escape?' within the text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes 'Harold, he saved us.', stating that Harold saved them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes 'So he's dead?' within the text, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER's quoted text ends with 'Hey. I', matching the mid-sentence ending.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:54.462Z"
+}

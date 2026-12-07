@@ -1,0 +1,124 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0036|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8143,
+    "score": 0.8571428571428572,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8571428571428572,
+        "faithfulness": 0.7142857142857143,
+        "citationPrecision": 1,
+        "citationRecall": 0.7142857142857143,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment says: \"Then prove it!\"",
+            "reason": "Citation 1 contains \"Then prove it! What\" within the cited text, so the quoted line occurs in the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"What the fuck?\"",
+            "reason": "Citation 1 contains \"What the fuck?\" in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You've got guts.\"",
+            "reason": "Citation 1 contains \"You've got guts.\" in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"And you've got talent.\"",
+            "reason": "Citation 1 contains \"And you've got talent.\" in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You're accepted into the Royal Guard Training Program as a prison guard.\"",
+            "reason": "Citation 1 contains \"You're accepted into the Royal Guard Training Program as a prison guard.\" in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"That place is gonna eat you alive.\"",
+            "reason": "The cited text only reaches \"That place\" before truncating at \"You're accepte\"; the words \"is gonna eat you alive\" do not appear.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "\"Especially with our new prisoner.\"",
+            "reason": "The phrase \"Especially with our new prisoner\" does not appear anywhere in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'Then prove it!' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes 'What the fuck?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes 'You've got guts.', stating the listener has guts.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes 'And you've got talent.', stating the listener has talent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'You're accepted into the Royal Guard Training Program as a prison guard.', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes 'That place is gonna eat you alive.', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes 'Especially with our new prisoner.', stating the new-prisoner point; the 'especially hard' gloss is implicit rather than spelled out.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:36:10.304Z"
+}

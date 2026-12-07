@@ -1,0 +1,152 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 16494,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers exchange several lines in the segment.",
+            "reason": "Cited text contains a sequence of multiple spoken lines between speakers.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker replies \"Uh, yes, Commander,\".",
+            "reason": "Cited text contains \"Uh, yes, Commander.\" as a reply; the text has no speaker labels.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker then asks \"Then what's a servant doing here?\".",
+            "reason": "Cited text contains \"Then what's a servant doing here?\" immediately after \"Uh, yes, Commander.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker expresses uncertainty with \"I..thought maybe..I could join the Kingsguard.\".",
+            "reason": "Cited text contains \"I..thought maybe..I could join the Kingsguard.\" with the hesitation markers preserved.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other speaker asks \"You? The Kingsguard?\".",
+            "reason": "Cited text contains \"You? The Kingsguard?\"; the text does not label which speaker asks it.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other speaker answers \"Yes, Commander.\".",
+            "reason": "Cited text contains \"Yes, Commander.\" after \"You? The Kingsguard?\"; speaker identity is not labelled in the text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The first speaker then demands \"Then prove it!\".",
+            "reason": "Cited text contains \"Then prove it!\"; the text does not label which speaker says it.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The line is followed by the exclamation \"What the fuck?\".",
+            "reason": "Cited text contains \"What the fuck?\" directly after \"Then prove it!\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker compliments the listener with \"You've got guts.\" and \"And you've got talent.\".",
+            "reason": "Cited text contains both \"You've got guts.\" and \"And you've got talent.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"You're accepted into\" (the answer ends the quote there).",
+            "reason": "Cited text contains \"You're accepted into\", continuing with \"the Royal Guard Training Program as a prison guard\", which the answer omits.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer gives the same speaker's 'Uh, yes, Commander' followed by the hedged 'I..thought maybe..I could join the Kingsguard', keeping the uncertainty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the first speaker asks 'Then what's a servant doing here?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states the other speaker asks 'You? The Kingsguard?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'Then prove it!' but attributes it to the first speaker, not the Commander, which changes a detail the nugget states.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states the exclamation 'What the fuck?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'You've got guts. And you've got talent.' as a compliment; it does not name the Commander as speaker, but the words match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer ends its quote at 'You're accepted into.' with no group or role, but never says the segment cuts off mid-sentence or that the target is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:21:35.192Z"
+}

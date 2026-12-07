@@ -1,0 +1,96 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0128|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0128",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6948,
+    "score": 0.40625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.40625,
+        "faithfulness": 0.5,
+        "citationPrecision": 0.5,
+        "citationRecall": 0.5,
+        "recall": 0.3125,
+        "vitalRecall": 0.2857142857142857,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 6
+        },
+        "claimList": [
+          {
+            "claim": "At 36 seconds, the sampled text is \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "The answer conflates visual frame description with speech text; citation 1 shows the visual frame contains people and furniture, not this speech text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The indexed speech segment at 0–41.98 seconds includes \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "Citation 2 transcript at 0–41.98s contains this exact text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER does not describe the visual frame at 36 seconds; it only quotes speech text labeled as 'sampled text'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER does not describe the visual frame at 36 seconds; it only quotes speech text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not describe the visual frame at 36 seconds; it only quotes speech text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not describe the visual frame at 36 seconds; it only quotes speech text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not describe the visual frame at 36 seconds; it only quotes speech text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not describe the visual frame at 36 seconds; it only quotes speech text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes the speech including 'Darius? On a wheelchair? How did this happen?' which matches the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes 'It's a long story' which directly states the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER quotes 'Sariah, please take him upstairs' which matches the nugget's meaning.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:48:27.353Z"
+}

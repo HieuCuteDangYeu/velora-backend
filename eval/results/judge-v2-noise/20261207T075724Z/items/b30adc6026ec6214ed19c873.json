@@ -1,0 +1,93 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7682,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The Episode 4 clip contains the quoted words: \"Was this really happening? ... Wait, why are you?\"",
+            "reason": "Citation 1 contains the full quoted Episode 4 passage word for word, in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Episode 1 clip contains the quoted words: \"I have to do this. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 contains the full quoted Episode 1 passage word for word, in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Episode 4 text opens with 'Was this really happening? Was this really how I was gonna lose my virginity?', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'To a stranger in a cold room I didn't walk into willingly?' for Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer has 'Get your clothes off... Turn around. I want you on your hands and knees.' in Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes 'was this man a maniac?', 'what did he mean?', and 'was he.. British? but his accent wasn't British.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone.' but does not state Miranda arriving, only asking 'what are you doing here?'; core content matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer has 'I told you to abort that thing. Get out of here' and 'You're a monster!' plus 'What sort of man abandons his own child?', but never directly says the abandoning man is a monster; the attribution is blended.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Caption appears in both (with 'mate' in Ep 4 and 'narto-drama' in Ep 1), but the answer places the Ep 4 caption mid-text rather than at the end, so the 'both end with' claim is not stated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:07:15.677Z"
+}

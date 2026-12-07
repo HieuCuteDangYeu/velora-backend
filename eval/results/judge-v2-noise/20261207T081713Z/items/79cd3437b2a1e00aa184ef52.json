@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 11163,
+    "score": 0.775,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.775,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "Cited text says \"Under Imperial law, only the Emperor may produce offspring.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "Cited text says \"Lord Jade, you are under arrest.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a mention of the planet overheating level 46%.",
+            "reason": "Cited text says \"Planet overheating level 46%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Someone says: \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't have time. He's already started. Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return.\"",
+            "reason": "Cited text covers the quote only up to \"We don't have time.\"; \"This is what you need. What is this? Press the button. The Broken Hero's Return.\" is absent from the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states that imperial law says only the Emperor may produce offspring, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says Lord Jade is under arrest; the 'told' detail is omitted but the core fact is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer mentions the planet overheating level 46%, matching the nugget's number and subject.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'Mom, I'm sorry. It's not your fault.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'My son. My boy.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer completes the cut-off line as 'We don't have time' and never notes the segment ends mid-sentence, so the truncation is not stated and unsupported text is added.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:19:28.343Z"
+}

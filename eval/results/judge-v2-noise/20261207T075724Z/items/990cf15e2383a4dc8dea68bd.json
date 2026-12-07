@@ -1,0 +1,220 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0125|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 17119,
+    "score": 0.7580971659919028,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7580971659919028,
+        "faithfulness": 0.631578947368421,
+        "citationPrecision": 1,
+        "citationRecall": 0.631578947368421,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.875,
+        "claims": 19,
+        "supported": 12,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.",
+            "reason": "Citation 1 gives the same visible description of the two women at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible items include a TV fireplace, a pearl necklace, a pearl bracelet, a lace collar, and a gold ring.",
+            "reason": "Citation 1 lists all five items: TV fireplace, pearl necklace, pearl bracelet, lace collar, gold ring.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker mentions \"The Patriarch again.\"",
+            "reason": "Citation 2 contains the line \"The Patriarch again.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker apologizes to \"Mrs. Opaline.\"",
+            "reason": "Citation 2 contains \"I'm sorry, Mrs. Opaline.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker refers to the death of \"Darius's father\" by the \"Patriarch.\"",
+            "reason": "Citation 2 says \"The Patriarch killed my husband, Darius's father.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker notes that werewolves are supposed to take the throne of Alpha at 20.",
+            "reason": "Citation 2 says \"Werewolves are supposed to take the throne of Alpha at 20.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius took the throne of Alpha at 16.",
+            "reason": "Citation 2 says \"he had to take it at 16.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker expresses hatred for the patriarch.",
+            "reason": "Citation 2 says \"I hate the patriarch so much.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius hates the patriarch more than anything.",
+            "reason": "Citation 2 says \"He hates the patriarch more than anything.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius has a problem with his wolf, which is \"grustless, untamed, restless\".",
+            "reason": "Citation 2 says \"Darius has a problem with his wolf\" and \"It's a grustless, untamed, restless.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius cannot control his wolf.",
+            "reason": "Citation 2 says \"He cannot control his wolf.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker recalls accusing Darius of going to a brothel.",
+            "reason": "Citation 2 says \"I remembered accusing him of going to a brothel.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker asks someone to stick by Darius's side.",
+            "reason": "The cited text ends at \"Please, stick by\"; \"Darius's side\" is not stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The speaker suggests Darius could use a supportive and loving mate.",
+            "reason": "No statement about a mate or Darius needing support appears in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Another character asks \"What happened to Darius?\"",
+            "reason": "The phrase \"What happened to Darius?\" does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Another character mentions that one of the patriarch's men was lingering there.",
+            "reason": "The cited text contains no mention of the patriarch's men lingering anywhere.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Darius got injured badly.",
+            "reason": "The cited text contains no mention of Darius being injured.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A call from Sam informed the speaker that Darius was being taken to Starlike Hospital.",
+            "reason": "Neither Sam, a call, nor Starlike Hospital appears in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "It is noted that werewolves can surface their wolf when stressed.",
+            "reason": "The cited text does not mention surfacing the wolf or stress.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer describes an older gray-haired woman in a purple dress speaking to a younger brown-haired woman in a pink top; it omits the word 'lace' on the dress but mentions a lace collar separately.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists 'TV fireplace' among visible items, which covers the TV or fireplace area, though it does not say 'partly visible'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists pearl necklace, pearl bracelet, lace collar and gold ring as visible items.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the speaker apologizes to Mrs. Opaline but never states that the police will find him soon.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the Patriarch's killing of Darius's father is referred to, which matches the speaker's husband being Darius's father.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states werewolves are supposed to take the Alpha throne at 20 and Darius took it at 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says Darius's wolf is 'grustless, untamed, restless' and cannot be controlled; it omits the 'since his first shift' timing.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer says the speaker hates the Patriarch and that Darius hates him more than anything, but omits that the speaker is glad Darius has taken that path too.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states the speaker recalls accusing Darius of going to a brothel.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:08:00.614Z"
+}

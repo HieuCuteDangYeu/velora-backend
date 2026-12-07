@@ -1,0 +1,392 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0187|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 19534,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.875,
+        "claims": 40,
+        "supported": 40,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Clip Episode 6: \"Hors Bessie.\" occurs in the video",
+            "reason": "Citation 1 text begins with \"Hors Bessie.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Get her out of that blanket.\" occurs in the video",
+            "reason": "Citation 1 contains \"Get her out of that blanket.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Make sure she showers properly.\" occurs in the video",
+            "reason": "Citation 1 contains \"Make sure she showers properly.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Then bring her downstairs to have dinner with me.\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Get her clean clothes.\" occurs in the video",
+            "reason": "Citation 1 contains \"Get her clean clothes.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"And handle her with care.\" occurs in the video",
+            "reason": "Citation 1 contains \"And handle her with care.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Yes, Alpha.\" occurs in the video",
+            "reason": "Citation 1 contains \"Yes, Alpha.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Alpha? As in werewolf, Alpha?\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"I knew werewolves existed, but I've never been this closest to one.\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Let alone be kidnapped by one.\" occurs in the video",
+            "reason": "Citation 1 contains \"Let alone be kidnapped by one.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"She calms his savage wolf-drama.\" occurs in the video",
+            "reason": "Citation 1 contains \"She calms his savage wolf-drama.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Don't touch me.\" occurs in the video",
+            "reason": "Citation 1 contains \"Don't touch me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"We just want to remove the blanket and do as the alpha instructed.\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"You're wearables!\" occurs in the video",
+            "reason": "Citation 1 contains \"You're wearables!\" (caption-level wording, same line).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Don't I come close to me!\" occurs in the video",
+            "reason": "Citation 1 contains \"Don't I come close to me!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"hear you're giving the maids a hard time.\" occurs in the video",
+            "reason": "Citation 1 contains \"hear you're giving the maids a hard time.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Would you like me to do what they're supposed to do instead?\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"What?\" occurs in the video",
+            "reason": "Citation 1 contains \"What?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Should I bathe you?\" occurs in the video",
+            "reason": "Citation 1 contains \"Should I bathe you?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"No!\" occurs in the video",
+            "reason": "Citation 1 contains \"No!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"How dare you say that to me!\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Why can't I?\" occurs in the video",
+            "reason": "Citation 1 contains \"Why can't I?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Aren't you the one who works at a brothel?\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"She calms his ass.\" occurs in the video",
+            "reason": "Citation 1 contains \"She calms his ass.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Owned by the Alpha?\" occurs in the video",
+            "reason": "Citation 1 contains \"Owned by the Alpha?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"They were wereables, every last one of them.\" occurs in the video",
+            "reason": "Citation 1 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Creatures with fangs and claws.\" occurs in the video",
+            "reason": "Citation 1 contains \"Creatures with fangs and claws.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 6: \"Could I really feel safe, Tear?\" occurs in the video",
+            "reason": "Citation 1 contains \"Could I really feel safe, Tear?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"I have to do this.\" occurs in the video",
+            "reason": "Citation 2 contains \"I have to do this.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"For her.\" occurs in the video",
+            "reason": "Citation 2 contains \"For her.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"He has to see her.\" occurs in the video",
+            "reason": "Citation 2 contains \"He has to see her.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"He has to understand.\" occurs in the video",
+            "reason": "Citation 2 contains \"He has to understand.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"Miranda, what are you doing here?\" occurs in the video",
+            "reason": "Citation 2 contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"Cornelius, please.\" occurs in the video",
+            "reason": "Citation 2 contains \"Cornelius, please.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"I've brought your child.\" occurs in the video",
+            "reason": "Citation 2 contains \"I've brought your child.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"She's our baby.\" occurs in the video",
+            "reason": "Citation 2 contains \"She's our baby.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"Let's raise her together.\" occurs in the video",
+            "reason": "Citation 2 contains \"Let's raise her together.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"I can't do it alone.\" occurs in the video",
+            "reason": "Citation 2 contains \"I can't do it alone.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"What child?\" occurs in the video",
+            "reason": "Citation 2 contains \"What child?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Clip Episode 1: \"I told you to abort that thing.\" occurs in the video",
+            "reason": "Citation 2 contains \"I told you to abort that thing.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'Get her out of that blanket', 'Make sure she showers properly', and 'Then bring her downstairs to have dinner with me' under the Episode 6 heading.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'Get her clean clothes' and 'And handle her with care' under Episode 6.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'I knew werewolves existed, but I've never been this closest to one' and 'Let alone be kidnapped by one' under Episode 6.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'Don't touch me', a garbled 'Don't I come close to me!', and 'hear you're giving the maids a hard time' under Episode 6.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'Miranda, what are you doing here?', 'I've brought your child', 'Let's raise her together', and 'I can't do it alone' under Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has 'I told you to abort that thing', 'Get out of here', and 'You're a monster!', but the 'never knew of a child' claim appears only as the question 'What child?' and no speaker is attributed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'What sort of man abandons his own child?' and 'Shut up.' under Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:22:29.575Z"
+}

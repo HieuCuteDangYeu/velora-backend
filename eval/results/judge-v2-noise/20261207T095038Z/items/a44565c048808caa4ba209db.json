@@ -1,0 +1,178 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10139,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 12,
+        "supported": 12,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "you wanna do, sweetheart?",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Are you okay?",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You're dead, bitch!",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Broken Hero's Return",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Fucking freak.",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Hey, stay with me.",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You'll be alright.",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I got you.",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Comm power 33%",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Combat power 32%",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "32?",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You seriously think",
+            "reason": "Exact phrase appears in the cited transcript at 9.62–74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'Comm power 33%' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'Combat power 32%' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes '32?' with the question mark, showing the value is questioned/doubtful as the nugget describes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains the exact phrase 'You're dead, bitch!' stating someone is dead.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'you wanna do, sweetheart?' which asks what the listener wants to do while addressing them as sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains the exact phrase 'Are you okay?' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes all three reassuring statements: 'Hey, stay with me. You'll be alright. I got you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER explicitly contains the phrase 'The Broken Hero's Return' in the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER ends with 'You seriously think' cut off mid-sentence, confirming the thought is incomplete and unstated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:55:15.687Z"
+}

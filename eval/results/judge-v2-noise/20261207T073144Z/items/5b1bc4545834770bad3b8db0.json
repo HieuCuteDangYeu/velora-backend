@@ -1,0 +1,318 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0038|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 38688,
+    "score": 0.869047619047619,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8214285714285714,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says the hero is returning.",
+            "reason": "Only the video title \"The Broken Hero's Return\" appears as a per-line label; no spoken or transcribed words say the hero is returning.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "It mentions the kids.",
+            "reason": "The cited text contains \"These kids...\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It notes that the Ragees are going to take something.",
+            "reason": "The text says \"Ragees Are gonna take\", with the object cut off, which directly entails taking something.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Now his sweetheart is present.",
+            "reason": "The text says \"Now that his sweetheart is here\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "So he is expected to arrive any second.",
+            "reason": "The text says \"I'm sure he'll be here any second\", which matches the expected arrival.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Spanish, it adds that they saved you so that someday you will save others.",
+            "reason": "The text says \"Te salvaron para que algún día tú salvarás a otros.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Just as your mother decided.",
+            "reason": "The text says \"Igual que tu madre decidió dejarte ir.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states that his sweetheart is present so he is expected to arrive any second, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says he is 'expected to arrive' but never mentions the speaker's confidence ('I'm sure') or that it is not a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer gives the Spanish line as 'they saved you so that someday you will save others', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the Ragees are going to take something but does not note that the sentence is cut off or the object is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says 'just as your mother decided' but does not say the line is cut off or that the decision is left unstated.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The hero is returning.",
+            "reason": "Cited text has the title \"The Broken Hero's Return\" and says \"he'll be here any second\", which supports the return.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript mentions the kids.",
+            "reason": "Cited text contains \"These kids...\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Ragees are going to take something.",
+            "reason": "Cited text has \"Ragees Are gonna take\"; the object is cut off but \"gonna take\" directly entails taking something.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The sweetheart is present.",
+            "reason": "Cited text says \"Now that his sweetheart is here\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He is expected to arrive any second.",
+            "reason": "Cited text says \"I'm sure he'll be here any second.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They saved you so that someday you will save others.",
+            "reason": "Cited Spanish text says \"Te salvaron para que algún día tú salvarás a otros\", which means this.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Your mother decided, just as the rescue happened.",
+            "reason": "Cited text says \"Igual que tu madre decidió dejarte ir\" (just as your mother decided to let you go), which supports the mother's decision.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states that now his sweetheart is present, so he is expected to arrive any second, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says he is 'expected to arrive any second' but never conveys the speaker's stated certainty (\"I'm sure\") or the distinction from a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says the Spanish line means they saved you so that someday you will save others.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the Ragees are going to take something, but does not note that the sentence is cut off or that the object is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER gives the phrase 'just as your mother decided' as if complete and never says it is cut off or that the decision is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says the hero is returning.",
+            "reason": "The cited lines repeat the on-screen title 'The Broken Hero's Return', which entails the hero returning.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript mentions the kids.",
+            "reason": "The cited lines contain 'These kids...'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Ragees are going to take something.",
+            "reason": "The cited lines say 'Ragees Are gonna take', which entails taking something, though the object is truncated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "His sweetheart is present.",
+            "reason": "The cited lines say 'Now that his sweetheart is here'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He is expected to arrive any second.",
+            "reason": "The cited lines say 'I'm sure he'll be here any second.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Spanish, they saved you so that someday you will save others.",
+            "reason": "The cited lines contain 'Te salvaron para que algún día tú salvarás a otros.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Your mother decided (the same way).",
+            "reason": "The cited lines contain 'Igual que tu madre decidió dejarte ir', with 'decidió' inside the 70.94 s end point.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says that now his sweetheart is present, so he is expected to arrive any second, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says arrival is 'expected' but never conveys the speaker's confidence ('I'm sure') or the contrast with a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says that in Spanish they saved you so that someday you will save others, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the Ragees are going to take something, but does not say the sentence is cut off or that the object is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'just as your mother decided' without noting the line is cut off, and it presents the clause as complete rather than flagging the decision as unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:36:57.323Z"
+}

@@ -1,0 +1,162 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0011|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10181,
+    "score": 0.9423076923076923,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9423076923076923,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.875,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker asks, \"you wanna do, sweetheart?\"",
+            "reason": "Cited text contains \"that's what you wanna do, sweetheart?\", so the quoted words occur.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "checks, \"Are you okay?\"",
+            "reason": "Cited text contains \"Are you okay?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "declares, \"You're dead, bitch!\"",
+            "reason": "Cited text contains \"You're dead, bitch!\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They mention, \"The Broken Hero's Return Fucking freak,\"",
+            "reason": "Cited text contains \"The Broken Hero's Return Fucking freak.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "urge, \"Hey, stay with me,\"",
+            "reason": "Cited text contains \"Hey, stay with me.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "reassure, \"You'll be alright,\"",
+            "reason": "Cited text contains \"You'll be alright.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "and add, \"I got you.\"",
+            "reason": "Cited text contains \"I got you.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They report \"Comm power 33%\"",
+            "reason": "Cited text contains \"Comm power 33%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They report \"Combat power 32%\"",
+            "reason": "Cited text contains \"Combat power 32%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "followed by the question, \"32? You seriously think.\"",
+            "reason": "Cited text contains \"32? You seriously think\" with the same wording.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"Comm power 33%\", matching the nugget value exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Combat power 32%\", matching the nugget value exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the question \"32? You seriously think.\" but never says the figure is treated as doubtful or unconfirmed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"You're dead, bitch!\", stating the same claim that the listener is dead.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"you wanna do, sweetheart?\", matching the question addressed to sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes the question \"Are you okay?\" directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"Hey, stay with me,\" \"You'll be alright,\" and \"I got you,\" covering the full reassurance.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes \"The Broken Hero's Return\" within the quoted phrase \"The Broken Hero's Return Fucking freak.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer ends with the fragment \"You seriously think.\" showing the thought is unstated, but never says the sentence is cut off.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:33:30.518Z"
+}

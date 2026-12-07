@@ -1,0 +1,75 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0020|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6080,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted words \"Broken Hero's Return They control us through the media. Believe only your own eyes. I'm here to see one of your patients. Follow me. Mom? I have been waiting for you. He was right in my\" occur in the video.",
+            "reason": "The answer is only a quoted phrase, so it is one claim; citation 1's text contains these exact words in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states \"They control us through the media.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states \"Believe only your own eyes.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer states \"I'm here to see one of your patients.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer states \"Follow me.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer states \"Mom? I have been waiting for you.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer ends with the fragment \"He was right in my\" but never says the segment is cut off mid-sentence, so only the fragment is stated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:24:46.453Z"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0097|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0097",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6904,
+    "score": 0.8214285714285714,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8214285714285714,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6428571428571429,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A humanoid lizard is standing next to a copper device.",
+            "reason": "Citation 1 states a humanoid lizard standing next to a copper device at 8.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green humanoid woman is lying down.",
+            "reason": "Citation 1 states a green humanoid woman lying down at 8.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone archway is in the background.",
+            "reason": "Citation 1 states a stone archway in the background at 8.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer says a humanoid lizard stands next to a copper device, matching the reptilian humanoid and copper-device core; the 'light robe' detail is not mentioned but is not a number, name, or negation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer places a stone archway in the background but does not say the humanoid stands beneath it, so the spatial relation is changed or vague.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer describes a green humanoid woman lying down, matching a green-skinned figure reclining; the 'foreground' location is omitted but the core claim is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says nothing about readable text in the frame, so the 'Stay still' text is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:38.931Z"
+}

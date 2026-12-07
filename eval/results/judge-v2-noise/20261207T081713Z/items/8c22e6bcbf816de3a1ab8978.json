@@ -1,0 +1,101 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0121|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0121",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 11127,
+    "score": 0.9583333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9583333333333333,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9166666666666666,
+        "vitalRecall": 0.875,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 16 seconds, a woman is holding a baby in her arms.",
+            "reason": "Citation 1 (VISUAL, 16s) states 'A woman holding a baby in her arms.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is wearing a gray shirt.",
+            "reason": "Citation 1 (VISUAL, 16s) lists 'gray shirt' among the visual details for the woman.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment at 0–58.48 s includes the quoted passage starting \"I have to do this. For her.\" and ending \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 (TRANSCRIPT, 0–58.48s) contains this passage verbatim, from its first line to its last.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that at 16 seconds a woman is holding a baby in her arms.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states the woman is wearing a gray shirt and the baby is present; it does not list the tags verbatim but the visible facts match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The quoted speech includes 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The quoted speech includes 'Miranda, what are you doing here? Cornelius, please.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'I've brought your child. She's our baby,' but the nugget says the speaker brought 'his child'; the quoted wording is 'your child', a changed detail.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "The quoted speech includes 'Let's raise her together. I can't do it alone.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The quoted speech includes 'What child?', 'I told you to abort that thing' and 'Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The quoted speech includes 'You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:14.618Z"
+}

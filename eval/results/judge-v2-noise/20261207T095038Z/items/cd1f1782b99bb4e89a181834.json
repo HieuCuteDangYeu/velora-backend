@@ -1,0 +1,98 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0024|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7535,
+    "score": 0.7307692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7307692307692308,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A hundred thousand people in the stadium and millions more are watching live.",
+            "reason": "The cited text states 'More than a hundred thousand people in the stadium and millions more watching live.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript includes the dialogue: 'Que padre! Que padre? Miren! Gringos! You're all alive. What happened? How did you escape? Harold, he saved us. So he's dead? Hey. I was worried about you. What about you? Me too. But I promised you, I always come back. What the hell? I th-I thought that was the vibe. Guys, behave. Come with me. Try not to kill each other.'",
+            "reason": "The cited text contains the dialogue up to 'Me too.' but does not include the continuation from 'But I promised you' through 'Try not to kill each other.'",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A hundred thousand people in the stadium' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'millions more are watching live' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact phrase 'Que padre! Que padre?' in the quoted text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the exact phrase 'Miren! Gringos!' in the quoted text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'You're all alive' as a statement in the quoted dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes both 'What happened?' and 'How did you escape?' as consecutive questions in the dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Harold, he saved us' which states Harold saved them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'So he's dead?' as a question in the dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'Hey. I' in the quoted text but continues with additional dialogue rather than ending mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:55:00.923Z"
+}

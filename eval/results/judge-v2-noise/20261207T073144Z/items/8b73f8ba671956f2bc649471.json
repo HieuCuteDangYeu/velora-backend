@@ -1,0 +1,123 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0020|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8467,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says \"they control us through the media.\"",
+            "reason": "Cited text contains \"They control us through the media.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges listeners to \"believe only your own eyes.\"",
+            "reason": "Cited text contains \"Believe only your own eyes.\" The urging is reporting framing, so only the quoted words are checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state \"I'm here to see one of your patients.\"",
+            "reason": "Cited text contains \"I'm here to see one of your patients.\" The word \"then\" is order framing and is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They add \"Follow me.\"",
+            "reason": "Cited text contains \"Follow me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker addresses someone as \"Mom?\"",
+            "reason": "Cited text contains \"Mom?\" The addressing is generic attribution and is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"I have been waiting for you.\"",
+            "reason": "Cited text contains \"I have been waiting for you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They mention \"He was right in my...\"",
+            "reason": "Cited text contains \"He was right in my\" and the ellipsis is truncation of the quoted phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"they control us through the media\", which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"believe only your own eyes\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"I'm here to see one of your patients,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"Follow me.\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the speaker addresses someone as \"Mom?\" and quotes \"I have been waiting for you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes the trailing fragment \"He was right in my...\" with an ellipsis, implying truncation, but never explicitly says the segment ends mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:37.116Z"
+}

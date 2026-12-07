@@ -1,0 +1,378 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0175|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0175",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 13931,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 37,
+        "supported": 37,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"The Patriarch again.\"",
+            "reason": "Cited text contains \"The Patriarch again.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I'm sorry, Mrs. Opaline.\"",
+            "reason": "Cited text contains \"I'm sorry, Mrs. Opaline.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I'm sure the police will find him soon.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"It's been years, Soraya.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"The Patriarch killed my husband, Darius's father.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Werewolves are supposed to take the throne of Alpha at 20.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"But Darius, he had to take it at 16.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"He was still a boy, and suddenly the weight of everything was shoved\"",
+            "reason": "Cited text contains this line, cut off at the same point.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She calms his wulf onto on his his shoulders.\"",
+            "reason": "Cited text contains \"She calms his wulf onto on his his shoulders.\" followed by a repeated \"shoulders.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I hate the patriarch so much.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"And I am glad Darius has taken that path too.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"He hates the patriarch more than anything.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Darius has a problem with his wolf.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"From the first time he shifted, his wolf didn't seem normal.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"It's a grustless, untamed, restless.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"He cannot control his wolf.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I remembered accusing him of going to a brothel.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She calms his wife.\"",
+            "reason": "Cited text contains \"She calms his wife.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I'm just letting you know.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Please, stick by\"",
+            "reason": "Cited text ends with \"Please, stick by\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I have to do this.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"For her.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Episode 13 section lists \"The Patriarch again,\" \"I'm sorry, Mrs. Opaline,\" and \"I'm sure the police will find him soon.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"The Patriarch killed my husband, Darius's father.\" under Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"Werewolves are supposed to take the throne of Alpha at 20\" and \"But Darius, he had to take it at 16\" plus \"He was still a boy.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"his wolf didn't seem normal,\" \"untamed, restless,\" and \"He cannot control his wolf\" under Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"I hate the patriarch so much\" and \"He hates the patriarch more than anything\" under Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes \"Miranda, what are you doing here?\", \"I've brought your child,\" \"She's our baby,\" and \"I can't do it alone\" under Episode 1, though speaker attribution is not explicit.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"I have to do this,\" \"For her,\" \"He has to see her,\" and \"He has to understand\" under Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes \"Get out of here,\" \"You're a monster!\" and \"What sort of man abandons his own child?\" under Episode 1, without explicit speaker attribution.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes \"I told you to abort that thing.\" under Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:02:58.236Z"
+}

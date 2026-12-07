@@ -1,0 +1,99 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7136,
+    "score": 0.775,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.775,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "The cited transcript explicitly states 'Under Imperial law, only the Emperor may produce offspring.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "The cited transcript states 'Lord Jade, you are under arrest.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a mention of the planet overheating level 46%.",
+            "reason": "The cited transcript contains 'Planet overheating level 46%.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Someone says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't have time. He's already started. Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return.\"",
+            "reason": "The transcript contains most of this dialogue through 'Only you can help me' but the ending 'This is what you need. What is this? Press the button. The Broken Hero's Return.' does not appear in the cited text ranges.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law states that only the Emperor may produce offspring' - exact match with all numbers and negation preserved.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Lord Jade is under arrest' which matches the nugget's meaning that he is told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'the planet overheating level 46%' which matches the nugget's quantity and fact exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the exact quotes 'Mom, I'm sorry' and 'It's not your fault' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both 'My son' and 'My boy' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER continues beyond the gold window cutoff and includes 'We don't have time' and additional dialogue, contradicting the nugget's statement that the segment ends mid-sentence at 'We don't'.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:51:35.960Z"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0017|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10431,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker hushes, asks why they were taken beyond the wards, and noted they expected to discuss contract terms.",
+            "reason": "Cited text has 'Shhhhhh', 'Why have you brought me beyond the wards?' and 'I thought we were to discuss the contract terms.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker describes the place as their sanctuary and says they have lived there since being an elfling of 30 summers.",
+            "reason": "Cited text says 'This is my sanctuary since I was an elfling of 30 summers.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The listener is the first soul the speaker has ever led there.",
+            "reason": "Cited text says 'You are the first soul I have ever led here.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker is only the listener's contracted bondmate, has navigated the Silver Council's venomous politics for a thousand years, and asserts that every smile hides a blade and every alliance conceals treachery.",
+            "reason": "Cited text has 'I am only your contracted bondmate', 'For a thousand years I have navigated the venomous politics of the Silver Council', 'Every smile hides a blade' and 'Every alliance conceals treachery.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the speaker hushes, which paraphrases the hushed \"Shhhhhh\" opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speaker asks why they were taken beyond the wards and expected to discuss contract terms.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the place is their sanctuary, lived in since being an elfling of 30 summers.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the listener is the first soul the speaker has ever led there.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer gives the 'only contracted bondmate' claim but omits the question of why the listener would show them this.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says the speaker has navigated the Silver Council's venomous politics for a thousand years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states that every smile hides a blade and every alliance conceals treachery.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention that the segment's final statement is cut off mid-sentence.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:15.149Z"
+}

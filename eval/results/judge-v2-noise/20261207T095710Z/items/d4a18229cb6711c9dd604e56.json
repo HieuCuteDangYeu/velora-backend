@@ -1,0 +1,130 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0182|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6352,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "In Episode 2, dialogue occurs: \"She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three.\"",
+            "reason": "This exact quoted text appears in citation 1's transcript range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 2, dialogue occurs: \"I can't attend to a client. what do you mean? you're in a brothel, you work.\"",
+            "reason": "This exact quoted text appears in citation 1's transcript range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 2, the phrase \"She calms his savage wolf-race-human-temptation\" appears.",
+            "reason": "This exact phrase appears twice in citation 1's transcript range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Episode 1, dialogue occurs: \"Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby.\"",
+            "reason": "This exact quoted text appears in citation 2's transcript range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1, dialogue occurs: \"What child? I told you to abort that thing.\"",
+            "reason": "This exact quoted text appears in citation 2's transcript range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "In Episode 1, the phrase \"She calms his savage wolf.. narto-drama\" appears.",
+            "reason": "This exact phrase appears in citation 2's transcript range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Episode 2 opens with the hickey question and the exact answer \"It's not that many. Just about three.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the exact line \"Look at your arm. You have two more.\" attributed to Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains both \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the exact line \"Wake up, Sariah. This is our life now.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states \"There was no way I was gonna let that be my reality.\" as a refusal in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains both \"I can't attend to a client\" and \"you're in a brothel, you work.\" in Episode 2.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states Episode 1 opens with the exact lines \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes Miranda's statement \"I've brought your child. She's our baby. Let's raise her together.\" in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER contains both \"I told you to abort that thing\" and \"What sort of man abandons his own child?\" in Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:48:20.404Z"
+}

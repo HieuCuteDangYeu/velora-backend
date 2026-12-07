@@ -1,0 +1,216 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0090|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0090",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 18302,
+    "score": 0.7395833333333334,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.71875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4375,
+        "vitalRecall": 0.5,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 2,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit and boots is visible.",
+            "reason": "Citation 1 states a man in a white jumpsuit walking, and its keyword line lists jumpsuit and boots.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Gray lockers and fluorescent lights are visible.",
+            "reason": "Citation 1 states a room with gray lockers and fluorescent lights.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states a man in a white jumpsuit and boots is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says nothing about the man's foot position or stance.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists gray lockers but never calls the setting a locker room.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists fluorescent lights as visible but does not say the room is lit by them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer says nothing about whether any text is legible, so the no-readable-text claim is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit and boots is visible at 72 seconds.",
+            "reason": "The cited text says 'A man in a white jumpsuit walking in a room'; 'boots' appears only in the trailing keyword line, which lists it with 'jumpsuit'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Gray lockers are visible at 72 seconds.",
+            "reason": "The cited text says 'a room with gray lockers'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Fluorescent lights are visible at 72 seconds.",
+            "reason": "The cited text says 'a room with gray lockers and fluorescent lights'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a man in a white jumpsuit is visible, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says nothing about the man's foot position or stance.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer names gray lockers but never says the setting is a room or locker room; this is only implied.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists fluorescent lights as a visible object, which covers the lighting detail even though it does not say the room is lit by them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not address readable text at all, so the claim that no text is legible is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit and boots is visible.",
+            "reason": "The cited text says 'A man in a white jumpsuit walking' and lists 'jumpsuit boots' as keywords.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Gray lockers are visible.",
+            "reason": "The cited text says 'a room with gray lockers'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Fluorescent lights are visible.",
+            "reason": "The cited text says 'a room with gray lockers and fluorescent lights'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states a man in a white jumpsuit is visible among the objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says nothing about the man's stance or foot position.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer mentions gray lockers but never describes the setting as a locker room.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists fluorescent lights among the visible objects, which matches the lighting nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer does not mention readable text or its absence, though the question asked for it.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:42:38.256Z"
+}

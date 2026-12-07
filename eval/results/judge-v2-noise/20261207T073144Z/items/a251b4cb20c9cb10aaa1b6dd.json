@@ -1,0 +1,76 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0090|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0090",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8191,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit and boots is visible.",
+            "reason": "The cited text says a man in a white jumpsuit is walking, and 'boots' appears only in a bare keyword list, not tied to the man, so the boots attribute is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Gray lockers and fluorescent lights are visible.",
+            "reason": "The cited text states a room with gray lockers and fluorescent lights.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states a man in a white jumpsuit is visible, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says nothing about the man's stance or a forward foot.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer mentions gray lockers but never says the setting is a locker room.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists fluorescent lights as visible, which conveys the room being lit by them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer does not address readable text at all; it only lists objects, so the nugget is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:42:16.553Z"
+}

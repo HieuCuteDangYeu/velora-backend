@@ -1,0 +1,126 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 12019,
+    "score": 0.625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.25,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 2,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A man is in a dark room with a fireplace.",
+            "reason": "Cited text says \"A man in a dark room with a fireplace\" at 8s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man is surrounded by wolf skins.",
+            "reason": "Cited text says the man is \"surrounded by wolf skins\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man is holding a knife.",
+            "reason": "Cited text says the man is \"holding a knife\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A visible object is a fireplace.",
+            "reason": "Cited text lists \"fireplace\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A visible object is a knife.",
+            "reason": "Cited text lists \"knife\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A visible object is wolf skins.",
+            "reason": "Cited text lists \"wolf skins\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A visible object is a stone wall.",
+            "reason": "Cited text lists \"stone wall\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A visible object is a wooden floor.",
+            "reason": "Cited text lists \"wooden floor\" among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer mentions a man and a fireplace but not dark clothing, bending, or that the fireplace is lit.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists wolf skins and a wooden floor separately but does not say the pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention ropes or hanging objects overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions wolf skins, not wolf imagery on wall banners; banners are never stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer makes no statement about whether readable text is visible in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:50.950Z"
+}

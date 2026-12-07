@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0178",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "condition": "t0",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 16\" (startSec:0, endSec:41.98):** \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0, endSec:58.48):** \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "faf44f4a-dc21-4903-bb5a-431be5bdcea1",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 16",
+        "startTime": 0,
+        "endTime": 41.98,
+        "quote": "Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister."
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-07T06:54:02.518Z"
+}

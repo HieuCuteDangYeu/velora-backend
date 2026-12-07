@@ -1,0 +1,71 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0133|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0133",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 3907,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": null,
+        "citationPrecision": null,
+        "citationRecall": null,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 0,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 7
+        },
+        "claimList": [],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer gives no description of the frame at 16.28s; it only says there is not enough verified evidence.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says nothing about the hallway floor or chandelier.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer does not summarize any speech, including the instruction to return gifts.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer does not mention the commotion or the attack accusation.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer does not mention Mom or the tantrum remark.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer does not mention Darius or the cousin remark.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer does not mention the order to go back or the Aunt Ronnie call.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:49:23.147Z"
+}

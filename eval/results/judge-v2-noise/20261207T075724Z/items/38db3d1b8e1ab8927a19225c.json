@@ -1,0 +1,83 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0077|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6336,
+    "score": 0.8181818181818181,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8181818181818181,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6363636363636364,
+        "vitalRecall": 0.6,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair standing outside, shielding her eyes from the sun.",
+            "reason": "Citation 1 states the same sentence almost verbatim: a woman with long blonde hair standing outside, shielding her eyes from the sun.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects visible include a sun, a tree, and grass.",
+            "reason": "Citation 1 lists sun, tree and grass among its visual tags, and the sun is also mentioned in its description.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says 'A woman with long blonde hair', which states the long-haired blonde person in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the woman is 'standing outside', which matches standing outdoors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says she is shielding her eyes from the sun but never states an arm raised to the forehead; this is only vaguely implied.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says 'a tree', singular, while the nugget says trees (plural); the number does not match.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists 'grass' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says nothing about readable text or its absence in the frame, so the claim is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:09.516Z"
+}

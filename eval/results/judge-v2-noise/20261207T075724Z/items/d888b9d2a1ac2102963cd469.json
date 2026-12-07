@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0079|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0079",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6222,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man and woman face each other in an ornate hallway.",
+            "reason": "Citation 1 states 'A man and woman face each other in an ornate hallway.' verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A chandelier is visible.",
+            "reason": "Citation 1 lists 'chandelier' among the visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Doors are visible.",
+            "reason": "Citation 1 lists 'door' among the visible details, which matches the answer's plural form.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Windows are visible.",
+            "reason": "Citation 1 lists 'windows' among the visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A black and white floor is visible.",
+            "reason": "Citation 1 lists 'black and white floor' among the visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that a man and woman face each other.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer places the scene in an ornate hallway.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists a chandelier among the visible details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists doors, which covers the nugget that a door is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists windows among the visible details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer mentions a black and white floor.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:29.217Z"
+}

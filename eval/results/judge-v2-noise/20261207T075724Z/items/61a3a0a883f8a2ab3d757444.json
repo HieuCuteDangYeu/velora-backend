@@ -1,0 +1,68 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0002|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9596,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted transcript text (\"the title and are there even more twists... Let the real game begin... He's addicted to their admiration... That's his weakness. No signal! I don't know how much longer I can keep these little darlings inside. They're hungry. Then let them out. When Eve pul..\") occurs in the 8–63.9 s segment.",
+            "reason": "The early lines appear in cited windows, but 'I don't know how much longer... They're hungry. Then let them out. When Eve pul' appears in no cited text; the last window ends at 'He's addicted to their ad'.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER quotes \"are there even more twists waiting for us tonight?\", which states the question nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER quotes \"Let the real game begin.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes \"The Broken Hero's Return\" in the quoted segment text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER quotes \"Are you sure he'll come?\", matching the nugget that someone asks whether he is sure he'll come.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER quotes \"Absolutely, he won't be able to resist.\", matching the nugget's answer and negation.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:04.961Z"
+}

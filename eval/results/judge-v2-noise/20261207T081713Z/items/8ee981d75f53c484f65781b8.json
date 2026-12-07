@@ -1,0 +1,106 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0137|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0137",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 8031,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a black and white uniform is gesturing with her hands.",
+            "reason": "Citation 1 states a woman in a black and white uniform gesturing with her hands at 33.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing a bow tie and apron.",
+            "reason": "Citation 1 lists 'bow tie' and 'apron' as visual details at 33.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech includes commands such as \"Hors Bessie. Get her out of that blanket. ... Could I really feel safe, Tear?\"",
+            "reason": "The quoted passage matches the transcript text in citation 2 word for word, so these words occur in the 0.56–65.5s speech.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the 33.6 s frame shows a woman in a black and white uniform gesturing with her hands.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says she is wearing a bow tie and apron, which matches the visible frame text 'bow tie apron'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'Get her out of that blanket. Make sure she showers properly.' from the speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'bring her downstairs to have dinner with me' and 'Get her clean clothes.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'handle her with care' from the speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'Don't touch me. We just want to remove the blanket and do as the alpha instructed.' though it does not explicitly attribute the reply to staff.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes the offer to do what the maids are supposed to do, 'Should I bathe you?', and the woman's 'No!' refusal.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes 'Creatures with fangs and claws' and ends with 'Could I really feel safe, Tear?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:40.440Z"
+}

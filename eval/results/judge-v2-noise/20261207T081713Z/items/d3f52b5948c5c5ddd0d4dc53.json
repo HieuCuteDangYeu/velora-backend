@@ -1,0 +1,48 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0300|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0300",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7626,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The subject on the left is wearing a black robe with silver embroidery and a black cape.",
+            "reason": "Citation 1 gives subject 1 a black robe with silver embroidery and a black cape, but never states that subject 1 is on the left, so the location is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer says the left subject wears a black robe with a black cape, which matches the black outer garment in the nugget, though it does not explicitly call it an outer coat or name the dark-haired man.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:21.149Z"
+}

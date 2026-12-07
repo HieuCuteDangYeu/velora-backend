@@ -1,0 +1,261 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 21639,
+    "score": 0.8846153846153846,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8846153846153846,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7692307692307693,
+        "vitalRecall": 0.8,
+        "claims": 23,
+        "supported": 23,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 4,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Sareia says: \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.\"",
+            "reason": "Exact words appear in citation 1, after a Sareia- label.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia says: \"Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry.\"",
+            "reason": "Exact words appear in citation 1, after a Sareia- label.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia says: \"If you don't accept them, it means you don't forgive Sareia- me.\"",
+            "reason": "Exact words appear in citation 1 in the same Sareia turn.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia says: \"My heart was pounding so fast.\"",
+            "reason": "Words appear in citation 1 directly after the Sareia turn and before the next Sareia label.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia says: \"To Soraya, I'm really sorry for the things I said to you.\"",
+            "reason": "Exact words appear in citation 1, after a Sareia- label.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia says: \"I know I can't unsay it, but I can at least make things better.\"",
+            "reason": "Exact words appear in citation 1 in the same Sareia turn.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia says: \"Net. Darius. Why are you blushing, Soria? Did Stop it. you like the gifts? It wasn't your idea to get the gifts, was it?\"",
+            "reason": "Exact words appear in citation 1 in the same Sareia turn.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I have to do this. For her.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Quoted words appear verbatim in citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She calms his savage wolf..\"",
+            "reason": "Quoted words appear in citation 2 before the narto-drama tag.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists Sareia's opening line \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin\" as the first Episode 19 line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer gives \"Won't you hear me out? I got them for you. To apologize for what I said two days ago\" under Episode 19.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer gives \"To Soraya, I'm really sorry\" and \"I know I can't unsay it, but I can at least make things better\" under Episode 19.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer has \"I've brought your child,\" \"Let's raise her together,\" and \"I can't do it alone\" but labels them all \"Speaker\", never Miranda, and not as the opening.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes \"I told you to abort that thing,\" \"You're a monster!\" and \"What sort of man abandons his own child?\" but never says the abort line is aimed at Miranda.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains Darius's question text (\"Why are you blushing, Soria?... you like the gifts?\") but attributes it to Sareia rather than Darius.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer tags every Episode 1 line with a generic \"Speaker\" label, which implies but never explicitly states that speakers are unidentified.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer lists \"I have to do this. For her.\", \"He has to see her.\", and \"He has to understand.\" as Episode 1 lines.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:15.304Z"
+}

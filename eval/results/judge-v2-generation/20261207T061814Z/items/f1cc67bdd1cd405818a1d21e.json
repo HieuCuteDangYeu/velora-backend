@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep3|rag-coverage-v6-enriched-20261014-01-0134",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0134",
+    "condition": "t0.7",
+    "answer": "**Sampled Frame at 26.08 seconds:**\nA woman in a red dress looking down, with a gold necklace, window, and red curtains visible.\n\n**Summary of Indexed Speech Segment (0–60.352 seconds):**\n\"She-Human Temptation Please. Don't make me do this. this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting Now get up. My ch-chest. She calms his savage wolf That trick's not gonna work today A single tear slipped down my cheek as swallowed me whole. I was gonna spread my legs for a stranger. Make sure to stay on the bed. Sit on the bed quickly. If I open this door and you're not on the bed, I'll kill you. She calms his\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "fc912c35-3b4c-4fee-952e-0e16d9638293",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 3",
+        "startTime": 26.08,
+        "endTime": 26.08,
+        "quote": "A woman in a red dress looking down red dress gold necklace window red curtains"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "fc912c35-3b4c-4fee-952e-0e16d9638293",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 3",
+        "startTime": 0,
+        "endTime": 60.352,
+        "quote": "She-Human Temptation Please. Don't make me do this. this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting Now get up. My ch-chest. She calms his savage wolf That trick's not gonna work"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T06:47:16.180Z"
+}

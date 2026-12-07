@@ -1,0 +1,75 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0092|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0092",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6215,
+    "score": 0.84375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.84375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6875,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A person wearing black pants and shoes stands next to a scythe on a wet, blood-stained ground with a yellow evidence marker.",
+            "reason": "The cited visual evidence at 28s contains this exact description.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A person wearing black pants and shoes stands next to a scythe', directly matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'black pants and shoes', matching 'black trousers and black shoes' (trousers=pants).",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER describes 'wet, blood-stained ground' but does not explicitly state the ground is 'glossy and dark'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'blood-stained ground', which matches 'dark red stains' on the ground.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER explicitly states 'a yellow evidence marker', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention readable text at all, neither confirming nor denying its presence; the nugget requires explicit statement that no text is legible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:54:18.682Z"
+}

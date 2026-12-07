@@ -1,0 +1,131 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0086|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0086",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5183,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.75,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A young girl in a yellow dress is visible",
+            "reason": "Explicitly stated in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Three men in suits are visible",
+            "reason": "Explicitly stated in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A hallway with ornate decorations is visible",
+            "reason": "Explicitly stated in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A chandelier is visible",
+            "reason": "Explicitly listed in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Portraits are visible",
+            "reason": "Explicitly listed in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A door is visible",
+            "reason": "Explicitly listed in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible",
+            "reason": "Explicitly listed in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A black-and-white floor is visible",
+            "reason": "Explicitly listed in the cited text at 80.4s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a young girl in a yellow dress' and 'three men in suits' but says they are in a hallway, not that the girl stands 'between' the men.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'a hallway with ornate decorations', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists 'a chandelier' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly lists 'portraits' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER explicitly states 'a door' and 'a window' are visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER explicitly states 'a black‑and‑white floor', matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:41:44.082Z"
+}

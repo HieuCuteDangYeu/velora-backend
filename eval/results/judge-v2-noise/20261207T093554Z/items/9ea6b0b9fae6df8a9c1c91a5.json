@@ -1,0 +1,127 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0023|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6224,
+    "score": 0.9318181818181819,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker once had the chance to kill the other person.",
+            "reason": "The cited text states 'I had the chance to kill you back then.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "claim": "The speaker was certain the other would not survive.",
+            "reason": "The cited text states 'I was certain you wouldn't survive.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "claim": "The speaker calls that a mistake.",
+            "reason": "The cited text states 'That was my mistake.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "claim": "The speaker has a father who raised them.",
+            "reason": "The cited text states 'I have a father. He raised me.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "claim": "The speaker themselves are also a father.",
+            "reason": "The cited text states 'Unfortunately, so am I,' meaning the speaker is also a father.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'they once had the chance to kill the other person' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'were certain the other would not survive' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'calling that a mistake' which directly conveys that being certain was a mistake.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not mention anyone responding with 'No!' or any interjection.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'they have a father' which paraphrases 'I have a father' from the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'who raised them' matching the nugget's claim that the father raised them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'they themselves are also a father' but does not include the exact quote 'He's my father!' or the word 'Unfortunately' that precedes 'so am I'.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:38:26.677Z"
+}

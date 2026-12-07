@@ -1,0 +1,86 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0098|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0098",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 9884,
+    "score": 0.9722222222222222,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9722222222222222,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9444444444444444,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit stands behind bars, facing another person.",
+            "reason": "Cited text at 24s states a man in a white jumpsuit stands behind bars, facing another person.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other person wears a blue and red costume and is holding a gun with blue lights.",
+            "reason": "Cited text at 24s states another person in a blue and red costume is holding a gun with blue lights.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text visible in the frame includes \"Then they lied to you. bars gun jumpsuit collar with red lights\".",
+            "reason": "Both quoted phrases appear in the cited text at 24s, on separate lines: \"Then they lied to you.\" and \"bars gun jumpsuit collar with red lights\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that a man in a white jumpsuit stands behind bars, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says the man is facing another person in a blue and red costume, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the person in the blue and red costume is holding a gun with blue lights, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"Then they lied to you.\" as visible text, though it runs it together with other words in the same quoted string.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer includes \"collar with red lights\" only inside the quoted text string, not as a visible object, so the object claim is not stated as such.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:29.486Z"
+}

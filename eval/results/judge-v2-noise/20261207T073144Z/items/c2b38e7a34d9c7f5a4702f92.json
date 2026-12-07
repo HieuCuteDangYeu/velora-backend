@@ -1,0 +1,18 @@
+{
+  "id": "old|fixed|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "old",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7128,
+    "dims": {
+      "responseRelevancy": 0.92,
+      "factualCorrectness": 0.95,
+      "faithfulness": 0.6
+    },
+    "score": 0.8233333333333334
+  },
+  "savedAt": "2026-12-07T07:53:44.200Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6593,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.875,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"Uh, yes, Commander. Then what's a servant doing here? I..thought maybe..I could join the Kingsguard. You? The Kingsguard? Yes, Commander. Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into\" occurs in the video.",
+            "reason": "Citation 1's text contains the same words in sequence, including the 'Uh, yes, Commander' through 'You're accepted into' passage.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The quoted text includes 'Uh, yes, Commander' and 'I..thought maybe..I could join the Kingsguard', keeping the hedging.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The quoted text includes 'Then what's a servant doing here?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The quoted text includes 'You? The Kingsguard?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The quoted text includes 'Then prove it!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The quoted text includes 'What the fuck?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The quoted text includes 'You've got guts. And you've got talent.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer ends its quote at 'You're accepted into' but never says the segment cuts off or that the group is unstated, so the point is only implied.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:05:35.579Z"
+}

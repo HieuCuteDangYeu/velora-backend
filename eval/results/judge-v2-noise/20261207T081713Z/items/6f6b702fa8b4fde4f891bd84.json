@@ -1,0 +1,94 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0080|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0080",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8060,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Three humanoid alien figures are visible.",
+            "reason": "Citation 1 states 'Three humanoid alien figures' at 86.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One green female figure is in the center.",
+            "reason": "Citation 1 states 'one green female in the center'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Two other figures are on either side of the green female.",
+            "reason": "Citation 1 states 'two others on either side'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The green female figure has golden jewelry.",
+            "reason": "Citation 1's tag line 'green female figure golden jewelry' pairs the golden jewelry with the green female figure, though it is terse and not a full sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says one green female figure is in the center of the frame, matching the green-skinned figure at center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says two others are on either side of the green figure, but never describes them as pale; the colour detail is missing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER never mentions a room or any ornate setting.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states the green female figure has golden jewelry, which matches gold-coloured accessories.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says nothing about readable text in the frame, so it does not state that no legible text is visible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:17:34.884Z"
+}

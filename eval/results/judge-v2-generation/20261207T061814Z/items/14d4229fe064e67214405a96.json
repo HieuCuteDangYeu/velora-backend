@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0084",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0084",
+    "condition": "t0",
+    "answer": "Two men in a jewelry store, one showing the other a necklace. Jewelry display case, necklace, shoes on shelves, black coat, gray jacket, watch.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "60cdb995-1208-4760-a7db-28afae5e2d27",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 18",
+        "startTime": 65.68,
+        "endTime": 65.68,
+        "quote": "Two men in a jewelry store, one showing the other a necklace jewelry display case necklace shoes on shelves black coat gray jacket watch"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:36:31.384Z"
+}

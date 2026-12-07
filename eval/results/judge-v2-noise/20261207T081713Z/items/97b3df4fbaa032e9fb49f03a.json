@@ -1,0 +1,70 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0038|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7444,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted words \"Hero's Return These kids... Ragees Are gonna take Now that his sweetheart is here, I'm sure he'll be here any second. Te salvaron para que algún día tú salvarás a otros. Igual que tu madre decidió\" occur in the video.",
+            "reason": "Citation 1's 1s-70.94s line contains this exact sequence of words, including the Spanish sentences, so the quoted phrase is in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"Now that his sweetheart is here, I'm sure he'll be here any second,\" which states the nugget verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer keeps the hedge \"I'm sure\" in the quoted line, though it does not explicitly say the arrival is unconfirmed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes the Spanish line \"Te salvaron para que algún día tú salvarás a otros\" verbatim, but gives no English gloss.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer shows \"Ragees Are gonna take\" with no object, but never says the sentence is cut off or the object is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes \"Igual que tu madre decidió\" verbatim, ending mid-thought, though it gives no translation and does not state the cut-off explicitly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:18:37.167Z"
+}

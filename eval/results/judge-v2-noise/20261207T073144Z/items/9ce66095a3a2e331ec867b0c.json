@@ -1,0 +1,320 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0078|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0078",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 22814,
+    "score": 0.8484848484848485,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8484848484848485,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with blonde hair and bangs, wearing a black shirt and a white apron, is visible.",
+            "reason": "Cited text states a woman with blonde hair and bangs wearing a black shirt and white apron.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A cup is visible.",
+            "reason": "Cited text lists 'cup' among the visible details at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tray is visible.",
+            "reason": "Cited text lists 'tray' among the visible details at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "Cited text lists 'curtains' among the visible details at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible.",
+            "reason": "Cited text lists 'window' among the visible details at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes objects only and never states that the frame has no readable text, so this absence is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman with blonde hair and bangs, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the woman wears a black shirt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states a white apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists curtains and a window as objects but does not say the person is in front of them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions a cup but gives no location at the lower edge of the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions a tray but does not say it is partly visible at the lower edge of the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer explicitly states no readable text is visible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8484848484848485,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with blonde hair and bangs, wearing a black shirt and a white apron, is visible.",
+            "reason": "Cited text states a woman with blonde hair and bangs wearing a black shirt and white apron at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A cup is visible.",
+            "reason": "Cited text at 28s lists 'cup' as a visible object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tray is visible.",
+            "reason": "Cited text at 28s lists 'tray' as a visible object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "Cited text at 28s lists 'curtains' as a visible object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible.",
+            "reason": "Cited text at 28s lists 'window' as a visible object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text lists only objects and states nothing about whether readable text is present, so the negative claim is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a woman with blonde hair and bangs', which matches a blonde person with bangs.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the woman is wearing a black shirt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states the woman is wearing a white apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists curtains and a window as objects but does not say the person is in front of them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions 'a cup' but does not state its location at the lower edge of the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions 'a tray' but does not say only part of it is visible at the lower edge.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer explicitly states 'No readable text is visible.'",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8484848484848485,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with blonde hair and bangs, wearing a black shirt and a white apron, is visible.",
+            "reason": "Cited text describes a woman with blonde hair and bangs wearing a black shirt and white apron at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A cup is visible.",
+            "reason": "Cited text lists 'cup' among the visible objects at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tray is visible.",
+            "reason": "Cited text lists 'tray' among the visible objects at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "Cited text lists 'curtains' among the visible objects at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible.",
+            "reason": "Cited text lists 'window' among the visible objects at 28s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes only objects and a person and never states that no text is visible, so the absence is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman with blonde hair and bangs, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the woman wears a black shirt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states the woman wears a white apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists curtains and a window as objects but does not say the person is in front of them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions a cup but omits that it is at the lower edge of the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions a tray but does not say only part of it is visible at the lower edge.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer explicitly states no readable text is visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:39:20.756Z"
+}

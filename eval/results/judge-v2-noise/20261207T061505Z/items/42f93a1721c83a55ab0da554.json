@@ -1,0 +1,124 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0014|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 15178,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.875,
+        "citationPrecision": 1,
+        "citationRecall": 0.875,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 8,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with the phrase \"Hero's Return\".",
+            "reason": "The 2.42s-94.5s entry opens with \"Hero's Return\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"Hero's Return\" is followed by the word \"Outrider\".",
+            "reason": "The cited text reads \"Hero's Return It's... Outrider\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment includes the remark \"Oh, finally that's not a good idea.\"",
+            "reason": "The exact line appears in the cited text right after \"Outrider\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character named Shiroffs is mentioned.",
+            "reason": "The name Shiroffs appears, but the cited text never says it is a character.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "After Shiroffs, the chant \"Yee-ah!\" is repeated many times.",
+            "reason": "\"Yee-ah!\" repeats about eight times directly after \"Shiroffs\" in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker says \"Impressive.\"",
+            "reason": "The cited text contains \"Impressive.\" in the sequence of Yee-ah chants.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker observes that \"the powers really are hereditary.\"",
+            "reason": "The cited text reads \"I see the powers really are hereditary.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment concludes with \"Unfortunately, I'm going to have to end.\"",
+            "reason": "The 2.42s-94.5s text ends at \"...Unfortunately, I'm going to have to end\"; the words \"the bloodline\" fall after 94.5s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says \"Outrider\" is followed by \"Oh, finally that's not a good idea.\" which matches the nugget's ordering.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the \"Yee-ah!\" chant is repeated many times after Shiroffs is mentioned.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says one speaker says \"Impressive,\" which matches the nugget word for word.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes \"the powers really are hereditary\" as an observation; it drops \"I see\" but the claim and wording match, so it is a fair paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER gives \"Unfortunately, I'm going to have to end.\" with a full stop and does not say the sentence is cut off or that the segment does not show how it ends, so the truncation detail is missing.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:18:10.854Z"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8644,
+    "score": 0.9318181818181819,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The segment includes the speaker reassuring someone with \"You'll be alright\".",
+            "reason": "Citation 1 contains \"You'll be alright.\" after \"Hey, stay with me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment includes the speaker reassuring someone with \"I got you\".",
+            "reason": "Citation 1 contains \"I got you.\" in the same reassurance passage.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Comm power 33%\".",
+            "reason": "Citation 1 contains the words \"Comm power 33%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports \"Combat power 32%\".",
+            "reason": "Citation 1 contains the words \"Combat power 32%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions the idea of replacing Outrider with numbers.",
+            "reason": "Citation 1 has \"You seriously think you're gonna replace Outrider with numbers like that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker advises against trying to replace Outrider.",
+            "reason": "Citation 1 has \"You shouldn't try to replace Outrider.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment notes the quoted line \"For all his power, he\".",
+            "reason": "Citation 1 contains the words \"For all his power, he\" within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'Comm power 33%' directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states 'Combat power 32%' directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the speaker questions the idea of replacing Outrider with numbers, a paraphrase that drops the 'seriously think' wording but keeps the core.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says the speaker advises against trying to replace Outrider.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes the reassurance 'You'll be alright' and 'I got you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer never mentions the '32?' line or reads it as a question.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes 'For all his power, he' but never says the segment ends before the sentence is finished.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:33:38.053Z"
+}

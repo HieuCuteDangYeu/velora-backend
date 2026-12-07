@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0034|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0034",
+    "answerType": "QUOTE",
+    "ms": 7141,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": null,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment is \"good! Now, let's deal with the rest.\"",
+            "reason": "The transcript shows the phrase as \"Looking good! Now, let's deal with the rest.\" - the answer omits the word \"Looking\" from the beginning, making the quotation incomplete.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer includes 'good! Now, let's deal with the rest.' which contradicts the nugget's claim that the reference only says 'good!'",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:51:45.298Z"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0004|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "answerType": "QUOTE",
+    "ms": 9797,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the segment spanning 9.52–62.28 seconds is \"grew up here.\"",
+            "reason": "The cited text has \"grew up here.\" only as a clipped fragment; the full sentence is \"I discovered that he grew up here.\" in the 0s block, so \"grew up here.\" is not a complete sentence.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER gives \"grew up here.\" as the first sentence, not \"Get away from me.\", and it does not mention \"Get away from me.\" at all, so the nugget is contradicted rather than stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:49.816Z"
+}

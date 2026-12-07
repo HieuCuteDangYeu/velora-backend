@@ -1,0 +1,110 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0005|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8319,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker finds the situation strange",
+            "reason": "The text states 'Man, this is so weird' which directly supports this claim",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions why someone would eat something",
+            "reason": "The text contains the question 'Why would you eat that?' which directly supports this claim",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges not to kill the characters",
+            "reason": "The text states 'Don't The Broken Hero's Return kill them!' which directly supports this claim",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes that they need to stay alive",
+            "reason": "The text states 'We need them alive!' which directly supports this claim",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes that it was tough",
+            "reason": "The text states 'That was tough' which directly supports this claim",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims it will be easy",
+            "reason": "The text states 'I told you it's gonna be easy' which directly supports this claim",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'urges not to kill the characters because they need to stay alive' which matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The speaker finds the situation strange, questions why someone would eat something' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention another speaker agreeing or saying 'I know, right?' - this response is absent from the summary.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'notes that it was tough' which matches the nugget about a speaker saying that was tough.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says 'claims it will be easy' but nugget specifies prior statement ('had told'); the temporal distinction is not captured.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:36:23.090Z"
+}

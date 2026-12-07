@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep2|rag-coverage-v6-enriched-20261014-01-0187",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "condition": "t0.7",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 6\" (startSec:0.56 to endSec:65.5):**\n* \"Hors Bessie. Get her out of that blanket.\"\n* \"Make sure she showers properly.\"\n* \"Then bring her downstairs to have dinner with me.\"\n* \"Get her clean clothes.\"\n* \"And handle her with care.\"\n* \"Yes, Alpha. Alpha?\"\n* \"As in werewolf, Alpha?\"\n* \"I knew werewolves existed, but I've never been this closest to one.\"\n* \"Let alone be kidnapped by one.\"\n* \"She calms his savage wolf-drama.\"\n* \"Don't touch me.\"\n* \"We just want to remove the blanket and do as the alpha instructed.\"\n* \"You're wearables!\"\n* \"Don't I come close to me!\"\n* \"hear you're giving the maids a hard time.\"\n* \"Would you like me to do what they're supposed to do instead?\"\n* \"What?\"\n* \"Should I bathe you?\"\n* \"No!\"\n* \"How dare you say that to me!\"\n* \"Why can't I?\"\n* \"Aren't you the one who works at a brothel?\"\n* \"She calms his ass.\"\n* \"Owned by the Alpha?\"\n* \"They were wereables, every last one of them.\"\n* \"Creatures with fangs and claws.\"\n* \"Could I really feel safe, Tear?\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0 to endSec:58.48):**\n* \"I have to do this.\"\n* \"For her.\"\n* \"He has to see her.\"\n* \"He has to understand.\"\n* \"Miranda, what are you doing here?\"\n* \"Cornelius, please.\"\n* \"I've brought your child.\"\n* \"She's our baby.\"\n* \"Let's raise her together.\"\n* \"I can't do it alone.\"\n* \"What child?\"\n* \"I told you to abort that thing.\"\n* \"Get out of here.\"\n* \"You're a monster!\"\n* \"What sort of man abandons his own child?\"\n* \"Shut up.\"\n* \"She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "08a0b60c-8bdb-47ae-800b-ee5f6bbc1ae5",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 6",
+        "startTime": 0.56,
+        "endTime": 65.5,
+        "quote": "Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care. Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T07:02:58.914Z"
+}

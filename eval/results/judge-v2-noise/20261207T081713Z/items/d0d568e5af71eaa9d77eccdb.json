@@ -1,0 +1,141 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0095|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 13964,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 12,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.",
+            "reason": "Cited text states the same scene almost verbatim: a man in a white outfit beside a desk looking at a holographic projection of another man's head.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Readable text includes \"My lord,\" (this quoted line occurs in the video).",
+            "reason": "Cited text contains the line \"My lord,\" exactly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Readable text includes \"desk lamp phone tablet chair bookshelf curtains hologram\" (this quoted line occurs in the video).",
+            "reason": "Cited text contains the exact line \"desk lamp phone tablet chair bookshelf curtains hologram\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible object: a man in a white outfit.",
+            "reason": "Cited text states a man in a white outfit is in the frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible object: a desk.",
+            "reason": "Cited text states the man stands beside a desk.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible object: a holographic projection of another man's head.",
+            "reason": "Cited text states the man is looking at a holographic projection of another man's head.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible object: a lamp.",
+            "reason": "The only mention is the word 'lamp' inside a bare word line; the cited text does not state a lamp is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Visible object: a phone.",
+            "reason": "The only mention is the word 'phone' inside a bare word line; the cited text does not state a phone is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Visible object: a tablet.",
+            "reason": "The only mention is the word 'tablet' inside a bare word line; the cited text does not state a tablet is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Visible object: a chair.",
+            "reason": "The only mention is the word 'chair' inside a bare word line; the cited text does not state a chair is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Visible object: a bookshelf.",
+            "reason": "The only mention is the word 'bookshelf' inside a bare word line; the cited text does not state a bookshelf is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Visible object: curtains.",
+            "reason": "The only mention is the word 'curtains' inside a bare word line; the cited text does not state curtains are visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that a man in a white outfit stands beside a desk, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states he is looking at a holographic projection of another man's head.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists \"My lord,\" under readable text, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists a lamp, phone, tablet, chair, bookshelf and curtains among the visible objects, matching the nugget's list (\"desk lamp\" is shortened to \"lamp\", which is a minor wording difference).",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:23:30.653Z"
+}

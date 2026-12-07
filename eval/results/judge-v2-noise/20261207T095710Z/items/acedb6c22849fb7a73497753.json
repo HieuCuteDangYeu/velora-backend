@@ -1,0 +1,75 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0020|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6702,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted passage \"The Broken Hero's Return They control us through the media. Believe only your own eyes. I'm here to see one of your patients. Follow me. Mom? I have been waiting for you. He was right in my\" occurs in the transcript segment.",
+            "reason": "The cited range [1.5s-49.06s] shows 'Broken Hero's Return' (without 'The'), but the answer adds 'The' at the start, which is not in the specified time range text.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER contains the exact phrase \"They control us through the media.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains the exact phrase \"Believe only your own eyes.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains the exact phrase \"I'm here to see one of your patients.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains the exact phrase \"Follow me.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact phrase \"Mom? I have been waiting for you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER ends with \"He was right in my\" which matches the mid-sentence ending described in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:47:31.866Z"
+}

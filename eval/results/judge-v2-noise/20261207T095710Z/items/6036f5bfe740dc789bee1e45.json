@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0040|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0040",
+    "answerType": "QUOTE",
+    "ms": 7346,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 23.86–68.76 seconds is \"going to cry. Miss me? When are you finally gonna get rid of that little chihuahua that follows you everywhere?\"",
+            "reason": "The quoted text begins with 'going to cry,' which is a sentence fragment, not a complete sentence. The first complete sentence is 'Miss me?' The answer conflates a fragment with complete sentences.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER quotes the segment starting with 'going to cry' before 'Miss me?', which contradicts the nugget's claim that 'Miss me?' is the first complete sentence, since 'going to cry' appears first in the ANSWER's quote.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:57:56.063Z"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0005|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9797,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Man, this is so weird. Why would you eat that? I know, right? Don't The Broken Hero's Return kill them! We need them alive! That was tough. I told you it's gonna be easy. Riturn Come\" occurs in the video.",
+            "reason": "The cited line [32.8s-122.87734s] contains this exact sequence of words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"you eat that? I know, right? Don't The Broken Hero's Return kill them! We need them alive! That was tough. I told you it's gonna be easy. Riturn Come on, it's not him Where is your friend?\" occurs in the video.",
+            "reason": "The cited line starting at 34.18s contains this exact sequence, including 'Where is your friend?', and its start falls inside the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"Don't The Broken Hero's Return kill them! We need them alive!\", which states they must not be killed and must be kept alive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Man, this is so weird. Why would you eat that?\", matching the claim that the speaker calls it weird and asks why someone would eat it.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the reply \"I know, right?\"; it does not label the speaker, but the quoted exchange matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"That was tough.\", which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"I told you it's gonna be easy.\", which matches the claim that they had told the other person it would be easy.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:57.414Z"
+}

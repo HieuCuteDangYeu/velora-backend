@@ -1,0 +1,130 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7382,
+    "score": 0.8541666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8541666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7083333333333334,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "The speaker tells the listener they will live.",
+            "reason": "The cited text says \"You will live.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges them to stay alive.",
+            "reason": "The cited text says \"Stay alive.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they have spent everything they have.",
+            "reason": "The cited text says \"You spent everything you have!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker demands a healer.",
+            "reason": "The cited text says \"Healer! You need a healer!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker calls the listener a reckless, impossible, infuriating woman.",
+            "reason": "The cited text says \"You reckless, impossible, infuriating woman.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes that they gave her one (order).",
+            "reason": "The cited text says \"I gave you one order\"; the answer's \"one\" matches and the object is the implied \"order\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer never mentions Episode 23 or The Silver Bind title.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says the speaker tells the listener they will live, matching \"You will live.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer does not include the phrase \"Oh, come on.\"",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says the speaker urges the listener to stay alive, matching \"Stay alive.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer does not include the phrase \"That's enough!\"",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer says the speaker says they have spent everything they have, matching \"You spent everything you have!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer says the speaker demands a healer, matching \"You need a healer!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer says the speaker calls the listener a reckless, impossible, infuriating woman.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer says the speaker notes they gave her one but does not flag that the line is cut off or its meaning is unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:08.216Z"
+}

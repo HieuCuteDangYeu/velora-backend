@@ -1,0 +1,320 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0006|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0006",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 28514,
+    "score": 0.8400793650793651,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.825,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.85,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker questions if something is powerful and expresses surprise.",
+            "reason": "Cited text has Robin asking how they became this powerful, followed by 'What the fuck?', which states the question and the surprise.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state they have wanted to renovate the dump for years.",
+            "reason": "Cited text says \"Honestly, I've wanted to renovate at this dump for years.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They thank the listener.",
+            "reason": "Cited text says \"So, thank you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They say they do not care who the listener is.",
+            "reason": "Cited text says \"I don't care who you are.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim that with the listener's power they could conquer any nation they wanted and crush it.",
+            "reason": "Cited text supports 'could conquer any nation I wanted', but the range ends at the fragment 'Crush' with no object, so 'crush it' is not stated within the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker has wanted to renovate the dump for years, matching 'this dump' for years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker does not care who the listener is, a paraphrase of 'I don't care who you are.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says with the listener's power they could conquer any nation they wanted, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker thanks the listener, a paraphrase of 'So, thank you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker questions whether something is powerful, which covers asking 'powerful?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER only says the speaker expresses surprise; it does not state the exclamation 'What the fuck?' itself.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the sound 'Rerr!' anywhere.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8416666666666667,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.85,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker questions if something is powerful and expresses surprise.",
+            "reason": "Cited text asks how Robin became this powerful and says 'What the fuck?', which states the questioning and surprise.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state they have wanted to renovate the dump for years.",
+            "reason": "Cited text says 'Honestly, I've wanted to renovate at this dump for years.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They thank the listener.",
+            "reason": "Cited text says 'So, thank you.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They say they do not care who the listener is.",
+            "reason": "Cited text says 'I don't care who you are.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim that with the listener's power they could conquer any nation they wanted.",
+            "reason": "Cited text says 'With power like yours, I could conquer any nation I wanted.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They claim that with the listener's power they could crush that nation.",
+            "reason": "Cited text is cut off at 'Crush' or 'Crush anyone who'; it never states that the nation is crushed, so the object 'it' is not in the text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker has wanted to renovate the dump for years; \"this dump\" vs \"the dump\" is a fine paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker does not care who the listener is, which matches \"I don't care who you are.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says that with the listener's power they could conquer any nation they wanted and crush it, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker thanks the listener, a paraphrase of \"So, thank you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker questions whether something is powerful, which matches the question \"powerful?\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER only says the speaker expresses surprise; it does not state the exclamation \"What the fuck?\" itself, so the literal content is only vaguely conveyed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER never mentions the sound \"Rerr!\" anywhere.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8535714285714285,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.85,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker asks how the listener became this powerful.",
+            "reason": "Cited text contains 'Robin, how did you become this powerful?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker expresses surprise.",
+            "reason": "Cited text contains 'What the fuck? Rerr!' as an exclamation of surprise.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker has wanted to renovate the dump for years.",
+            "reason": "Cited text states \"I've wanted to renovate at this dump for years.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker thanks the listener.",
+            "reason": "Cited text states \"So, thank you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they do not care who the listener is.",
+            "reason": "Cited text states \"I don't care who you are.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims that with the listener's power they could conquer any nation they wanted.",
+            "reason": "Cited text states \"With power like yours, I could conquer any nation I wanted.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims they could crush the nation.",
+            "reason": "Cited text ends at the word \"Crush\" with no object; the 'it' target is not in the cited range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the speaker has wanted to renovate the dump for years, which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker does not care who the listener is, a paraphrase of \"I don't care who you are.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says that with the listener's power the speaker could conquer any nation they wanted, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker thanks the listener, which conveys the \"So, thank you\" words in paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker questions whether something is powerful, which matches asking \"powerful?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER only says the speaker expresses surprise; it does not state the exclamation \"What the fuck?\" so the detail is vague.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the sound \"Rerr!\" at all.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:16:24.297Z"
+}

@@ -1,0 +1,274 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0125|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 17610,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 24,
+        "supported": 24,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 41.6 seconds shows an older woman with gray hair and a purple dress sitting and speaking to a younger woman with brown hair and a pink top.",
+            "reason": "Citation 1 explicitly states this visual description at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible details include a TV fireplace.",
+            "reason": "Citation 1 lists 'TV fireplace' among visible details at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible details include a pearl necklace.",
+            "reason": "Citation 1 lists 'pearl necklace' among visible details at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible details include a pearl bracelet.",
+            "reason": "Citation 1 lists 'pearl bracelet' among visible details at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible details include a lace collar.",
+            "reason": "Citation 1 lists 'lace collar' among visible details at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible details include a gold ring.",
+            "reason": "Citation 1 lists 'gold ring' among visible details at 41.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"The Patriarch again.\"",
+            "reason": "Citation 2 contains this exact phrase at the start of the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"I'm sorry, Mrs. Opaline.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"I'm sure the police will find him soon.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"It's been years, Soraya.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"The Patriarch killed my husband, Darius's father.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"Werewolves are supposed to take the throne of Alpha at 20.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"But Darius, he had to take it at 16.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"He was still a boy, and suddenly the weight of everything was shoved onto his shoulders.\"",
+            "reason": "Citation 2 contains this phrase, though with garbled text ('She calms his wulf onto on his his shoulders') that appears to be a transcription error; the core claim about the weight being shoved onto his shoulders is present.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"I hate the patriarch so much.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"And I am glad Darius has taken that path too.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"He hates the patriarch more than anything.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"Darius has a problem with his wolf.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"From the first time he shifted, his wolf didn't seem normal.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"It's a grustless, untamed, restless.\"",
+            "reason": "Citation 2 contains this phrase, though 'grustless' appears to be a transcription error for an unclear word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"He cannot control his wolf.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"I remembered accusing him of going to a brothel.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"I'm just letting you know.\"",
+            "reason": "Citation 2 contains this exact phrase in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The indexed speech segment includes the phrase \"Please, stick by.\"",
+            "reason": "Citation 2 contains this phrase at the end of the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states older woman with gray hair in purple dress with pearl jewelry facing younger woman in pink; all key details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions 'TV fireplace' as a visible detail in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists all four objects: pearl necklace, pearl bracelet, lace collar, and gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes the exact speech: 'I'm sorry, Mrs. Opaline. I'm sure the police will find him soon.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states: 'The Patriarch killed my husband, Darius's father.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes: 'Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states Darius has a problem with his wolf, it's untamed and restless, and he cannot control it; all elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes: 'I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states: 'I remembered accusing him of going to a brothel.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:55:54.360Z"
+}

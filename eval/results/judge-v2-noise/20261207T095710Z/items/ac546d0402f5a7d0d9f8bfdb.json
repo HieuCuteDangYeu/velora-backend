@@ -1,0 +1,104 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0024|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8146,
+    "score": 0.6602564102564102,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6602564102564102,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 0.6538461538461539,
+        "vitalRecall": 0.75,
+        "claims": 3,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A hundred thousand people in the stadium and millions more are watching live.",
+            "reason": "The cited text states 'More than a hundred thousand people in the stadium and millions more watching live.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text asks, \"What happened? How did you escape? Harold, he saved us. So he's dead? Hey.\"",
+            "reason": "All these exact phrases appear in sequence in the cited transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Then it says, \"I was worried about you. What about you? Me too. But I promised you, I always come back. What the hell? I th-I thought that was the vibe. Guys, behave. Come with me. Try not to kill each other.\"",
+            "reason": "The cited text contains only 'I was worried about you. What about you? Me too.' The remaining quoted phrases are not in the provided transcript excerpt.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A hundred thousand people in the stadium' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'millions more are watching live' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not include the Spanish phrases 'Que padre! Que padre?' that appear in the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not include the Spanish phrases 'Miren! Gringos!' that appear in the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not state that a speaker tells the group 'You're all alive' from the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes both 'What happened?' and 'How did you escape?' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Harold, he saved us' matching the nugget's claim that Harold saved them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'So he's dead?' as a direct quote matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER ends with 'Hey.' but does not show the mid-sentence ending 'Hey. I' from the gold window.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:42.599Z"
+}

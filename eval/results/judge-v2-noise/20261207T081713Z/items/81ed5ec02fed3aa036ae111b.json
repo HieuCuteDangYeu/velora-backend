@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0088|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0088",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6663,
+    "score": 0.8125,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8125,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.625,
+        "vitalRecall": 0.5,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.",
+            "reason": "Citation 1 states the same scene: an older gray-haired woman in a purple dress sits and speaks to a younger brown-haired woman in a pink top.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include a TV, a fireplace, a pearl necklace, a pearl bracelet, a lace collar, and a gold ring.",
+            "reason": "Citation 1 lists TV, fireplace, pearl necklace, pearl bracelet, lace collar and gold ring as visible in the frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER gives gray hair, purple dress and pearl necklace/bracelet, but places 'lace' on a separate collar rather than the dress, a changed detail.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the older woman sits and speaks to a younger woman with a pink top, which matches facing a younger woman in pink.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists a TV among visible objects, matching the TV being visible; it omits the 'partly' qualifier but the core fact is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists a fireplace among visible objects, matching the fireplace being visible; it omits the 'partly' qualifier but the core fact is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER never mentions readable text or its absence; it only lists people and objects, so the nugget is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:21:01.053Z"
+}

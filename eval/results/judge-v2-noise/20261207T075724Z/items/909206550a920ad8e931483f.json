@@ -1,0 +1,93 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0135|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7908,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 48 seconds shows the quoted line \"A man and woman in a dimly lit room. man woman red dress cross necklace window bed\" (these words occur in the video).",
+            "reason": "Citation 1 at 48s contains exactly these words: \"A man and woman in a dimly lit room.\" followed by \"man woman red dress cross necklace window bed\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment from 0.38 to 59.98 seconds includes the quoted text \"Was this really happening? ... Wait, why are you?\" (these words occur in the video).",
+            "reason": "Citation 2 (0.38s-59.98s) contains the full quoted passage verbatim, in the same order, with no additions or changes.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the frame shows a man and woman in a dimly lit room, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists the tags man, woman, red dress, cross necklace, window and bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the lines asking if this was really happening and how they would lose virginity to a stranger in a cold room.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes the commands to get clothes off, turn around, hands and knees, and face the speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes the British question, the accent not being British, and what he meant.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'was this man a maniac?', stating the maniac question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'come with me right now', 'In the lead!', and 'Why are you? Wait, why are you?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'She calms his savage wolf mate.' exactly as in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:06:37.962Z"
+}

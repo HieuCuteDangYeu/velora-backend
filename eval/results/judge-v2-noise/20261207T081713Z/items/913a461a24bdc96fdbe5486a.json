@@ -1,0 +1,90 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6805,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"heart. You will live. Episode 23 of The Silver Bind Oh, come on. Stay alive. That's enough! You spent everything you have! Healer! You need a healer! You reckless, impossible, infuriating woman. I gave you one order, one order, and you disobeyed it. Again. Saving your life counts as disobeying.\" occurs in the video.",
+            "reason": "The full quoted sequence appears word-for-word in citation 1 across overlapping segments (38.5s-85.26s, then 47.72s-94.04s), with no gaps or changes.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'Episode 23 of The Silver Bind' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer contains 'You will live.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer contains 'Oh, come on.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer contains 'Stay alive.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer contains 'That's enough!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer contains 'You spent everything you have!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer contains 'You need a healer!' (and 'Healer!').",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer contains 'reckless, impossible, infuriating woman.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer quotes 'I gave you one' but continues into a complete sentence and never notes that the line is cut off or unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:51.781Z"
+}

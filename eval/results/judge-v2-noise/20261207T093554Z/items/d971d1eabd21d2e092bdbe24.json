@@ -1,0 +1,266 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0080|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0080",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 18355,
+    "score": 0.775,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.775,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.75,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "No readable text is visible in the frame.",
+            "reason": "The citation describes only objects and does not address readable text presence or absence.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Three humanoid alien figures are visible.",
+            "reason": "Citation 1 explicitly states 'Three humanoid alien figures'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green female figure is in the center.",
+            "reason": "Citation 1 explicitly states 'one green female in the center'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Two other figures flank the green female figure.",
+            "reason": "Citation 1 states 'two others on either side' of the green female.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The green female is wearing golden jewelry.",
+            "reason": "Citation 1 explicitly mentions 'golden jewelry' in relation to the green female figure.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer explicitly states 'a green female figure in the center', matching the nugget's description of a green-skinned humanoid at center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'flanked by two other figures' but does not describe them as 'pale'; the color/appearance of the flanking figures is not specified.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer makes no mention of an ornate room or any room setting; only describes the figures themselves.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly states 'the green female is wearing golden jewelry', matching the nugget's reference to gold-colored accessories.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly states 'Readable text: none', directly matching the nugget's claim that no readable text is legible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.775,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.75,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "No readable text is visible in the frame.",
+            "reason": "The citation describes only objects and does not address readable text presence or absence.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Three humanoid alien figures are visible.",
+            "reason": "Citation 1 explicitly states 'Three humanoid alien figures'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green female figure is in the center.",
+            "reason": "Citation 1 explicitly states 'one green female in the center'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Two other figures flank the green female figure.",
+            "reason": "Citation 1 states 'two others on either side' of the green female.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The green female is wearing golden jewelry.",
+            "reason": "Citation 1 explicitly mentions 'golden jewelry' in relation to the green female figure.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer explicitly states 'a green female figure in the center', matching the nugget's description of a green-skinned humanoid at center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'flanked by two other figures' but does not describe them as 'pale'; the color/appearance of the flanking figures is not specified.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer makes no mention of an ornate room or any room setting; only describes the figures themselves.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly states 'the green female is wearing golden jewelry', matching the nugget's reference to gold-colored accessories.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly states 'Readable text: none', directly matching the nugget's claim that no readable text is legible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.775,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.75,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "No readable text is visible in the frame.",
+            "reason": "The citation describes only objects and does not address readable text presence or absence.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Three humanoid alien figures are visible.",
+            "reason": "Citation 1 explicitly states 'Three humanoid alien figures'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green female figure is in the center.",
+            "reason": "Citation 1 explicitly states 'one green female in the center'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Two other figures flank the green female figure.",
+            "reason": "Citation 1 states 'two others on either side' of the green female.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The green female is wearing golden jewelry.",
+            "reason": "Citation 1 explicitly mentions 'golden jewelry' in relation to the green female figure.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer explicitly states 'a green female figure in the center', matching the nugget's description of a green-skinned humanoid at center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'flanked by two other figures' but does not describe them as 'pale'; the color/appearance of the flanking figures is not specified.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer makes no mention of an ornate room or any room setting; only describes the figures themselves.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly states 'the green female is wearing golden jewelry', matching the nugget's reference to gold-colored accessories.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly states 'Readable text: none', directly matching the nugget's claim that no readable text is legible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:41:09.828Z"
+}

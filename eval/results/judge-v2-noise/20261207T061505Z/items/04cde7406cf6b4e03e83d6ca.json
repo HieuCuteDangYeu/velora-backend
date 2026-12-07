@@ -1,0 +1,173 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0018|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0018",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9676,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 0.9090909090909091,
+        "citationPrecision": 1,
+        "citationRecall": 0.9090909090909091,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript contains the line \"You're back.\"",
+            "reason": "Cited text contains \"You're back.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"In no condition to fight.\"",
+            "reason": "Cited text contains \"in no condition to fight.\"; only capitalisation differs.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"I'm fine.\"",
+            "reason": "Cited text contains \"I'm fine.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"They're my soldiers.\"",
+            "reason": "Cited text contains \"They're my soldiers.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"I can't leave them behind.\"",
+            "reason": "Cited text contains \"I can't leave them behind.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"They're my responsibility.\"",
+            "reason": "Cited text contains \"They're my responsibility.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"Outrider, where are you?\"",
+            "reason": "Cited text contains \"Outrider, where are you?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"Is for you.\"",
+            "reason": "Cited text contains \"is for you.\"; only capitalisation differs.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"What is this?\"",
+            "reason": "Cited text contains \"What is this?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the line \"Amazing.\"",
+            "reason": "Cited text contains \"Amazing.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains the complete line \"This crystal can make me.\"",
+            "reason": "Cited text reads \"This crystal can make me invisible.\"; the sentence ends at \"invisible\", so the quoted line with a full stop after \"me\" is not in the text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes “You’re back.” verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes “In no condition to fight.”, which states the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes “I’m fine.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes “They’re my soldiers.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes “I can’t leave them behind.”; “them” is the soldiers, a paraphrase the nugget allows.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes “They’re my responsibility.”, which states the soldiers are the speaker’s responsibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes “Outrider, where are you?” and does not claim an addressee, so the unclear-addressee caveat is not contradicted.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes “What is this?” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER quotes “Amazing.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER quotes “This crystal can make me” and does not claim what the crystal does, matching the cut-off nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:18:47.486Z"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0009|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 13086,
+    "score": 0.8833333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8833333333333333,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7666666666666667,
+        "vitalRecall": 0.8,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Leyen says \"seize her\"",
+            "reason": "Exact quote appears in the transcript at the start of the cited range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states that \"Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment\"",
+            "reason": "Exact quote present in the transcript within the cited range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He says \"You just tried to murder my bondmate, under my own roof. She is nothing! A lowborn weed choking the legacy of House Silverthorn!\"",
+            "reason": "Exact quote present in the transcript within the cited range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states \"I would do it again, a thousand times!\"",
+            "reason": "Exact quote present in the transcript within the cited range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He says \"By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council, revoke your access to the family wards, and place you under house arrest pending trial for attempted murder of a bondmate to this No! house\"",
+            "reason": "Exact quote present in the transcript within the cited range, including the transcription artifact \"No! house\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He adds \"She was going to kill me. She was gonna pour that into my mouth and watch me die\"",
+            "reason": "Exact quote present in the transcript within the cited range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He concludes \"She will never touch you again. I swear this on my mother's soul, on the undying stars, on the blood that binds us\"",
+            "reason": "Exact quote present in the transcript within the cited range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER attributes 'seize her' to Leyen, but GOLD_WINDOW shows the speaker commands Leyen to seize someone else.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "GOLD_WINDOW contains 'I brought a peace offering!' but ANSWER does not include this statement.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states: 'breachwaith poison, forged in the sanded lands, punishable by eternal banishment.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'You just tried to murder my bondmate, under my own roof.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states: 'She is nothing! A lowborn weed choking the legacy of House Silverthorn!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'I would do it again, a thousand times!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states all three actions: strips Silver Council seat, revokes family wards access, places under house arrest pending trial.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states the bondmate was going to pour poison into the speaker's mouth and watch them die.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER says 'you' (listener) will never be touched, but nugget specifies the bondmate will never touch Leyen.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:08.975Z"
+}

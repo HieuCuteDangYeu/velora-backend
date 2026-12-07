@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0040",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0040",
+    "condition": "t0",
+    "answer": "\"going to cry. Miss me?\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "daeec547-9f2c-4441-b888-935c9b0f148e",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 5",
+        "startTime": 23.86,
+        "endTime": 68.76,
+        "quote": "Miss me?"
+      }
+    ],
+    "evidenceItems": 3
+  },
+  "savedAt": "2026-12-07T06:34:15.350Z"
+}

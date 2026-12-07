@@ -1,0 +1,399 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0134|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0134",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 56163,
+    "score": 0.7228835978835978,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.6904761904761905,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 0.7142857142857143,
+        "vitalRecall": 0.875,
+        "claims": 6,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress is looking down; she wears a gold necklace.",
+            "reason": "Citation 1 lists a woman in a red dress looking down and a red dress with a gold necklace, so both visual details are stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She stands before a window with red curtains.",
+            "reason": "Citation 1 mentions a window and red curtains but does not state that she stands before them, so the spatial detail is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The speaker describes the client as one of the richest and most powerful they have ever had and says they will not keep him waiting.",
+            "reason": "The transcript says the client is one of the richest they have had and that he is powerful, but never says 'most powerful ever had'; the 'will not keep him waiting' part is stated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "They note a single tear slipping down their cheek, feeling compelled to spread their legs for a stranger.",
+            "reason": "The transcript says a single tear slipped down the cheek and that they were going to spread their legs for a stranger; 'feeling compelled' is a tone word and the intent is stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "They urge the other person to stay on the bed.",
+            "reason": "The transcript says 'Make sure to stay on the bed.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "They warn that if the door is opened while the other is not on the bed, they will kill them.",
+            "reason": "The transcript says 'If I open this door and you're not on the bed, I'll kill you,' which matches the warning; 'Finally' is an order word and is ignored.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the visual: a woman in a red dress is looking down.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states a gold necklace, a window and red curtains in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not quote the pleading line \"Please. Don't make me do this.\"",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the client is one of the richest and most powerful they have had and that they will not keep him waiting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer omits the instruction to get up, the \"won't work today\" trick, and calming the savage wolf.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states a single tear slipped down the cheek.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says the speaker feels compelled to spread their legs for a stranger, a paraphrase of the same claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer says the other person is urged to stay on the bed but omits being told to sit on it quickly.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states the threat to kill the other person if the door is opened while they are not on the bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer does not mention that the speech is cut off mid-sentence at \"She calms his\".",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7321428571428572,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.7142857142857143,
+        "vitalRecall": 0.875,
+        "claims": 8,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress is looking down.",
+            "reason": "Citation 1 states 'A woman in a red dress looking down.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She wears a gold necklace and stands before a window with red curtains.",
+            "reason": "Citation 1 lists gold necklace, window and red curtains, but does not state she stands before the window; that position is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The client is described as one of the richest and most powerful they have ever had.",
+            "reason": "Citation 2 says 'one of the richest we've ever had' and 'he's powerful', but never 'most powerful'; the superlative is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The speaker says they will not keep the client waiting.",
+            "reason": "Citation 2 states 'I will not keep him waiting.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "A single tear slipped down the speaker's cheek.",
+            "reason": "Citation 2 states 'A single tear slipped down my cheek.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker is feeling compelled to spread their legs for a stranger.",
+            "reason": "Citation 2 states 'I was gonna spread my legs for a stranger'; the feeling word is a tone word and the intent is stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker urges the other person to stay on the bed.",
+            "reason": "Citation 2 states 'Make sure to stay on the bed.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker warns that if the door is opened while the other is not on the bed, they will kill them.",
+            "reason": "Citation 2 states 'If I open this door and you're not on the bed, I'll kill you'; the condition and threat match.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the visual: a woman in a red dress is looking down.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the gold necklace, the window and the red curtains.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not quote the pleading line \"Please. Don't make me do this.\"",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the client is one of the richest and most powerful the speaker has had, and that they will not keep him waiting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer omits the instruction to get up, the \"trick won't work today\" line and the calming of the savage wolf.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says a single tear slipped down the speaker's cheek.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says the speaker feels compelled to spread their legs for a stranger, which matches the nugget's sense.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer says the listener is urged to stay on the bed but omits the instruction to sit on it quickly.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states the threat to kill the listener if the door is opened while they are not on the bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer does not mention that the speech is cut off mid-sentence.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.746031746031746,
+        "faithfulness": 0.7777777777777778,
+        "citationPrecision": 1,
+        "citationRecall": 0.7777777777777778,
+        "recall": 0.7142857142857143,
+        "vitalRecall": 0.875,
+        "claims": 9,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress is looking down.",
+            "reason": "Cited visual text states 'A woman in a red dress looking down'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She wears a gold necklace.",
+            "reason": "Cited visual text lists 'gold necklace'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She stands before a window.",
+            "reason": "Cited visual text lists 'window' but states no position of the woman relative to it.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The window has red curtains.",
+            "reason": "Cited visual text lists 'window red curtains'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The client is one of the richest and most powerful people the speaker has ever had.",
+            "reason": "Text says 'one of the richest we've ever had' and 'he's powerful' but not 'most powerful'; the superlative is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The speaker will not keep the client waiting.",
+            "reason": "Cited text says 'I will not keep him waiting'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "A single tear slipped down the speaker's cheek and they were compelled to spread their legs for a stranger.",
+            "reason": "Text says 'A single tear slipped down my cheek' and 'I was gonna spread my legs for a stranger'; 'compelled' is a feeling word not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker urges the other person to stay on the bed.",
+            "reason": "Cited text says 'Make sure to stay on the bed.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "If the door is opened while the other person is not on the bed, the speaker will kill them.",
+            "reason": "Cited text says 'If I open this door and you're not on the bed, I'll kill you.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states a woman in a red dress is looking down, matching the visible nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states she wears a gold necklace and stands before a window with red curtains.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER never quotes the pleading line \"Please. Don't make me do this.\"",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the client is one of the richest and most powerful they have had and that they will not keep him waiting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention being told to get up, the failing trick, or the calmed \"savage wolf\".",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states a single tear slipped down the speaker's cheek.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER says the speaker feels compelled to spread their legs for a stranger, which matches the nugget's gist.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER says the listener is urged to stay on the bed but omits the instruction to sit on it quickly.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states they will kill the other person if the door is opened while the other is not on the bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER does not state that the speech is cut off mid-sentence at \"She calms his\".",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:50:17.004Z"
+}

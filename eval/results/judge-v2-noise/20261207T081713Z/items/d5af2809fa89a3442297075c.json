@@ -1,0 +1,70 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0038|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6613,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted words \"Hero's Return These kids... Ragees Are gonna take Now that his sweetheart is here, I'm sure he'll be here any second. Te salvaron para que algún día tú salvarás a otros. Igual que tu madre decidió\" occur in the video.",
+            "reason": "Citation 1 contains the same word sequence, including the Spanish lines, in its 0.98s-68.52s and 1s-70.94s transcript entries.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'Now that his sweetheart is here, I'm sure he'll be here any second', which matches the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer includes the words 'I'm sure' but does not state that this is confident expectation rather than a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer contains the Spanish line 'Te salvaron para que algún día tú salvarás a otros' verbatim, though it gives no English translation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer includes 'Ragees Are gonna take' with no object, but does not say the sentence is cut off or that the object is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer ends with 'Igual que tu madre decidió' verbatim, but does not say the line is cut off or that the decision is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:20:37.121Z"
+}

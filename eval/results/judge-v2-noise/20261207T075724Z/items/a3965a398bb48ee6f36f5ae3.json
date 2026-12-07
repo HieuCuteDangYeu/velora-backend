@@ -1,0 +1,73 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0100|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0100",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6011,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress standing in a doorway.",
+            "reason": "Citation 1 states a woman in a red dress standing in a doorway, so the single attributed-person claim is entailed.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"doorway woman red dress high heels\" occurs in the video.",
+            "reason": "Citation 1 contains the second line \"doorway woman red dress high heels\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'A woman in a red dress standing in a doorway', so a woman is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer explicitly says the woman is in a red dress.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer explicitly says she is standing in a doorway.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "High heels appear only inside a quoted keyword string ('doorway woman red dress high heels') with no clear statement that the woman wears them.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:04:19.701Z"
+}

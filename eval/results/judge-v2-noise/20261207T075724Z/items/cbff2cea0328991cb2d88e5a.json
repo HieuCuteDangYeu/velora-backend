@@ -1,0 +1,105 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12462,
+    "score": 0.8500000000000001,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8500000000000001,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 0.9,
+        "vitalRecall": 0.875,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "The cited text says \"Under Imperial law, only the Emperor may produce offspring.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "The cited text says \"Lord Jade, you are under arrest.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a mention of \"Planet overheating level 46%.\"",
+            "reason": "The cited text contains the exact phrase \"Planet overheating level 46%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Someone says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't.\"",
+            "reason": "The cited text contains this quoted line in full, ending at \"We don't\" within the 54.82 s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another part of the text includes, \"He's already started. Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return\"",
+            "reason": "The cited text supports up to \"Only you can help me\" but \"This is what you need. What is this? Press the button. The Broken Hero's Return\" is absent from the 0.54–54.82 s text (only a partial \"This\" appears).",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states that imperial law says only the Emperor may produce offspring, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says Lord Jade is under arrest; the 'told' framing is minor and the core fact matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"Planet overheating level 46%\", which states the 46% figure as the nugget does.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"Mom, I'm sorry. It's not your fault.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"My son. My boy.\" within the transcript excerpt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes the fragment \"We don't.\" but presents it as a complete statement and never notes the segment cuts off mid-sentence or that the negation is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:06:55.511Z"
+}

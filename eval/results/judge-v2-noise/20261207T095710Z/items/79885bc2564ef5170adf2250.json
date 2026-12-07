@@ -1,0 +1,60 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0022|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0022",
+    "answerType": "QUOTE",
+    "ms": 6424,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 35.28–81.14 seconds is \"this realm.\"",
+            "reason": "The cited text shows \"this realm.\" is a sentence fragment, not a complete sentence. The first complete sentence is \"As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos.\"",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes only 'this realm.' which is not the complete sentence claimed (the first complete sentence is 'As for her immortal essence...')",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer does not state that immortal essence shall be scattered to the winds; it only quotes 'this realm.'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention immortal essence, Mandos, or reformation; it only quotes 'this realm.'",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:45:17.196Z"
+}

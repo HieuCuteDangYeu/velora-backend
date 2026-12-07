@@ -1,0 +1,70 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0071|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0071",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5310,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man with gray hair, wearing a black coat and black shirt, and a silver cross necklace is visible in the frame.",
+            "reason": "The cited text states a man with gray hair and a black outfit wearing a silver cross necklace, and its keyword line lists black coat, black shirt, gray hair and silver cross necklace.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'a man with gray hair', so a man is visible in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states the man has gray hair.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says he wears a black coat and black shirt, which covers a black outfit.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer states a black coat and a black shirt directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer states a silver cross necklace.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:37:25.008Z"
+}

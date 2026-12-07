@@ -1,0 +1,162 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0011|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10266,
+    "score": 0.9423076923076923,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9423076923076923,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.875,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The phrase \"you wanna do, sweetheart?\" is said in the video.",
+            "reason": "Cited text contains \"You sure that's what you wanna do, sweetheart?\", which includes the quoted words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"Are you okay?\" is said in the video.",
+            "reason": "Cited text contains \"Are you okay?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"You're dead, bitch!\" is said in the video.",
+            "reason": "Cited text contains \"You're dead, bitch!\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"The Broken Hero's Return Fucking freak\" is said in the video.",
+            "reason": "Cited text contains \"The Broken Hero's Return Fucking freak.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"Hey, stay with me\" is said in the video.",
+            "reason": "Cited text contains \"Hey, stay with me.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"You'll be alright\" is said in the video.",
+            "reason": "Cited text contains \"You'll be alright.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"I got you\" is said in the video.",
+            "reason": "Cited text contains \"I got you.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"Comm power 33%\" is said in the video.",
+            "reason": "Cited text contains \"Comm power 33%\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"Combat power 32%\" is said in the video.",
+            "reason": "Cited text contains \"Combat power 32%\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The phrase \"32? You seriously think.\" is said in the video.",
+            "reason": "Cited text contains \"32? You seriously think\"; the trailing period is absent in the cited text, which is only punctuation.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"Comm power 33%\", matching the nugget's value exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Combat power 32%\", matching the nugget's value exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes the quoted question \"32? You seriously think.\" but never states that the value is treated as doubtful or unconfirmed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"You're dead, bitch!\", which states the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"you wanna do, sweetheart?\", matching the question addressed to sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes \"Are you okay?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"Hey, stay with me,\" \"You'll be alright,\" and \"I got you,\" covering the reassurance.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes \"The Broken Hero's Return Fucking freak,\" so the phrase appears.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer ends at \"You seriously think.\" without stating that the sentence is cut off or that the speaker's thought is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:33:36.678Z"
+}

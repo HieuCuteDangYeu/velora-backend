@@ -1,0 +1,285 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 22605,
+    "score": 0.9423076923076923,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9423076923076923,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.9,
+        "claims": 26,
+        "supported": 26,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Sareia- Oh, thank you, Prince Charming, for saving me from your arrogant little cousin. (Ep 19)",
+            "reason": "Cited text contains this exact line with the same speaker label.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- Won't you hear me out? I got them for you. To apologize for what I said two days ago. (Ep 19)",
+            "reason": "Cited text contains these three sentences in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- I'm sorry. (Ep 19)",
+            "reason": "Cited text contains the sentence I'm sorry.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- If you don't accept them, it means you don't forgive Sareia- me. (Ep 19)",
+            "reason": "Cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- My heart was pounding so fast. (Ep 19)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- To Soraya, I'm really sorry for the things I said to you. (Ep 19)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Sareia- I know I can't unsay it, but I can at least make things better. (Ep 19)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Net. Darius. Why are you blushing, Soria? (Ep 19)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Did Stop it. you like the gifts? (Ep 19)",
+            "reason": "Cited text contains this exact fragment verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It wasn't your idea to get the gifts, was it? (Ep 19)",
+            "reason": "Cited text contains this exact question.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I have to do this. For her. (Ep 1)",
+            "reason": "Cited text contains these two sentences in order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to see her. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to understand. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Miranda, what are you doing here? (Ep 1)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Cornelius, please. (Ep 1)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I've brought your child. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She's our baby. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Let's raise her together. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I can't do it alone. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What child? (Ep 1)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I told you to abort that thing. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Get out of here. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "You're a monster! (Ep 1)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What sort of man abandons his own child? (Ep 1)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Shut up. (Ep 1)",
+            "reason": "Cited text contains this sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She calms his savage wolf.. narto-drama. (Ep 1)",
+            "reason": "Cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Episode 19 list opens with \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer gives \"Won't you hear me out? I got them for you. To apologize for what I said two days ago.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes \"To Soraya, I'm really sorry...\" and \"I know I can't unsay it, but I can at least make things better.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists \"I've brought your child,\" \"Let's raise her together,\" and \"I can't do it alone,\" but never attributes them to Miranda and does not open with them.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer contains \"I told you to abort that thing,\" \"You're a monster!\" and \"What sort of man abandons his own child?\" though it does not say who speaks the abort line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes \"Why are you blushing, Soria?\", \"Did ... you like the gifts?\" and \"It wasn't your idea to get the gifts, was it?\" attributed to Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer's Episode 1 list simply shows lines without speakers but never states that the transcript has no speaker labels.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer contains \"I have to do this. For her. He has to see her. He has to understand.\" verbatim.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:22:40.107Z"
+}

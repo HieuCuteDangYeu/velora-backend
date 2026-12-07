@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0079|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0079",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8107,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man and woman face each other in an ornate hallway.",
+            "reason": "Cited text at 36s states the same: a man and woman face each other in an ornate hallway.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame shows a chandelier.",
+            "reason": "Cited text at 36s lists chandelier among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame shows a door.",
+            "reason": "Cited text at 36s lists door among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame shows windows.",
+            "reason": "Cited text at 36s lists windows among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The frame shows a black and white floor.",
+            "reason": "Cited text at 36s lists black and white floor among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that a man and woman face each other.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer places the scene in an ornate hallway.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists a chandelier in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists a door in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists windows in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer states a black and white floor.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:28.774Z"
+}

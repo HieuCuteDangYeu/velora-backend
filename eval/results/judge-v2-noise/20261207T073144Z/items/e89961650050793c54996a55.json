@@ -1,0 +1,101 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0131|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0131",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7896,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man and a woman stand in a luxurious bedroom.",
+            "reason": "Citation 1 states a man and woman standing in a luxurious bedroom.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The bedroom has a bed, a nightstand, a lamp, a dress, and high heels.",
+            "reason": "Citation 1 lists bed, nightstand, lamp, dress, and high heels as visible.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted words \"You're right. Sam suggested the idea. But I bought them. ... Return all the gifts and get your horned self out of this house!\" occur in the video.",
+            "reason": "Citation 2 contains the same sequence of lines verbatim; the 'The speaker says' attribution is ignored.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a man and a woman stand in a luxurious bedroom, but never mentions the black suit or pink dress.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists a bed, a nightstand, a lamp and high heels; the nugget's plural nightstands/lamps is a minor count difference.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"You're right. Sam suggested the idea. But I bought them.\" which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains the exchange \"What happened? I kissed Soria.\" though it does not attribute speakers.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"You were coming out of Soria's room.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says \"If I hadn't forced you to go to the brothel that night, you wouldn't have found your beloved mate,\" which conveys the forcing and that it led to finding the mate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"happened to hear that you got gifts for that girl. I've told you to respect her name.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer addresses \"Tarius, Darius\" and says \"Come out! Right now! Return all the gifts and get your horned self out of this house!\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:49:00.822Z"
+}

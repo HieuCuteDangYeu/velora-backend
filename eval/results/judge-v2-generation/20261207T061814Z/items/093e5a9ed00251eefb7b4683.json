@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0083",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0083",
+    "condition": "t0",
+    "answer": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together. Objects visible are a wooden beads woman scarf.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "5e225f14-28e6-4775-aba9-597711572dc9",
+        "evidenceType": "VISUAL",
+        "title": "The Broken Hero's Return Episode 19",
+        "startTime": 45.533,
+        "endTime": 45.533,
+        "quote": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together. wooden beads woman scarf"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:36:26.344Z"
+}

@@ -1,0 +1,186 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0173|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0173",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 9086,
+    "score": 0.9833333333333334,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9833333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9666666666666667,
+        "vitalRecall": 1,
+        "claims": 13,
+        "supported": 13,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 11 contains the quoted dialogue starting with \"Mr. Darius, it's high time you left my room\"",
+            "reason": "This exact phrase appears in citation 1's transcript at the beginning of the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 11 contains \"I'm not leaving. You talk way too much.\"",
+            "reason": "These exact phrases appear consecutively in citation 1's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 11 contains \"What is this feeling? My wolf doesn't feel so restless.\"",
+            "reason": "This phrase appears in citation 1's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 11 contains \"Get off of me, you pervert! Just because you brought me home doesn't mean you can touch me without my permission.\"",
+            "reason": "This exact dialogue appears in citation 1's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 11 contains \"She-I-I didn't get She-You it. look displeased. I'm just... confused.\"",
+            "reason": "This garbled phrase appears in citation 1's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 11 contains \"You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped.\"",
+            "reason": "This exact phrase appears in citation 1's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with \"I have to do this. For her.\"",
+            "reason": "This exact phrase appears at the start of citation 2's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains \"He has to see her. He has to understand. Miranda, what are you doing here?\"",
+            "reason": "These phrases appear consecutively in citation 2's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains \"Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone.\"",
+            "reason": "This dialogue appears in citation 2's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains \"What child? I told you to abort that thing. Get out of here. You're a monster!\"",
+            "reason": "This dialogue appears in citation 2's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 contains \"What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "This dialogue appears in citation 2's transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 11 opens with a confrontational dialogue about personal boundaries and a restless wolf",
+            "reason": "The cited transcript shows confrontational dialogue (\"Get off of me, you pervert\") and references to a restless wolf (\"My wolf doesn't feel so restless\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a desperate plea about a child and moral condemnation",
+            "reason": "The cited transcript shows a desperate plea (\"I've brought your child. Let's raise her together. I can't do it alone\") and moral condemnation (\"You're a monster! What sort of man abandons his own child?\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states both parts: 'Mr. Darius, it's high time you left my room' and 'I'm not leaving' are present in Episode 11 quote.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the exact statement: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped' referring to the restlessness.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains all elements: 'Get off of me, you pervert!' and 'Just because you brought me home doesn't mean you can touch me without my permission.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I'm just... confused' and 'My wolf doesn't feel so restless' but the logic is unclear—it says wolf 'doesn't feel so restless' initially, then later 'always hungry' then 'stopped,' creating ambiguity about the exact sequence.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes all key elements: 'Miranda, what are you doing here?', 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states both parts: 'I told you to abort that thing' and 'Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes: 'You're a monster! What sort of man abandons his own child? Shut up.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states: 'She calms his savage wolf' in the Episode 1 transcript.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:49:18.188Z"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0172|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0172",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 15907,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 10 contains the quoted line \"She-human Temptation She-human Temptation Miss! Darius is back! ... She's That's human. not\"",
+            "reason": "The cited clip 1 text contains this quoted line verbatim, with the same words in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 1 contains the quoted line \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "The cited clip 2 text contains this quoted line verbatim, with the same words in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 10 opens with chaotic exclamations about Darius returning and references a week and a wolf.",
+            "reason": "Clip 1 has exclamations about Darius being back, \"just one week\", and \"Your your wolf again\"; the chaotic tone is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a solemn declaration to act for a child and mentions a baby and moral conflict.",
+            "reason": "Clip 2 opens with \"I have to do this. For her.\", the child is later called \"your child\" and \"our baby\", and the monster and abandonment lines show moral conflict; the solemn tone is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'Darius is back!' and 'Mom, it was just one week. It's I needed to clear my head' from Episode 10; speaker is not labelled but the content matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'mate hasn't come out of her room once' in Episode 10 text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'You look at her indifferently' and 'don't look at her like she's your mate', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains 'Why is that?' in Episode 10 text; the speaker is not explicitly named as Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 text includes 'Miranda, what are you doing here? Cornelius, please. I've brought your child. Let's raise her together.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states 'She's our baby' and 'I can't do it alone' in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states 'I told you to abort that thing. Get out of here.' in Episode 1; speaker not explicitly labelled.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states 'You're a monster!' and 'What sort of man abandons his own child?' in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer contains 'Shut up.' in Episode 1 text; speaker not explicitly labelled.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:51:16.186Z"
+}

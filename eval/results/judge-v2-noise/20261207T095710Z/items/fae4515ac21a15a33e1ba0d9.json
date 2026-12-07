@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0040|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0040",
+    "answerType": "QUOTE",
+    "ms": 6724,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "\"going to cry.\" is the first complete sentence in the indexed transcript segment spanning 23.86–68.76 seconds.",
+            "reason": "The phrase appears in the transcript but is a sentence fragment lacking a subject, not a complete sentence; \"Miss me?\" is the first complete sentence in the range.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'going to cry.' which is a fragment, not the first complete sentence; the nugget correctly identifies 'Miss me?' as the first complete sentence, contradicting the answer.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:58:00.900Z"
+}

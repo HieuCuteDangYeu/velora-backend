@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0087",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "condition": "t0",
+    "answer": "A man in a dark room with a fireplace, surrounded by wolf skins and holding a knife. Visible objects include a fireplace, knife, wolf skins, and a stone wall and wooden floor.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 8,
+        "endTime": 8,
+        "quote": "A man in a dark room with a fireplace, surrounded by wolf skins and holding a knife. fireplace knife wolf skins nooses stone wall wooden floor"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:36:54.225Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0017",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "condition": "t0",
+    "answer": "\"Shhhhhh. Why have you brought me beyond the wards? I thought we were to discuss the contract terms. This is my sanctuary since I was an elfling of 30 summers. You are the first soul I have ever led here. Why-why would you show me this? I am only your contracted bondmate. For a thousand years I have navigated the venomous politics of the Silver Council. Every smile hides a blade. Every alliance conceals treachery. I\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "57abb69e-1ff1-465f-8686-ff6c869e4660",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Silver Bind Episode 5",
+        "startTime": 0.02,
+        "endTime": 44.9,
+        "quote": "since I was an elfling of 30 summers. You are the first soul I have ever led here. Why-why would you show me this? I am only your contracted bondmate. For a thousand years I have navigated the venomous politics of the Silver Council. Every"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T06:26:41.853Z"
+}

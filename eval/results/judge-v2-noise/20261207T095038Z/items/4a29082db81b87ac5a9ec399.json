@@ -1,0 +1,110 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0090|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0090",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5556,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.75,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit is walking in a room",
+            "reason": "The cited text explicitly states 'A man in a white jumpsuit walking in a room'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The room has gray lockers",
+            "reason": "The cited text explicitly states 'gray lockers'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The room has fluorescent lights",
+            "reason": "The cited text explicitly states 'fluorescent lights'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include lockers",
+            "reason": "The cited text lists 'lockers' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include fluorescent lights",
+            "reason": "The cited text lists 'fluorescent lights' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include boots",
+            "reason": "The cited text lists 'boots' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'A man in a white jumpsuit walking in a room', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER describes the man walking but does not mention his stance or foot position; the nugget's specific detail about one foot forward is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states 'gray lockers' and describes it as a room with lockers, matching the gray locker room setting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly mentions 'fluorescent lights', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER separates 'readable text from objects' as instructed but does not explicitly state that no readable text is legible; it only lists visible objects without addressing text legibility.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:54:17.526Z"
+}

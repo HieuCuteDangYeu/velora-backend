@@ -1,0 +1,60 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0022|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0022",
+    "answerType": "QUOTE",
+    "ms": 4292,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "The answer's words \"this realm.\" occur in the video.",
+            "reason": "Citation 1 in-range text contains \"this realm.\" (\"...is extinguished from this realm.\"), so the quoted words occur in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER gives only the fragment \"this realm.\", not the full sentence about her essence being scattered and never reforming in Mandos.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says nothing about her immortal essence being scattered to the winds.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says nothing about her essence never reforming in the halls of Mandos.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:59:57.396Z"
+}

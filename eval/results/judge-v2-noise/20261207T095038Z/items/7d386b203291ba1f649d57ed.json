@@ -1,0 +1,167 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0009|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7780,
+    "score": 0.8166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8166666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6333333333333333,
+        "vitalRecall": 0.6,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "Leyen says \"seize her\"",
+            "reason": "The exact phrase appears in the transcript at the beginning of the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states that \"Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment\"",
+            "reason": "This exact quote appears verbatim in the transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He claims that the person tried to murder his bondmate under his own roof",
+            "reason": "The transcript states \"You just tried to murder my bondmate, under my own roof\" which directly supports this claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states that she is \"nothing!\" and a \"lowborn weed choking the legacy of House Silverthorn\"",
+            "reason": "Both phrases appear consecutively in the transcript: \"She is nothing! A lowborn weed choking the legacy of House Silverthorn!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He declares that he would do it again, \"a thousand times!\"",
+            "reason": "The exact phrase \"I would do it again, a thousand times!\" appears in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states that by the authority vested in him as Lord of House Silverthorn, he is stripping the person of their seat on the Silver Council",
+            "reason": "The transcript states \"By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council\" which supports this claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states he is revoking access to the family wards",
+            "reason": "The transcript explicitly states \"revoke your access to the family wards\" which supports this claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states he is placing them under house arrest pending trial for attempted murder of a bondmate to this house",
+            "reason": "The transcript states \"place you under house arrest pending trial for attempted murder of a bondmate to this\" (with \"No! house\" appearing as an interruption), supporting the core claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He states \"She was going to kill me. She was gonna pour that into my mouth and watch me die\"",
+            "reason": "This exact quote appears verbatim in the transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He swears this on his mother's soul, on the undying stars, and on the blood that binds them",
+            "reason": "The transcript states \"I swear this on my mother's soul, on the undying stars, on the blood that binds us\" which supports all three elements of the oath.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER does not mention anyone ordering Leyen seized or asking what the meaning is; it only reports Leyen saying 'seize her.'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not mention bringing a peace offering.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states exactly this: shadow essence in moonbrath was one thing, but the substance is breachwaith poison forged in the sanded lands.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states breachwaith poison is punishable by eternal banishment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER says the person tried to murder Leyen's bondmate under his own roof, but the nugget says Leyen tried to murder the speaker's bondmate—these are different actors.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states the person is 'nothing' and 'a lowborn weed choking the legacy of House Silverthorn,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states the speaker would do it again 'a thousand times,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER states the speaker strips the person of their seat on the Silver Council, revokes access to family wards, and places them under house arrest pending trial for attempted murder of a bondmate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER states the bondmate was going to pour poison into the speaker's mouth and watch them die, but the nugget says the bondmate was going to pour it into the speaker's mouth—the ANSWER correctly attributes this to the bondmate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER swears on mother's soul, undying stars, and blood that binds them, but says 'she will never touch you again' (Leyen), not that the bondmate will never touch Leyen again—the object is unclear/contradictory.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:52:25.800Z"
+}

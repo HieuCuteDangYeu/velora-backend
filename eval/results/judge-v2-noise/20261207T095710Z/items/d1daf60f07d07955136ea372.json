@@ -1,0 +1,199 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0003|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0003",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7448,
+    "score": 0.9861111111111112,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9861111111111112,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9722222222222222,
+        "vitalRecall": 1,
+        "claims": 14,
+        "supported": 14,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The indexed transcript segment spans from 20.58 to 84.26 seconds",
+            "reason": "The citation explicitly covers this time range",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains text about illegal transfer of a First Age sacred artifact",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains text about Conspiracy to defraud the bloodline verification",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It states The penalty for these crimes individually is eternal bannement",
+            "reason": "This exact phrase appears in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It states Collectively, soul-shedding",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains the exchange How do you plead? I don't plead. I confess.",
+            "reason": "This dialogue appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains Everything Lord Arestok said is true",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains I gave the Dawnstar gem to the Shadow Wraith",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains I tried to destroy Lutharia Greenmon's standing",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains Not because she was unworthy, but because I was",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains I was so consumed by envy that I became the very thing I claimed to disguise",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains Someone who uses darkness to destroy her. to get what she wants.",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains Serethine Dawnweaver, your confession is noted but the law demands consequence",
+            "reason": "This phrase appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It contains Before I pronounce sentence, is there anyone who wishes to speak on your behalf? I do.",
+            "reason": "This dialogue appears verbatim in the cited text",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'illegal transfer of a First Age sacred artifact' as a charge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Conspiracy to defraud the bloodline verification' as another charge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'The penalty for these crimes individually is eternal bannement' (spelled 'bannement' not 'banishment' but same meaning).",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Collectively, soul-shedding' as the collective penalty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact quote 'I don't plead. I confess.' in response to how she pleads.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'Everything Lord Arestok said is true' as part of the confession.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I gave the Dawnstar gem to the Shadow Wraith' as a confession.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was.' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I was so consumed by envy that I became the very thing I claimed to disguise' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER attributes the statement about confession being noted and law demanding consequence to 'Serethine Dawnweaver' but the gold window shows this is spoken by a judge/authority figure, not Serethine; the ANSWER misattributes the speaker.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:47:50.580Z"
+}

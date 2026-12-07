@@ -1,0 +1,141 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0033|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0033",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7435,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "There is a beautiful body in a death-drama.",
+            "reason": "Cited text reads \"Your beautiful body a death-drama.\", a garbled but evident statement of the same fact.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A firm ass is wearing too much.",
+            "reason": "Cited text reads \"and firm ass are wearing too much.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Someone is told they cannot do it or expose themselves.",
+            "reason": "Cited text has \"You can't do it. You can't expose yourself.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Something is commented as looking good.",
+            "reason": "Cited text has \"Looking good!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It says to deal with the rest.",
+            "reason": "Cited text has \"Now, let's deal with the rest.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"EVE pul...\" are repeated.",
+            "reason": "Cited text contains \"EVE pul... EVE pul...\" repeated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It remarks that it is ironic.",
+            "reason": "Cited text has \"How ironic.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It refers to humanity's great savior.",
+            "reason": "Cited text has \"Humanity's great savior, Outrider\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the speaker tells someone they cannot do it, which matches \"You can't do it.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speaker tells someone they cannot expose themselves, matching \"You can't expose yourself.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the segment comments that something looks good, matching \"Looking good!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the segment says to deal with the rest, matching \"Now, let's deal with the rest.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the segment repeats the \"EVE pul…\" fragment, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says the segment remarks that it is ironic, matching \"How ironic.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says the segment refers to a humanity's great savior, matching the phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer mentions the beautiful body, death-drama and firm ass fragments but never states they are garbled or unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:38.778Z"
+}

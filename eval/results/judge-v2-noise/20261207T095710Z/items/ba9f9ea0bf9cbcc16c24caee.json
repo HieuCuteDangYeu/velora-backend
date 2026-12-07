@@ -1,0 +1,126 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7770,
+    "score": 0.6875,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.375,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 2,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man is visible in the frame",
+            "reason": "Cited text explicitly states 'A man in a dark room'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The room is dark",
+            "reason": "Cited text explicitly states 'dark room'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a fireplace",
+            "reason": "Cited text explicitly states 'with a fireplace' and lists 'fireplace' in objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Wolf skins are visible and surrounding the man",
+            "reason": "Cited text explicitly states 'surrounded by wolf skins' and lists 'wolf skins'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is holding a knife",
+            "reason": "Cited text explicitly states 'holding a knife'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nooses are visible",
+            "reason": "Cited text lists 'nooses' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone wall is visible",
+            "reason": "Cited text lists 'stone wall' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wooden floor is visible",
+            "reason": "Cited text lists 'wooden floor' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'A man in a dark room' and 'fireplace' but does not specify the man is bending or that the fireplace is lit.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions 'wolf skins' and 'wooden floor' but does not specify they lie on the floor together.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists 'nooses' as visible objects, which matches ropes hanging overhead.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not mention wall banners or wolf imagery on walls; only lists wolf skins as objects.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not address readable text at all, neither confirming nor denying its presence.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:58:16.449Z"
+}

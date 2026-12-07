@@ -1,0 +1,151 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0003|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0003",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 14369,
+    "score": 0.9722222222222222,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9722222222222222,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9444444444444444,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The segment reports an illegal transfer of a First Age sacred artifact and a conspiracy to defraud the bloodline verification.",
+            "reason": "Cited text lists 'illegal transfer of a First Age sacred artifact' and 'Conspiracy to defraud the bloodline verification' as charges against the same accused.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It says each crime carries the penalty of eternal bannement, while together they incur soul-shedding.",
+            "reason": "Cited text states 'The penalty for these crimes individually is eternal bannement. Collectively, soul-shedding.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker is asked, \"How do you plead?\"",
+            "reason": "The quoted line 'How do you plead?' appears verbatim in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker replies, \"I don't plead. I confess.\"",
+            "reason": "The quoted line 'I don't plead. I confess.' appears verbatim in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They affirm that everything Lord Arestok said is true.",
+            "reason": "Cited text states 'Everything Lord Arestok said is true.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They admit giving the Dawnstar gem to the Shadow Wraith.",
+            "reason": "Cited text states 'I gave the Dawnstar gem to the Shadow Wraith.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They admit trying to destroy Lutharia Greenmon's standing, adding that it was not because she was unworthy but because they were.",
+            "reason": "Cited text states 'I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They state they were so consumed by envy that they became the very thing they claimed to disguise.",
+            "reason": "Cited text states 'I was so consumed by envy that I became the very thing I claimed to disguise.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states the segment reports an illegal transfer of a First Age sacred artifact, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states a conspiracy to defraud the bloodline verification, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says each crime carries the penalty of 'eternal bannement' (typo for banishment); the individual-penalty meaning matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says that together the crimes incur soul-shedding, matching the collective penalty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes the speaker being asked 'How do you plead?' and replying 'I don't plead. I confess.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER says the speaker affirms that everything Lord Arestok said is true.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER says the speaker admits giving the Dawnstar gem to the Shadow Wraith.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER says the speaker admits trying to destroy Lutharia Greenmon's standing, not because she was unworthy but because they were; the speaker-as-unworthy point matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER says they were so consumed by envy that they became the very thing they claimed to disguise.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER omits Serethine Dawnweaver's remark that the confession is noted but consequence is demanded, and omits the request for someone to speak on the accused's behalf and the 'I do' reply.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:32:09.143Z"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0042|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0042",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5401,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The answer's quoted passage (\"me? Because I've waited for this day ... From night on, you belong only to me.\") occurs in the video.",
+            "reason": "The whole answer is one quoted line, and citation 1's text within 19.38–72.84s contains every sentence of it verbatim, in order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'I've waited for this day for a very long time', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes 'Why are you so gentle with me? Because it's you.', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'this marriage is only a matter of convenience'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states 'You don't owe me anything.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states 'I'll be an obedient wife who stays out of trouble.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states 'Never overstepping, never coveting what your heart' which matches overstepping and coveting the other's heart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states 'I want from you is never your obedience. It's your heart.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states 'we've only known each other a day'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes 'I want you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer states 'From night on, you belong only to me.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:07:28.952Z"
+}

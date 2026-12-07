@@ -1,0 +1,224 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 18112,
+    "score": 0.6294466403162056,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6294466403162056,
+        "faithfulness": 0.30434782608695654,
+        "citationPrecision": 1,
+        "citationRecall": 0.30434782608695654,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 23,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Me.",
+            "reason": "The cited text has 'stay with me.' at 46.26s onward, so the word 'me' occurs as the end of a longer line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You'll be alright.",
+            "reason": "The cited text contains 'You'll be alright.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I got you.",
+            "reason": "The cited text contains 'I got you.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Comm power 33% Combat power 32% 32?",
+            "reason": "The cited text contains 'Comm power 33% Combat power 32% 32?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You seriously think you're gonna replace Outrider with numbers like that?",
+            "reason": "The cited text contains this exact line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You shouldn't try to replace Outrider.",
+            "reason": "The cited text contains 'You shouldn't try to replace Outrider.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "For all his power, he still couldn't protect the people who mattered most.",
+            "reason": "The cited text contains this exact sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "What did you say?",
+            "reason": "The cited text is cut off at 'What did' and never shows 'you say?' within the cited range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Don't talk about Outrider like you knew him.",
+            "reason": "This line does not appear in the visible cited text, which ends before it.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "He And saved the world.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "who are you?",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The cook?",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The janitor?",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Don't you have toilets to swab?",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Pick it up.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "We're training.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "You'll never reach 40%.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "What did you say? (second occurrence)",
+            "reason": "The visible cited text ends at 'What did' and does not show this line.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Your footwork's wrong.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "You're gonna plant your foot at the wrong angle.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "You'll lose your balance.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Shut up.",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "How the hell did you know that was gonna happen?",
+            "reason": "This line does not appear in the visible cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states \"Comm power 33%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states \"Combat power 32%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"You seriously think you're gonna replace Outrider with numbers like that?\", which is the question nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"You shouldn't try to replace Outrider.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer opens with \"Me. You'll be alright. I got you.\", matching the reassurance.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer contains \"32?\" as a standalone line, matching the question-marked figure.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer includes \"For all his power, he\" but then completes the sentence (\"still couldn't protect the people who mattered most\"), so it does not convey that the segment cuts off mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:00:15.509Z"
+}

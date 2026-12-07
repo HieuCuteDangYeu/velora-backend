@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0010|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0010",
+    "answerType": "QUOTE",
+    "ms": 5012,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"him with everything you've got! It's been a long time, my old friend.\" occurs in the video.",
+            "reason": "Citation 1 contains \"Hit him with everything you've got! It's been a long time, my old friend.\" within the cited range, and the quoted words appear verbatim apart from the dropped leading \"Hit\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes \"It's been a long time, my old friend.\" but prefixes it with the fragment \"him with everything you've got!\", so the sentence boundary is wrong and the quoted text is not identified as the first complete sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:03:50.946Z"
+}

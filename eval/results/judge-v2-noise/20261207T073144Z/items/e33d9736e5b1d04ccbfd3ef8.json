@@ -1,0 +1,262 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0087|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 26891,
+    "score": 0.6145833333333334,
+    "pass": false,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.65625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.3125,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man stands in a dark room with a fireplace; he is holding a knife.",
+            "reason": "Cited text says 'A man in a dark room with a fireplace... holding a knife', which directly supports both attributes of the man.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The room is surrounded by wolf skins.",
+            "reason": "Cited text says the man is in a room 'surrounded by wolf skins', and the keyword list includes 'wolf skins'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The walls are made of stone.",
+            "reason": "The keyword list in the cited text includes 'stone wall', which names a stone wall as a visible item.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The floor is wooden.",
+            "reason": "The keyword list in the cited text includes 'wooden floor', which names a wooden floor as a visible item.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer places a man near a fireplace in a dark room but does not say he bends, that his clothing is dark, or that the fireplace is lit.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions wolf skins surrounding the room and a wooden floor separately, but does not say pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention ropes or anything hanging overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions wolf skins around the room but not wolf imagery on wall banners.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not state that no readable text is legible in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.65625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.3125,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man stands in a dark room.",
+            "reason": "Cited text says \"A man in a dark room\"; the man and the dark room are both stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The room has a fireplace.",
+            "reason": "Cited text says \"dark room with a fireplace\" and lists \"fireplace\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He is holding a knife.",
+            "reason": "Cited text says \"holding a knife\" for the man.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The room is surrounded by wolf skins.",
+            "reason": "Cited text says \"surrounded by wolf skins\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The walls are made of stone.",
+            "reason": "Cited text lists \"stone wall\" as a visible object, which directly entails stone walls.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The floor is wooden.",
+            "reason": "Cited text lists \"wooden floor\" as a visible object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer places a man near a fireplace in a dark room but says he stands, not bends, and does not mention dark clothing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions wolf skins surrounding the room and a wooden floor, but never says pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention ropes or nooses overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions wolf skins but not wolf imagery on wall banners.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says nothing about readable text in the frame, so the nugget is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.53125,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.3125,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man stands in a dark room with a fireplace; he is holding a knife.",
+            "reason": "The cited text supports a man in a dark room with a fireplace holding a knife, but says nothing about him standing, so the unstated posture makes it not supported.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The room is surrounded by wolf skins.",
+            "reason": "The cited text says the room is 'surrounded by wolf skins'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The walls are made of stone.",
+            "reason": "The cited text lists 'stone wall' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The floor is wooden.",
+            "reason": "The cited text lists 'wooden floor' among the visible items.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer has a man and a fireplace in a dark room, but says he stands (not bends), says nothing about dark clothing, and does not say the fireplace is lit.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions wolf skins surrounding the room and a wooden floor, but does not say the pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention ropes or anything hanging overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions wolf skins around the room, but not wolf imagery on wall banners.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says nothing about text or its legibility in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:41:39.185Z"
+}

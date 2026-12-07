@@ -1,0 +1,165 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0008|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0008",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8805,
+    "score": 0.9166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8333333333333334,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 11,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says \"bitch\".",
+            "reason": "Citation 1 contains \"Son of a bitch.\", so the word occurs in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker asks \"What do you say?\"",
+            "reason": "Citation 1 contains \"What do you say?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They question \"Should I cut her neck now, or after you refuse?\"",
+            "reason": "Citation 1 contains this exact question.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker mentions \"When Eve pul...\"",
+            "reason": "Citation 1 contains the caption text \"When Eve pul...\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker mentions \"When Eve pul-drama.\"",
+            "reason": "Citation 1 contains \"When Eve pul-drama.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker commands \"Wake the commander\".",
+            "reason": "Citation 1 contains \"Wake the commander.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker commands \"Now\".",
+            "reason": "Citation 1 contains \"Now.\" after \"Wake the commander.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker exclaims \"Qtar!\"",
+            "reason": "Citation 1 contains \"Qtar!\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"Give Lord Jade\".",
+            "reason": "Citation 1 contains \"Give Lord Jade.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker adds \"We it to me\".",
+            "reason": "Citation 1 contains \"We it to me.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker notes \"found the crystal.\"",
+            "reason": "Citation 1 contains \"found the crystal.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes the speaker asking whether to cut her neck now or after she refuses, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes the speaker saying \"Now,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states the speaker commands \"Wake the commander,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states the speaker says \"Give Lord Jade,\" with no object given, which fits the nugget's unclear object.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states the speaker notes \"found the crystal,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes \"When Eve pul...\" but does not say the line is cut off or its meaning is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says the speaker exclaims \"Qtar!\" but does not state that its meaning is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not flag the segment as fragmentary, mis-heard, or uncertain.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:32:55.872Z"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0005|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8683,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker finds the situation strange.",
+            "reason": "Cited text contains \"Man, this is so weird.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker questions why someone would eat something.",
+            "reason": "Cited text contains \"Why would you eat that?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges not to kill the characters.",
+            "reason": "Cited text contains \"Don't ... kill them!\" with a caption-overlay title inserted between the words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The characters need to stay alive.",
+            "reason": "Cited text contains \"We need them alive!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says the situation was tough.",
+            "reason": "Cited text contains \"That was tough.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims it will be easy.",
+            "reason": "Cited text contains \"I told you it's gonna be easy.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the characters should not be killed because they need to stay alive, matching the nugget's meaning, though it does not name the show.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker finds the situation strange and questions why someone would eat something, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER has no second speaker agreeing or the reply \"I know, right?\".",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says the speaker notes it was tough, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says it \"will be easy\" as a claim, but drops the past telling of the other person and changes the detail to a future claim.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:53.549Z"
+}

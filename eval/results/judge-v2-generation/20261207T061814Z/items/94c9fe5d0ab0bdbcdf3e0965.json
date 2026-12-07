@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0002",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "condition": "t0",
+    "answer": "The text in the segment from 8 to 63.9 seconds includes: \"the title and are there even more twists waiting for us tonight? Let the real game begin. The Broken Hero's Return Are you sure he'll come? Absolutely, he won't be able to resist. He's addicted to\".",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "029ae2f5-d0c4-4cb6-993d-6bfb365ebe27",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 30",
+        "startTime": 8,
+        "endTime": 63.9,
+        "quote": "the title and are there even more twists waiting for us tonight? Let the real game begin. The Broken Hero's Return Are you sure he'll come? Absolutely, he won't be able to resist. He's addicted to"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-07T06:18:45.171Z"
+}

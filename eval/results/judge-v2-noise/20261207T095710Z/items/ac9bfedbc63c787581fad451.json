@@ -1,0 +1,208 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9764,
+    "score": 0.8529411764705883,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8529411764705883,
+        "faithfulness": 0.7058823529411765,
+        "citationPrecision": 1,
+        "citationRecall": 0.7058823529411765,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 17,
+        "supported": 12,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript contains \"you wanna do, sweetheart?\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"Are you okay?\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"You're dead, bitch!\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"The Broken Hero's Return\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"Fucking freak.\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"Hey, stay with me.\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"You'll be alright.\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"I got you.\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"Comm power 33%\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"Combat power 32%\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"32?\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"You seriously think\"",
+            "reason": "Text appears in the cited range at 9.62s-74.56s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript contains \"you're gonna replace Outrider with numbers like that?\"",
+            "reason": "Cited text ends with \"numbers like\" and does not include \"that?\" to complete the question",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"You shouldn't try to replace Outrider.\"",
+            "reason": "This text does not appear in the cited range 9.62s-74.56s",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"For all his power, he still couldn't protect the people who mattered most.\"",
+            "reason": "This text does not appear in the cited range 9.62s-74.56s",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"What did you say?\"",
+            "reason": "This text does not appear in the cited range 9.62s-74.56s",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The transcript contains \"Don't talk about Outrider like\"",
+            "reason": "This text does not appear in the cited range 9.62s-74.56s",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'Comm power 33%' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'Combat power 32%' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes '32? You seriously think' showing the questioning of 32, establishing doubt as the nugget requires.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains the exact phrase 'You're dead, bitch!' matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'you wanna do, sweetheart?' which matches the nugget's content about asking what they want to do while addressing them as sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains 'Are you okay?' exactly as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes the exact reassurance 'Hey, stay with me. You'll be alright. I got you.' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER explicitly includes 'The Broken Hero's Return' as a phrase in the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER shows 'You seriously think' cut off without completing the thought, confirming the incomplete sentence and unstated content.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:46:18.878Z"
+}

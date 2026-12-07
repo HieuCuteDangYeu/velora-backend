@@ -1,0 +1,176 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 15410,
+    "score": 0.7307692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7307692307692308,
+        "faithfulness": 0.6153846153846154,
+        "citationPrecision": 1,
+        "citationRecall": 0.6153846153846154,
+        "recall": 0.8461538461538461,
+        "vitalRecall": 0.875,
+        "claims": 13,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "you wanna do, sweetheart?",
+            "reason": "Cited text contains \"what you wanna do, sweetheart?\", so the words occur.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Are you okay?",
+            "reason": "Cited text contains \"Are you okay?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You're dead, bitch!",
+            "reason": "Cited text contains \"You're dead, bitch!\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Broken Hero's Return Fucking freak.",
+            "reason": "Cited text contains \"The Broken Hero's Return Fucking freak.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Hey, stay with me.",
+            "reason": "Cited text contains \"Hey, stay with me.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You'll be alright.",
+            "reason": "Cited text contains \"You'll be alright.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I got you.",
+            "reason": "Cited text contains \"I got you.\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Comm power 33% Combat power 32% 32?",
+            "reason": "Cited text contains \"Comm power 33% Combat power 32% 32?\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You seriously think you're gonna replace Outrider with numbers like that?",
+            "reason": "Cited text stops at \"replace Outrider with numbers like\"; the word \"that?\" does not appear in it.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "You shouldn't try to replace Outrider.",
+            "reason": "This sentence does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "For all his power, he still couldn't protect the people who mattered most.",
+            "reason": "This sentence does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "What did you say?",
+            "reason": "This question does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Don't talk about Outrider like",
+            "reason": "This phrase does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states \"Comm power 33%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states \"Combat power 32%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"32?\" with the question mark, showing the questioning, but never says the value is doubtful or unconfirmed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer states \"You're dead, bitch!\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer includes \"you wanna do, sweetheart?\", which conveys the question and the address, though the opening \"What\" is cut off.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer states \"Are you okay?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer states \"Hey, stay with me. You'll be alright. I got you.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer begins with \"The Broken Hero's Return\" in the transcript text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer gives the full \"You seriously think you're gonna replace Outrider with numbers like that?\" and does not mark it cut off, so it states the speaker's thought, contradicting the nugget.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:08:03.023Z"
+}

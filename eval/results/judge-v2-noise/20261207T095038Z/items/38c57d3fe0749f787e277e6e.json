@@ -1,0 +1,70 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0002|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5817,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment from 8 to 63.9 seconds includes the text: \"the title and are there even more twists waiting for us tonight? Let the real game begin. The Broken Hero's Return Are you sure he'll come? Absolutely, he won't be able to resist. He's addicted to\"",
+            "reason": "The exact quoted text appears in the citation's textInRange at the [8s-63.9s] timestamp.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER includes the exact phrase 'are there even more twists waiting for us tonight?' which directly states the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER contains the exact phrase 'Let the real game begin.' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes 'The Broken Hero's Return' as a title/name mentioned in the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes 'Are you sure he'll come?' which is the question about whether he will come.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states 'Absolutely, he won't be able to resist.' which matches the nugget's claim that the answer is absolutely and he won't be able to resist.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:53:33.432Z"
+}

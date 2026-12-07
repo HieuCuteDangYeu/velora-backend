@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0292",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0292",
+    "condition": "t0",
+    "answer": "The visible dark-haired man is wearing a black coat.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "8f3b67ca-dc5b-4011-a038-fc1dc7892670",
+        "evidenceType": "VISUAL",
+        "title": "The abandoned human girl Episode 10",
+        "startTime": 15.24,
+        "endTime": 15.24,
+        "quote": "Caption: A young man with dark hair and a black suit stands in a dimly lit room with tall windows. Visible objects and scoped attributes: tall windows black coat black shirt black vest"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T07:04:34.481Z"
+}

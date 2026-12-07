@@ -1,0 +1,253 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0124|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0124",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 12958,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 22,
+        "supported": 22,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 21.48 seconds, there is a woman in a pink dress visible.",
+            "reason": "Citation 1 explicitly states 'A woman in a pink dress' in the visual frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "At 21.48 seconds, there is a maid visible.",
+            "reason": "Citation 1 explicitly states 'a maid' in the visual frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "At 21.48 seconds, there is a tray of pastries visible.",
+            "reason": "Citation 1 explicitly states 'a tray of pastries' in the visual frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "At 21.48 seconds, there is a teapot visible.",
+            "reason": "Citation 1 explicitly states 'a teapot' in the visual frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'He didn't touch me like the others would have. He just stayed there, his eyes locked on me.'",
+            "reason": "Citation 2 contains this exact phrase with minor transcription variation ('Why on me' appears to be a transcription error for 'on me').",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Why hadn't he done what men usually came to the brothel for?'",
+            "reason": "Citation 2 contains 'Why on me. hadn't he done what men usually came to the brothel for?' - the phrase is present.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Was it because I was his mate?'",
+            "reason": "Citation 2 contains 'Was it because I was All his mate?' - the core phrase is present with transcription variation.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'I knew the stories, but a mate? It was something sacred to them, like a soulmate.'",
+            "reason": "Citation 2 contains 'I knew were the stories, but a mate? It was something sacred to them, like a soulmate.' - phrase present with minor variation.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Miss, good morning. Thank you so much, truly.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Call me Soria, I've told you that like a hundred times now.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'I can't miss. Alpha Darius is my master, and since you're his mate, you're also my master.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'You should try stepping out, you know. It's been eight days already.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'We should go out, explore the gardens.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'I don't have a place here.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Did you see the way that Emily girl made trash out of me?'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'I never want to step out again.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Miss Soraya, Mrs. Opeon has asked to see you.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'why would Darius's mom want to see me?'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'oh, sariah dear please come have a seat.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'I know you haven't wanted to leave your room since dinner the other night.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'Emily, she was a bit rude to you. and for that I'm truly sorry.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech segment includes 'the patriarch strikes again.'",
+            "reason": "Citation 2 contains this exact phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a pink dress and a maid with a tray of pastries and a teapot' — exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes: 'He didn't touch me like the others would have. He just stayed there, his eyes locked' — matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'a mate? It was something sacred to them, like a soulmate' — contains all key elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes: 'Alpha Darius is my master, and since you're his mate, you're also my master' — exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'It's been eight days already. We should go out, explore the gardens' — confirms both details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes: 'Did you see the way that Emily girl made trash out of me? I never want to step out again' — matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'Miss Soraya, Mrs. Opeon has asked to see you' and 'why would Darius's mom want to see me?' — matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes: 'I know you haven't wanted to leave your room since dinner' and 'Emily, she was a bit rude to you. and for that I'm truly sorry' — matches.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:50:51.155Z"
+}

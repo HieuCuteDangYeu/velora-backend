@@ -1,0 +1,162 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0128|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0128",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7835,
+    "score": 0.984375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.984375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.96875,
+        "vitalRecall": 1,
+        "claims": 10,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A group of people in a room with a staircase is visible at 36 seconds.",
+            "reason": "Citation 1 explicitly describes this scene at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a wheelchair is visible at 36 seconds.",
+            "reason": "Citation 1 lists a man in a wheelchair among the people in the room.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A woman in a pink dress is visible at 36 seconds.",
+            "reason": "Citation 1 explicitly mentions a woman in a pink dress.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A woman in a purple dress is visible at 36 seconds.",
+            "reason": "Citation 1 explicitly mentions a woman in a purple dress.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a gray jacket is visible at 36 seconds.",
+            "reason": "Citation 1 explicitly mentions a man in a gray jacket.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A staircase is visible at 36 seconds.",
+            "reason": "Citation 1 lists staircase among visible elements.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wheelchair is visible at 36 seconds.",
+            "reason": "Citation 1 lists wheelchair among visible elements.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible at 36 seconds.",
+            "reason": "Citation 1 lists window among visible elements.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible at 36 seconds.",
+            "reason": "Citation 1 lists curtains among visible elements.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech segment contains the words: \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "Citation 2 contains this exact text within the 0–41.98 second range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A group of people in a room with a staircase' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'a man in a wheelchair' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'a woman in a pink dress' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'a woman in a purple dress' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'a man in a gray jacket' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER lists 'window, and curtains' and 'staircase, wheelchair' separately but does not explicitly state they appear together in the frame.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Darius? On a wheelchair? How did this happen?' which matches the question about being on a wheelchair and how it happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'It's a long story' matching the nugget's description of it being described as a long story.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'Sariah, please take him upstairs' matching the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:48:14.943Z"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0136|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7017,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A close-up shot of a man with gray hair and a black shirt.",
+            "reason": "Citation 1 is the VISUAL description at 16s and states the same close-up of a gray-haired man in a black shirt.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted speech line \"Darius Darius is there a problem? ... Who are you?\" occurs in the video.",
+            "reason": "The quoted text matches citation 2's TRANSCRIPT text for 0–59.38s word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the visible close-up of a man with gray hair and a black shirt, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes Darius being asked if there is a problem and if the service was not liked, with an offer of another girl, 'more... compliant'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes 'i want this one' and 'i'm taking her with me' in the speech summary.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's speech text includes 'depot at two million dollars', so the price is stated (garbled but matching).",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'Of course, Mr. Darius. Absolutely. She's yours. Take her.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'what the hell was going you... on?' and 'What is wrong with you? Who are you?', matching both lines.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains 'you can't' followed later by 'i'm taking her with me', so the refusal-style line before taking her is stated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:14.950Z"
+}

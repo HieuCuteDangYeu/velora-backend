@@ -1,0 +1,85 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0033|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0033",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6489,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"beautiful body a death-drama. and firm ass are wearing too much. You can't do it. You can't expose yourself. Looking good! Now, let's deal with the rest. EVE pul... EVE pul... How ironic. Humanity's great savior,\" occurs in the video.",
+            "reason": "The cited segment at 72.52s-134.16534s contains this exact sequence of words, unchanged.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes the line \"You can't do it.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes the line \"You can't expose yourself.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"Looking good!\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"Now, let's deal with the rest.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer shows \"EVE pul...\" twice in the quote, so the repetition is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes \"How ironic.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes \"Humanity's great savior,\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer includes the fragments \"beautiful body a death-drama\" and \"firm ass are wearing too much\" but never says they are garbled or unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:53.716Z"
+}

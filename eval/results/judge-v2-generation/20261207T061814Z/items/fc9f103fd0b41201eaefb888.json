@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0093",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0093",
+    "condition": "t0",
+    "answer": "A woman and a man are sitting at a dinner table. Visible objects include a wine glass, a plate, a suit jacket, and a pearl necklace.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b7b8ee3a-7b57-4c16-bd7b-6c2a5af91e7d",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 7",
+        "startTime": 24,
+        "endTime": 24,
+        "quote": "A woman and a man sitting at a dinner table. woman man dinner table wine glass plate suit jacket pearl necklace"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:37:36.111Z"
+}

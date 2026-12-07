@@ -1,0 +1,114 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0176|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 15338,
+    "score": 0.9666666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9666666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9333333333333333,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 14 – \"She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon. Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "reason": "Citation 1's text contains this exact quoted line verbatim within the 0s-44.88s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 1 – \"I have to do this. For her. He has to see her. ... Shut up. She calms his savage wolf.. narto-drama.\" (full quoted line, middle elided here)",
+            "reason": "Citation 2's text contains this exact quoted line verbatim within the 0s-58.48s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 14's opening segment centers on Darius, the Patriarch and a weapon.",
+            "reason": "Citation 1 names Darius and the Patriarch and describes a sickle as the Patriarch's signature weapon, so the segment's focus matches.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a personal conflict about a child and emotional pleas.",
+            "reason": "Citation 2 has pleas (\"Cornelius, please\", \"Let's raise her together\") and a dispute over the child (\"What child?\", \"I told you to abort that thing\", \"You're a monster!\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes Episode 14 opening with \"She calms his asses Mr. Ken\", matching the garbled line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"any scrap of information could put me one step closer to the Patriarch\" and \"I need to pass Darius\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes \"look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"I have to do this. For her. He has to see her. He has to understand.\" attributed to Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes \"Cornelius, please. I've brought your child. She's our baby. Let's raise her together.\" with Miranda named, though it does not explicitly say she tells him the baby is their daughter.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"I can't do it alone.\" in the Episode 1 segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes \"What child? I told you to abort that thing. Get out of here.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes \"You're a monster! What sort of man abandons his own child?\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:52:23.530Z"
+}

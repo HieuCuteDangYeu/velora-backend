@@ -1,0 +1,80 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5836,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment from 24.56 to 77.48 seconds includes the dialogue: \"Uh, yes, Commander. Then what's a servant doing here? I..thought maybe..I could join the Kingsguard. You? The Kingsguard? Yes, Commander. Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into\"",
+            "reason": "The exact quoted text appears verbatim in the cited transcript range [24.56s-77.48s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER includes the exact hedged phrasing: 'I..thought maybe..I could join the Kingsguard' with 'Yes, Commander' response.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Then what's a servant doing here?' which matches the nugget's description of someone asking this question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact surprised question: 'You? The Kingsguard?' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains the exact Commander reply: 'Then prove it!' as specified in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact exclamation: 'What the fuck?' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states the exact Commander dialogue: 'You've got guts. And you've got talent.' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER ends with 'You're accepted into' mid-sentence, confirming the segment cuts off and the accepted group/role is not stated, as the nugget describes.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:47:58.127Z"
+}

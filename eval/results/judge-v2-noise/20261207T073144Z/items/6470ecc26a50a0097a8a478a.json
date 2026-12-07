@@ -1,0 +1,98 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0137|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0137",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 8043,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a black and white uniform is gesturing with her hands, wearing a bow tie apron.",
+            "reason": "Citation 1 states a woman in a black and white uniform gesturing with her hands and a bow tie apron, all attributes of the same person.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted words occur in the video: \"Hors Bessie. Get her out of that blanket... Could I really feel safe, Tear?\"",
+            "reason": "Citation 2 contains the quoted passage word for word, in the same order, within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visual line states a woman in a black and white uniform gesturing with her hands.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's Visual line says she is wearing a bow tie apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Transcript quote includes 'Get her out of that blanket. Make sure she showers properly.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Transcript quote includes 'bring her downstairs to have dinner with me' and 'Get her clean clothes.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Transcript quote includes 'handle her with care.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Quoted lines include 'Don't touch me' and 'We just want to remove the blanket and do as the alpha instructed,' though speaker attribution is not stated explicitly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Quoted lines include the offer to do the maids' job, 'Should I bathe you?', and 'No!' as the refusal, with speaker roles left implicit.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Quote includes 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Quote includes 'Creatures with fangs and claws' and ends with 'Could I really feel safe, Tear?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:50:52.322Z"
+}

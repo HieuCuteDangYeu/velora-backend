@@ -1,0 +1,144 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8413,
+    "score": 0.7029914529914529,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7029914529914529,
+        "faithfulness": 0.4444444444444444,
+        "citationPrecision": 1,
+        "citationRecall": 0.4444444444444444,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "you wanna do, sweetheart? Are you okay? You're dead, bitch!",
+            "reason": "These exact words appear in the cited text at [9.62s-74.56s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Broken Hero's Return Fucking freak.",
+            "reason": "These exact words appear in the cited text at [9.62s-74.56s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Hey, stay with me. You'll be alright. I got you.",
+            "reason": "These exact words appear in the cited text at [9.62s-74.56s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Comm power 33% Combat power 32%",
+            "reason": "These exact words appear in the cited text at [9.62s-74.56s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "32? You seriously think you're gonna replace Outrider with numbers like that?",
+            "reason": "The cited text ends at 74.56s with 'You seriously think' and does not include the complete sentence with 'replace Outrider with numbers like that'.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "You shouldn't try to replace Outrider.",
+            "reason": "This text does not appear in the cited range [9.62s-74.56s].",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "For all his power, he still couldn't protect the people who mattered most.",
+            "reason": "This text does not appear in the cited range [9.62s-74.56s].",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "What did you say?",
+            "reason": "This text does not appear in the cited range [9.62s-74.56s].",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Don't talk about Outrider like",
+            "reason": "This text does not appear in the cited range [9.62s-74.56s].",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Comm power 33%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Combat power 32%\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes \"32?\" with the question mark, showing the value is questioned/doubtful.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"You're dead, bitch!\" which conveys the speaker telling someone they are dead.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states \"you wanna do, sweetheart?\" which matches the nugget's description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states \"Are you okay?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states \"Hey, stay with me. You'll be alright. I got you.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes \"The Broken Hero's Return\" as a phrase in the segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER cuts off at \"You seriously think you're gonna replace Outrider with numbers like that?\" but continues with more text, so the sentence is not actually cut off in the answer provided.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:49:55.197Z"
+}

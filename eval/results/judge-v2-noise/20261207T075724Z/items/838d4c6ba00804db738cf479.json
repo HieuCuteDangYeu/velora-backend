@@ -1,0 +1,98 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0178|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 17169,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 16 clip contains: \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "Citation 1's cited text contains this exact line in the 0-41.98s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1: \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2's cited text contains this exact line in the 0-58.48s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Ep16 text opens with 'Darius? On a wheelchair? How did this happen?', which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's Ep16 text includes 'It's a long story.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer's Ep16 text includes 'Sariah, please take him upstairs.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's Ep16 text includes 'Sam, a sister.', which the nugget describes as referring to Sam as a sister.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Ep1 text opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer's Ep1 text includes 'Miranda, what are you doing here?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer's Ep1 text includes 'I've brought your child. She's our baby. Let's raise her together.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer's Ep1 text includes 'I can't do it alone. What child?' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer's Ep1 text has 'I told you to abort that thing' (paraphrase of abort the child) and 'You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:34.862Z"
+}

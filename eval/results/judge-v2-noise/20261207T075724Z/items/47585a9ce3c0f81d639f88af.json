@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0136|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 18088,
+    "score": 0.6875,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6875,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.625,
+        "vitalRecall": 0.7,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 2,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A close-up shot of a man with gray hair and a black shirt.",
+            "reason": "Citation 1 (VISUAL at 16s) states the same close-up of a man with gray hair and a black shirt.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Darius asks if there is a problem, suggests another girl who is more compliant, and then states he wants her.",
+            "reason": "The transcript has the staff addressing Darius (\"Darius is there a problem?\", \"Of course, Mr. Darius\") and offering another girl, so Darius is not shown as the one asking or suggesting; only his \"I want this one\" matches.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "He mentions taking her with him and offers two million dollars.",
+            "reason": "Citation 2 has \"i'm taking her with me\" and \"depot at two million dollars\", an evident mishearing of a deposit offer.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius confirms he is taking her and asks what is wrong with the other person and who they are.",
+            "reason": "Citation 2 has \"i'm taking her with me\" and \"What is wrong with you? Who are you?\", though the speaker of the questions is not labelled.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the sampled frame is a close-up of a man with gray hair and a black shirt, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer covers the problem question and the more-compliant girl offer but omits the 'you didn't like our service?' line.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says Darius wants her and is taking her with him, a paraphrase of 'i want this one' and 'taking her with me'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states Darius offers two million dollars, matching the price in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer attributes the 'Of course... She's yours. Take her.' agreement to no one; it only says Darius confirms he is taking her, so the second speaker's line is missing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'what is wrong' and 'who are they' but attributes them to Darius with changed wording, and omits 'what the hell was going on?'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not mention the 'you can't' line at all.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:40.898Z"
+}

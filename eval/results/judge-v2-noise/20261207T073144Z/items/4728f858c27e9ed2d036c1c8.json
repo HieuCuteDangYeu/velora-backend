@@ -1,0 +1,149 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0027|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0027",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7433,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line “your little friend!” occurs in the video.",
+            "reason": "Citation 1 contains “Say hello to your little friend!”.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “Leave him alone!” occurs in the video.",
+            "reason": "Citation 1 contains “Leave Leave him alone!”, which is the same line with a repeated word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “Outrider alone, you son of a bitch!” occurs in the video.",
+            "reason": "Citation 1 contains “Outrider alone, you son of a bitch!” verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “What the fuck?” occurs in the video.",
+            "reason": "Citation 1 contains “What the fuck?”.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “We are the people of God!” occurs in the video.",
+            "reason": "Citation 1 contains “We are the people of God!”.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “Where is he?” occurs in the video.",
+            "reason": "Citation 1 contains “Where is he?”.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “Come on.” occurs in the video.",
+            "reason": "Citation 1 contains “Come on.”.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “Where is she?” occurs in the video.",
+            "reason": "Citation 1 contains “Where is she?”.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “I can’t believe this is …” occurs in the video.",
+            "reason": "Citation 1 contains “I can't believe this is happening again.”, which the truncated quote matches as a prefix.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes “Leave him alone!”, which states the speaker telling someone to leave him alone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes “Outrider alone, you son of a bitch!” with the insult, but the 'leave someone alone' directed at Outrider is only a fragment, not stated as such.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes “We are the people of God!” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes “What the fuck?” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes “Where is he?” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes “Where is she?” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes “Come on.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes “I can’t believe this is …” with the ellipsis showing the sentence is unfinished.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:15.650Z"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0015|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0015",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10839,
+    "score": 0.921875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.921875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.84375,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speakers discuss their plans, anticipate having fun, and suggest moving and trying something.",
+            "reason": "Cited text has \"What are you planning?\", \"Now we'll have some fun.\", and \"Move. What if we try this?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker tells the other to stop and questions if something is supposed to happen.",
+            "reason": "Cited text has \"Hey, stop!\" and \"Is that supposed to happen?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another speaker says they can't breathe, accuses the other of causing it, and warns that the other will regret it.",
+            "reason": "Cited text has \"I can't breathe! You did this.\" and \"You're gonna regret this.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says speakers discuss their plans, but never states the quoted question 'What are you planning?'; vague paraphrase only.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speakers anticipate having fun, which matches 'Now we'll have some fun.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the speakers suggest moving, matching 'Move.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says they suggest trying something, which is vaguer than the quoted question 'What if we try this?'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says one speaker tells the other to stop, matching 'Hey, stop!'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says one speaker questions whether something is supposed to happen, matching 'Is that supposed to happen?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says another speaker says they can't breathe, matching 'I can't breathe!'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer says the speaker accuses the other of causing it, matching 'You did this.'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer says the speaker warns the other will regret it, matching 'You're gonna regret this.'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer never mentions the segment ending on the unfinished word 'Then'; it only omits an outcome without stating this.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:03.903Z"
+}

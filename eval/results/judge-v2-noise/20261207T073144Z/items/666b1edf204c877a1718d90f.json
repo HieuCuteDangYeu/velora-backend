@@ -1,0 +1,114 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0182|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 11817,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line “She-human Vivian, Temptation why are there so She- many hickeys on your neck? … She calms his savage wolf-race-human-temptation.” occurs in the Episode 2 video.",
+            "reason": "Citation 1 text contains this exact quoted passage, word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line “I have to do this. For her. … She calms his savage wolf.. narto-drama.” occurs in the Episode 1 video.",
+            "reason": "Citation 2 text contains this exact quoted passage, word for word.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 2 opens with dialogue about hickeys, bodily control and a brothel setting.",
+            "reason": "Citation 1 has the hickeys question, 'let them use your body this way', and 'you're in a brothel, you work'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a confrontation about a child, accusations of monstrosity, and a plea to raise the child together.",
+            "reason": "Citation 2 has 'What child? I told you to abort that thing', 'You're a monster!', and 'Let's raise her together'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER's Episode 2 quote includes the hickeys question and the reply 'It's not that many. Just about three.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER's Episode 2 quote includes 'Look at your arm. You have two more.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER's Episode 2 quote includes 'Was the man a monster?' and 'Well, I guess he couldn't get enough of me.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER's Episode 2 quote includes 'Wake up, Sariah. This is our life now.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER's Episode 2 quote includes 'There was no way I was gonna let that be my reality.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER's Episode 2 quote includes 'I can't attend to a client' and 'you're in a brothel, you work.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER's Episode 1 quote opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER's Episode 1 quote includes 'I've brought your child. She's our baby. Let's raise her together.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER's Episode 1 quote includes 'I told you to abort that thing' and 'What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:53:27.858Z"
+}

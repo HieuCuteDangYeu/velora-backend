@@ -1,0 +1,138 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0137|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0137",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 14171,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a black and white uniform is gesturing with her hands at 33.6 seconds",
+            "reason": "Citation 1 explicitly states this visual detail at the sampled frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing a bow tie at 33.6 seconds",
+            "reason": "Citation 1 includes 'bow tie' in the visual description at 33.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is wearing an apron at 33.6 seconds",
+            "reason": "Citation 1 includes 'apron' in the visual description at 33.6s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speech includes commands: 'Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care.'",
+            "reason": "Citation 2 transcript contains this exact sequence of commands.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech includes: 'Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "reason": "Citation 2 transcript contains this exact dialogue.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech includes dialogue about removing blankets, wearables, bathing, and working at a brothel.",
+            "reason": "Citation 2 transcript contains this sequence of dialogue with these topics.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speech includes: 'They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?'",
+            "reason": "Citation 2 transcript contains this exact sequence at the end of the segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a black and white uniform is gesturing with her hands' at 33.6 seconds, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'She is wearing a bow tie and apron' which covers the bow tie and apron mentioned in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Get her out of that blanket. Make sure she showers properly' which matches the nugget's core claim about removing the blanket and showering.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Then bring her downstairs to have dinner with me. Get her clean clothes' matching both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'And handle her with care' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Don't touch me. We just want to remove the blanket and do as the alpha instructed' matching both the woman's statement and staff's reply.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Would you like me to do what they're supposed to do instead? What? Should I bathe you? No!' which covers the offer and refusal, though the nugget's framing of 'staff member' is less clear.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?' matching the nugget's description and final question.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:54:34.978Z"
+}

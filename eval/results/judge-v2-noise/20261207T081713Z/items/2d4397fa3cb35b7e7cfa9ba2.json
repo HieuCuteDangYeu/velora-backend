@@ -1,0 +1,93 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0122|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0122",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7317,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 40 seconds is a close-up of a man's face with dark hair, a black shirt, facial hair and a shirt.",
+            "reason": "Citation 1 states a close-up of a man's face with dark hair and a black shirt, with face hair and shirt, which matches the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment from 0–44.8 seconds includes the quoted line: \"She-human Temptation She-human Temptation Miss! Darius is back! ... She's That's human. not\".",
+            "reason": "Citation 2 contains the same quoted words in the same order across 0–44.8 seconds, with only the fragments and repetitions preserved.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the frame is a close-up of a man's face with dark hair and a black shirt, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the frame is 'including face hair and shirt' but never says these are the frame's tags; it only lists the words in a description.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'Darius is back!' and 'You've been away for so long!', which states the greeting and the return after being away.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'it was just one week' and 'I needed to clear my head', matching the one-week absence and need to clear head.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'mate hasn't come out of her room once', matching the claim that the wolf's mate has not left her room.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'don't look at her like she's your mate. You look at her indifferently', matching the indifferent look and not-mate claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes 'Why is that?' in the transcript, which states the speaker asks why.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes the ending 'That's human. not' but never characterizes those final words as garbled or unclear in meaning.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:30.064Z"
+}

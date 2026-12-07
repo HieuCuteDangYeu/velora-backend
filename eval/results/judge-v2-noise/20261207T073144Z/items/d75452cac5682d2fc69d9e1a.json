@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0172|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0172",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 15088,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 10 transcript contains the quoted line: \"She-human Temptation She-human Temptation Miss! Darius is back! ... She's That's human. not\"",
+            "reason": "Citation 1 text contains the quoted words in the same order, including the garbled caption fragments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 transcript contains the quoted line: \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 text contains the quoted words in the same order, ending with \"narto-drama.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 10 opens with exclamations about Darius returning and references a week and a wolf.",
+            "reason": "Citation 1 has \"Darius is back!\", \"it was just one week\", and \"Your your wolf again\"; \"chaotic\" is tone and not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a declaration to act for a child and mentions a baby and moral conflict.",
+            "reason": "Citation 2 says \"For her\" and later \"your child\"/\"our baby\", but never states acting for a child in the opening; the baby and moral-conflict parts are present.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Episode 10 quote has 'Darius is back!' and 'Mom, it was just one week. ... I needed to clear my head.' Content matches; speaker is not explicitly named.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'your mate hasn't come out of her room once, Darius' from Episode 10.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'don't look at her like she's your mate. You look at her indifferently.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'Why is that?' in the Episode 10 excerpt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 quote has 'I've brought your child. ... Let's raise her together.' The door setting is implied, not stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'I can't do it alone' and 'She's our baby.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'I told you to abort that thing. Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes 'Shut up.' in the Episode 1 excerpt; the speaker is not named in the answer.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:51:22.808Z"
+}

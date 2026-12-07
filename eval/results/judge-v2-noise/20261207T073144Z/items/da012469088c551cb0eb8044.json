@@ -1,0 +1,173 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0018|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0018",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 10060,
+    "score": 0.9366883116883117,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9366883116883117,
+        "faithfulness": 0.9090909090909091,
+        "citationPrecision": 1,
+        "citationRecall": 0.9090909090909091,
+        "recall": 0.9642857142857143,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 10,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says: “You’re back.”",
+            "reason": "Cited text contains \"You're back.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“In no condition to fight.”",
+            "reason": "Cited text contains \"in no condition to fight.\" with only a capitalization difference.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“I’m fine.”",
+            "reason": "Cited text contains \"I'm fine.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“They’re my soldiers.”",
+            "reason": "Cited text contains \"They're my soldiers.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“I can’t leave them behind.”",
+            "reason": "Cited text contains \"I can't leave them behind.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“They’re my responsibility.”",
+            "reason": "Cited text contains \"They're my responsibility.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“Outrider, where are you?”",
+            "reason": "Cited text contains \"Outrider, where are you?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“Is for you.”",
+            "reason": "Cited text contains \"is for you.\" with only a capitalization difference.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“What is this?”",
+            "reason": "Cited text contains \"What is this?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“Amazing.”",
+            "reason": "Cited text contains \"Amazing.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "“This crystal can make me.”",
+            "reason": "Cited text reads \"This crystal can make me invisible.\" so the quoted line ends early and omits the object, which is not stated as a complete line.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes “You’re back.” verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes “In no condition to fight.” which matches the nugget's statement that the speaker is in no condition to fight.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes “I’m fine.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes “They’re my soldiers.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes “I can’t leave them behind.” which states the speaker won't leave the soldiers behind.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes “They’re my responsibility.” which states the soldiers are the speaker's responsibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes “Outrider, where are you?” and “Is for you.” but does not state that the addressee is unclear due to the garbled caption.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer quotes “What is this?” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer quotes “Amazing.” verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "The answer quotes “This crystal can make me” verbatim, so the fragment and its truncated, unstated effect are shown, though the cut-off is not named explicitly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:23.815Z"
+}

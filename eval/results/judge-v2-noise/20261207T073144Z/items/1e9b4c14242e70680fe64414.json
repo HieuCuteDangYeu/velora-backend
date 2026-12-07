@@ -1,0 +1,118 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0093|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0093",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7799,
+    "score": 0.9166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8333333333333334,
+        "vitalRecall": 0.5,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman is visible in the sampled frame.",
+            "reason": "Cited text says 'A woman and a man sitting at a dinner table.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man is visible in the sampled frame.",
+            "reason": "Cited text says 'A woman and a man sitting at a dinner table.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A dinner table is visible in the sampled frame.",
+            "reason": "Cited text says 'sitting at a dinner table.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wine glass is visible in the sampled frame.",
+            "reason": "Cited text's keyword line includes 'wine glass'; it is not in the descriptive sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A plate is visible in the sampled frame.",
+            "reason": "Cited text's keyword line includes 'plate'; it is not in the descriptive sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A suit jacket is visible in the sampled frame.",
+            "reason": "Cited text's keyword line includes 'suit jacket'; it is not in the descriptive sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A pearl necklace is visible in the sampled frame.",
+            "reason": "Cited text's keyword line includes 'pearl necklace'; it is not in the descriptive sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER lists a woman, a man and a dinner table as objects but never says they are sitting at the table.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly lists a wine glass among the objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists a plate among the objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly lists a suit jacket among the objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER explicitly lists a pearl necklace among the objects.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:43:09.674Z"
+}

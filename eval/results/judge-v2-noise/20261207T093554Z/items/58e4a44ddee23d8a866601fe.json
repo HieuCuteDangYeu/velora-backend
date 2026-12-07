@@ -1,0 +1,130 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0172|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0172",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6620,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 10 opens with chaotic exclamations about Darius returning",
+            "reason": "Citation 1 contains 'Darius is back! Darius! You've been away for so long!' at the opening",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 references a week",
+            "reason": "Citation 1 contains the phrase 'it was just one week'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 10 references a wolf",
+            "reason": "Citation 1 contains 'Your your wolf again. mate' and references to mate and wolf behavior",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a solemn declaration to act for a child",
+            "reason": "Citation 2 opens with 'I have to do this. For her' and includes 'I've brought your child'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 mentions a baby",
+            "reason": "Citation 2 contains the phrase 'She's our baby'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 mentions moral conflict",
+            "reason": "Citation 2 contains 'You're a monster! What sort of man abandons his own child?' expressing moral judgment",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Darius is back, was away for one week, and needed to clear his head—all details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Your mate hasn't come out of her room once, Darius' directly matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'You don't look at her like she's your mate. You look at her indifferently' matching all details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Why is that?' which is Darius asking why, though the speaker attribution is unclear.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Miranda says 'I've brought your child' and 'Let's raise her together' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'She's our baby' and 'I can't do it alone' matching both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I told you to abort that thing. Get out of here' matching Cornelius's commands.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'You're a monster! What sort of man abandons his own child?' matching Miranda's statements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'Shut up' as Cornelius's response to Miranda, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:49:06.016Z"
+}

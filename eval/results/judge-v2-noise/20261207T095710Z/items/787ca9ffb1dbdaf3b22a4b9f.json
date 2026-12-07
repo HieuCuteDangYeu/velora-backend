@@ -1,0 +1,126 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5936,
+    "score": 0.65625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.65625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.3125,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "There is a man in a dark room with a fireplace",
+            "reason": "Cited text explicitly states 'A man in a dark room with a fireplace'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is surrounded by wolf skins",
+            "reason": "Cited text explicitly states 'surrounded by wolf skins'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is holding a knife",
+            "reason": "Cited text explicitly states 'holding a knife'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A fireplace is visible",
+            "reason": "Cited text lists 'fireplace' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Wolf skins are visible",
+            "reason": "Cited text lists 'wolf skins' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A knife is visible",
+            "reason": "Cited text lists 'knife' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone wall is visible",
+            "reason": "Cited text lists 'stone wall' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wooden floor is visible",
+            "reason": "Cited text lists 'wooden floor' among visible objects",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a man in a dark room with a fireplace' and 'holding a knife' but does not mention him bending or being near the fireplace specifically.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions 'wolf skins' and 'wooden floor' but does not specify they lie on the floor together or describe their placement.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Gold window lists 'nooses' but answer does not mention ropes or nooses hanging overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions 'wolf skins' as objects but does not describe wolf imagery on wall banners specifically.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not address readable text at all, neither confirming nor denying its presence in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:48:22.018Z"
+}

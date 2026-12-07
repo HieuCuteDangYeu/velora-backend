@@ -1,0 +1,81 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0095|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4081,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.",
+            "reason": "This exact description is stated in the cited visual evidence at 69.575s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Readable text includes \"My lord.\"",
+            "reason": "The phrase \"My lord,\" appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects visible are: a man in a white outfit, a desk, a holographic projection of another man's head, a lamp, a phone, a tablet, a chair, a bookshelf, and curtains.",
+            "reason": "The cited text lists these objects: 'desk lamp phone tablet chair bookshelf curtains hologram' and describes 'a man in a white outfit' and 'a holographic projection of another man's head.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man in a white outfit stands beside a desk' - exact match to nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'looking at a holographic projection of another man's head' - exact match to nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'My lord,' in the readable text section - exact match to nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'a lamp, a phone, a tablet, a chair, a bookshelf, and curtains' but does not explicitly mention 'desk lamp' as a single object; lists them separately as desk + lamp.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:53:28.548Z"
+}

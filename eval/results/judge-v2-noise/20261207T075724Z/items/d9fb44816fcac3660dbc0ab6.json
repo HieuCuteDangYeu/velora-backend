@@ -1,0 +1,96 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0128|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0128",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 9638,
+    "score": 0.40625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.40625,
+        "faithfulness": 0.5,
+        "citationPrecision": 0.5,
+        "citationRecall": 0.5,
+        "recall": 0.3125,
+        "vitalRecall": 0.2857142857142857,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 6
+        },
+        "claimList": [
+          {
+            "claim": "At 36 seconds, the text is \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "The visual description at 36s lists only a room, people and objects with no on-screen text; the quoted words appear only in the transcript speech, not as frame text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The indexed speech segment at 0–41.98 seconds includes \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "The transcript citation for 0–41.98s contains this exact quoted line as speech.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer gives no visual description of a group in a room with a staircase; it only quotes subtitle-like text at 36s.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer never mentions a visible man in a wheelchair; the wheelchair appears only inside the quoted speech.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not describe a woman in a pink dress in the frame.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not describe a woman in a purple dress in the frame.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not describe a man in a gray jacket in the frame.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention a window, curtains, or any visible scenery beyond the quoted text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer's speech quote includes 'Darius? On a wheelchair? How did this happen?', which states the same question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer's speech quote includes 'It's a long story.', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer's speech quote includes 'Sariah, please take him upstairs.', matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:36.663Z"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0123|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 13620,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 61.4 seconds shows: \"A bed with a dark blue comforter and pillows, and a gray upholstered headboard. bed headboard comforter pillows curtains window\".",
+            "reason": "Citation 1 is the 61.4s frame and its text contains the bed, dark blue comforter, pillows, gray upholstered headboard, and the keyword list verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment from 21.9 to 81.48 seconds includes the quoted passage beginning \"my permission. She-I-I didn't get She-You it...\" and ending \"...The patriarch didn't just hate werewolves, he loathed them. He killed my father.\"",
+            "reason": "The full quoted passage appears verbatim within the [21.9s-81.48s] segment of citation 2, the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the frame shows a bed with a dark blue comforter and pillows and a gray upholstered headboard.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes the speaker saying he always feels restless, like his wolf is always hungry for blood.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states that the restlessness stopped the moment she touched him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer has the question of whether touching Serenia made his wolf calm, then 'Yes,' and that he doesn't understand it.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states spells, shamans (transcribed 'shamas'), potions and chains, and that none of it works.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states the Patriarch struck again and four werewolves were killed on Adeba Street, framed as a news development.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer's garbled text still states the hearts were ripped out and the heads were nowhere to be found.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states the patriarch didn't just hate werewolves, he loathed them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states 'He killed my father.' in the speech segment.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:24:54.957Z"
+}

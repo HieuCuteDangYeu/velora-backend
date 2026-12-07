@@ -1,0 +1,126 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0006|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0006",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9910,
+    "score": 0.8535714285714285,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8535714285714285,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 0.85,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker questions if something is powerful.",
+            "reason": "Cited text: \"Robin, how did you become this powerful?\" is a question about Robin's power.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker expresses surprise.",
+            "reason": "Cited text includes \"What the fuck?\" as a reaction.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker states they have wanted to renovate the dump for years.",
+            "reason": "Cited text: \"Honestly, I've wanted to renovate at this dump for years.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker thanks the listener.",
+            "reason": "Cited text: \"So, thank you.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they do not care who the listener is.",
+            "reason": "Cited text: \"I don't care who you are.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims that with the listener's power they could conquer any nation they wanted.",
+            "reason": "Cited text: \"With power like yours, I could conquer any nation I wanted.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker claims they could crush the nation (it).",
+            "reason": "Cited text ends at \"Crush\" with no object; \"it\" and the rest of the sentence (\"anyone who...\") fall after 77.82s, outside the cited range.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says they have wanted to renovate the dump for years, matching the nugget's claim about 'this dump'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the speaker does not care who the listener is, which is the nugget's 'I don't care who you are.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says that with the listener's power they could conquer any nation they wanted, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says they thank the listener, a paraphrase of 'So, thank you.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says the speaker questions whether something is powerful, which covers the question 'powerful?'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER says only that the speaker expresses surprise; it does not state the exclamation 'What the fuck?'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the 'Rerr!' sound.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:16:12.399Z"
+}

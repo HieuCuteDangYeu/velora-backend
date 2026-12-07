@@ -1,0 +1,94 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0071|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0071",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7119,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man with gray hair is visible at 0.2 seconds.",
+            "reason": "Cited text states 'A man with gray hair' and its keyword line includes 'gray hair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is wearing a black coat.",
+            "reason": "Cited prose says 'a black outfit' and the keyword line includes 'black coat', so the cited text states it, though the prose is less specific.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is wearing a black shirt.",
+            "reason": "The cited keyword line includes 'black shirt'; the prose only says 'black outfit', so support rests on the keyword line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is wearing a silver cross necklace.",
+            "reason": "Cited text states 'wearing a silver cross necklace' directly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER opens with 'a man with gray hair', so a man being visible in the frame is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'a man with gray hair' directly, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says he wears 'a black coat and black shirt', which covers a black outfit; the nugget's detail is preserved.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly says 'black coat and black shirt', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says 'a silver cross necklace', matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:24:14.377Z"
+}

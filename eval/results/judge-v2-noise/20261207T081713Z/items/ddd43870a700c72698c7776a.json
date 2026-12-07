@@ -1,0 +1,85 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0008|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0008",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6499,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"bitch. What do you say? Should I cut her neck now, or after you refuse? When Eve pul... When Eve pul-drama. Wake the commander. Now. Qtar! Give Lord Jade. We it to me. found the crystal.\" occur in the video.",
+            "reason": "The answer's single quoted line matches citation 1's text (its 13.84s-81.96s row contains the same words in the same order, including \"bitch\" from \"Son of a bitch\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes \"Should I cut her neck now, or after you refuse?\", which states the question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes \"Now.\" verbatim within the segment text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"Wake the commander.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"Give Lord Jade.\" with the object left unclear, matching the nugget's unclear object.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes \"found the crystal.\" but does not name a subject; the content is still stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer keeps the truncated \"When Eve pul...\" fragment, leaving its meaning unclear as the nugget describes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer keeps \"Qtar!\" as a standalone exclamation without interpreting it, matching the unclear meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer shows the fragments and ellipsis but never says the segment is fragmentary, mis-heard, or that its meaning and uncertainty can't be confirmed.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:21:44.352Z"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0083|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0083",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6472,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "reason": "Citation 1 states an elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A visible object is a wooden beads woman scarf.",
+            "reason": "Citation 1 lists the phrase 'wooden beads woman scarf' as a visual detail, matching the claimed object.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states an elderly woman stands in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says the woman stands behind a curtain of wooden beads.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the woman is smiling.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer mentions her holding her hands together, which the nugget requires, and does not state this at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists a scarf among visible objects, though the wording ('wooden beads woman scarf') is garbled.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:00:10.070Z"
+}

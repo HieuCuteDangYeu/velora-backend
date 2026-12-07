@@ -1,0 +1,247 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0092|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0092",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 20005,
+    "score": 0.8333333333333334,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.84375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6875,
+        "vitalRecall": 0.5,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A person is wearing black pants and shoes.",
+            "reason": "Cited text states the person is wearing black pants and black shoes.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A person stands next to a scythe.",
+            "reason": "Cited text states a person stands next to a scythe.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The ground is wet and blood-stained.",
+            "reason": "Cited text states the ground is wet and blood-stained.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A yellow evidence marker is present.",
+            "reason": "Cited text states a yellow evidence marker is on the ground.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a person stands next to a scythe; the 'curved' detail is not stated but the scythe itself is.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the person wears black pants and black shoes, matching black trousers and black shoes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the ground is wet, which only partly matches 'glossy and dark'; 'dark' is not stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the ground is blood-stained, which conveys dark red stains without naming the colour.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly mentions a yellow evidence marker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says nothing about readable text or its absence in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8125,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.625,
+        "vitalRecall": 0.5,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A person wearing black pants and shoes stands next to a scythe.",
+            "reason": "Citation 1 states a person wearing black pants and shoes stands next to a scythe.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The ground is wet and blood-stained.",
+            "reason": "Citation 1 states the ground is wet, blood-stained ground.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a yellow evidence marker.",
+            "reason": "Citation 1 states there is a yellow evidence marker.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the person stands next to a scythe; the curved shape is implied by the scythe but not stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states black pants and black shoes, matching black trousers and black shoes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the ground is wet but does not mention glossy or dark.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says blood-stained ground, which conveys stains, but does not state dark red.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states a yellow evidence marker is present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says nothing about readable text, so the no-legible-text claim is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.84375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6875,
+        "vitalRecall": 0.5,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A person wearing black pants and shoes stands next to a scythe.",
+            "reason": "Citation 1 states 'A person wearing black pants and shoes stands next to a scythe'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The ground is wet and blood-stained.",
+            "reason": "Citation 1 states the ground is 'a wet, blood-stained ground'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A yellow evidence marker is on the ground.",
+            "reason": "Citation 1 states the ground is 'with a yellow evidence marker', which entails the marker is present on that ground.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says a person stands next to a scythe; 'curved' is not stated but is implied by the object.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the person wears black pants and shoes, matching black trousers and black shoes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the ground is wet, which is close to glossy, but never says it is dark.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the ground is blood-stained, which conveys red stains, though 'dark red' is not stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly mentions a yellow evidence marker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says nothing about readable text or its absence in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:43:01.085Z"
+}

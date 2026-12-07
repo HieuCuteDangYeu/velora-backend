@@ -1,0 +1,203 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0073|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 19483,
+    "score": 0.7619047619047619,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7619047619047619,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair wearing a gold armor outfit is visible.",
+            "reason": "Citation 1 states a woman with long blonde hair wearing a gold armor outfit.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A group of people is in the background.",
+            "reason": "Citation 1 states a group of people in the background.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is no readable text in the frame.",
+            "reason": "The cited text describes objects and people but never states that no readable text appears on screen.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states 'a woman with long blonde hair' as a visible object, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says the woman is wearing a gold armor outfit, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer lists 'a group of people in the background', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer never mentions the dialogue line or says anything about whether it is on screen, so this nugget is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7619047619047619,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair wearing a gold armor outfit is visible in the frame.",
+            "reason": "Citation 1 states 'A woman with long blonde hair wearing a gold armor outfit' at 34.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A group of people is visible in the background.",
+            "reason": "Citation 1 states 'with a group of people in the background' at 34.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is no readable text in the frame.",
+            "reason": "The cited text describes objects and people but says nothing about whether readable text is present, so the absence is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists 'a woman with long blonde hair' as an object, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the woman wears a gold armor outfit, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists 'a group of people in the background', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not mention the spoken line or whether it is on screen; it only describes visible objects and text.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7619047619047619,
+        "faithfulness": 0.6666666666666666,
+        "citationPrecision": 1,
+        "citationRecall": 0.6666666666666666,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair wearing a gold armor outfit is visible.",
+            "reason": "Citation 1 states a woman with long blonde hair wearing a gold armor outfit at 34.033s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A group of people is in the background.",
+            "reason": "Citation 1 states a group of people in the background.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is no readable text in the frame.",
+            "reason": "Citation 1 says nothing about readable text, so the absence of text is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists 'a woman with long blonde hair' as a visible object, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the woman is wearing a gold armor outfit, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer lists 'a group of people in the background', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not mention the dialogue line 'She's going to give him his offspring' at all, so it does not state the nugget's point about on-screen visibility.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:04.770Z"
+}

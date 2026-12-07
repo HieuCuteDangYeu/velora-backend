@@ -1,0 +1,94 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0096|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0096",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7285,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A close-up of a young man with brown hair and a beige collared shirt.",
+            "reason": "Citation 1 states the same description: a close-up of a young man with brown hair and a beige collared shirt.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A face is visible.",
+            "reason": "Citation 1 lists 'face' among the visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A shirt is visible.",
+            "reason": "Citation 1 lists 'shirt' among the visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A shirt collar button is visible.",
+            "reason": "Citation 1 lists 'collar button' (shirt collar button) among the visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer opens with 'A close-up of a young man', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the young man has brown hair.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states a beige collared shirt on the young man.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists 'a face' among visible details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions only 'a shirt collar button', a vague single item rather than a collar and a button stated as visible separately.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:28:01.728Z"
+}

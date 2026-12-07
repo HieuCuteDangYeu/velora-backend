@@ -1,0 +1,157 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0009|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 15515,
+    "score": 0.8611111111111112,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8611111111111112,
+        "faithfulness": 0.8888888888888888,
+        "citationPrecision": 1,
+        "citationRecall": 0.8888888888888888,
+        "recall": 0.8333333333333334,
+        "vitalRecall": 0.9,
+        "claims": 9,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Leyen says, \"seize her.\"",
+            "reason": "The cited text has \"Leyen, seize her,\" which addresses Leyen as a command; it does not state that Leyen spoke the line.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "\"Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment.\"",
+            "reason": "The quoted line appears verbatim in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The person tried to murder his bondmate under his own roof.",
+            "reason": "The cited text says \"You just tried to murder my bondmate, under my own roof.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is \"nothing!\"",
+            "reason": "The cited text has \"She is nothing!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She is \"a lowborn weed choking the legacy of House Silverthorn.\"",
+            "reason": "The cited text has \"A lowborn weed choking the legacy of House Silverthorn!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He would do it again, \"a thousand times!\"",
+            "reason": "The cited text has \"I would do it again, a thousand times!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "By the authority vested in him as Lord of House Silverthorn, he is stripping the person of their seat on the Silver Council, revoking access to the family wards, and placing them under house arrest pending trial for attempted murder of a bondmate to this house.",
+            "reason": "The cited text states all of these actions against the same person; the stray \"No!\" in \"to this No! house\" is a transcript interjection, not a negation of the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She was going to kill me. She was gonna pour that into my mouth and watch me die.\"",
+            "reason": "The quoted line appears verbatim in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He swears this on his mother's soul, on the undying stars, and on the blood that binds them.",
+            "reason": "The cited text has \"I swear this on my mother's soul, on the undying stars, on the blood that binds us\"; the pronoun differs but the sworn items match.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer reports 'seize her' but omits the speaker asking 'what is the meaning of this', so only half the nugget is stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "The peace offering is not mentioned anywhere in the answer.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states the 'Shadow essence in the moonbrath was one thing' contrast and that this is breachwaith poison forged in the sanded lands.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the breachwaith poison is punishable by eternal banishment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says he claims the person tried to murder his bondmate under his own roof.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'nothing!' and 'a lowborn weed choking the legacy of House Silverthorn' as the speaker's words.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says he declares he would do it again, 'a thousand times!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states stripping the seat on the Silver Council, revoking family ward access, and house arrest pending trial for attempted murder of a bondmate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes 'She was gonna pour that into my mouth and watch me die', where 'that' refers to the poison; the poison is not named explicitly in that sentence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer says he swears on his mother's soul, the undying stars, and the blood that binds them, but never states the content (the bondmate will never touch Leyen again); 'this' is left vague.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:28:15.292Z"
+}

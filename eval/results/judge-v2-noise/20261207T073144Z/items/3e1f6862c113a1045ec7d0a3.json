@@ -1,0 +1,126 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0014|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 16680,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment contains the phrase \"Hero's Return\".",
+            "reason": "The cited text includes \"The Broken Hero's Return\" within the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The word \"Outrider\" occurs in the segment.",
+            "reason": "The cited text includes \"Outrider\" after \"It's...\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The remark \"Oh, finally that's not a good idea.\" occurs in the segment.",
+            "reason": "The cited text includes \"Oh, finally that's not a good idea.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character named Shiroffs is mentioned.",
+            "reason": "The name \"Shiroffs\" appears in the cited text; the name is present, so the mention is supported.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The chant \"Yee-ah!\" is repeated many times.",
+            "reason": "The cited text repeats \"Yee-ah!\" roughly eight times in a row, which is many repetitions.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A speaker says \"Impressive.\"",
+            "reason": "The cited text contains \"Impressive.\" directly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A speaker says \"the powers really are hereditary.\"",
+            "reason": "The cited text contains \"I see the powers really are hereditary.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A speaker says \"Unfortunately, I'm going to have to end.\"",
+            "reason": "The cited text contains \"Unfortunately, I'm going to have to end\", cut off at the range boundary, which matches the quoted line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the segment has the word 'Outrider' followed by the remark 'Oh, finally that's not a good idea.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the chant 'Yee-ah!' is repeated many times after Shiroffs is mentioned.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says one speaker says 'Impressive,'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says a speaker observes that 'the powers really are hereditary'; the 'I see' wording is dropped but the claim matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'Unfortunately, I'm going to have to end' but never says the sentence is cut off or that the segment does not show how it ends.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:33:55.419Z"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9398,
+    "score": 0.4090909090909091,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4090909090909091,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The segment includes the quoted dialogue: \"Uh, yes, Commander. Then what's a servant doing here? ... You're accepted into the Royal Guard Training Program as a prison guard. That place is gonna eat you alive. Especially with our new prisoner. Our former former commander, Lord Jade.\"",
+            "reason": "Cited text stops at 'You're accepted into'; 'gonna eat you alive', 'new prisoner' and 'Lord Jade' are absent from it, so the quoted dialogue is not fully supported.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'Uh, yes, Commander... I..thought maybe..I could join the Kingsguard', keeping the hedged ellipses.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'Then what's a servant doing here?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'You? The Kingsguard?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'Then prove it!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'What the fuck?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'You've got guts. And you've got talent.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Nugget says the accepted-into group is not stated, but the answer states 'accepted into the Royal Guard Training Program as a prison guard', contradicting it.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:00:22.069Z"
+}

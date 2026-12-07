@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0090|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0090",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5855,
+    "score": 0.8125,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8125,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.625,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit walking in a room with gray lockers and fluorescent lights.",
+            "reason": "Citation 1 states a man in a white jumpsuit walking in a room with gray lockers and fluorescent lights.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include lockers, fluorescent lights, and boots.",
+            "reason": "Citation 1's second line lists lockers, fluorescent lights, jumpsuit and boots, so all three named objects appear.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a man in a white jumpsuit is in the frame, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the man is walking; it never mentions one foot forward or a standing stance.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer describes a room with gray lockers, which conveys a gray locker room as a paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the room has fluorescent lights, matching the lighting nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says nothing about readable text or its absence in the frame.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:47.340Z"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0074|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0074",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7677,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A hospital room scene is shown at 64 seconds.",
+            "reason": "Citation 1 text begins 'A hospital room scene with a man lying in bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man is lying in bed.",
+            "reason": "Citation 1 text states 'a man lying in bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "An older woman is standing beside the man.",
+            "reason": "Citation 1 text states 'an older woman and a younger woman standing beside him'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A younger woman is standing beside the man.",
+            "reason": "Citation 1 text states 'a younger woman standing beside him'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A hospital bed monitor is visible.",
+            "reason": "Citation 1 text lists 'hospital bed monitor' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Power outlets are visible.",
+            "reason": "Citation 1 text lists 'power outlets' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A chair is visible.",
+            "reason": "Citation 1 text lists 'chair' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER opens with 'A hospital room scene shows', stating the nugget directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says 'a man lying in bed', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says an older woman is standing beside him ('an older woman and a younger woman standing beside him').",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says a younger woman is standing beside him, in the same clause as the older woman.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER never says a hospital bed is visible; it mentions 'lying in bed' and 'a hospital bed monitor', which only implies a hospital bed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER lists 'a hospital bed monitor', so a monitor is stated as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER lists 'power outlets' among the visible items.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER lists 'a chair' among the visible items.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:25:04.541Z"
+}

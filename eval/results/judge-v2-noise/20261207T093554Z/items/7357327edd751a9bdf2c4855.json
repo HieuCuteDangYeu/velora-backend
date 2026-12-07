@@ -1,0 +1,136 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0188|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0188",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6898,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 0.8571428571428571,
+        "citationPrecision": 1,
+        "citationRecall": 0.8571428571428571,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 7 opens with a dinner scene",
+            "reason": "Citation 1 explicitly states 'dinner is ready they're waiting for you at the table'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The dinner scene involves Darius",
+            "reason": "Citation 1 mentions 'Darius' multiple times in the opening dialogue",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The dinner scene involves Emily",
+            "reason": "Citation 1 explicitly names 'Emily' in the dialogue",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There are accusations of promiscuity in Episode 7",
+            "reason": "Citation 1 contains 'Isn't this the whore Darius brought home?' and 'What his mate is a whore?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with an emotional confrontation about a child",
+            "reason": "Citation 2 contains dialogue about 'your child' and 'She's our baby'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 involves accusations of abandonment",
+            "reason": "Citation 2 explicitly states 'What sort of man abandons his own child?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 involves guilt",
+            "reason": "The word 'guilt' does not appear in Citation 2; emotional tone is not the same as explicit statement",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Darius's Okay, dinner is ready they're waiting for you at the table Have a seat' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains 'Isn't this the whore Darius brought home?' and 'Emily, don't say things like that' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'She's Darius guest. She's not his guest aunt. She's his mate his mate' matching the nugget's description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'you don't have to use the cutlery, you can just use the spoon' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'for a few blissful seconds i forgot where i was. just lost in how delicious the food tasted' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains 'I have to do this. For her. He has to see her. He has to understand' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes both 'I told you to abort that thing' and 'Get out of here' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER contains 'You're a monster! What sort of man abandons his own child?' matching the nugget's claims.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:50:26.156Z"
+}

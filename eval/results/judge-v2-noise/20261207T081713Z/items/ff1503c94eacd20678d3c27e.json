@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0036|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6263,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into the Royal Guard Training Program as a prison guard. That place is gonna eat you alive. Especially with our new prisoner. Our former former commander. commander, Lord Jade.\" (these words occur in the video)",
+            "reason": "The cited text supports only the words through 'as a prison guard.'; 'That place is gonna eat you alive... Lord Jade' does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer opens with the exact words \"Then prove it!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer includes the exclamation \"What the fuck?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says \"You've got guts.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says \"And you've got talent.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer says \"You're accepted into the Royal Guard Training Program as a prison guard.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer says \"That place is gonna eat you alive.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer says \"Especially with our new prisoner,\" which matches the nugget's claim that the place is harder because of a new prisoner.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:19:48.745Z"
+}

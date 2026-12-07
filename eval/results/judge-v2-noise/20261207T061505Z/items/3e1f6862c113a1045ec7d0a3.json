@@ -1,0 +1,124 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0014|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 15802,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.875,
+        "citationPrecision": 1,
+        "citationRecall": 0.875,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 8,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with the phrase \"Hero's Return\".",
+            "reason": "Citation 1 text starts its 2.42s line with \"Hero's Return\", matching the range start.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Hero's Return\" is followed by the word \"Outrider\".",
+            "reason": "Cited text reads \"Hero's Return It's... Outrider\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment includes the remark \"Oh, finally that's not a good idea.\"",
+            "reason": "Cited text contains \"Oh, finally that's not a good idea.\" after \"Outrider\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character named Shiroffs is mentioned.",
+            "reason": "The name \"Shiroffs\" appears in the cited text, but the text never says it is a character.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "After Shiroffs, the chant \"Yee-ah!\" is repeated many times.",
+            "reason": "Cited text has \"Shiroffs\" followed by repeated \"Yee-ah!\" (about eight times in the longest lines).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker says \"Impressive.\"",
+            "reason": "Cited text contains \"Impressive.\" after the chant; the transcript does not name the speaker, which the claim does not assert.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker observes that \"the powers really are hereditary.\"",
+            "reason": "Cited text reads \"I see the powers really are hereditary.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment concludes with \"Unfortunately, I'm going to have to end.\"",
+            "reason": "Cited range ends at 94.5s with \"Unfortunately, I'm going to have to end\"; the following words \"the bloodline\" fall outside the range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER says the segment begins with 'Hero's Return', then 'Outrider', then the remark 'Oh, finally that's not a good idea', which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says 'Shiroffs' is mentioned, after which the chant 'Yee-ah!' is repeated many times, which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says one speaker then says 'Impressive', which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says a speaker 'observes that the powers really are hereditary'; it drops the 'I see' lead-in, which is not a name, number or negation, so the claim is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'Unfortunately, I'm going to have to end' but presents it as the conclusion and never says the sentence is cut off, so the truncation part of the nugget is missing.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:18:03.267Z"
+}

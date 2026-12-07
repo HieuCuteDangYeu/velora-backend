@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0182",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "condition": "t0",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 2\" (startSec:0, endSec:60.92):**\n*   \"She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three.\"\n*   \"She- Look at your arm. You have two more.\"\n*   \"She- Was the man a monster?\"\n*   \"She- Well, I guess he couldn't get enough of me.\"\n*   \"She- You seem to really love this.\"\n*   \"She- Are you really going to let them use your body this way?\"\n*   \"She- Wake up, Sariah. This is our life now.\"\n*   \"She- No.\"\n*   \"She- There was no way I was gonna let that be my reality.\"\n*   \"She- spread my legs for a stranger?\"\n*   \"She- let just any man shove him side me like I was some toy?\"\n*   \"She- no way.\"\n*   \"She- Sariah, step up. please.\"\n*   \"She- I can't attend to a client.\"\n*   \"what do you mean? you're in a brothel, you work.\"\n*   \"She calms his savage wolf-race-human-temptation.\"\n*   \"She calms his savage wolf-race-human-temptation.\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0, endSec:58.48):**\n*   \"I have to do this.\"\n*   \"For her.\"\n*   \"He has to see her.\"\n*   \"He has to understand.\"\n*   \"Miranda, what are you doing here?\"\n*   \"Cornelius, please.\"\n*   \"I've brought your child.\"\n*   \"She's our baby.\"\n*   \"Let's raise her together.\"\n*   \"I can't do it alone.\"\n*   \"What child?\"\n*   \"I told you to abort that thing.\"\n*   \"Get out of here.\"\n*   \"You're a monster!\"\n*   \"What sort of man abandons his own child?\"\n*   \"Shut up.\"\n*   \"She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "ce19b737-458f-44df-bc70-6a893b26169c",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 2",
+        "startTime": 0,
+        "endTime": 60.92,
+        "quote": "She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three. She- Look at your arm. You have two more. She- Was the man a monster? She- Well, I guess he couldn't get enough of me. She-"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-07T06:58:24.963Z"
+}

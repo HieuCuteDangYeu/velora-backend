@@ -1,0 +1,114 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0176|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12719,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 14 clip contains the quoted line: \"She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius... Just hold on.\"",
+            "reason": "The quoted line is one claim that these words occur; citation 1 contains the full quoted text within 0-44.88s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the quoted line: \"I have to do this. For her. He has to see her... Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "The quoted line is one claim that these words occur; citation 2 contains the full quoted text within 0-58.48s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 14's opening segment centers on Darius, the Patriarch and a weapon.",
+            "reason": "Citation 1 repeatedly names Darius and the Patriarch and discusses a sickle as the Patriarch's signature weapon.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a personal conflict about a child and emotional pleas.",
+            "reason": "Citation 2 has Miranda and Cornelius arguing over 'your child', with pleas like 'Cornelius, please' and 'I can't do it alone'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes Episode 14's opening line 'She calms his asses Mr. Ken', matching the garbled caption as the nugget describes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes 'any scrap of information could put me one step closer to the Patriarch' and 'I need to pass Darius'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes 'look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes 'Dammit, Darius. I'll take you to the hospital. Just hold on.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'I have to do this. For her. He has to see her. He has to understand.' without naming the speaker, which the nugget does not require.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes 'Cornelius, please. I've brought your child. She's our baby. Let's raise her together.' with Miranda and Cornelius named in the quoted text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer quotes 'I can't do it alone.' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer quotes 'What child? I told you to abort that thing. Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer quotes 'You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:52:15.324Z"
+}

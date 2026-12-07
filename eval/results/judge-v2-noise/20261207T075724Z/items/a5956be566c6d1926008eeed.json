@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0135|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 10100,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 48 seconds, the frame shows a man and a woman in a dimly lit room.",
+            "reason": "Citation 1 describes a man and woman in a dimly lit room at 48s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The man is wearing a red dress and a cross necklace.",
+            "reason": "Citation 1 lists 'red dress' and 'cross necklace' as keywords but does not attribute them to the man, so the attribution is unstated.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A window and a bed are visible.",
+            "reason": "Citation 1 lists 'window' and 'bed' among the visible details at 48s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment at 0.38–59.98 seconds includes the quoted passage beginning 'Was this really happening?' and ending 'Wait, why are you?'.",
+            "reason": "Citation 2 transcript contains the quoted passage verbatim within 0.38–59.98s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the frame shows a man and a woman in a dimly lit room, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists the man, woman, red dress, cross necklace, window and bed as visible, though not framed as a tag list; all items are stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the speaker asking whether this was really happening and really how they would lose virginity, to a stranger in a cold room not walked into willingly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes the repeated commands: get clothes off, turn around, hands and knees, face me.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes the speaker asking whether the man was British, that his accent wasn't British, and what he meant.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes the speaker asking \"was this man a maniac?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"come with me right now\", \"In the lead!\", and \"Why are you? Wait, why are you?\" within the speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes the line \"She calms his savage wolf mate.\" verbatim.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:57:52.101Z"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0127|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0127",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 12834,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A medical professional in blue scrubs tends to a patient's heavily bandaged and blood-stained leg in a hospital setting.",
+            "reason": "Citation 1 describes a medical professional in blue scrubs tending a heavily bandaged, bloodied leg in a hospital setting; 'bloodied' matches 'blood-stained'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says: \"Ssorea Don't let go of his hands, Sariah He Ssorea won't do anything. Please, treat his wound. ... He strangled a nurse. ... I'm sorry, doctor.\"",
+            "reason": "Citation 2's transcript contains the full quoted passage word for word, including every sentence between the elided parts; the 'speaker says' attribution is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the blue-scrubs medical professional tending a heavily bandaged, blood-stained leg in a hospital setting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the scene is a hospital setting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer never mentions the frame tags (hospital bed, medical equipment, etc.); it only gives the visual description.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes the speaker saying not to let go of his hands, to treat his wound, and that he is losing too much blood.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes the speaker saying 'He's calm now.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes that tissues and muscles are badly damaged and he might need surgery.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes that Mr. Devonia's behavior was reported: he strangled a nurse, destroyed things, and was extremely aggressive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes the speaker saying 'I'm sorry, doctor.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:47:48.536Z"
+}

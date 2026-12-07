@@ -1,0 +1,128 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0032|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0032",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6205,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.75,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Compassion is at 90%",
+            "reason": "The cited text explicitly states 'Compassion 90%' multiple times.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "the crystal hasn't measured compassion since Outrider",
+            "reason": "The cited text directly states this phrase.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A girl defeated you",
+            "reason": "The cited text explicitly states 'A girl defeated you.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "which is embarrassing",
+            "reason": "The word 'Embarrassing' appears immediately after the defeat statement.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "the speaker says they must do everything themselves",
+            "reason": "The cited text states 'I have to do everything myself.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They repeatedly mention Robin",
+            "reason": "The name 'Robin' appears multiple times throughout the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "and a death‑drama",
+            "reason": "The phrase 'a death-drama' appears multiple times in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Compassion is at 90%' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER does not mention the question mark after 'Compassion' that indicates the reading is questioned; it states it as fact.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'the crystal hasn't measured compassion since Outrider' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'A girl defeated you' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'which is embarrassing' and 'the speaker says' they must do everything, capturing the embarrassment sentiment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'the speaker says they must do everything themselves' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER mentions 'They repeatedly mention Robin and a death‑drama' which captures the repetition and garbled nature, though it doesn't explicitly note the garbling.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:39:10.212Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep2|rag-coverage-v6-enriched-20261014-01-0082",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0082",
+    "condition": "t0.7",
+    "answer": "A man in a white spacesuit with a black and red collar looks directly at the camera with a serious expression. The readable text is: \"I hope you understand now\" and \"spacesuit collar man\".",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "58e8004b-c030-4243-9fce-eb8f69ff1fa8",
+        "evidenceType": "VISUAL",
+        "title": "The Broken Hero's Return Episode 51",
+        "startTime": 28,
+        "endTime": 28,
+        "quote": "A man in a white spacesuit with a black and red collar looks directly at the camera with a serious expression. I hope you understand now spacesuit collar man"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-07T06:36:23.045Z"
+}

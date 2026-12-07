@@ -1,0 +1,141 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0021|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0021",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6194,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "you have a son",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "you violated the Empire's most sacred law",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "only the Emperor may produce offspring",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "throw him in prison",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "fascinating",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "take her to purification",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s] (with ellipsis in original: 'Take her... to purification').",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Spanx-Blo-sat",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Vogar Planet, Quantum Jump Distance Three Stellar Spans displaying",
+            "reason": "Phrase appears verbatim in the cited transcript at [32.08s-77.76s].",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'you have a son' matching the nugget's quoted dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'you violated the Empire's most sacred law' matching the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'only the Emperor may produce offspring' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'throw him in prison' matching the command with the pronoun 'him'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the word 'fascinating' as a line of dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'take her to purification' matching the command with the pronoun 'her'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Vogar Planet' naming the planet as required by the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'Quantum Jump Distance Three Stellar Spans displaying' matching the on-screen text.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:38:16.093Z"
+}

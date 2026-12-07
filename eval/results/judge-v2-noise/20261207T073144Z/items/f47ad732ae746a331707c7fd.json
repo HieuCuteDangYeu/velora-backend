@@ -1,0 +1,310 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0188|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0188",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 44551,
+    "score": 0.8654761904761905,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8392857142857143,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 0.9,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 7 clip contains the words: \"Darius's Okay, dinner is ready they're waiting for you at the table Have a seat Isn't this the whore Darius brought home? ... all this drama for nothing.\"",
+            "reason": "The quoted line matches citation 1's text word for word across the full range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the words: \"I have to do this. For her. He has to see her. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "The quoted line matches citation 2's text word for word across the full range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 7 opens with a tense dinner scene involving Darius, Emily and accusations of promiscuity.",
+            "reason": "Citation 1 has a dinner invitation, Darius and Emily named, and \"the whore Darius brought home\"; \"tense\" is a tone word and is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with an emotional confrontation about a child, guilt and accusations of abandonment.",
+            "reason": "Citation 2 supports the confrontation about a child and the abandonment accusation, but guilt is never stated or shown in the text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes Episode 7 opening with \"Darius's Okay, dinner is ready they're waiting for you at the table\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Isn't this the whore Darius brought home?\" and Emily being told \"don't say things like that\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states \"She's Darius guest. She's not his guest aunt. She's his mate his mate.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"you don't have to use the cutlery, you can just use the spoon.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"for a few blissful seconds i forgot where i was... lost in how delicious the food tasted\"; the speaker is not labelled as a narrator but the content matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer opens Episode 1 with \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains \"Miranda, what are you doing here?\" and \"I've brought your child. ... Let's raise her together.\" but does not explicitly attribute the child line to Miranda or say she arrives.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes \"I told you to abort that thing. Get out of here.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes \"You're a monster!\" and \"What sort of man abandons his own child?\" verbatim.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8571428571428572,
+        "faithfulness": 0.75,
+        "citationPrecision": 1,
+        "citationRecall": 0.75,
+        "recall": 0.9642857142857143,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 7 contains the quoted line \"Darius's Okay, dinner is ready ... all this drama for nothing.\"",
+            "reason": "Citation 1 contains the full quoted line in the same order, with no changes.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 1 contains the quoted line \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 contains the full quoted line in the same order, with no changes.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 7 opens with a dinner scene involving Darius, Emily and accusations of promiscuity.",
+            "reason": "Citation 1 opens with 'dinner is ready', names Darius and Emily, and has 'whore' accusations; 'tense' is a tone word and is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with an emotional confrontation about a child, guilt and accusations of abandonment.",
+            "reason": "Citation 2 shows a confrontation about a child and 'What sort of man abandons his own child?', but guilt is never stated in the text, only accusations.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes Episode 7's opening line 'Okay, dinner is ready they're waiting for you at the table' attributed to Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes 'Isn't this the whore Darius brought home?' and Emily being told 'don't say things like that'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes 'She's Darius guest. She's not his guest aunt. She's his mate his mate.' matching the guest-to-mate shift.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes 'you don't have to use the cutlery, you can just use the spoon.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'for a few blissful seconds i forgot where i was... lost in how delicious the food tasted' but does not attribute it to a narrator or state it is the segment's ending.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER opens Episode 1 with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes 'Miranda, what are you doing here?' and 'I've brought your child... Let's raise her together', though it does not explicitly say Miranda arrives.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes 'I told you to abort that thing. Get out of here.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER quotes 'You're a monster!' and 'What sort of man abandons his own child?' verbatim.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.9,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 0.8,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 7 clip contains the quoted lines: \"Darius's Okay, dinner is ready ... what the hell was that? all this drama for nothing.\"",
+            "reason": "The quoted block matches citation 1's text word for word, including the dinner, Emily, whore and spoon lines.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 clip contains the quoted lines: \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "The quoted block matches citation 2's text word for word, including Miranda, Cornelius, the child and the monster lines.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 7 opens with a tense dinner scene involving Darius and Emily.",
+            "reason": "Citation 1 has the dinner being served, a seat offered, and Darius and Emily both speaking; 'tense' is a tone word and is not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 7 opens with accusations of promiscuity.",
+            "reason": "Citation 1 has the guest called 'the whore Darius brought home' and Emily repeating the accusation, which directly entails accusations of promiscuity.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with an emotional confrontation about a child, guilt and accusations of abandonment.",
+            "reason": "Citation 2 supports the child and abandonment accusations, but the word or fact of 'guilt' is not stated or directly entailed in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes Episode 7 opening line 'Darius's Okay, dinner is ready they're waiting for you at the table', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer has 'Isn't this the whore Darius brought home?' and 'Emily, don't say things like that.' in Episode 7.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer has 'She's Darius guest. She's not his guest aunt. She's his mate his mate.' matching the guest/mate description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer has 'you don't have to use the cutlery, you can just use the spoon.' in Episode 7.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes 'for a few blissful seconds i forgot where i was... lost in how delicious the food tasted'; it does not name a narrator, but the content is stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer opens Episode 1 with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'Miranda, what are you doing here?' and 'I've brought your child... Let's raise her together', though it does not explicitly attribute the lines to Miranda.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer contains 'I told you to abort that thing. Get out of here.' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer contains 'You're a monster!' and 'What sort of man abandons his own child?' in Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:55:23.271Z"
+}

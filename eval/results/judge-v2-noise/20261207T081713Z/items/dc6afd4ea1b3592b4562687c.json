@@ -1,0 +1,83 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0077|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5752,
+    "score": 0.8636363636363636,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8636363636363636,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7272727272727273,
+        "vitalRecall": 0.7,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair standing outside, shielding her eyes from the sun.",
+            "reason": "Citation 1 states the same thing: a woman with long blonde hair standing outside, shielding her eyes from the sun.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include a sun, a tree, and grass.",
+            "reason": "Citation 1 lists sun, tree and grass among its visible details.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states a woman with long blonde hair is in the frame, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer says she is standing outside, which matches standing outdoors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says she is shielding her eyes from the sun but never says one arm is raised to the forehead; this is only a vague implication.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer lists a tree among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer lists grass among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer says nothing about readable text, so it does not state that no readable text is legible.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:20:54.745Z"
+}

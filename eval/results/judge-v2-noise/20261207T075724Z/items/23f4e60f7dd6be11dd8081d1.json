@@ -1,0 +1,330 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0172|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0172",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12824,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 31,
+        "supported": 31,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "She-human Temptation",
+            "reason": "Quoted line appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She-human Temptation Miss!",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Darius is back!",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Darius! You've been away for so long!",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She-human Temptation Mom, it was just one week.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "It's I needed to clear my head.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Your your wolf again.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "mate hasn't come out of her room once, Darius.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There's You a way you look at her.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "don't look at her like she's your mate.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "You look at her indifferently.",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nothing.",
+            "reason": "Word appears in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Why is that?",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "She's That's human. not",
+            "reason": "Phrase appears verbatim in cited text of Episode 10.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "I have to do this.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "For her.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to see her.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "He has to understand.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Miranda, what are you doing here?",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Cornelius, please.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I've brought your child.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She's our baby.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Let's raise her together.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I can't do it alone.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What child?",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I told you to abort that thing.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Get out of here.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "You're a monster!",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "What sort of man abandons his own child?",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Shut up.",
+            "reason": "Phrase appears verbatim in cited text of Episode 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She calms his savage wolf.",
+            "reason": "Phrase appears in cited text of Episode 1 (followed by narto-drama tag).",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists 'Darius is back!', 'You've been away for so long!', 'Mom, it was just one week.' and 'I needed to clear my head' under Episode 10, though without speaker labels.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states \"mate hasn't come out of her room once, Darius.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states \"You look at her indifferently\" and \"don't look at her like she's your mate.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes the line \"Why is that?\" under Episode 10, matching Darius asking why.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes \"I've brought your child\" and \"Let's raise her together\" under Episode 1; the 'at Cornelius's door' setting is only implied by \"Miranda, what are you doing here?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states \"She's our baby.\" and \"I can't do it alone.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states \"I told you to abort that thing.\" and \"Get out of here.\" under Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer states \"You're a monster!\" and \"What sort of man abandons his own child?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes the line \"Shut up.\" under Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:04:40.675Z"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0024|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 11246,
+    "score": 0.5576923076923077,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5576923076923077,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 0.6153846153846154,
+        "vitalRecall": 0.75,
+        "claims": 4,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "A hundred thousand people in the stadium.",
+            "reason": "Cited text says \"More than a hundred thousand people in the stadium\"; the answer drops \"more than\" and states an exact figure, a changed number qualifier.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Millions more are watching live.",
+            "reason": "Cited text says \"millions more watching live.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"What happened? How did you escape? Harold, he saved us. So he's dead? Hey.\"",
+            "reason": "The exact quoted sequence appears in the cited text at 28.52s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I was worried about you. What about you? Me too. But I promised you, I always come back. What the hell? I th-I thought that was the vibe. Guys, behave. Come with me. Try not to kill each other.\"",
+            "reason": "Only \"I was worried about you. What about you? Me too.\" is visible; the cited text is truncated at \"[31.5s-\", so the remaining quoted words are not in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'A hundred thousand people in the stadium', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'millions more are watching live', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not include the 'Que padre! Que padre?' line.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer does not include the 'Miren! Gringos!' line.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not include 'You're all alive'; its only related wording is 'Guys, behave', which is different.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'What happened? How did you escape?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'Harold, he saved us.', stating Harold saved them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'So he's dead?' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes 'Hey.' but never states the segment ends mid-sentence at 'Hey. I'; it continues with other text instead.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:08.783Z"
+}

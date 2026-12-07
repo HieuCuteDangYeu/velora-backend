@@ -1,0 +1,226 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0175|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0175",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 9323,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 18,
+        "supported": 18,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 13's first segment mentions 'The Patriarch again'",
+            "reason": "Citation 1 begins with 'The Patriarch again' in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment mentions 'Mrs. Opaline'",
+            "reason": "Citation 1 contains 'I'm sorry, Mrs. Opaline' in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment mentions 'Soraya'",
+            "reason": "Citation 1 contains 'It's been years, Soraya' in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment states 'The Patriarch killed my husband, Darius's father'",
+            "reason": "Citation 1 contains this exact statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment states 'Werewolves are supposed to take the throne of Alpha at 20'",
+            "reason": "Citation 1 contains this statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment states 'Darius had to take it at 16'",
+            "reason": "Citation 1 contains 'But Darius, he had to take it at 16' in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment mentions Darius had an uncontrollable wolf",
+            "reason": "Citation 1 states 'Darius has a problem with his wolf' and 'He cannot control his wolf'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment states 'From the first time he shifted, his wolf didn't seem normal'",
+            "reason": "Citation 1 contains this statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 13's first segment states 'He cannot control his wolf'",
+            "reason": "Citation 1 contains this exact statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment mentions 'Miranda'",
+            "reason": "Citation 2 contains 'Miranda, what are you doing here?' in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment mentions 'Cornelius'",
+            "reason": "Citation 2 contains 'Cornelius, please' in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment states 'I've brought your child'",
+            "reason": "Citation 2 contains this exact statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment states 'She's our baby'",
+            "reason": "Citation 2 contains this exact statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment states 'I told you to abort that thing'",
+            "reason": "Citation 2 contains this exact statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment states 'You're a monster'",
+            "reason": "Citation 2 contains this exact statement in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1's first segment asks 'What sort of man abandons his own child?'",
+            "reason": "Citation 2 contains this exact question in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 13's opening segment mentions the Patriarch, Darius and his uncontrollable wolf",
+            "reason": "Citation 1 contains all three elements: 'The Patriarch', 'Darius', and 'He cannot control his wolf'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a child and accusations of abandonment",
+            "reason": "Citation 2 contains 'I've brought your child' and 'What sort of man abandons his own child?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon' matching the nugget's core claims.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'The Patriarch killed my husband, Darius's father' with the speaker identifying as the husband's widow.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy' matching all details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER says 'his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf' covering untamed, restless, and lack of control.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything' matching both claims.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone' covering all elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'Get out of here. You're a monster! What sort of man abandons his own child?' covering all three components.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I told you to abort that thing' in the context of the child, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:49:27.511Z"
+}

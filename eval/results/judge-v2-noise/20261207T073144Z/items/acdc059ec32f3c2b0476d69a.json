@@ -1,0 +1,88 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0136|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 11531,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A close-up of a man with gray hair wearing a black shirt.",
+            "reason": "Citation 1 describes a close-up shot of a man with gray hair and a black shirt, which matches the visual claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says: \"Darius Darius is there a problem? you didn't like our service? we can get you another girl, someone more… compliant? i want this one. [...] i'm taking her with me. Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?\"",
+            "reason": "Citation 2 contains the full quoted sequence in the same order, differing only in ellipsis and punctuation, so the speech is present in the transcript.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the visual as a close-up of a man with gray hair wearing a black shirt, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes Darius being asked if there is a problem, whether the service was not liked, and the offer of another girl, \"more… compliant\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes \"i want this one\" and the line that he is taking her with him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes \"depot at two million dollars\", which states the two-million price.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes \"Of course, Mr. Darius. Absolutely. She's yours. Take her.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes \"what the hell was going… on?\" (slightly garbled ordering) and \"What is wrong with you? Who are you?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes \"you can't\" appearing before the later \"i'm taking her with me\" line, so the nugget's content is stated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:50:51.145Z"
+}

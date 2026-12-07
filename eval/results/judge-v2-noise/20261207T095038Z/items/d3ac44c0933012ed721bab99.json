@@ -1,0 +1,50 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0007|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0007",
+    "answerType": "QUOTE",
+    "ms": 4827,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "\"Hero's Return Wait... you're Outrider?\" is the first complete sentence in the indexed transcript segment spanning 10.3–48.6 seconds",
+            "reason": "The exact quoted text appears verbatim at the beginning of the cited range [10.3s-48.6s]",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The nugget claims the first complete sentence is \"you're Outrider?\" but the ANSWER includes \"Hero's Return Wait... you're Outrider?\" which is the actual first complete sentence; the nugget's identification is incomplete/incorrect.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:53:12.893Z"
+}

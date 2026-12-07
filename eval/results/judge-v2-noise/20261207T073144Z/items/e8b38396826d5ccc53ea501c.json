@@ -1,0 +1,305 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0077|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 24511,
+    "score": 0.8560606060606061,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8257575757575758,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.8,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible in the sampled frame.",
+            "reason": "Cited text says 'A woman with long blonde hair standing outside'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tree is visible in the sampled frame.",
+            "reason": "Cited keyword line lists 'tree'; the sentence describes only the woman and the sun, so the tree rests on the keyword line alone.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Grass is visible in the sampled frame.",
+            "reason": "Cited keyword line lists 'grass'; no descriptive sentence mentions grass.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The sun is visible in the sampled frame.",
+            "reason": "Cited text says the woman is 'shielding her eyes from the sun' and the keyword line lists 'sun'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is standing outside and shielding her eyes from the sun.",
+            "reason": "Cited text says 'A woman with long blonde hair standing outside, shielding her eyes from the sun.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible in the sampled frame.",
+            "reason": "Cited text describes objects but never states that no readable text is present, so this negative claim is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman with long blonde hair is in the frame, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the woman is standing outside, which matches standing outdoors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says she is shielding her eyes from the sun but never mentions one arm raised to the forehead.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists 'a tree' (singular), while the nugget says trees (plural); the count is changed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists grass among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states that no readable text is visible, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8712121212121212,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.9,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible.",
+            "reason": "Cited text describes a woman with long blonde hair standing outside.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A tree is visible.",
+            "reason": "Cited text keyword line lists 'tree'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Grass is visible.",
+            "reason": "Cited text keyword line lists 'grass'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The sun is visible.",
+            "reason": "Cited text mentions shielding eyes from the sun and lists 'sun'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is standing outside and shielding her eyes from the sun.",
+            "reason": "Cited text states she is standing outside, shielding her eyes from the sun.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text describes objects and people but never states that no readable text is present; the absence of a text mention does not directly entail this.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a woman with long blonde hair is visible, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the woman is standing outside, which matches the outdoor-standing nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says she is shielding her eyes from the sun but never mentions an arm raised to the forehead, so the specific arm/forehead detail is only vaguely covered.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists a tree among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists grass among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer explicitly states no readable text is visible.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8712121212121212,
+        "faithfulness": 0.8333333333333334,
+        "citationPrecision": 1,
+        "citationRecall": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.9,
+        "claims": 6,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Objects include a woman with long blonde hair.",
+            "reason": "Cited text describes 'A woman with long blonde hair standing outside'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects include a tree.",
+            "reason": "Cited text's keyword line lists 'tree' as a visible item.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects include grass.",
+            "reason": "Cited text's keyword line lists 'grass' as a visible item.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Objects include the sun.",
+            "reason": "Cited text mentions 'sun' in the description and keyword line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The woman is standing outside and shielding her eyes from the sun.",
+            "reason": "Cited text states 'standing outside, shielding her eyes from the sun'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "No readable text is visible.",
+            "reason": "Cited text never mentions on-screen text, so the absence of readable text is not stated or entailed.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states a woman with long blonde hair is visible, which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER says the woman is standing outside, matching the outdoors nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER says she is shielding her eyes from the sun but never states an arm raised to the forehead; this is only a vague related description.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists a tree among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER lists grass among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER explicitly says no readable text is visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:56.798Z"
+}

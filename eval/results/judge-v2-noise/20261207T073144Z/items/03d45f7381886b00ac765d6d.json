@@ -1,0 +1,160 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0024|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0024",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12442,
+    "score": 0.95,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.95,
+        "faithfulness": 0.9,
+        "citationPrecision": 1,
+        "citationRecall": 0.9,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 10,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says there are a hundred thousand people in the stadium and millions more watching live.",
+            "reason": "Cited text says 'More than a hundred thousand people'; the answer drops 'more than' and states an exact figure.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "\"Que padre!\" occurs in the video.",
+            "reason": "Cited text contains 'Que padre!'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Que padre?\" occurs in the video.",
+            "reason": "Cited text contains 'Que padre?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Miren! Gringos!\" occurs in the video.",
+            "reason": "Cited text contains 'Miren! Gringos!'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You're all alive.\" occurs in the video.",
+            "reason": "Cited text contains 'You're all alive.'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"What happened?\" occurs in the video.",
+            "reason": "Cited text contains 'What happened?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"How did you escape?\" occurs in the video.",
+            "reason": "Cited text contains 'How did you escape?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Harold, he saved us.\" occurs in the video.",
+            "reason": "Cited text contains 'Harold, he saved us.'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"So he's dead?\" occurs in the video.",
+            "reason": "Cited text contains 'So he's dead?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Hey. I\" occurs in the video.",
+            "reason": "Cited text ends with 'Hey. I' at the segment's end.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states that there are a hundred thousand people in the stadium, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states that millions more are watching live, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer includes the exclamation \"Que padre!\" followed by \"Que padre?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer includes the exclamations \"Miren! Gringos!\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes the statement \"You're all alive.\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes both questions \"What happened?\" and \"How did you escape?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer says a speaker states \"Harold, he saved us.\", which matches the nugget that Harold saved them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer quotes the question \"So he's dead?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The answer says the segment ends with the words \"Hey. I\", matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:00.619Z"
+}

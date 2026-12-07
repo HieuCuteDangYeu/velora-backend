@@ -1,0 +1,305 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0187|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 44376,
+    "score": 0.8333333333333334,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8181818181818181,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6363636363636364,
+        "vitalRecall": 0.625,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Episode 6 opening transcript quoted line: \"Hors Bessie. Get her out of that blanket. ... Could I really feel safe, Tear?\" occurs in the video.",
+            "reason": "Citation 1 contains every sentence of the quoted Episode 6 line in the same order; the ellipsis skips nothing quoted.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opening transcript quoted line: \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\" occurs in the video.",
+            "reason": "Citation 2 contains every sentence of the quoted Episode 1 line in order; the omitted middle is elided by the answer's ellipsis and the hyphen is a caption fix.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 6 begins with instructions about Bessie, blankets, and explicit werewolf references.",
+            "reason": "Citation 1 has instructions about Bessie and removing the blanket, and explicit werewolf references (\"As in werewolf, Alpha?\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 begins with a plea about a child and moral condemnation.",
+            "reason": "Citation 2 has Miranda pleading about her child (\"Let's raise her together\") and condemnation (\"You're a monster! What sort of man abandons his own child?\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The two openings show different narrative focuses.",
+            "reason": "Citation 1 centres on Bessie, blankets and werewolves, while citation 2 centres on a child and condemnation, so the focuses differ.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes the Alpha saying to get her out of the blanket, make sure she showers, and bring her downstairs to have dinner with him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes the instruction to get her clean clothes and handle her with care.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes Bessie saying she knew werewolves existed, has never been this close to one, and let alone been kidnapped by one.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer stops before Bessie's 'Don't touch me' and maids remarks; it does not state these statements.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer has only 'Miranda, what are you doing here?' and omits that she brought his child, that they should raise her together, and that she cannot do it alone.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'I told you to abort that thing', 'Get out of here' and 'You're a monster!', but omits Cornelius's denial ('What child?') and does not attribute the lines to him.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains 'What sort of man abandons his own child?' and 'Shut up.', though speaker attribution is not explicit.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8181818181818181,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6363636363636364,
+        "vitalRecall": 0.625,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Episode 6 opening transcript: the quoted line \"Hors Bessie. Get her out of that blanket. ... She calms his savage wolf-drama. …\" occurs in the video.",
+            "reason": "Citation 1 contains the quoted words in order, with only an ellipsis at the end and a dash variant.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opening transcript: the quoted line \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\" occurs in the video.",
+            "reason": "Citation 2 contains the quoted words; the ellipsis omits only text between the quoted fragments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 6 begins with instructions about Bessie, blankets, and explicit werewolf references.",
+            "reason": "Citation 1 has 'Hors Bessie', 'Get her out of that blanket', and 'As in werewolf, Alpha?' and 'I knew werewolves existed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 begins with a plea about a child and moral condemnation.",
+            "reason": "Citation 2 has 'Cornelius, please. I've brought your child' and 'You're a monster! What sort of man abandons his own child?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The two clips show different narrative focuses.",
+            "reason": "The cited texts differ in subject matter: Episode 6 gives instructions about Bessie, while Episode 1 has a plea and condemnation about a child.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes the Episode 6 instructions: get her out of the blanket, make sure she showers properly, bring her downstairs to have dinner with me.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'Get her clean clothes. And handle her with care.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer omits 'Don't touch me' and 'Don't come close to me'; it only mentions the maids line indirectly via the wider quote, and does not include the touch/close-contact lines.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 excerpt omits 'I've brought your child', 'raise her together', and 'I can't do it alone'; it only has 'Miranda, what are you doing here?'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'I told you to abort that thing. Get out of here. You're a monster!' but omits 'What child?' (never knew of a child) and does not attribute the lines to Cornelius.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'What sort of man abandons his own child? Shut up.' in sequence, though it does not explicitly attribute 'Shut up' to Cornelius.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8636363636363636,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7272727272727273,
+        "vitalRecall": 0.75,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The Episode 6 opening transcript contains the quoted passage beginning 'Hors Bessie. Get her out of that blanket.' and ending 'She calms his savage wolf-drama.'",
+            "reason": "Citation 1 contains every quoted sentence in order; 'Hors' is an evident misheard form of 'Horse'-style caption text and the trailing ellipsis omits nothing claimed.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Episode 1 opening transcript contains the quoted passage beginning 'I have to do this. For her.' and ending 'She calms his savage wolf.. narto-drama.'",
+            "reason": "Citation 2 contains each quoted line in order; the answer's ellipsis only skips the middle lines 'Cornelius, please... What child?' and does not change any quoted words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 6 begins with instructions about Bessie, blankets, and explicit werewolf references.",
+            "reason": "Citation 1 has 'Get her out of that blanket' and 'Make sure she showers', plus 'As in werewolf, Alpha?' and 'I knew werewolves existed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 begins with a plea about a child and moral condemnation.",
+            "reason": "Citation 2 opens with 'I have to do this. For her.' about the child, and later says 'You're a monster! What sort of man abandons his own child?'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The two episodes show different narrative focuses.",
+            "reason": "The cited openings differ in content: Episode 6 is about Bessie, blankets and werewolves, while Episode 1 is about a child and condemnation.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1,
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes 'Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me.' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'Get her clean clothes. And handle her with care.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's Episode 6 excerpt is cut off before 'Don't touch me', 'come close to me', and 'giving the maids a hard time'; none of these appear.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 excerpt omits Miranda's 'I've brought your child', 'raise her together', and 'I can't do it alone'; it only has 'Miranda, what are you doing here?'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'I told you to abort that thing. Get out of here. You're a monster!' but omits 'What child?' so the claim that he never knew of a child is not stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'What sort of man abandons his own child? Shut up.' matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:54:52.783Z"
+}

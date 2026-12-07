@@ -1,0 +1,357 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 13533,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 35,
+        "supported": 35,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Was this really happening?\" occurs in the Episode 4 clip (0.38-59.98).",
+            "reason": "Cited text [1] contains \"Was this really happening?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Was this really how I was gonna lose my virginity?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"To a stranger in a cold room I didn't walk into willingly?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Get your clothes off.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I said get your clothes off.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Turn around.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I want you on your hands and knees.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Face me with your ass.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"What?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains \"What?\" after \"Face me with your ass.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She calms his savage wolf mate.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"what?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains \"what?\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"was he.. British?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"but his accent wasn't British.\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"what did he mean?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"was this man a maniac?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"come with me right now In the lead!\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Why are you?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Wait, why are you?\" occurs in the Episode 4 clip.",
+            "reason": "Cited text [1] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I have to do this.\" occurs in the Episode 1 clip (0-58.48).",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"For her.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to see her.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to understand.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Cornelius, please.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I've brought your child.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She's our baby.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Let's raise her together.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I can't do it alone.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What child?\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I told you to abort that thing.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Get out of here.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"You're a monster!\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Shut up.\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She calms his savage wolf..\" occurs in the Episode 1 clip.",
+            "reason": "Cited text [2] contains \"She calms his savage wolf..\" before \"narto-drama.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer lists Episode 4 opening lines \"Was this really happening?\" and \"Was this really how I was gonna lose my virginity?\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes \"To a stranger in a cold room I didn't walk into willingly?\" which states the stranger, cold room, and unwilling entry.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes \"Get your clothes off,\" \"I said get your clothes off,\" \"Turn around,\" and \"I want you on your hands and knees.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes \"was this man a maniac?\", \"what did he mean?\", \"was he.. British?\", and \"but his accent wasn't British.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists Episode 1 opening lines \"I have to do this.\" \"For her.\" \"He has to see her.\" \"He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has \"I've brought your child,\" \"She's our baby,\" \"Let's raise her together,\" and \"I can't do it alone\"; Miranda's arrival is implied by her line \"Miranda, what are you doing here?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes \"I told you to abort that thing,\" \"Get out of here,\" \"What sort of man abandons his own child?\" and \"You're a monster!\" though the monster line is not tied to the abandonment line as the nugget phrases it.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer gives Episode 4 as \"She calms his savage wolf mate.\" and Episode 1 as \"She calms his savage wolf..\" but never says both end with the caption and omits \"narto-drama\".",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:25:49.129Z"
+}

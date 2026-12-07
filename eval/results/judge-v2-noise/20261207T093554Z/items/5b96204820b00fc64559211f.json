@@ -1,0 +1,165 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0181|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7880,
+    "score": 0.9230769230769231,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9230769230769231,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8461538461538461,
+        "vitalRecall": 0.9,
+        "claims": 11,
+        "supported": 11,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Episode 19 opening features Sareia saying \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin\"",
+            "reason": "This exact quote appears in the Episode 19 transcript at the beginning of the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 19 opening features Sareia saying \"Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry. If you don't accept them, it means you don't forgive me\"",
+            "reason": "This quote appears in the Episode 19 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 19 opening features \"My heart was pounding so fast\"",
+            "reason": "This phrase appears in the Episode 19 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 19 opening features Sareia saying \"To Soraya, I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better\"",
+            "reason": "This quote appears in the Episode 19 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 19 opening features dialogue about gifts and blushing between Darius and Soria",
+            "reason": "The transcript contains \"Darius. Why are you blushing, Soria? Did you like the gifts? It wasn't your idea to get the gifts, was it?\" within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 19 opening is a lengthy apology and gift-related dialogue by Sareia",
+            "reason": "The cited transcript shows multiple apologies and gift-related statements from Sareia throughout the segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opening features \"I have to do this. For her\"",
+            "reason": "This phrase appears in the Episode 1 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 opening features \"Miranda, what are you doing here? Cornelius, please. I've brought your child\"",
+            "reason": "This dialogue appears in the Episode 1 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 opening features \"I told you to abort that thing\"",
+            "reason": "This phrase appears in the Episode 1 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 opening features \"You're a monster! What sort of man abandons his own child?\"",
+            "reason": "This dialogue appears in the Episode 1 transcript within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 1 opening centers on a dramatic confrontation about a child and accusations of abandonment",
+            "reason": "The cited transcript contains dialogue about a child, abandonment accusations, and confrontational exchanges.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER directly quotes Sareia opening with 'Oh, thank you, Prince Charming, for saving me from your arrogant little cousin' in Episode 19.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states Sareia says 'I got them for you. To apologize for what I said two days ago' and 'Won't you hear me out?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes Sareia's line 'To Soraya, I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes Episode 1 with 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone.' but does not attribute this to Miranda or confirm she is the speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both 'I told you to abort that thing' and the lines 'You're a monster!' and 'What sort of man abandons his own child?' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes Darius asking 'Why are you blushing, Soria? Did you like the gifts? It wasn't your idea to get the gifts, was it?' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does include speaker labels for Episode 1 (e.g., 'Miranda', 'Cornelius'), contradicting the nugget's claim that Episode 1 has no speaker labels.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact lines 'I have to do this. For her. He has to see her. He has to understand.' from Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:49:54.936Z"
+}

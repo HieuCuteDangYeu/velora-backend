@@ -1,0 +1,141 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0099|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0099",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7917,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A group of people in a room with a staircase.",
+            "reason": "The cited text states 'A group of people in a room with a staircase' directly.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a wheelchair is visible.",
+            "reason": "The cited text says 'including a man in a wheelchair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A woman in a pink dress is visible.",
+            "reason": "The cited text says 'a woman in a pink dress'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A woman in a purple dress is visible.",
+            "reason": "The cited text says 'a woman in a purple dress'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a gray jacket is visible.",
+            "reason": "The cited text says 'a man in a gray jacket'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A window is visible.",
+            "reason": "The cited text's keyword line lists 'window'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "The cited text's keyword line lists 'curtains'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The staircase itself is visible.",
+            "reason": "The cited text mentions a staircase in the description and lists 'staircase' in the keyword line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states a group of people in a room with a staircase, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer names a man in a wheelchair among the people.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer names a woman in a pink dress.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer names a woman in a purple dress.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer names a man in a gray jacket.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says the staircase itself is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer lists a window as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer lists curtains as visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:44:53.601Z"
+}

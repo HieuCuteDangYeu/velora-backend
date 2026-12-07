@@ -1,0 +1,392 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0187|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 17756,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 40,
+        "supported": 40,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Hors Bessie.\"",
+            "reason": "Citation 1 contains \"Hors Bessie.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Get her out of that blanket.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Make sure she showers properly.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Then bring her downstairs to have dinner with me.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Get her clean clothes.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"And handle her with care.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Yes, Alpha.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Alpha? As in werewolf, Alpha?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I knew werewolves existed, but I've never been this closest to one.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Let alone be kidnapped by one.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She calms his savage wolf-drama.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Don't touch me.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"We just want to remove the blanket and do as the alpha instructed.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You're wearables!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Don't I come close to me!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"hear you're giving the maids a hard time.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Would you like me to do what they're supposed to do instead?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"What?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Should I bathe you?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"No!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"How dare you say that to me!\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Why can't I?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Aren't you the one who works at a brothel?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"She calms his ass.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Owned by the Alpha?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"They were wereables, every last one of them.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Creatures with fangs and claws.\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"Could I really feel safe, Tear?\"",
+            "reason": "Citation 1 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"I have to do this.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"For her.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Citation 2 contains this line verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes Hors Bessie, Get her out of that blanket, Make sure she showers properly, and Then bring her downstairs to have dinner with me, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists Get her clean clothes and And handle her with care.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes I knew werewolves existed, but I've never been this closest to one and Let alone be kidnapped by one.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes Don't touch me, Don't I come close to me!, and hear you're giving the maids a hard time, a garbled but matching paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer lists I've brought your child, Let's raise her together, and I can't do it alone, though it does not explicitly label the speaker as Miranda telling Cornelius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has What child?, I told you to abort that thing, Get out of here, and You're a monster!; What child? is a close paraphrase of never knowing of a child.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes What sort of man abandons his own child? and Shut up., in the same sequence as the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:06:37.692Z"
+}

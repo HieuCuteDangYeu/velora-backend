@@ -1,0 +1,128 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0136|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6824,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.875,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "At 16 seconds, there is a close-up shot of a man with gray hair and a black shirt.",
+            "reason": "Citation 1 explicitly describes this visual at the 16-second mark.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Darius asks if there is a problem.",
+            "reason": "Citation 2 contains the exact phrase 'Darius is there a problem?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius asks if the person didn't like the service.",
+            "reason": "Citation 2 contains 'you didn't like our service?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius offers to get another girl, someone more compliant.",
+            "reason": "Citation 2 contains 'we can get you another girl, someone more... compliant?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius states 'I want this one. pardon? i said i want this one. i'm taking why? her with me.'",
+            "reason": "Citation 2 contains this exact quoted sequence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Darius offers to 'depot at two million dollars'.",
+            "reason": "Citation 2 contains the phrase 'depot at two million dollars'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Someone confirms 'Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?'",
+            "reason": "Citation 2 contains this exact quoted sequence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A close-up shot of a man with gray hair and a black shirt.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER paraphrases: Darius asks if there is a problem, if the person didn't like the service, and offers another girl, someone more compliant—all elements match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes both 'i want this one' and 'i'm taking her with me' as direct quotes from Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'depot at two million dollars' which matches the two million dollars price mentioned in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact quote: 'Of course, Mr. Darius. Absolutely. She's yours. Take her.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER omits 'what the hell was going on?' but includes 'What is wrong with you? Who are you?' as separate questions.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include the refusal-style line 'you can't' that appears in the gold window before the speaker takes her.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:52:23.995Z"
+}

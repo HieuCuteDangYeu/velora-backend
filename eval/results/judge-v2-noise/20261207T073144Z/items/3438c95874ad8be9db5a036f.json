@@ -1,0 +1,114 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0175|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0175",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 10065,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 13's first transcript segment reads: \"The Patriarch again. I'm sorry, Mrs. Opaline. ... I'm just letting you know. Please, stick by\" (the quoted line occurs in the video).",
+            "reason": "The quoted line matches citation 1's text word for word, from \"The Patriarch again\" through \"Please, stick by\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1's first transcript segment reads: \"I have to do this. For her. ... Shut up. She calms his savage wolf.. narto-drama.\" (the quoted line occurs in the video).",
+            "reason": "The quoted line matches citation 2's text word for word, from \"I have to do this\" through \"narto-drama\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 13's opening segment mentions the Patriarch, Darius and his uncontrollable wolf.",
+            "reason": "Citation 1 names the Patriarch and Darius and says \"He cannot control his wolf\", which supports the uncontrollable wolf detail.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a child and accusations of abandonment.",
+            "reason": "Citation 2 is about \"your child\" and \"What sort of man abandons his own child?\" with \"You're a monster!\", which supports both the child and the abandonment accusation.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER quotes 'The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon.' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER quotes 'The Patriarch killed my husband, Darius's father.' which states the Patriarch killed Darius's father, the speaker's husband.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes 'Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes 'From the first time he shifted, his wolf didn't seem normal... untamed, restless. He cannot control his wolf.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'I hate the patriarch so much' and 'He hates the patriarch more than anything.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes 'Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone.' though it does not explicitly attribute the lines to Miranda.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER opens Episode 1 quote with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes 'Get out of here. You're a monster! What sort of man abandons his own child?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER quotes 'What child? I told you to abort that thing.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:51:43.808Z"
+}

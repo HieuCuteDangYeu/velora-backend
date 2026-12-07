@@ -1,0 +1,95 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0042|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0042",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6995,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted passage (\"me? Because I've waited for this day ... From night on, you belong only to me.\") occurs in the video.",
+            "reason": "The answer is only a quoted passage, so it is one claim; citation 1's text in 19.38-72.84s contains the same words verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states \"I've waited for this day for a very long time,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER gives the question \"Why are you so gentle with me?\" and the reply \"Because it's you,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states \"this marriage is only a matter of convenience,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states \"You don't owe me anything,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states \"I'll be an obedient wife who stays out of trouble,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states \"Never overstepping, never coveting what your heart...\" which matches the nugget's content, though the sentence is cut off.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states that what the speaker wants is not obedience but the other person's heart, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER states \"we've only known each other a day,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER states \"I want you.\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER states \"From night on, you belong only to me,\" matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:21:34.553Z"
+}

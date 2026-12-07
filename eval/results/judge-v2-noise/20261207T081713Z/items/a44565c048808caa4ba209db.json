@@ -1,0 +1,90 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7246,
+    "score": 0.9423076923076923,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9423076923076923,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.875,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"you wanna do, sweetheart? Are you okay? You're dead, bitch! The Broken Hero's Return Fucking freak. Hey, stay with me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think\" occurs in the video.",
+            "reason": "Cited range text contains this full phrase verbatim, including 'you wanna do, sweetheart?', 'Comm power 33%', 'Combat power 32%', '32?' and 'You seriously think'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Comm power 33%\" verbatim, matching the nugget's figure.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Combat power 32%\" verbatim, matching the nugget's figure.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes \"32?\" with the question mark but does not state that the value is treated as doubtful or unconfirmed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"You're dead, bitch!\", which contains the nugget's \"You're dead\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states \"you wanna do, sweetheart?\", asking what the listener wants to do while addressing them as sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states \"Are you okay?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states \"Hey, stay with me. You'll be alright. I got you.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states \"The Broken Hero's Return\" in the quoted text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER ends on the fragment \"You seriously think\" but never says the sentence is cut off or that the speaker's thought is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:26:37.083Z"
+}

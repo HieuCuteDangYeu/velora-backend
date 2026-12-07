@@ -1,0 +1,103 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0130|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0130",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 11252,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 30.84 seconds shows \"Two men sitting in the backseat of a car with a box of chocolates and roses box of chocolates roses car seat watch\".",
+            "reason": "Citation 1's visual text at 30.84s contains the same quoted words, with only a line break between the two parts.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment at 0.02–44.94 s contains the quoted passage beginning \"He's just... judgmental.\" and ending \"Sounds like a\".",
+            "reason": "Citation 2's transcript over 0.02–44.94s contains the same quoted sentences in the same order, word for word, ending at \"Sounds like a\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states the frame shows two men sitting in the backseat of a car.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states a box of chocolates and roses is in the frame.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes 'Listen, brothel girl. You cannot be mated to my brother.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes 'You're low-class. You're human. And you're from a brothel.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes 'Your sister Kimberly has a mate, a responsible one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes 'you don't seem like you're mated to I anyone', which states the addressee is not mated to anyone despite garbling.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes 'He's just... judgmental. and always says mean things.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes 'can't believe she ignored me like that. You were mean to her.' which covers the mean treatment and disbelief.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER quotes 'A bouquet of roses, some chocolate, an apology letter' as the suggested nice gift.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER ends the speech with 'Sounds like a', showing the mid-sentence cut-off.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:03:22.005Z"
+}

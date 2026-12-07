@@ -1,0 +1,81 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0073|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6069,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair wearing a gold armor outfit is visible.",
+            "reason": "The cited visual text explicitly describes 'A woman with long blonde hair wearing a gold armor outfit'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In the background, there is a group of people.",
+            "reason": "The cited text states 'with a group of people in the background'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text in the frame is \"A woman with long blonde hair wearing a gold armor outfit with a group of people in the background. She's going to give him his offspring gold armor woman people in background\".",
+            "reason": "The cited text contains these exact phrases, though they appear as separate lines in the visual evidence rather than as a single continuous text string in the frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'A woman with long blonde hair wearing a gold armor outfit is visible.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER explicitly states the woman is 'wearing a gold armor outfit.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER explicitly states 'In the background, there is a group of people.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes the line 'She's going to give him his offspring' within the text field, but presents it as part of readable text rather than clarifying it is from the gold window reference, not visible on screen.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:58:09.471Z"
+}

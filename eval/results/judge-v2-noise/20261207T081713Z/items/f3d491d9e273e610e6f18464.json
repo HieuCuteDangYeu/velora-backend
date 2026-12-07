@@ -1,0 +1,85 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0021|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0021",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7457,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The indexed transcript segment spanning 32.08–77.76 seconds says: \"You have a son. You violated the Empire's most sacred law. Only the Emperor may produce offspring. Throw him in prison. Fascinating. Take her... to purification. Spanx-Blo-sat. Vogar Planet, Quantum Jump Distance Three Stellar Spans displaying\" (these words occur in the video).",
+            "reason": "The quoted passage matches word for word the transcript text in the cited range at 32.08s-77.76s, ending at \"Spans displaying\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes \"You have a son.\" as part of the segment's text, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer quotes \"You violated the Empire's most sacred law.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes \"Only the Emperor may produce offspring.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer quotes \"Throw him in prison.\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes \"Fascinating.\" as part of the segment text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer quotes \"Take her... to purification.\" which states the same command.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer includes \"Vogar Planet\" in the quoted segment, naming the planet.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer includes \"Quantum Jump Distance Three Stellar Spans displaying\" in the quoted text, though it presents it as transcript wording rather than explicitly as on-screen text.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:21:55.353Z"
+}

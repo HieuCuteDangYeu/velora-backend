@@ -1,0 +1,70 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0038|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7325,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The answer's quoted line \"Hero's Return These kids... Ragees Are gonna take Now that his sweetheart is here, I'm sure he'll be here any second. Te salvaron para que algún día tú salvarás a otros. Igual que tu madre decidió\" occurs in the video.",
+            "reason": "Citation 1's text contains this exact sequence, from \"Hero's Return These kids...\" through \"Igual que tu madre decidió\", in its 1s-70.94s line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes the line 'Now that his sweetheart is here, I'm sure he'll be here any second' verbatim, which states the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer includes the words 'I'm sure' in the quote, conveying confidence, but never states that the arrival is unconfirmed or not a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer quotes the Spanish line 'Te salvaron para que algún día tú salvarás a otros' verbatim, though it gives no English translation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer includes 'Ragees Are gonna take' but does not note that the sentence is cut off or that the object is unclear.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer quotes 'Igual que tu madre decidió' but does not flag it as cut off or give the translation 'just as your mother decided'.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:01:33.006Z"
+}

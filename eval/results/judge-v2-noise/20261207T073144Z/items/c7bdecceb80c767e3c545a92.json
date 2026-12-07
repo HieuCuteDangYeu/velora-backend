@@ -1,0 +1,118 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0038|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 20079,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The hero is returning.",
+            "reason": "The in-range text carries the phrase \"The Broken Hero's Return\" on every line, which matches the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript mentions the kids.",
+            "reason": "The in-range text says \"These kids...\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Ragees are going to take something.",
+            "reason": "The in-range text says \"Ragees Are gonna take\"; the object is cut off but \"gonna take\" entails taking something.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "His sweetheart is present now.",
+            "reason": "The in-range text says \"Now that his sweetheart is here\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He is expected to arrive any second.",
+            "reason": "The in-range text says \"I'm sure he'll be here any second.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Spanish, they saved you so that someday you will save others.",
+            "reason": "The in-range text says \"Te salvaron para que algún día tú salvarás a otros.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Your mother decided (as the answer's comparison implies).",
+            "reason": "The in-range text says \"Igual que tu madre decidió dejarte ir\", i.e. the mother decided to let you go, not the saving line itself.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says his sweetheart is present so he is expected to arrive any second, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says arrival is 'expected' but never conveys the speaker's certainty ('I'm sure') or that it is not a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer gives the Spanish line 'they saved you so that someday you will save others', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the Ragees are going to take 'something', which conveys the unclear object, but does not explicitly say the sentence is cut off.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'just as your mother decided' with no decision stated, matching the cut-off line with the decision unstated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:36:37.386Z"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0181|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 14320,
+    "score": 0.9230769230769231,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9230769230769231,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8461538461538461,
+        "vitalRecall": 0.9,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 19 contains the quoted line \"Sareia- Oh, thank you, Prince Charming, ... It wasn't your idea to get the gifts, was it?\"",
+            "reason": "Citation 1 contains this quoted line nearly word for word, including the same Sareia labels and ending.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Owned by the Alpha: His Human Temptation Episode 1 contains the quoted line \"I have to do this. For her. ... She calms his savage wolf.. narto-drama.\"",
+            "reason": "Citation 2 contains this full quoted line in the same order, ending with \"narto-drama.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The Episode 19 opening is a lengthy apology and gift-related dialogue by Sareia.",
+            "reason": "Citation 1 has Sareia-labelled lines apologising (\"To apologize... I'm sorry\", \"I'm really sorry\") and discussing gifts over about 38 seconds.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The Episode 1 opening centers on a dramatic confrontation about a child and accusations of abandonment.",
+            "reason": "Citation 2 has the confrontation over \"your child\" and \"What child? I told you to abort that thing\", plus \"What sort of man abandons his own child?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Episode 19 quote opens with 'Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'Won't you hear me out? I got them for you. To apologize for what I said two days ago.' which states the gifts, the apology and the request to be heard out.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better.' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer's Episode 1 quote contains 'I've brought your child... Let's raise her together. I can't do it alone', but never states that Miranda is the speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'I told you to abort that thing', 'You're a monster!' and 'What sort of man abandons his own child?' verbatim, though it does not say the abort line is directed at Miranda.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'Why are you blushing, Soria? Did you like the gifts? It wasn't your idea to get the gifts, was it?' attributed to Darius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer never mentions that the Episode 1 transcript lacks speaker labels or that speakers are unstated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'I have to do this. For her. He has to see her. He has to understand.' in the Episode 1 segment, matching verbatim.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:53:05.916Z"
+}

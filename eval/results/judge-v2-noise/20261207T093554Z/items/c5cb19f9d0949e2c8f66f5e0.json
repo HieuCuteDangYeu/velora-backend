@@ -1,0 +1,114 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0178|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 11810,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 16 opens with \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "This exact text appears in the cited transcript range for Episode 16 (0s-41.98s).",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with dialogue about a child, including \"I've brought your child. She's our baby. Let's raise her together\" and moral conflict statements like \"You're a monster! What sort of man abandons his own child?\"",
+            "reason": "The cited text for Episode 1 contains these statements about a child and moral conflict at the opening.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 16 opens with a brief dialogue about a character named Darius and a wheelchair.",
+            "reason": "The cited text for Episode 16 contains dialogue mentioning Darius and a wheelchair at the opening.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with urgent statements about a child and moral conflict.",
+            "reason": "The cited text for Episode 1 contains statements about a child and moral conflict regarding abandonment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states Episode 16 opens with dialogue about Darius on a wheelchair and 'How did this happen?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the exact line 'It's a long story' from Episode 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains the line 'Sariah, please take him upstairs' from Episode 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Sam, a sister' from Episode 16, though phrasing is slightly ambiguous but matches the nugget intent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Episode 1 opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes the exact line 'Miranda, what are you doing here?' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER contains all three elements: 'I've brought your child', 'She's our baby', and 'Let's raise her together'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes both 'I can't do it alone' and 'What child?' from Episode 1, though they are not presented as a single character's statement.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER contains 'I told you to abort that thing' and 'You're a monster! What sort of man abandons his own child?' matching both parts of the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:49:41.952Z"
+}

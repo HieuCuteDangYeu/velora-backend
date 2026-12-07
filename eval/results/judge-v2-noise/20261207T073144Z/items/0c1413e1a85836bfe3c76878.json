@@ -1,0 +1,116 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0034|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0034",
+    "answerType": "QUOTE",
+    "ms": 16069,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": null,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The answer \"good!\" occurs in the video.",
+            "reason": "The cited text contains \"Looking good!\", so the phrase \"good!\" appears in citation 1.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer is just \"good!\", which matches the only word the nugget says the reference contains, but it never states that no complete transcript sentence is present.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": null,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"good!\" occur in the video.",
+            "reason": "The answer is only a single quoted phrase, so it is one claim that these words occur; citation 1 contains \"Looking good!\" within 94.13–154.99 s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer gives only \"good!\", which matches the one word the reference quotes, but it never states that the segment has no complete transcript sentence.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.5,
+        "vitalRecall": null,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The answer's words \"good!\" occur in the video.",
+            "reason": "The answer is a bare phrase, so the claim is that these words occur; citation 1 contains \"Looking good!\" in its cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer is only \"good!\", which matches the 'only says good!' part, but it never states that no transcript sentence exists, so half the nugget is missing.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:54.848Z"
+}

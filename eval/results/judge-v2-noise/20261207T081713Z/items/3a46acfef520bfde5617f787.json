@@ -1,0 +1,95 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0018|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0018",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5475,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line \"You're back. in no condition to fight. I'm fine. They're my soldiers. I can't leave them behind. They're my responsibility. Outrider, where are you? is for you. What is this? Amazing. This crystal can make me\" occurs in the video.",
+            "reason": "The answer is only a quoted phrase, so it is one claim; the full phrase appears word for word, contiguously, in citation 1's text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER opens with \"You're back.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER includes \"in no condition to fight.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes \"I'm fine.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes \"They're my soldiers.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER includes \"I can't leave them behind.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER includes \"They're my responsibility.\" which states the soldiers are the speaker's responsibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER gives \"Outrider, where are you? is for you.\" verbatim, leaving the garbled addressee unresolved as the nugget requires.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER includes \"What is this?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER includes \"Amazing.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER ends with \"This crystal can make me\" cut off, so the crystal's effect is not stated, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:23:55.162Z"
+}

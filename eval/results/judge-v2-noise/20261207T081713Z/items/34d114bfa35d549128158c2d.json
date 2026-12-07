@@ -1,0 +1,141 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0095|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 14792,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 12,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.",
+            "reason": "Cited text states the same scene description in one sentence; attributes of one person stay together.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"My lord,\" occur in the video as readable text.",
+            "reason": "The quoted line \"My lord,\" appears in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"desk lamp phone tablet chair bookshelf curtains hologram\" occur in the video as readable text.",
+            "reason": "The quoted phrase appears verbatim in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man in a white outfit is visible.",
+            "reason": "Cited text states a man in a white outfit stands beside a desk.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A desk is visible.",
+            "reason": "Cited text states a man stands beside a desk.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A holographic projection of another man's head is visible.",
+            "reason": "Cited text states the man is looking at a holographic projection of another man's head.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A lamp is visible.",
+            "reason": "'lamp' appears only inside the readable-text word list; the cited text does not state a lamp is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A phone is visible.",
+            "reason": "'phone' appears only inside the readable-text word list; the cited text does not state a phone is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A tablet is visible.",
+            "reason": "'tablet' appears only inside the readable-text word list; the cited text does not state a tablet is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A chair is visible.",
+            "reason": "'chair' appears only inside the readable-text word list; the cited text does not state a chair is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A bookshelf is visible.",
+            "reason": "'bookshelf' appears only inside the readable-text word list; the cited text does not state a bookshelf is visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "Curtains are visible.",
+            "reason": "'curtains' appears only inside the readable-text word list; the cited text does not state curtains are visible.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states that a man in a white outfit stands beside a desk, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states he is looking at a holographic projection of another man's head.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists \"My lord,\" under readable text, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists a lamp, phone, tablet, chair, bookshelf and curtains among the visible objects, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:18:56.156Z"
+}

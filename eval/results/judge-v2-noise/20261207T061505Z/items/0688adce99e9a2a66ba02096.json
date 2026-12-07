@@ -1,0 +1,175 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0003|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0003",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9948,
+    "score": 0.9722222222222222,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9722222222222222,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9444444444444444,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 11,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The segment reports an illegal transfer of a First Age sacred artifact.",
+            "reason": "Citation 1 lists 'illegal transfer of a First Age sacred artifact' as a charge.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment reports a conspiracy to defraud the bloodline verification.",
+            "reason": "Citation 1 lists 'Conspiracy to defraud the bloodline verification' as a charge.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Each crime carries the penalty of eternal bannement.",
+            "reason": "Citation 1 says 'The penalty for these crimes individually is eternal bannement.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Together, the crimes incur soul-shedding.",
+            "reason": "Citation 1 says 'Collectively, soul-shedding.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker is asked, \"How do you plead?\"",
+            "reason": "Citation 1 contains the question 'How do you plead?'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker replies, \"I don't plead. I confess.\"",
+            "reason": "Citation 1 contains the reply 'I don't plead. I confess.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker affirms that everything Lord Arestok said is true.",
+            "reason": "Citation 1 says 'Everything Lord Arestok said is true.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker admits giving the Dawnstar gem to the Shadow Wraith.",
+            "reason": "Citation 1 says 'I gave the Dawnstar gem to the Shadow Wraith.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker admits trying to destroy Lutharia Greenmon's standing.",
+            "reason": "Citation 1 says 'I tried to destroy Lutharia Greenmon's standing.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says it was not because Lutharia Greenmon was unworthy but because the speaker was.",
+            "reason": "Citation 1 says 'Not because she was unworthy, but because I was.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they were so consumed by envy that they became the very thing they claimed to disguise.",
+            "reason": "Citation 1 says 'I was so consumed by envy that I became the very thing I claimed to disguise.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states the illegal transfer of a First Age sacred artifact as one of the charges.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states the conspiracy to defraud the bloodline verification.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER says each crime carries 'eternal bannement' individually; this is a spelling slip for banishment with the same meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER says that together the crimes incur soul-shedding, matching the collective penalty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER quotes the speaker saying \"I don't plead. I confess.\" in reply to \"How do you plead?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER says the speaker affirms that everything Lord Arestok said is true.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER says the speaker admits giving the Dawnstar gem to the Shadow Wraith.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER says the speaker admits trying to destroy Lutharia Greenmon's standing, not because she was unworthy but because they were (speaker); the meaning matches.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER says they were so consumed by envy that they became the very thing they claimed to disguise.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER says nothing about Serethine Dawnweaver noting the confession, the law demanding consequence, or someone speaking on the accused's behalf.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:32.828Z"
+}

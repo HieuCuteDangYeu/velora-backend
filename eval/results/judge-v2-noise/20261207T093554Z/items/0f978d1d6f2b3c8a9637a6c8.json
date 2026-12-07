@@ -1,0 +1,136 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0035|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7369,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "One speaker replies \"Uh, yes, Commander\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker asks \"Then what's a servant doing here?\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One speaker expresses uncertainty with \"I..thought maybe..I could join the Kingsguard\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other speaker asks \"You? The Kingsguard?\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The other speaker answers \"Yes, Commander\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The first speaker demands \"Then prove it!\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The first speaker exclaims \"What the fuck?\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The first speaker compliments \"You've got guts. And you've got talent. You're accepted into.\"",
+            "reason": "The transcript contains \"You've got guts. And you've got talent. You're accepted into\" but the sentence continues beyond what the answer quotes; the answer's truncation at \"into.\" is incomplete.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'I..thought maybe..I could join the Kingsguard' with the exact hedging preserved.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the question 'Then what's a servant doing here?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'You? The Kingsguard?' with the surprise question intact.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Then prove it!' attributed to the first speaker, not explicitly labeled as Commander.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exclamation 'What the fuck?' as stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'You've got guts. And you've got talent.' but does not attribute it to the Commander.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER ends with 'You're accepted into.' without completing the phrase, confirming the segment cuts off mid-sentence.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:39:27.876Z"
+}

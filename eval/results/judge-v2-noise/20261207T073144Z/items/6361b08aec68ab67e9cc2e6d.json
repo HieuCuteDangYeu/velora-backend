@@ -1,0 +1,133 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0017|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9715,
+    "score": 0.9090909090909092,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9090909090909092,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker hushes and asks why they were taken beyond the wards, noting they expected to discuss contract terms.",
+            "reason": "Cited text has \"Shhhhhh. Why have you brought me beyond the wards? I thought we were to discuss the contract terms.\" Hushing and asking are tone/reporting wording, so only the content is checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The place is described as the speaker's sanctuary, where they have lived since being an elfling of 30 summers.",
+            "reason": "Cited text says \"This is my sanctuary since I was an elfling of 30 summers.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The listener is the first soul the speaker has ever led to the place.",
+            "reason": "Cited text says \"You are the first soul I have ever led here.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker identifies themselves as only the listener's contracted bondmate.",
+            "reason": "Cited text says \"I am only your contracted bondmate.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker has navigated the Silver Council's venomous politics for a thousand years.",
+            "reason": "Cited text says \"For a thousand years I have navigated the venomous politics of the Silver Council.\" The word \"claim\" is reporting wording.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Every smile hides a blade.",
+            "reason": "Cited text says \"Every smile hides a blade.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Every alliance conceals treachery.",
+            "reason": "Cited text says \"Every alliance conceals treachery.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the speaker hushes, which paraphrases the opening hushed \"Shhhhhh\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the speaker asks why they were taken beyond the wards and expected to discuss contract terms.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says the place is their sanctuary, lived in since being an elfling of 30 summers.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the listener is the first soul the speaker has ever led there.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states the speaker is only the listener's contracted bondmate but omits the question of why the listener would show them this.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says the speaker has navigated the Silver Council's venomous politics for a thousand years.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says every smile hides a blade and every alliance conceals treachery.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention that the segment cuts off mid-sentence after \"I\".",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:34:13.755Z"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0074|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0074",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8157,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A hospital room scene is shown.",
+            "reason": "The cited text says 'A hospital room scene with a man lying in bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A man is lying in bed.",
+            "reason": "The cited text says 'a man lying in bed'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "An older woman is standing beside him.",
+            "reason": "The cited text says 'an older woman and a younger woman standing beside him'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A younger woman is standing beside him.",
+            "reason": "The cited text says 'a younger woman standing beside him'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A hospital bed monitor is visible.",
+            "reason": "The cited text lists 'hospital bed monitor'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Power outlets are visible.",
+            "reason": "The cited text lists 'power outlets'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A chair is visible.",
+            "reason": "The cited text lists 'chair'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer opens with 'A hospital room scene', which matches the nugget directly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states 'a man lying in bed'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says 'an older woman ... standing beside him'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says 'a younger woman ... standing beside him'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer never says a hospital bed is visible; it only implies a bed via 'lying in bed' and mentions a 'hospital bed monitor'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer lists 'a hospital bed monitor' as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer lists 'power outlets' as visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The answer lists 'a chair' as visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:08.032Z"
+}

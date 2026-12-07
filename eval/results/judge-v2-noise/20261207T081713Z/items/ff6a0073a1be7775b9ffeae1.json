@@ -1,0 +1,68 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0075|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0075",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6434,
+    "score": 0.9,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters in a stone room with arches.",
+            "reason": "The cited text states the same description: a group of fantasy characters in a stone room with arches.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The visible text is \"This pathetic creature archways costumes characters\".",
+            "reason": "The cited text shows \"This pathetic creature\" followed by \"archways costumes characters\" on the next line, which is the same word sequence with only a line break.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says 'a group of fantasy characters', a paraphrase of a group of costumed humanoid figures; 'costumed' is only implied.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says 'a stone room with arches', which matches the arched stone interior.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The exact phrase 'This pathetic creature' appears, but it is merged into one string with 'archways costumes characters', changing the reading's detail.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:27:34.019Z"
+}

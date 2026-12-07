@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12248,
+    "score": 0.4090909090909091,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4090909090909091,
+        "faithfulness": 0,
+        "citationPrecision": 0,
+        "citationRecall": 0,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 1,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The quoted dialogue, from \"Uh, yes, Commander\" through \"commander, Lord Jade\", occurs in the video.",
+            "reason": "Cited text is cut off at 'accepte'; it reads 'accepted into the Royal Guard', not 'into it!', and 'That place is gonna eat you alive' and 'Lord Jade' never appear.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer has 'Uh, yes, Commander' and 'I..thought maybe..I could join the Kingsguard', keeping the hedge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer has 'Then what's a servant doing here?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer has 'You? The Kingsguard?' as a quoted line; the surprise framing is implied rather than stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer has 'Then prove it!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer has 'What the fuck?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer has 'You've got guts. And you've got talent.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Nugget says the accepted-into group is not stated, but the answer states 'accepted into the Royal Guard Training Program as a prison guard', contradicting it.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:57:55.602Z"
+}

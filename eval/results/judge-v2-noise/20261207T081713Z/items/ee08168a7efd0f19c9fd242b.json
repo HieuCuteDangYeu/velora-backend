@@ -1,0 +1,103 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0130|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0130",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6700,
+    "score": 0.9821428571428572,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9821428571428572,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9642857142857143,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 30.84 seconds shows two men sitting in the backseat of a car with a box of chocolates and roses.",
+            "reason": "Citation 1 (VISUAL at 30.84s) describes two men sitting in a car backseat with a box of chocolates and roses, which matches the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The indexed speech segment from 0.02 to 44.94 seconds includes the quoted text \"He's just... judgmental. and always says mean things. ... Sounds like a\".",
+            "reason": "Citation 2 (TRANSCRIPT 0.02s-44.94s) contains the quoted passage word for word, so the quoted line occurs in the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the frame shows two men sitting in the backseat of a car.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states the frame shows a box of chocolates and roses.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes the speaker saying 'Listen, brothel girl. You cannot be mated to my brother.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'You're low-class. You're human. And you're from a brothel.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'Your sister Kimberly has a mate, a responsible one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'And you? don't seem like you're mated to I anyone.' matching the claim that the addressee does not seem mated to anyone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'He's just... judgmental. and always says mean things.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes 'can't believe she ignored me like that. You were mean to her.' covering both the mean-to-sister and ignored claims.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer quotes the suggestion 'You should get her something nice. A bouquet of roses, some chocolate, an apology letter.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer ends the quoted segment at 'Sounds like a' but never explicitly states that the speech is cut off mid-sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:24:34.391Z"
+}

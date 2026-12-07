@@ -1,0 +1,257 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0097|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0097",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 20210,
+    "score": 0.8452380952380952,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8214285714285714,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6428571428571429,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"Stay still.\" appear as readable text in the frame.",
+            "reason": "The cited text includes the line \"Stay still.\" in the 8.033s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A humanoid lizard is visible in the frame.",
+            "reason": "The cited text says a scene has a humanoid lizard standing next to a copper device.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A copper device is visible in the frame.",
+            "reason": "The cited text says the lizard is standing next to a copper device.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green humanoid woman lying down is visible in the frame.",
+            "reason": "The cited text states a green humanoid woman lying down is in the scene.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone archway is visible in the background of the frame.",
+            "reason": "The cited text states a stone archway in the background of the scene.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer names a humanoid lizard and a copper device as objects, but omits the light robe and does not state the humanoid stands beside the device.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions a stone archway in the background but does not say the humanoid stands beneath it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer gives a green humanoid woman lying down, matching green-skinned and reclining, but omits the foreground location.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer lists readable text as \"Stay still.\", which matches the nugget's readable text \"Stay still\".",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8214285714285714,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.6428571428571429,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"Stay still.\" occur in the video.",
+            "reason": "The cited text includes the line \"Stay still.\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A humanoid lizard is visible in the sampled frame.",
+            "reason": "The cited text says a scene has a humanoid lizard standing next to a copper device.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A copper device is visible in the sampled frame.",
+            "reason": "The cited text says the humanoid lizard is standing next to a copper device.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green humanoid woman lying down is visible in the sampled frame.",
+            "reason": "The cited text says a green humanoid woman is lying down in the scene.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone archway is visible in the background of the sampled frame.",
+            "reason": "The cited text says the scene has a stone archway in the background.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer names a humanoid lizard and a copper device but does not say the humanoid is standing beside the device or that it wears a light robe.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions a stone archway in the background but does not say the humanoid stands beneath it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says a green humanoid woman is lying down, which matches reclining, but does not place her in the foreground.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer gives readable text \"Stay still.\", matching the nugget's \"Stay still\".",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The words \"Stay still.\" are readable text in the video.",
+            "reason": "The cited text includes the line \"Stay still.\" as a separate readable line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A humanoid lizard is visible in the frame.",
+            "reason": "The cited text says a humanoid lizard is standing next to a copper device.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A copper device is visible in the frame.",
+            "reason": "The cited text says a humanoid lizard stands next to a copper device.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A green humanoid woman lying down is visible in the frame.",
+            "reason": "The cited text says a green humanoid woman lying down is in the scene.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone archway is visible in the background.",
+            "reason": "The cited text says a stone archway is in the background.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer names a humanoid lizard and a copper device as objects, but omits the light robe and the 'stands beside' relation.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions a stone archway in the background but does not state the humanoid stands beneath it.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer's 'green humanoid woman lying down' matches a green-skinned figure reclining; the 'foreground' location is not stated but the core fact is.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer gives readable text as “Stay still.”, matching the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:44:17.528Z"
+}

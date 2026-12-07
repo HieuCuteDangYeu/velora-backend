@@ -1,0 +1,78 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7124,
+    "score": 0.625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.25,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 2,
+        "supported": 2,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 2,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A man in a dark room with a fireplace, surrounded by wolf skins and holding a knife.",
+            "reason": "Cited text at 8s states a man in a dark room with a fireplace, surrounded by wolf skins and holding a knife; all attributes of the one man are stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Visible objects include a fireplace, knife, wolf skins, and a stone wall and wooden floor.",
+            "reason": "Cited text lists fireplace, knife, wolf skins, stone wall and wooden floor as visible objects at 8s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer mentions a man in a dark room with a fireplace, but not dark clothing, bending, or a lit fireplace.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists wolf skins and a wooden floor separately but never says pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer does not mention ropes or anything hanging overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions wolf skins, not wolf imagery on wall banners; banners are not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not state that no readable text is legible; it simply omits text entirely.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:22:43.096Z"
+}

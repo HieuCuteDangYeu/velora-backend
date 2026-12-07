@@ -1,0 +1,110 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 8269,
+    "score": 0.65625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.65625,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.3125,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 6,
+        "supported": 6,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man is in a dark room with a fireplace, surrounded by wolf skins and holding a knife.",
+            "reason": "Citation 1 states the same sentence: a man in a dark room with a fireplace, surrounded by wolf skins and holding a knife.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A fireplace is visible in the frame.",
+            "reason": "Citation 1 lists 'fireplace' among the visible objects and includes it in the man's setting.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A knife is visible in the frame.",
+            "reason": "Citation 1 lists 'knife' among the visible objects and states the man is holding a knife.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Wolf skins are visible in the frame.",
+            "reason": "Citation 1 lists 'wolf skins' among the visible objects and states the man is surrounded by them.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A stone wall is visible in the frame.",
+            "reason": "Citation 1 lists 'stone wall' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A wooden floor is visible in the frame.",
+            "reason": "Citation 1 lists 'wooden floor' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER gives a man in a dark room with a fireplace, but does not say he bends, that his clothing is dark, or that the fireplace is lit or stone.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER mentions wolf skins and a wooden floor as separate items but never says the pelts lie on the floor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention ropes or anything hanging overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER mentions wolf skins but not wall banners or wolf imagery on walls, so the location and form are changed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER says nothing about whether readable text is present, so the no-legible-text claim is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:04:43.695Z"
+}

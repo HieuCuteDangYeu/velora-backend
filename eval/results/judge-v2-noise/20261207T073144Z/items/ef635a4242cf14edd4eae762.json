@@ -1,0 +1,128 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0084|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0084",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 7736,
+    "score": 0.9444444444444444,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9444444444444444,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8888888888888888,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Two men are in a jewelry store.",
+            "reason": "Cited text states 'Two men in a jewelry store'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "One man is showing the other a necklace in a jewelry display case.",
+            "reason": "Cited text states 'one showing the other a necklace' and 'jewelry display case'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Nearby there are necklaces.",
+            "reason": "Cited text lists 'necklace' among the visible objects in the same frame.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Shoes are on shelves nearby.",
+            "reason": "Cited text lists 'shoes on shelves' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A black coat is nearby.",
+            "reason": "Cited text lists 'black coat' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A gray jacket is nearby.",
+            "reason": "Cited text lists 'gray jacket' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A watch is nearby.",
+            "reason": "Cited text lists 'watch' among the visible objects.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states two men are in a jewelry store, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says one man is showing the other a necklace in a jewelry display case.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer explicitly mentions a jewelry display case in which the necklace is shown.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says shoes are on shelves.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer mentions a black coat only as a nearby object, not as worn by one of the men; the attribution is missing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer mentions a gray jacket only as a nearby object, not as worn by the other man; the attribution is missing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states a watch is present.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:40:45.596Z"
+}

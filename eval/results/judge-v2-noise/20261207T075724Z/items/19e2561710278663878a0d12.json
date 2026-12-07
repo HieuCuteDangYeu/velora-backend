@@ -1,0 +1,136 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0036|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9432,
+    "score": 0.7777777777777778,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7777777777777778,
+        "faithfulness": 0.5555555555555556,
+        "citationPrecision": 1,
+        "citationRecall": 0.5555555555555556,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Then prove it!\" occurs in the video.",
+            "reason": "The cited text contains the words \"Then prove it!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"What the fuck?\" occurs in the video.",
+            "reason": "The cited text contains the words \"What the fuck?\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You've got guts.\" occurs in the video.",
+            "reason": "The cited text contains the words \"You've got guts.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"And you've got talent.\" occurs in the video.",
+            "reason": "The cited text contains the words \"And you've got talent.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"You're accepted into the Royal Guard Training Program as a prison guard.\" occurs in the video.",
+            "reason": "The cited text contains the words \"You're accepted into the Royal Guard Training Program as a prison guard.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"That place is gonna eat you alive.\" occurs in the video.",
+            "reason": "The cited text stops at \"That place\"; \"is gonna eat you alive\" does not appear in it.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "\"Especially with our new prisoner.\" occurs in the video.",
+            "reason": "The phrase does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "\"Our former former commander.\" occurs in the video.",
+            "reason": "The phrase does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "\"commander, Lord Jade.\" occurs in the video.",
+            "reason": "The phrase, including the name Lord Jade, does not appear in the cited text.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER opens with the quoted line \"Then prove it!\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER includes the exclamation \"What the fuck?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER says \"You've got guts,\" which states the listener has guts.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER says \"And you've got talent,\" which states the listener has talent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER says \"You're accepted into the Royal Guard Training Program as a prison guard,\" matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER says \"That place is gonna eat you alive,\" matching the nugget's claim that the place will eat the listener alive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER says \"Especially with our new prisoner,\" which conveys the place is harder because of a new prisoner, though it is terse.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:58:54.456Z"
+}

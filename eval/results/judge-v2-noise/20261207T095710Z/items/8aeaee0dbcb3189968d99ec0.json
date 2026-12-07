@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8014,
+    "score": 0.9,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9,
+        "faithfulness": 0.8,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 4,
+        "inconsistentClaims": 1,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "The cited transcript explicitly states 'Under Imperial law, only the Emperor may produce offspring' in multiple segments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "The cited transcript states 'Lord Jade, you are under arrest' in multiple segments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is mention of the 'Planet overheating level 46%'.",
+            "reason": "The cited transcript contains 'Planet overheating level 46%' in multiple segments.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't.\"",
+            "reason": "The cited transcript contains this exact sequence in the [0.54s-54.82s] segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Another character says, \"Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return\".",
+            "reason": "The transcript contains 'Who? My father. Lord Jade. Your father? Only you can help me' but the phrases 'This is what you need. What is this? Press the button. The Broken Hero's Return' do not appear in the cited ranges.",
+            "verdict": "not_supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law states that only the Emperor may produce offspring' - exact match with all numbers and negation preserved.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Lord Jade is under arrest' which matches the nugget's meaning that he is told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'There is mention of the \"Planet overheating level 46%\"' which preserves the quantity 46% and the overheating level concept.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the exact phrases 'Mom, I'm sorry' and 'It's not your fault' as stated by a character.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both 'My son' and 'My boy' as spoken by a character in the dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes the incomplete sentence 'We don't' at the end of the quoted dialogue, correctly preserving the mid-sentence cutoff and the negation marker 'don't'.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T14:46:04.074Z"
+}

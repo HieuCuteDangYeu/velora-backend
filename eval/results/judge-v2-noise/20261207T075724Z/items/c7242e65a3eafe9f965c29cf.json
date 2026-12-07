@@ -1,0 +1,86 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0082|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0082",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5980,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white spacesuit with a black and red collar looks directly at the camera with a serious expression.",
+            "reason": "Citation 1 states the same man, white spacesuit, black and red collar, direct look at camera, and serious expression.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text \"I hope you understand now\" is visible in the video.",
+            "reason": "Citation 1 contains the line \"I hope you understand now\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The text \"spacesuit collar man\" is visible in the video.",
+            "reason": "Citation 1 contains the line \"spacesuit collar man\" verbatim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer never mentions a mustached man; it only describes a man in a spacesuit, so the nugget is not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer states the man is in a white spacesuit, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer says the collar is black and red, which matches a dark collar with red accents.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer says the man looks directly at the camera, which states that he faces the camera.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer gives the readable text \"I hope you understand now\" exactly as the nugget does.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:09:25.380Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0004|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "answerType": "QUOTE",
+    "ms": 9917,
+    "score": 0.25,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.25,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The text \"grew up here.\" appears in the cited transcript range.",
+            "reason": "Citation 1 contains \"grew up here.\" verbatim within the 9.52s-62.28s text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "\"grew up here.\" is the first complete sentence in the 9.52-62.28 second segment.",
+            "reason": "The cited range opens mid-sentence with \"grew up here.\", so that fragment is not a complete sentence; the first complete sentence in the range is \"Get away from me.\"",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER gives \"grew up here.\" as the first sentence; the nugget requires \"Get away from me.\", which the ANSWER does not state.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T06:15:44.865Z"
+}

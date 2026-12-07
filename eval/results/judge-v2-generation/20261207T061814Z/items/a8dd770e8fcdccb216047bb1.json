@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0123",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "condition": "t0",
+    "answer": "The sampled frame at 61.4 seconds shows \"A bed with a dark blue comforter and pillows, and a gray upholstered headboard. bed headboard comforter pillows curtains window\".\n\nThe indexed speech segment from 21.9 to 81.48 seconds includes: \"my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped. She-Wait, you mean to tell me that just by touching your mate, Serenia, your wolf, felt calm? Yes, and that's something I don't understand. We've tried everything, Dante. Spells, shamas, potions, chains. None of it works. Developing this morning, the The Patriarch has struck again. Patriarch strikes again. Here on Adeba Street, four werewolves were killed. Their hearts ripped out and their heads nowhere to She calms his asses and he is not be sure to be found. found. The patriarch didn't just hate werewolves, he loathed them. He killed my father.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b4b89ad9-9feb-41c7-abdf-40af0e327d0f",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 11",
+        "startTime": 61.4,
+        "endTime": 61.4,
+        "quote": "A bed with a dark blue comforter and pillows, and a gray upholstered headboard. bed headboard comforter pillows curtains window"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "b4b89ad9-9feb-41c7-abdf-40af0e327d0f",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 11",
+        "startTime": 21.9,
+        "endTime": 81.48,
+        "quote": "my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped. She-Wait, you mean to tell me that"
+      }
+    ],
+    "evidenceItems": 3
+  },
+  "savedAt": "2026-12-07T06:39:58.026Z"
+}

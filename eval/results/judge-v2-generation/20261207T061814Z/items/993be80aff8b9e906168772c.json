@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep1|rag-coverage-v6-enriched-20261014-01-0004",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "condition": "t0.7",
+    "answer": "\"Get away from me.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "1a94295c-387d-4610-983e-072e5a08e41d",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 24",
+        "startTime": 9.52,
+        "endTime": 62.28,
+        "quote": "grew up here."
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-07T06:20:41.568Z"
+}

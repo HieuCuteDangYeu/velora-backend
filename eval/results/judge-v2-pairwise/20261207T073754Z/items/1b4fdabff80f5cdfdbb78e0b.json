@@ -1,0 +1,18 @@
+{
+  "id": "rag-coverage-v6-enriched-20261014-01-0036",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "verdict": "B",
+    "consistent": true,
+    "reasons": [
+      "Answer 2 quotes the GOLD_WINDOW segment accurately and completely, while Answer 1 invents a crystal, servant, and Kingsguard dialogue that the window does not contain.",
+      "Answer 1 restates the GOLD_WINDOW facts accurately with no added cause or outcome, while Answer 2 invents content (a servant's crystal, Kingsguard exchange) absent from the gold window."
+    ],
+    "verdicts": [
+      "2",
+      "1"
+    ]
+  },
+  "savedAt": "2026-12-07T07:37:58.704Z"
+}

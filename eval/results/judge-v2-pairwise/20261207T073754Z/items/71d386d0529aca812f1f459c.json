@@ -1,0 +1,18 @@
+{
+  "id": "rag-coverage-v6-enriched-20261014-01-0031",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0031",
+    "answerType": "QUOTE",
+    "verdict": "B",
+    "consistent": true,
+    "reasons": [
+      "Answer 2 gives \"the insult is unforgivable.\", which matches the reference and is the first full sentence after the speaker-label fragment \"House Dawn Weaver.\"; Answer 1 picks that fragment, which is not a complete sentence.",
+      "Answer 1 gives \"the insult is unforgivable.\", which matches the REFERENCE and is a grammatically complete sentence; Answer 2's \"House Dawn Weaver.\" is a name fragment with no verb, so it fails the \"complete sentence\" requirement."
+    ],
+    "verdicts": [
+      "2",
+      "1"
+    ]
+  },
+  "savedAt": "2026-12-07T07:38:01.001Z"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0039|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8573,
+    "score": 0.9772727272727273,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9772727272727273,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A system addresses a lord.",
+            "reason": "The cited text has \"My lord, are you certain...\" and \"Yes, my lord.\" Who is speaking is not named, so the attribution to a system is generic and not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript reports the planet's overheating level as 14%.",
+            "reason": "The cited text states \"planet overheating level 14%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript urges \"Stop this!\"",
+            "reason": "The cited text contains the exact line \"Stop this!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript says there are billions of people down.",
+            "reason": "The cited text states \"There are billions of people down\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript mentions Neil.",
+            "reason": "The cited text contains \"Neil!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript calls on children and families not to act.",
+            "reason": "The cited text states \"Children, families, don't do this!\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript claims the actions are solely to kill him.",
+            "reason": "The cited text states \"all of this just to kill him\", which matches \"solely\" in meaning.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript accuses the listener of being willing to destroy an entire (unspecified) entity.",
+            "reason": "The cited text states \"You're willing to destroy an entire world\"; the entity is named as a world, which the answer leaves unspecified.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the planet's overheating level is 14%, matching the nugget figure.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says the transcript urges Stop this!, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says there are billions of people down, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says it calls on children and families not to act, matching the nugget's instruction not to do this.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer says the actions are solely to kill him, a paraphrase of all of this just to kill him.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer says a system addresses a lord, which inverts the nugget's Yes, my lord reply to a system prompt; the affirmative reply itself is not stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer says the listener is accused of being willing to destroy an entire (unspecified) entity, reflecting the unfinished line; the cut-off is only implied.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:36:36.311Z"
+}

@@ -1,0 +1,189 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0131|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0131",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7514,
+    "score": 0.9230769230769231,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9230769230769231,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8461538461538461,
+        "vitalRecall": 0.9,
+        "claims": 14,
+        "supported": 14,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man and a woman stand in a luxurious bedroom",
+            "reason": "Citation 1 explicitly states this visual detail at 41.88s",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a bed in the bedroom",
+            "reason": "Citation 1 lists 'bed' among the visible items",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a nightstand in the bedroom",
+            "reason": "Citation 1 lists 'nightstand' among the visible items",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a lamp in the bedroom",
+            "reason": "Citation 1 lists 'lamp' among the visible items",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There is a dress in the bedroom",
+            "reason": "Citation 1 lists 'dress' among the visible items",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "There are high heels in the bedroom",
+            "reason": "Citation 1 lists 'high heels' among the visible items",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says \"You're right. Sam suggested the idea. But I bought them.\"",
+            "reason": "Citation 2 contains this exact quoted text in the transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"Tarius, Darius, what are you? what are you?\"",
+            "reason": "Citation 2 contains this exact quoted text in the transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"You were coming out of Soria's room. What happened?\"",
+            "reason": "Citation 2 contains this exact quoted text in the transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"I kissed Soria. You did?\"",
+            "reason": "Citation 2 contains this exact quoted text in the transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"You should really be thanking me, bro. If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate.\"",
+            "reason": "Citation 2 contains this text; note the apparent transcription artifact 'your I beloved' matches the source",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"happened to hear that you got gifts for that girl.\"",
+            "reason": "Citation 2 contains this text as part of the continuous transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"I've told you to respect her name.\"",
+            "reason": "Citation 2 contains this exact quoted text in the transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The speaker says \"Come out! Right now! Return all the gifts and get your horned self out of this house!\"",
+            "reason": "Citation 2 contains this exact quoted text in the transcript",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a man and a woman' in 'a luxurious bedroom' but omits specific clothing details (black suit, pink dress) and 'ornate' descriptor.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists 'bed, nightstand, lamp' and 'high heels' but says 'a nightstand' (singular) and 'a lamp' (singular) rather than plural; otherwise matches.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes the exact quote 'You're right' and states Sam suggested the idea and the speaker bought them, matching all required elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes both 'What happened?' and 'I kissed Soria' with the correct speaker attribution.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states 'You were coming out of Soria's room' matching the nugget requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate' with all key elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes 'I've told you to respect her name' and references hearing about gifts for 'that girl', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes 'Come out! Right now! Return all the gifts and get your horned self out of this house!' but does not mention being addressed as 'Tarius and Darius'.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T09:48:29.646Z"
+}

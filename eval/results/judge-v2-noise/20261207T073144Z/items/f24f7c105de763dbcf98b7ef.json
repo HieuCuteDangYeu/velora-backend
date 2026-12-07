@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0032|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0032",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6494,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.75,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 5,
+        "supported": 5,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Compassion is at 90%.",
+            "reason": "Cited text shows 'Combat Power 52% Compassion 90%'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The crystal hasn't measured compassion since Outrider.",
+            "reason": "Cited text says 'The crystal hasn't measured compassion since Outrider.'",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A girl defeated you, which is embarrassing.",
+            "reason": "Cited text says 'A girl defeated you. Embarrassing.' which directly entails it.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker says they must do everything themselves.",
+            "reason": "Cited text says 'I have to do everything myself.' which matches the claim.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "They repeatedly mention Robin and a death-drama.",
+            "reason": "Cited text repeats 'Robin' and 'a death-drama' several times.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Compassion is at 90%', matching the nugget's value.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER gives no question mark or questioning of the 'Compassion' reading; it states the reading as fact.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'the crystal hasn't measured compassion since Outrider', matching the negation and the reference point.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'A girl defeated you', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'A girl defeated you, which is embarrassing', so the speaker's embarrassment is captured.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'the speaker says they must do everything themselves', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER says they 'repeatedly mention Robin and a death-drama', capturing the repetition but not that the rest of the caption is garbled.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:35:37.076Z"
+}

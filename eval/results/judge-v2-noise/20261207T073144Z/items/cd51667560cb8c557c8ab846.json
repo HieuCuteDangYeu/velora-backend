@@ -1,0 +1,118 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0038|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0038",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 11431,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says the hero is returning.",
+            "reason": "Caption header reads \"The Broken Hero's Return\" and the text says \"I'm sure he'll be here any second.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript mentions the kids.",
+            "reason": "Text includes \"These kids...\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The transcript notes that the Ragees are going to take something.",
+            "reason": "Text reads \"Ragees Are gonna take\"; the object is cut off but \"gonna take\" entails taking something.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "His sweetheart is present.",
+            "reason": "Text says \"Now that his sweetheart is here.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "He is expected to arrive any second.",
+            "reason": "Text says \"I'm sure he'll be here any second.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "In Spanish, they saved you so that someday you will save others.",
+            "reason": "Text says \"Te salvaron para que algún día tú salvarás a otros.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Your mother decided (to let you go).",
+            "reason": "Text says \"Igual que tu madre decidió dejarte ir,\" so the mother's decision is stated.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer says the sweetheart is present so he is expected to arrive any second, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer says he is 'expected' to arrive but never conveys the speaker's stated certainty ('I'm sure') or the contrast with a confirmed fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer gives the Spanish line as 'they saved you so that someday you will save others', matching the nugget (tense difference is minor).",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says the Ragees are going to take 'something', which conveys the unclear object, though it does not say the sentence is cut off.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'just as your mother decided' but presents it as a complete clause and does not note that the line is cut off or that the decision is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:36:27.738Z"
+}

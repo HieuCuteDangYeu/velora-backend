@@ -1,0 +1,109 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0185|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 11781,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted line beginning \"Was this really happening?\" and ending \"Wait, why are you?\" occurs in the Episode 4 clip.",
+            "reason": "Citation 1 contains the full quoted line verbatim, in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The quoted line beginning \"I have to do this.\" and ending \"narto-drama.\" occurs in the Episode 1 clip.",
+            "reason": "Citation 2 contains the full quoted line verbatim, in the same order.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "Episode 4 opens with a series of questions and commands about a sexual encounter.",
+            "reason": "Citation 1 has questions and commands (\"lose my virginity\", \"get your clothes off\", \"hands and knees\") that describe a sexual encounter.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Episode 1 opens with a dialogue about a child and parental responsibility.",
+            "reason": "Citation 2 covers a child (\"I've brought your child\", \"What child?\") and a father's duty (\"What sort of man abandons his own child?\").",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Episode 4 quote opens with 'Was this really happening? Was this really how I was gonna lose my virginity?', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes 'To a stranger in a cold room I didn't walk into willingly?', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer quotes 'Get your clothes off... Turn around. I want you on your hands and knees.' as commands, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes 'was he.. British? but his accent wasn't British. what did he mean? was this man a maniac?', covering all three questions.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer's Episode 1 quote opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone.' and addresses Miranda, though it never explicitly says she arrives.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes 'I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child?', covering both statements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes the caption with 'mate' in Episode 4 and 'narto-drama' in Episode 1, but places Episode 4's caption mid-text rather than at its end and never states where either caption falls.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:54:03.321Z"
+}

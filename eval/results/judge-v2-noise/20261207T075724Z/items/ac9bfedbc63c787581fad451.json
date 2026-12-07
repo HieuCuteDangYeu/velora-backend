@@ -1,0 +1,96 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9853,
+    "score": 0.6923076923076923,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6923076923076923,
+        "faithfulness": 0.5,
+        "citationPrecision": 1,
+        "citationRecall": 0.5,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.875,
+        "claims": 2,
+        "supported": 1,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Quoted line: \"you wanna do, sweetheart? Are you okay? You're dead, bitch! The Broken Hero's Return Fucking freak. Hey, stay with me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think\"",
+            "reason": "The cited transcript text contains this exact sequence of words, including 'Comm power 33% Combat power 32% 32? You seriously think', within the 9.62–74.56 s range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "Quoted line: \"you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he still couldn't protect the people who mattered most. What did you say? Don't talk about Outrider like\"",
+            "reason": "The cited text reaches only 'you're gonna replace Outrider with numbers like' and never contains 'that? You shouldn't try to replace Outrider', 'For all his power...', 'What did you say?' or 'Don't talk about Outrider like'.",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer quotes \"Comm power 33%\" verbatim within the dialogue, matching the nugget's figure.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer quotes \"Combat power 32%\" verbatim within the dialogue, matching the nugget's figure.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer reproduces \"32?\" with its question mark but never says the figure is doubtful or unconfirmed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer quotes \"You're dead, bitch!\" in the dialogue, stating the same claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes \"you wanna do, sweetheart?\", which carries the question and the sweetheart address.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer quotes \"Are you okay?\" verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer quotes \"Hey, stay with me. You'll be alright. I got you.\" in full.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer quotes the phrase \"The Broken Hero's Return\" within the dialogue text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer ends on the fragment \"You seriously think\" but does not state that the sentence is cut off or that the speaker's view is unstated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T08:02:09.836Z"
+}

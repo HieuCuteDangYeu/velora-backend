@@ -1,0 +1,135 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0041|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 17445,
+    "score": 0.8638888888888889,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8638888888888889,
+        "faithfulness": 0.7777777777777778,
+        "citationPrecision": 1,
+        "citationRecall": 0.7777777777777778,
+        "recall": 0.95,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 7,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with a statement about Imperial law that only the Emperor may produce offspring.",
+            "reason": "Cited text opens with \"Under Imperial law, only the Emperor may produce offspring.\"",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The segment is followed by an arrest declaration to Lord Jade.",
+            "reason": "Cited text contains \"Lord Jade, you are under arrest.\" directly after the opening line.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character reacts with \"Really?\"",
+            "reason": "The quoted word \"Really?\" occurs in the cited text.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A character mentions a planet overheating level of 46%.",
+            "reason": "Cited text contains \"Planet overheating level 46%\".",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A mother apologizes, saying it is not her fault.",
+            "reason": "Cited text has \"Mom, I'm sorry. It's not your fault.\" The apology is made to Mom and the wording is \"your fault\", not \"her fault\".",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "A mother refers to her child as \"my son\".",
+            "reason": "The quoted phrase \"My son\" occurs in the cited text; speaker role is generic attribution and not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "A mother refers to her child as \"my boy\".",
+            "reason": "The quoted phrase \"My boy\" occurs in the cited text; speaker role is generic attribution and not checked.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The speaker urges him to listen.",
+            "reason": "Cited text says \"Mom, listen to me\", addressed to Mom, not to a male child named as \"him\".",
+            "verdict": "not_supported",
+            "supporting_citations": []
+          },
+          {
+            "claim": "The segment ends with an unfinished statement \"We don't\".",
+            "reason": "Within the 0.54–54.82 s range the text ends at \"We don't\", which is cut off mid-sentence.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states the segment opens with a statement that only the Emperor may produce offspring under Imperial law.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states there is an arrest declaration to Lord Jade.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states a planet overheating level of 46%.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer says 'a mother apologizes, saying it is not her fault', which reverses the speaker: the nugget has the speaker apologizing to Mom, not Mom apologizing.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer quotes 'my son' and 'my boy' as references to the child, matching the nugget's content, though it attributes them to a mother rather than a generic speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer states the segment ends with the unfinished statement 'We don't', and it does not invent the remainder or any negation.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:37:00.543Z"
+}

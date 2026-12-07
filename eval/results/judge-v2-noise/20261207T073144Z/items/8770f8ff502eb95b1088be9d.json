@@ -1,0 +1,412 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0123|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 28685,
+    "score": 0.7333333333333334,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7333333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4666666666666667,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A bed with a dark blue comforter and pillows, and a gray upholstered headboard.",
+            "reason": "Citation 1 states the same bed, dark blue comforter, pillows and gray upholstered headboard at 61.4s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "bed headboard comforter pillows curtains window",
+            "reason": "Quoted keyword list; citation 1 text contains all of these words.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "my permission.",
+            "reason": "The phrase \"my permission\" occurs in the cited transcript text of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "She-I-I didn't get She-You it.",
+            "reason": "The exact line occurs in the cited transcript text of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "look displeased.",
+            "reason": "The phrase occurs in the cited transcript text of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "I'm just... confused.",
+            "reason": "The line occurs in the cited transcript text of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "You know how I always feel restless, like my wolf is always hungry for blood.",
+            "reason": "The sentence occurs verbatim in the cited transcript text of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "But the moment she touched me, it stopped.",
+            "reason": "The sentence occurs verbatim in the cited transcript text of citation 2.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visual line states a bed with a dark blue comforter and pillows and a gray upholstered headboard, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's speech line includes 'my wolf is always hungry for blood' with the restlessness framing, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'But the moment she touched me, it stopped,' which is the restlessness ending on touch.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer implies touch calmed the wolf and has 'I'm just... confused', but omits the explicit yes-answer to the question and the 'does not understand why' statement.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not mention spells, shamans, potions, or chains.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains no news report about the Patriarch striking again or killing four werewolves on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not mention hearts being ripped out or heads not being found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not contain the line about the patriarch loathing werewolves.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer does not mention the patriarch killing the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7333333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4666666666666667,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 9,
+        "supported": 9,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 61.4 s shows a bed with a dark blue comforter and pillows.",
+            "reason": "Citation 1 states 'A bed with a dark blue comforter and pillows' at 61.4 s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The sampled frame at 61.4 s shows a gray upholstered headboard.",
+            "reason": "Citation 1 states 'a gray upholstered headboard' at 61.4 s.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words bed, headboard, comforter, pillows, curtains and window occur in the video.",
+            "reason": "Citation 1 text includes the keyword line 'bed headboard comforter pillows curtains window'.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words 'my permission.' occur in the video.",
+            "reason": "Citation 2 contains 'my permission.' within the 21.9–81.48 s segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words 'She-I-I didn't get She-You it.' occur in the video.",
+            "reason": "Citation 2 contains 'She-I-I didn't get She-You it.' within the cited segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words 'look displeased.' occur in the video.",
+            "reason": "Citation 2 contains 'look displeased.' within the cited segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words 'I'm just... confused.' occur in the video.",
+            "reason": "Citation 2 contains 'I'm just... confused.' within the cited segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words 'You know how I always feel restless, like my wolf is always hungry for blood.' occur in the video.",
+            "reason": "Citation 2 contains this exact sentence within the cited segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words 'But the moment she touched me, it stopped.' occur in the video.",
+            "reason": "Citation 2 contains this exact sentence within the cited segment.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visual line states a bed with a dark blue comforter and pillows and a gray upholstered headboard, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's speech includes 'I always feel restless, like my wolf is always hungry for blood,' which states the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer says 'But the moment she touched me, it stopped,' which states the restlessness ending on touch.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer gives 'the moment she touched me, it stopped' and 'I'm just... confused', but never names Serenia or says he answers yes to the calming question; only part is stated.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not mention spells, shamans, potions, or chains.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention a news report, the Patriarch striking again, or four werewolves killed on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not mention the victims' hearts being ripped out or heads missing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not contain the 'hate versus loathe' statement about the patriarch.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer does not state that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7333333333333334,
+        "faithfulness": 1,
+        "citationPrecision": 1,
+        "citationRecall": 1,
+        "recall": 0.4666666666666667,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 8,
+        "supported": 8,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "The frame shows a bed with a dark blue comforter and pillows, and a gray upholstered headboard.",
+            "reason": "Citation 1 states the same visual detail: a bed with a dark blue comforter, pillows, and a gray upholstered headboard.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"bed headboard comforter pillows curtains window\" occur in the video.",
+            "reason": "Citation 1 text contains this exact word list.",
+            "verdict": "supported",
+            "supporting_citations": [
+              1
+            ]
+          },
+          {
+            "claim": "The words \"my permission\" occur in the video.",
+            "reason": "Citation 2 contains \"my permission.\" within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words \"She-I-I didn't get She-You it.\" occur in the video.",
+            "reason": "Citation 2 contains the same line within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words \"look displeased.\" occur in the video.",
+            "reason": "Citation 2 contains \"look displeased.\" within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words \"I'm just... confused.\" occur in the video.",
+            "reason": "Citation 2 contains \"I'm just... confused.\" within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words \"You know how I always feel restless, like my wolf is always hungry for blood.\" occur in the video.",
+            "reason": "Citation 2 contains this exact sentence within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          },
+          {
+            "claim": "The words \"But the moment she touched me, it stopped.\" occur in the video.",
+            "reason": "Citation 2 contains this exact sentence within the cited range.",
+            "verdict": "supported",
+            "supporting_citations": [
+              2
+            ]
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer's Visual line states a bed with a dark blue comforter and pillows and a gray upholstered headboard, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer's speech includes 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'But the moment she touched me, it stopped,' which is the restlessness stopping on touch.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer implies touch calmed the wolf but omits the name Serenia and only vaguely conveys 'confused' rather than stating he does not understand why.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer contains no mention of spells, shamans, potions, or chains.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention the news report, the Patriarch striking again, or the four werewolves killed on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer does not mention hearts being ripped out or heads not being found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer does not mention the Patriarch loathing werewolves.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer does not mention the Patriarch killing the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:46:05.774Z"
+}

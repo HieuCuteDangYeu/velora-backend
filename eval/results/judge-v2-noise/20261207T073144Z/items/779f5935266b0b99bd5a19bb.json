@@ -1,0 +1,71 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0133|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0133",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 3967,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": null,
+        "citationPrecision": null,
+        "citationRecall": null,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 0,
+        "supported": 0,
+        "inconsistentClaims": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 7
+        },
+        "claimList": [],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer only says it lacks verified evidence and describes no frame contents, so the woman in a pink dress and man in a black suit is not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The answer does not mention the checkered floor or chandelier.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The answer gives no speech content, so the instruction to return the gifts and leave the house is not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The answer does not describe the accusation of an attack or the bump, so this is not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "The answer does not mention the Mom tantrum line.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The answer does not mention Darius or the criminal line.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "The answer does not mention the order to go back or the Aunt Ronnie call.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ]
+  },
+  "savedAt": "2026-12-07T07:49:15.572Z"
+}

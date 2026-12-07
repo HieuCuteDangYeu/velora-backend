@@ -1,14 +1,16 @@
 {
-  "version": "judge-v2.2",
+  "version": "judge-v2.3",
   "judge": {
     "family": "anthropic",
-    "model": "claude-haiku-5-5",
+    "model": "claude-haiku-4-5-20251001",
     "systemPrompt": "You are a strict, consistent evaluator. Follow the instructions in the message and reply only with the requested JSON.",
-    "transport": "claude -p, tool-less, settings-less, non-persistent (same as scripts/ops/run-claude-rag-judge.cjs)",
+    "transport": "claude -p, tool-less, settings-less, non-persistent; extended thinking off",
     "temperature": {
       "requested": 0,
-      "enforced": false,
-      "why": "The claude CLI has no temperature option and this environment has no Anthropic API key, so the request cannot be pinned to 0. The model id, prompt files and output schema are pinned; sampling noise is what the noise experiment measures."
+      "enforced": true,
+      "how": "MAX_THINKING_TOKENS=0 and CLAUDE_CODE_EXTRA_BODY={\"temperature\":0} on the claude CLI",
+      "verified": "2026-12-07: five identical replies to an open prompt at 0, differing replies at 1, and temperature 5 rejected by the API (400 range 0..1)",
+      "why_this_model": "the API rejects temperature for claude-haiku-5-5 (\"temperature is deprecated for this model\")"
     },
     "output": "JSON schema; one-line reason is generated before the verdict"
   },
@@ -16,8 +18,15 @@
     "passThreshold": 0.7,
     "borderlineBand": 0.15,
     "extraSamples": 2,
-    "nuggetCredit": { "present": 1, "partial": 0.5, "absent": 0 },
-    "nuggetWeight": { "vital": 2, "okay": 1 }
+    "nuggetCredit": {
+      "present": 1,
+      "partial": 0.5,
+      "absent": 0
+    },
+    "nuggetWeight": {
+      "vital": 2,
+      "okay": 1
+    }
   },
   "prompts": {
     "claims": "prompts/v2/claims.txt",
@@ -25,6 +34,13 @@
     "nuggetJudge": "prompts/v1/nugget_judge.txt",
     "pairwise": "prompts/v1/pairwise.txt"
   },
-  "deniedJurorFamilies": ["gemma", "llama"],
-  "deniedJurorWhy": "Gemma and Llama 3.3 70B write the answers being judged; a model must not judge its own output."
+  "deniedJurorFamilies": [
+    "gemma",
+    "llama"
+  ],
+  "deniedJurorWhy": "Gemma and Llama 3.3 70B write the answers being judged; a model must not judge its own output.",
+  "oldJudge": {
+    "model": "claude-haiku-5-5",
+    "why": "the baseline stays exactly as it was: its own prompts, default CLI system prompt, default sampling"
+  }
 }

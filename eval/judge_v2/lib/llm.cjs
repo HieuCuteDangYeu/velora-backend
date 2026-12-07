@@ -3,8 +3,8 @@
  * Judge clients. A judge is { id, family, model, json(prompt, schema) -> parsed object }.
  *
  *   makeClaudeJudge   `claude -p` in a tool-less, settings-less, non-persistent session (the same transport the
- *                     existing judge uses). Pinned to a model id. The CLI has no temperature option, so the
- *                     temperature-0 request in settings.json cannot be enforced; that is recorded, not hidden.
+ *                     existing judge uses). Pinned to a model id. Temperature, when given, goes in through the CLI's
+ *                     extra-body variable with thinking off (see samplingEnvironment).
  *   makeCodexJudge    `codex exec` with --output-schema, for a non-Claude juror. Usable only when the Codex
  *                     endpoint in ~/.codex/config.toml answers; it is not started or reconfigured from here.
  *   makeCopilotJudge  `copilot -p` with every tool denied, for a non-Claude juror (the model id picks the family).
@@ -56,7 +56,11 @@ async function withRetries(fn, { retries = 2, delayMs = 1500 } = {}) {
   }
 }
 
-function makeClaudeJudge({ model, systemPrompt, timeoutMs = 300_000, retries = 2, run = runProcess } = {}) {
+/** Temperature is sent as an extra request field; the API only accepts it with extended thinking switched off. */
+const samplingEnvironment = (temperature) => (temperature === undefined ? {}
+  : { MAX_THINKING_TOKENS: '0', CLAUDE_CODE_EXTRA_BODY: JSON.stringify({ temperature }) });
+
+function makeClaudeJudge({ model, systemPrompt, temperature, timeoutMs = 300_000, retries = 2, run = runProcess } = {}) {
   if (!model) throw new Error('a pinned model id is required');
   return {
     id: `claude:${model}`, family: 'anthropic', model,
@@ -65,7 +69,7 @@ function makeClaudeJudge({ model, systemPrompt, timeoutMs = 300_000, retries = 2
         const res = await run('claude', ['-p', '--model', model, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
           '--no-session-persistence', '--disable-slash-commands', '--tools', '', '--setting-sources', '',
           ...(systemPrompt ? ['--system-prompt', systemPrompt] : [])],
-        { input: prompt, env: claudeEnvironment(), timeoutMs });
+        { input: prompt, env: { ...claudeEnvironment(), ...samplingEnvironment(temperature) }, timeoutMs });
         let envelope;
         try { envelope = JSON.parse(res.stdout); } catch { envelope = undefined; }
         if (res.code !== 0 || envelope?.is_error) {

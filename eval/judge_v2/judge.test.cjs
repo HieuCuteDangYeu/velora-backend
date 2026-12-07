@@ -107,8 +107,9 @@ test('prompt files are versioned, ask for the reason before the verdict, and are
     const keys = Object.keys(schema.properties);
     assert.ok(keys.indexOf('reason') < keys.indexOf('verdict'), `${name}: reason must come before verdict`);
   }
-  assert.equal(J.SETTINGS.judge.model, 'claude-haiku-5-5');
-  assert.equal(J.SETTINGS.judge.temperature.enforced, false);
+  assert.equal(J.SETTINGS.judge.model, 'claude-haiku-4-5-20251001');
+  assert.equal(J.SETTINGS.judge.temperature.requested, 0);
+  assert.equal(J.SETTINGS.oldJudge.model, 'claude-haiku-5-5');
 });
 
 test('judgeClaims gives the judge the text inside each cited range and scores from the verdicts', async () => {
@@ -255,4 +256,15 @@ test('jury summary: each juror, the jury mean, and metrics only over cases every
   assert.equal(r.metrics.faithfulness.cases, 1);
   near(r.metrics.faithfulness.jury, 0.75);
   assert.equal(r.passAgreement, 0.5);
+});
+
+test('temperature is sent with thinking off, only for a judge that is given one', async () => {
+  const envs = [];
+  const run = async (cmd, args, { env }) => { envs.push(env); return { code: 0, stdout: JSON.stringify({ structured_output: {} }), stderr: '' }; };
+  await L.makeClaudeJudge({ model: 'm', temperature: 0, run }).json('p', {});
+  await L.makeClaudeJudge({ model: 'm', run }).json('p', {});
+  assert.equal(envs[0].CLAUDE_CODE_EXTRA_BODY, '{"temperature":0}');
+  assert.equal(envs[0].MAX_THINKING_TOKENS, '0');
+  assert.equal(envs[1].CLAUDE_CODE_EXTRA_BODY, undefined);
+  assert.equal(envs[1].MAX_THINKING_TOKENS, undefined);
 });

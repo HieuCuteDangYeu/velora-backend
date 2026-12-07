@@ -2,7 +2,7 @@
 'use strict';
 /**
  *   jury      the same Judge v2 prompts on several jurors from different model families; reports each juror and the mean.
- *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,copilot:gpt-4.1 [--limit 100] [--allow-draft]
+ *             node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,copilot:gpt-4.1 [--limit 100] [--allow-draft]
  *             [--disable-mcp name,name]  (Copilot MCP servers to switch off for the run)
  *   pairwise  two builds' answers, both orders, only consistent verdicts count.
  *             node eval/judge_v2/compare.cjs pairwise --a <responses.jsonl> --b <responses.jsonl> [--limit 20]
@@ -28,7 +28,8 @@ function parseArgs(argv) {
 function makeJuror(spec, { disabledMcpServers = [] } = {}) {
   const [kind, ...rest] = spec.split(':');
   const model = rest.join(':');
-  if (kind === 'claude') return L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+  // Only the pinned model is known to accept temperature 0; another Claude model runs at its default sampling.
+  if (kind === 'claude') return model === J.SETTINGS.judge.model ? J.pinnedJudge() : L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
   if (kind === 'codex') return L.makeCodexJudge({ model });
   if (kind === 'copilot') return L.makeCopilotJudge({ model, disabledMcpServers });
   throw new Error(`unknown juror kind ${kind}; use claude:<model>, codex:<model> or copilot:<model>`);
@@ -100,7 +101,7 @@ async function jury(args) {
 
 async function pairwise(args) {
   const model = J.SETTINGS.judge.model;
-  const judge = L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+  const judge = J.pinnedJudge();
   const a = D.loadResponses(path.resolve(args.a));
   const b = D.loadResponses(path.resolve(args.b));
   const cases = D.selectCases(D.loadDevCases(), { count: Number(args.limit ?? 20) }).selected.filter((c) => a.has(c.id) && b.has(c.id));

@@ -73,14 +73,14 @@ async function main(argv) {
       reusedOldFrom: args['reuse-old'] ? path.basename(path.resolve(String(args['reuse-old']))) : null, judgeVersion: J.SETTINGS.version, v2SystemPrompt: J.SETTINGS.judge.systemPrompt,
       fixedAnswers: 'saved replay answers cohort-v8-candidate', nuggets: { status: nuggetDoc.status, hash: harness.sha256(JSON.stringify(nuggetDoc.cases)).slice(0, 16) },
       borderline: { passThreshold: J.SETTINGS.scoring.passThreshold, band: J.SETTINGS.scoring.borderlineBand, extra: J.SETTINGS.scoring.extraSamples },
-      temperatureNote: J.SETTINGS.judge.temperature },
-    models: { judge: model, oldJudge: model, generator: gen.length ? 'see the generation run manifest' : null },
+      temperature: J.SETTINGS.judge.temperature },
+    models: { judge: model, oldJudge: J.SETTINGS.oldJudge.model, generator: gen.length ? 'see the generation run manifest' : null },
     prompts: { ...J.promptHashes(), 'scripts/ops/rag-judge-prompts.cjs': harness.sha256(fs.readFileSync(path.join(harness.REPO_ROOT, 'scripts/ops/rag-judge-prompts.cjs'))).slice(0, 16) },
     dataset: { ...harness.describeDataset(path.join(D.DATASET_DIR, 'development.json'), { version: 'v8-development' }), sha256: harness.sha256(fp.development + fp.fixtures) },
   });
   // The old judge keeps its original transport (default CLI system prompt); Judge v2 uses its own short one.
-  const oldJudge = L.makeClaudeJudge({ model });
-  const v2Judge = L.makeClaudeJudge({ model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+  const oldJudge = L.makeClaudeJudge({ model: J.SETTINGS.oldJudge.model });
+  const v2Judge = J.pinnedJudge();
   if (args['reuse-old']) {
     let copied = 0;
     for (const p of planned.filter((x) => x.kind === 'old')) {

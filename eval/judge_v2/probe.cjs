@@ -40,7 +40,7 @@ async function main(argv) {
   const opt = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : null);
   const judge = opt('--juror')
     ? require('./compare.cjs').makeJuror(opt('--juror'), { disabledMcpServers: opt('--disable-mcp')?.split(',') ?? [] })
-    : L.makeClaudeJudge({ model: J.SETTINGS.judge.model, systemPrompt: J.SETTINGS.judge.systemPrompt });
+    : J.pinnedJudge();
   L.assertJurorAllowed(judge.model, J.SETTINGS.deniedJurorFamilies);
   const model = judge.model;
   const all = D.selectCases(D.loadDevCases()).selected;

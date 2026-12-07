@@ -8,10 +8,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { sha256 } = require('../lib/run-harness.cjs');
 const scoring = require('./lib/scoring.cjs');
-const { assertJurorAllowed } = require('./lib/llm.cjs');
+const { assertJurorAllowed, makeClaudeJudge } = require('./lib/llm.cjs');
 
 const ROOT = __dirname;
 const SETTINGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'settings.json'), 'utf8'));
+
+/** The frozen Judge v2 client: pinned model, short system prompt, temperature 0. */
+const pinnedJudge = () => makeClaudeJudge({ model: SETTINGS.judge.model, systemPrompt: SETTINGS.judge.systemPrompt, temperature: SETTINGS.judge.temperature.requested });
 
 function loadPrompt(name) {
   const file = SETTINGS.prompts[name];
@@ -150,6 +153,6 @@ async function runJury(jurors, task) {
 }
 
 module.exports = {
-  SETTINGS, SCHEMAS, loadPrompt, promptHashes, buildPrompt,
+  SETTINGS, SCHEMAS, pinnedJudge, loadPrompt, promptHashes, buildPrompt,
   judgeClaims, judgeNuggets, extractNuggets, judgePairwise, withBorderline, judgeItem, runJury,
 };

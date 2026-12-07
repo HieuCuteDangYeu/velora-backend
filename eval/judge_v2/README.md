@@ -17,7 +17,9 @@ Yes/no decisions in place of one 0-1 "overall score". The model decides, the cod
 - The judge writes a one-line reason before every verdict, and sees the gold transcript window (nuggets, pairwise).
 - `settings.json` pins the model id, system prompt and prompt files. Prompts are versioned (`prompts/v1`, `prompts/v2`);
   change a prompt by adding a file, not editing one.
-- **Temperature 0 is requested but not enforced.** `claude -p` has no temperature option.
+- **Temperature 0 is enforced** on the pinned model, `claude-haiku-4-5-20251001`, with extended thinking off (see
+  `settings.json` for how it was verified). `claude-haiku-5-5` rejects the temperature field. The old judge stays on
+  `claude-haiku-5-5` unchanged, so old against v2 differs in model as well as design.
 - Jurors from the Gemma or Llama families are refused: they write the answers.
 
 ## Data
@@ -58,13 +60,13 @@ Add `--resume <run dir>` to continue a stopped run. A run stops by itself when t
 ## Jury and pairwise
 
 ```sh
-node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,copilot:gpt-4.1 --limit 100 --allow-draft \
+node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-4-5-20251001,copilot:gpt-4.1 --limit 100 --allow-draft \
   --disable-mcp <your Copilot MCP server names>
 node eval/judge_v2/compare.cjs pairwise --a <build A responses.jsonl> --b <build B responses.jsonl> --limit 20
 ```
 
 A juror that cannot be reached fails; it is never dropped silently. Copilot runs with every tool denied; it has no
-output-schema or temperature option and adds its own system prompt, so its settings are less pinned than Claude's.
+output-schema or temperature option and adds its own system prompt, so it does NOT run at temperature 0.
 
 ## Tests
 

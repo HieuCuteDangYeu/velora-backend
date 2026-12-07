@@ -1,0 +1,72 @@
+# A second indexer for the ablation, beside the live one. Nothing existing is restarted or reconfigured.
+#  - its own RabbitMQ, so it cannot take live indexing jobs or live search requests
+#  - a Postgres session that is read-only (default_transaction_read_only), so its background workers cannot write
+#  - no `prisma migrate deploy` (the image's default command runs it)
+# Run from a folder that holds this file and .env (ABLATION_RABBIT_PASSWORD, ABLATION_SHA):
+#   docker compose -p velora-ablation --env-file $REPO/.env --env-file .env -f side-indexer.compose.yml up -d
+services:
+  ablation-rabbit:
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ablation
+      RABBITMQ_DEFAULT_PASS: ${ABLATION_RABBIT_PASSWORD:?}
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    networks: [microservices-net]
+  ablation-indexer:
+    image: velora-reel-indexing-ablation:${ABLATION_SHA:?}
+    command: [node, dist/apps/reel-indexing-service/main.js]
+    env_file:
+      - ${REPO:?}/.env
+      - ${QDRANT_ENV_FILE:?}
+    environment:
+      INDEX_WORKER_LANE: SHORT
+      RABBITMQ_URL: amqp://ablation:${ABLATION_RABBIT_PASSWORD:?}@ablation-rabbit:5672
+      REEL_INDEXING_DATABASE_URL: ${REEL_INDEXING_DATABASE_URL:?}&options=-c%20default_transaction_read_only%3Don
+      INDEX_DEFERRED_VISUAL_RETRY_ENABLED: "false"
+      # the same search settings as the live indexer overlay
+      QDRANT_URL: https://qdrant:6333
+      QDRANT_COLLECTION: velora_reel_bge_m3_1024_v1
+      QDRANT_API_KEY_FILE: /run/secrets/qdrant_api_key
+      NODE_EXTRA_CA_CERTS: /run/secrets/qdrant_tls_ca
+      INDEX_VECTOR_SEARCH_BACKEND: qdrant
+      INDEX_VECTOR_PROJECTION_ENABLED: "true"
+      INDEX_VECTOR_PUBLICATION_REQUIRED: "true"
+      INDEX_VECTOR_SHADOW_COMPARE: "false"
+    mem_limit: 768m
+    cpus: 1.0
+    secrets: [qdrant_api_key, qdrant_tls_ca]
+    depends_on:
+      ablation-rabbit:
+        condition: service_healthy
+    networks: [microservices-net, reel-vector-net]
+  # one-off: `... run --rm ablation-collector node eval/retrieval_ablation/collect.cjs ...`
+  ablation-collector:
+    image: velora-reel-indexing-ablation:${ABLATION_SHA:?}
+    profiles: [collect]
+    environment:
+      RABBITMQ_URL: ${RABBITMQ_URL:?}
+      INDEX_RABBITMQ_URL: amqp://ablation:${ABLATION_RABBIT_PASSWORD:?}@ablation-rabbit:5672
+      NODE_PATH: /usr/src/app/node_modules
+    working_dir: /work
+    volumes:
+      - ./work:/work
+    mem_limit: 512m
+    networks: [microservices-net]
+networks:
+  microservices-net:
+    external: true
+    name: microservices-boilerplate_microservices-net
+  reel-vector-net:
+    external: true
+    name: microservices-boilerplate_reel-vector-net
+secrets:
+  qdrant_api_key:
+    file: ${QDRANT_SECRET_PATH:?}/api-key
+  qdrant_tls_ca:
+    file: ${QDRANT_SECRET_PATH:?}/ca.crt

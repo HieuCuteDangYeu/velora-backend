@@ -41,6 +41,10 @@ significant only when the Holm-adjusted p < 0.05 **and** the cluster-bootstrap i
 The collector needs RabbitMQ and the **indexer built from this branch** (it must accept `includeBranchScores`; an older indexer makes the collector
 fail every item with a clear error). Same container recipe as `eval/rag/diverse-live-eval.cjs`:
 
+To avoid restarting the live indexer, run the branch's indexer beside it on a private RabbitMQ with a read-only
+database session, and set `INDEX_RABBITMQ_URL` for the collector (embeddings and reranking stay on `RABBITMQ_URL`).
+`side-indexer.compose.yml` is that stack.
+
 ```sh
 # 1. collect pools (read-only; resumable with --resume <dir>); copy eval/lib, eval/rag and eval/retrieval_ablation into the container first
 node eval/retrieval_ablation/collect.cjs search --cases eval/rag/datasets/rag-diverse-v1.jsonl \

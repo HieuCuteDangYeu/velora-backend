@@ -105,7 +105,8 @@ async function runSearch(args, deps = runner.rabbitDeps()) {
   const counters = { retried: 0 };
   const rpc = makeRpc(deps, { retries: Number(args.retries ?? 3), retryDelay: Number(args['retry-delay-ms'] ?? 2000) }, counters);
   const ai = deps.client('ai_queue');
-  const index = deps.client('reel_index_query');
+  // INDEX_RABBITMQ_URL points index searches at a side indexer on its own broker; embeddings stay on RABBITMQ_URL.
+  const index = deps.client('reel_index_query', process.env.INDEX_RABBITMQ_URL);
   await Promise.all([ai.connect(), index.connect()]);
   const embeddings = new Map();
   const delay = Number(args['delay-ms'] ?? 150);

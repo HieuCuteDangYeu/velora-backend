@@ -1,0 +1,70 @@
+# Judge v2
+
+Yes/no decisions in place of one 0-1 "overall score". The model decides, the code computes the number.
+
+## What is judged
+
+| Score | Decision the judge makes | Number |
+|---|---|---|
+| Claim faithfulness | per claim: `supported` / `not_supported` by the text inside the cited time ranges | supported / claims |
+| Citation recall | per claim: which citations support it | claims with a supporting citation / claims |
+| Citation precision | (same reply) | citations that support at least one claim / citations |
+| Nugget recall (main correctness score) | per key point: `present` / `partial` / `absent` | credit 1 / 0.5 / 0, vital weighted 2x |
+| Pairwise | which of two answers is better, or tie, asked in both orders | only verdicts that survive the swap |
+
+- Borderline rule: a score within 0.15 of the 0.7 threshold is judged 2 more times; the mean is the score and the
+  majority is the pass/fail.
+- The judge writes a one-line reason before every verdict, and sees the gold transcript window (nuggets, pairwise).
+- `settings.json` pins the model id, system prompt and prompt files. Prompts are versioned (`prompts/v1`, `prompts/v2`);
+  change a prompt by adding a file, not editing one.
+- **Temperature 0 is requested but not enforced.** `claude -p` has no temperature option.
+- Jurors from the Gemma or Llama families are refused: they write the answers.
+
+## Data
+
+The v8 development set only (held-out rows are never read). 100 cases with a factual reference
+(`lib/data.cjs: selectCases`, seed 20261207). "Fixed answers" are the saved frozen-backend replay answers in
+`.benchmarks/`, which is not in git.
+
+## Nuggets (review, then freeze)
+
+`eval/nuggets/dev-100.json` and `dev-100.review.csv`. In the CSV edit `nugget` and `importance` (`vital`/`okay`), or set
+`action` to `delete`. To add a nugget, add a row with the case id and a new `nugget_id`.
+
+```sh
+node eval/judge_v2/nuggets.cjs import     # CSV -> JSON, status "reviewed"
+node eval/judge_v2/nuggets.cjs freeze     # status "frozen" with a content hash
+```
+
+Until then runs need `--allow-draft`, and their manifest records `draft`.
+
+## Noise experiment
+
+```sh
+# answers: 3 regenerations per case and condition, local Ollama (not the production answer model)
+node eval/judge_v2/gen.cjs --reps 3 --concurrency 1
+# judge noise: the fixed answers, 5 times, old judge and Judge v2
+node eval/judge_v2/noise.cjs --judge-reps 5 --allow-draft
+# regeneration noise: each regenerated answer judged once
+node eval/judge_v2/noise.cjs --judge-reps 0 --gen <generation run dir> --gen-condition t0.7 --allow-draft
+node eval/judge_v2/noise_report.cjs --fixed <fixed run dir> --gen <regeneration judging run dir>[,<second condition run dir>]
+# does the quiet judge still catch false statements?
+node eval/judge_v2/probe.cjs --limit 20
+```
+
+Add `--resume <run dir>` to continue a stopped run. A run stops by itself when the Claude usage limit is spent.
+
+## Jury and pairwise
+
+```sh
+node eval/judge_v2/compare.cjs jury --jurors claude:claude-haiku-5-5,codex:<model> --limit 20 --allow-draft
+node eval/judge_v2/compare.cjs pairwise --a <build A responses.jsonl> --b <build B responses.jsonl> --limit 20
+```
+
+A juror that cannot be reached fails; it is never dropped silently.
+
+## Tests
+
+```sh
+node --test eval/judge_v2/
+```

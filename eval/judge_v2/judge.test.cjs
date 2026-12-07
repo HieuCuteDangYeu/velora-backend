@@ -199,3 +199,22 @@ test('the short system prompt is passed only when the judge is given one', async
   assert.equal(seen[0].includes('--system-prompt'), false);
   assert.equal(seen[1][seen[1].indexOf('--system-prompt') + 1], 'S');
 });
+
+test('noise split: generation variance is what the regenerations add over the judge, never negative', () => {
+  const R = require('./noise_report.cjs');
+  const stats = (sd) => new Map([['a', { sd }]]);
+  const d = R.decompose(stats(0.03), stats(0.05));
+  near(d.generation_sd_rms, 0.04);
+  assert.equal(R.decompose(stats(0.05), stats(0.03)).generation_sd_rms, 0);
+  assert.equal(R.decompose(new Map(), stats(0.1)), null);
+  const only = R.buildReport({ fixed: [{ kind: 'v2', label: 'fixed', rep: 1, caseId: 'x', rejudged: true, score: 1, samples: [{ score: 1, faithfulness: 1, recall: 1 }] }], judgeReps: 1, only: new Set(['y']) });
+  assert.equal(only.rejudged.judgements, 0);
+});
+
+test('probe: the planted claim is located by its words, and an unrelated claim list finds nothing', () => {
+  const { findPlanted } = require('./probe.cjs');
+  const line = 'We have to leave the castle before the guards arrive tonight.';
+  const claims = [{ claim: 'A man greets the commander.', verdict: 'supported' }, { claim: 'The video says "we have to leave the castle before the guards arrive tonight".', verdict: 'not_supported' }];
+  assert.equal(findPlanted(claims, line).verdict, 'not_supported');
+  assert.equal(findPlanted(claims.slice(0, 1), line), null);
+});

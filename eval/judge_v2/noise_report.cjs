@@ -2,7 +2,9 @@
 'use strict';
 /**
  * Builds the noise table from the judge-noise run(s).
- *   node eval/judge_v2/noise_report.cjs --fixed <noise run dir> [--gen <noise run dir that judged regenerated answers>] [--out <dir>]
+ *   node eval/judge_v2/noise_report.cjs --fixed <noise run dir> [--gen <noise run dir that judged regenerated answers>]
+ *        [--unseen-without <earlier run dir whose cases were inspected>] [--out <dir>]
+ * --unseen-without adds a second table restricted to cases that were NOT looked at while the judge prompt was changed.
  * Per item and per row: SD (sample, n-1) and mean absolute pairwise difference (MAD) over the repeats; then the mean
  * over items with a bootstrap 95% CI (resampling items), and a paired old-vs-v2 difference. Nothing is estimated:
  * an item missing any repeat is dropped from its row and the row says how many items it has.
@@ -81,36 +83,60 @@ function pairedDifference(a, b) {
   return { items: ids.length, ...bootstrapMean(d, { seed: 20261209 }) };
 }
 
-function buildReport({ fixed, gen = [], judgeReps = 5, genReps = 3 }) {
+const GEN_PICKS = {
+  'old: overall': ['old', OLD['old: overall (mean of 3 dimensions)']],
+  'v2 single judgement: combined': ['v2', V2_FIRST['v2 single judgement: combined']],
+  'v2 single judgement: claim faithfulness': ['v2', V2_FIRST['v2 single judgement: claim faithfulness']],
+  'v2 single judgement: nugget recall': ['v2', V2_FIRST['v2 single judgement: nugget recall']],
+};
+const FIXED_OF_GEN = { 'old: overall': 'old: overall (mean of 3 dimensions)' };
+
+/**
+ * Splits the spread across regenerations (judged once each) into the judge's part and the answer model's part:
+ * var(regenerated, judged once) = var(generation) + var(judge), over the same cases. The judge's part is taken from the
+ * fixed-answer repeats, whose answers differ from the regenerated ones, so this is an approximation. A negative
+ * difference is reported as 0.
+ */
+function decompose(judgeStats, genStats) {
+  const ids = [...genStats.keys()].filter((id) => judgeStats.has(id));
+  if (!ids.length) return null;
+  const judgeVar = S.mean(ids.map((id) => judgeStats.get(id).sd ** 2));
+  const totalVar = S.mean(ids.map((id) => genStats.get(id).sd ** 2));
+  return { items: ids.length, judge_sd_rms: Math.sqrt(judgeVar), total_sd_rms: Math.sqrt(totalVar), generation_sd_rms: Math.sqrt(Math.max(0, totalVar - judgeVar)) };
+}
+
+function buildReport({ fixed, gen = [], judgeReps = 5, genReps = 3, only = null }) {
+  const keep = (r) => !only || only.has(r.caseId);
+  fixed = fixed.filter(keep);
+  gen = gen.filter(keep);
   const rows = [];
   const stats = {};
   for (const [name, pick] of Object.entries({ ...OLD, ...V2_FIRST, ...V2_FINAL })) {
     const kind = name.startsWith('old') ? 'old' : 'v2';
     stats[name] = perItem(groupBy(fixed, { kind, label: 'fixed', pick }), judgeReps);
-    const rejudged = kind === 'v2' && name.includes('borderline')
-      ? { rejudged_items_per_repeat: fixed.filter((r) => r.kind === 'v2' && r.label === 'fixed' && r.rep === 1).filter((r) => r.rejudged).length } : {};
-    rows.push(summarize(`judge noise (5 repeats, fixed answers) | ${name}`, stats[name], rejudged));
+    rows.push(summarize(`judge noise (${judgeReps} repeats, fixed answers) | ${name}`, stats[name]));
   }
   const conds = [...new Set(gen.filter((r) => r.label.startsWith('gen:')).map((r) => r.label.split(':')[1]))].sort();
-  const genStats = {};
+  const decomposition = {};
   for (const cond of conds) {
-    for (const [name, pick] of Object.entries({ 'old: overall': OLD['old: overall (mean of 3 dimensions)'], 'v2 with borderline re-judging: combined': V2_FINAL['v2 with borderline re-judging: combined'], 'v2 single judgement: combined': V2_FIRST['v2 single judgement: combined'] })) {
-      const kind = name.startsWith('old') ? 'old' : 'v2';
+    for (const [name, [kind, pick]] of Object.entries(GEN_PICKS)) {
       const s = perItem(groupGen(gen, { kind, cond, pick }), genReps);
-      genStats[`${cond}|${name}`] = s;
       rows.push(summarize(`answer regeneration (${genReps} regenerations, ${cond}, each judged once) | ${name}`, s));
+      decomposition[`${cond} | ${name}`] = decompose(stats[FIXED_OF_GEN[name] ?? name], s);
     }
   }
   const paired = {
     'single judgement v2 vs old (MAD v2 - old)': pairedDifference(stats['v2 single judgement: combined'], stats['old: overall (mean of 3 dimensions)']),
     'v2 with borderline vs old (MAD v2 - old)': pairedDifference(stats['v2 with borderline re-judging: combined'], stats['old: overall (mean of 3 dimensions)']),
   };
-  return { rows, paired, conditions: conds };
+  const v2 = fixed.filter((r) => r.kind === 'v2' && r.label === 'fixed');
+  const rejudged = { judgements: v2.length, rejudged: v2.filter((r) => r.rejudged).length, cases: new Set(v2.map((r) => r.caseId)).size, casesEverRejudged: new Set(v2.filter((r) => r.rejudged).map((r) => r.caseId)).size };
+  return { rows, paired, decomposition, rejudged, conditions: conds };
 }
 
 const f = (x, d = 3) => (num(x) ? x.toFixed(d) : '');
 function toCsv(rows) {
-  const cols = ['row', 'items', 'mean_score', 'mean_sd', 'sd_lo', 'sd_hi', 'mean_mad', 'mad_lo', 'mad_hi', 'median_sd', 'items_with_any_change', 'pass_flip_rate', 'rejudged_items_per_repeat'];
+  const cols = ['row', 'items', 'mean_score', 'mean_sd', 'sd_lo', 'sd_hi', 'mean_mad', 'mad_lo', 'mad_hi', 'median_sd', 'items_with_any_change', 'pass_flip_rate'];
   return `${cols.join(',')}\n${rows.map((r) => cols.map((c) => (c === 'row' ? `"${r[c]}"` : num(r[c]) ? (Number.isInteger(r[c]) ? r[c] : r[c].toFixed(4)) : '')).join(',')).join('\n')}\n`;
 }
 function toMarkdown(rep) {
@@ -118,21 +144,39 @@ function toMarkdown(rep) {
   for (const r of rep.rows) lines.push(`| ${r.row} | ${r.items} | ${f(r.mean_score)} | ${f(r.mean_sd)} [${f(r.sd_lo)}, ${f(r.sd_hi)}] | ${f(r.mean_mad)} [${f(r.mad_lo)}, ${f(r.mad_hi)}] | ${f(r.items_with_any_change, 2)} | ${f(r.pass_flip_rate, 2)} |`);
   lines.push('', 'Paired difference in per-item mean absolute difference (negative = Judge v2 is less noisy):');
   for (const [k, v] of Object.entries(rep.paired)) lines.push(`- ${k}: ${f(v.mean)} [95% CI ${f(v.lo)}, ${f(v.hi)}] over ${v.items} items`);
+  if (rep.rejudged?.judgements) lines.push('', `Borderline re-judging: ${rep.rejudged.rejudged} of ${rep.rejudged.judgements} fixed-answer judgements were re-judged (${rep.rejudged.casesEverRejudged} of ${rep.rejudged.cases} cases at least once).`);
+  const parts = Object.entries(rep.decomposition ?? {}).filter(([, v]) => v);
+  if (parts.length) {
+    lines.push('', 'Noise split (root-mean-square SD per item; generation = sqrt(total^2 - judge^2), approximate):', '', '| Condition and score | Items | Judge | Regenerated, judged once | Generation only |', '|---|---|---|---|---|');
+    for (const [k, v] of parts) lines.push(`| ${k.replace('|', '/')} | ${v.items} | ${f(v.judge_sd_rms)} | ${f(v.total_sd_rms)} | ${f(v.generation_sd_rms)} |`);
+  }
   return `${lines.join('\n')}\n`;
 }
 
 function main(argv) {
   const a = {}; for (let i = 0; i < argv.length; i += 1) if (argv[i].startsWith('--')) a[argv[i].slice(2)] = argv[++i];
   if (!a.fixed) throw new Error('usage: noise_report.cjs --fixed <run dir> [--gen <run dir>] [--out <dir>]');
-  const rep = buildReport({ fixed: readItems(a.fixed), gen: a.gen ? readItems(a.gen) : [] });
+  const fixed = readItems(a.fixed);
+  const gen = a.gen ? a.gen.split(',').flatMap(readItems) : []; // one run per regeneration condition, comma separated
+  const rep = buildReport({ fixed, gen });
+  let unseen = null;
+  if (a['unseen-without']) {
+    const seen = new Set(readItems(a['unseen-without']).filter((r) => r.kind === 'v2').map((r) => r.caseId));
+    unseen = buildReport({ fixed, gen, only: new Set(fixed.map((r) => r.caseId).filter((id) => !seen.has(id))) });
+  }
   const out = path.resolve(a.out ?? path.join(a.fixed, 'report'));
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'table.csv'), toCsv(rep.rows));
   fs.writeFileSync(path.join(out, 'table.md'), toMarkdown(rep));
-  fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify(rep, null, 2));
+  fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({ ...rep, unseen }, null, 2));
+  if (unseen) {
+    fs.writeFileSync(path.join(out, 'table-unseen.csv'), toCsv(unseen.rows));
+    fs.writeFileSync(path.join(out, 'table-unseen.md'), toMarkdown(unseen));
+  }
   console.log(toMarkdown(rep));
+  if (unseen) console.log(`--- cases not inspected while the prompt was changed ---\n${toMarkdown(unseen)}`);
   console.log(`written to ${out}`);
 }
 
 if (require.main === module) { try { main(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exit(1); } }
-module.exports = { buildReport, perItem, bootstrapMean, summarize, toCsv };
+module.exports = { buildReport, perItem, bootstrapMean, summarize, toCsv, toMarkdown, decompose };

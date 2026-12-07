@@ -483,6 +483,17 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
         'USE_EVIDENCE_GUARDRAIL=false',
         nodeTimings,
       );
+      // Synchronous step, so a synchronous marker span: the trace shows the screening was skipped on purpose.
+      this.langfuseTracing?.observeSync(
+        'evidenceGuardrail',
+        () => undefined,
+        {
+          node: 'evidenceGuardrail',
+          skipped: true,
+          skippedBy: 'USE_EVIDENCE_GUARDRAIL=false',
+        },
+        this.langfuseObservationType('evidenceGuardrail'),
+      );
       return chunks;
     }
     try {

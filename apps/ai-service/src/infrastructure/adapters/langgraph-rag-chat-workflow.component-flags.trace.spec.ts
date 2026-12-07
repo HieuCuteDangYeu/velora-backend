@@ -117,4 +117,24 @@ describe('component flags as seen in trace spans', () => {
     expect(attributes).toContain('skipped');
     expect(attributes).toContain('USE_VERIFIER=false');
   });
+
+  it('with USE_EVIDENCE_GUARDRAIL=false the screening leaves a skipped span', () => {
+    const { adapter, timings } = adapterWith({
+      ...DEFAULT_RAG_EXPERIMENT_FLAGS,
+      USE_EVIDENCE_GUARDRAIL: false,
+    });
+    adapter.screenRagResultUseCase = { filterEvidence: jest.fn() };
+    const chunks = [{ chunkText: 'Whisk the eggs.' }];
+    expect(
+      (adapter.guardEvidence as (c: unknown[], t: object) => unknown).call(
+        adapter,
+        chunks,
+        timings,
+      ),
+    ).toBe(chunks);
+    const attributes = JSON.stringify(
+      spanNamed('evidenceGuardrail')?.attributes,
+    );
+    expect(attributes).toContain('USE_EVIDENCE_GUARDRAIL=false');
+  });
 });

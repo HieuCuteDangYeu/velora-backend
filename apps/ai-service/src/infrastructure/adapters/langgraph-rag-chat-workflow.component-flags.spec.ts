@@ -26,7 +26,11 @@ function build(flags: RagExperimentFlags) {
   );
   adapter.executionContexts = new WeakMap();
   adapter.logger = { log: jest.fn(), debug: jest.fn(), warn: jest.fn() };
-  adapter.langfuseTracing = { observe, recordSemanticCalls: jest.fn() };
+  adapter.langfuseTracing = {
+    observe,
+    observeSync: jest.fn(),
+    recordSemanticCalls: jest.fn(),
+  };
   adapter.checkContextSufficiencyUseCase = { execute: jest.fn() };
   adapter.rerankRetrievedEvidenceUseCase = {
     execute: jest.fn().mockResolvedValue([]),

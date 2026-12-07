@@ -1,0 +1,157 @@
+{
+  "manifestVersion": 1,
+  "goal": "chapter-ceiling",
+  "status": "complete",
+  "git": {
+    "commit": "5ab636bd2a64a13a41179df5c1232c66088b14c2",
+    "branch": "paper/retrieval-scope",
+    "dirty": false
+  },
+  "flags": {
+    "boot": 5000,
+    "seed": 20261207,
+    "split": "dev",
+    "bar": 0.7,
+    "source": "saved-runs",
+    "conditions": {
+      "pipeline_llama": {
+        "file": "diverse-e2e-101-big-chapters.json",
+        "text": "full pipeline",
+        "answerModel": "Llama 3.3 70B"
+      },
+      "whisper_llama_unclipped": {
+        "file": "diverse-e2e-108-whisper-oracle.json",
+        "text": "our Whisper chunks, not clipped to the chapter",
+        "answerModel": "Llama 3.3 70B"
+      },
+      "whisper_llama": {
+        "file": "diverse-e2e-109-whisper-oracle-clipped.json",
+        "text": "our Whisper chunks, clipped to the chapter",
+        "answerModel": "Llama 3.3 70B"
+      },
+      "whisper_sonnet": {
+        "file": "diverse-e2e-110-whisper-sonnet.json",
+        "text": "our Whisper chunks, clipped",
+        "answerModel": "Sonnet"
+      },
+      "whisper_gptoss": {
+        "file": "diverse-e2e-111-oracle-gptoss.json",
+        "text": "our Whisper chunks, clipped",
+        "answerModel": "gpt-oss-120b"
+      },
+      "whisper_qwen": {
+        "file": "diverse-e2e-112-oracle-qwen.json",
+        "text": "our Whisper chunks, clipped",
+        "answerModel": "Qwen3.8-27B"
+      },
+      "captions_llama": {
+        "file": "diverse-e2e-107-ceiling-llama.json",
+        "text": "YouTube reference captions (circular: the judge compares against them)",
+        "answerModel": "Llama 3.3 70B"
+      },
+      "captions_sonnet": {
+        "file": "diverse-e2e-106-ceiling.json",
+        "text": "YouTube reference captions (circular)",
+        "answerModel": "Sonnet"
+      }
+    }
+  },
+  "models": {
+    "calledByThisExperiment": "none",
+    "judge": [
+      "claude-haiku-5-5"
+    ],
+    "answerModelsPerCondition": {
+      "pipeline_llama": "Llama 3.3 70B",
+      "whisper_llama_unclipped": "Llama 3.3 70B",
+      "whisper_llama": "Llama 3.3 70B",
+      "whisper_sonnet": "Sonnet",
+      "whisper_gptoss": "gpt-oss-120b",
+      "whisper_qwen": "Qwen3.8-27B",
+      "captions_llama": "Llama 3.3 70B",
+      "captions_sonnet": "Sonnet"
+    },
+    "note": "answer-model labels come from docs/rag-diverse-benchmark-2026-11-19.md; the run files do not record them"
+  },
+  "prompts": {},
+  "dataset": {
+    "path": "eval/rag/datasets/rag-diverse-v1.jsonl (rows as embedded in the run files)",
+    "sha256": "2d7899e181b03c9ff9328d24ff946bea77a5607f2a619a60ada72ee947a35f0c",
+    "rows": 36,
+    "version": "diverse-e2e chapter runs 101,106-112",
+    "runFiles": {
+      "pipeline_llama": {
+        "file": ".benchmarks/diverse-e2e-101-big-chapters.json",
+        "sha256": "2ef20a47f0dd3efae5927758371bfe0eb28adb8a7841d94ee396447af3998996",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "whisper_llama_unclipped": {
+        "file": ".benchmarks/diverse-e2e-108-whisper-oracle.json",
+        "sha256": "ed77cca32792f1365f675395dbdba533b0a3c35bfcf33d38c9cbde857ac3436b",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "whisper_llama": {
+        "file": ".benchmarks/diverse-e2e-109-whisper-oracle-clipped.json",
+        "sha256": "dea603bdc6f8074d1c5426e45fd12d674359863ee56acfa712290d8823aa9cc2",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "whisper_sonnet": {
+        "file": ".benchmarks/diverse-e2e-110-whisper-sonnet.json",
+        "sha256": "3851544aa1f2f4bcc0e66ccbb4bba677c8de72003d595cc43cd4c2b74c0eae0a",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "whisper_gptoss": {
+        "file": ".benchmarks/diverse-e2e-111-oracle-gptoss.json",
+        "sha256": "903b454053a6477ef781f785a3145d22f1169403a0dce396899dddc2a9f35160",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "whisper_qwen": {
+        "file": ".benchmarks/diverse-e2e-112-oracle-qwen.json",
+        "sha256": "6e09d3dd80fddfaf5b0cf10b725fabbd16e46e787d5965cc0e9ee80374705dfe",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "captions_llama": {
+        "file": ".benchmarks/diverse-e2e-107-ceiling-llama.json",
+        "sha256": "111772897a1657ff5bdddc8e264f6b11f840707576736e214eeb098e0c96353d",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "captions_sonnet": {
+        "file": ".benchmarks/diverse-e2e-106-ceiling.json",
+        "sha256": "73b84439b60f8f43c0e9ff4789773ca2ed5f5514d991395dcdfabcf39a01706a",
+        "judgeModels": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  },
+  "startedAt": "2026-12-07T04:44:07.527Z",
+  "endedAt": "2026-12-07T04:44:07.534Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T04:44:07.527Z",
+      "endedAt": "2026-12-07T04:44:07.534Z",
+      "commit": "5ab636bd2a64a13a41179df5c1232c66088b14c2",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 36,
+    "done": 36,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

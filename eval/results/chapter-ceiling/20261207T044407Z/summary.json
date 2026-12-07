@@ -1,0 +1,448 @@
+{
+  "status": "complete",
+  "devRows": 36,
+  "devVideos": 11,
+  "heldoutRowsExcluded": 12,
+  "rowsNotInEveryRunExcluded": 53,
+  "barForCorrect": 0.7,
+  "conditions": {
+    "pipeline_llama": {
+      "correct": {
+        "n": 35,
+        "videos": 11,
+        "value": 0.6857,
+        "ci95": [
+          0.5294,
+          0.8621
+        ]
+      },
+      "summaryCorrect": {
+        "n": 35,
+        "videos": 11,
+        "value": 0.7714,
+        "ci95": [
+          0.675,
+          0.8889
+        ]
+      },
+      "factual": {
+        "n": 35,
+        "videos": 11,
+        "value": 0.7169,
+        "ci95": [
+          0.6591,
+          0.7919
+        ]
+      }
+    },
+    "whisper_llama_unclipped": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.4722,
+        "ci95": [
+          0.2647,
+          0.7059
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.3611,
+        "ci95": [
+          0.1667,
+          0.6071
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6256,
+        "ci95": [
+          0.5371,
+          0.7109
+        ]
+      }
+    },
+    "whisper_llama": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6111,
+        "ci95": [
+          0.4848,
+          0.75
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6389,
+        "ci95": [
+          0.4872,
+          0.8056
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.7192,
+        "ci95": [
+          0.6624,
+          0.7729
+        ]
+      }
+    },
+    "whisper_sonnet": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.7778,
+        "ci95": [
+          0.6129,
+          0.9167
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6111,
+        "ci95": [
+          0.4634,
+          0.75
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.7964,
+        "ci95": [
+          0.7558,
+          0.8339
+        ]
+      }
+    },
+    "whisper_gptoss": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6389,
+        "ci95": [
+          0.5238,
+          0.7714
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.5556,
+        "ci95": [
+          0.4324,
+          0.6957
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.7258,
+        "ci95": [
+          0.6743,
+          0.7782
+        ]
+      }
+    },
+    "whisper_qwen": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6389,
+        "ci95": [
+          0.4848,
+          0.8108
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.6944,
+        "ci95": [
+          0.5333,
+          0.8824
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.7483,
+        "ci95": [
+          0.6983,
+          0.7994
+        ]
+      }
+    },
+    "captions_llama": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.9722,
+        "ci95": [
+          0.9143,
+          1
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 1,
+        "ci95": [
+          1,
+          1
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.8767,
+        "ci95": [
+          0.8391,
+          0.9082
+        ]
+      }
+    },
+    "captions_sonnet": {
+      "correct": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.9722,
+        "ci95": [
+          0.9189,
+          1
+        ]
+      },
+      "summaryCorrect": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.9722,
+        "ci95": [
+          0.9189,
+          1
+        ]
+      },
+      "factual": {
+        "n": 36,
+        "videos": 11,
+        "value": 0.9139,
+        "ci95": [
+          0.8892,
+          0.9364
+        ]
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "contrast": "pipeline vs plain prompt on the same Whisper text (Llama)",
+      "a": "pipeline_llama",
+      "b": "whisper_llama",
+      "metrics": {
+        "correct": {
+          "n": 35,
+          "videos": 11,
+          "value": 0.0571,
+          "ci95": [
+            -0.1429,
+            0.2692
+          ]
+        },
+        "summaryCorrect": {
+          "n": 35,
+          "videos": 11,
+          "value": 0.1429,
+          "ci95": [
+            0,
+            0.3125
+          ]
+        },
+        "factual": {
+          "n": 35,
+          "videos": 11,
+          "value": -0.0057,
+          "ci95": [
+            -0.0693,
+            0.0797
+          ]
+        }
+      }
+    },
+    {
+      "contrast": "transcript source: reference captions vs our Whisper text (Llama)",
+      "a": "captions_llama",
+      "b": "whisper_llama",
+      "metrics": {
+        "correct": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.3611,
+          "ci95": [
+            0.2,
+            0.5122
+          ]
+        },
+        "summaryCorrect": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.3611,
+          "ci95": [
+            0.1944,
+            0.5128
+          ]
+        },
+        "factual": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.1575,
+          "ci95": [
+            0.1157,
+            0.2057
+          ]
+        }
+      }
+    },
+    {
+      "contrast": "answer model on Whisper text: Sonnet vs Llama",
+      "a": "whisper_sonnet",
+      "b": "whisper_llama",
+      "metrics": {
+        "correct": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.1667,
+          "ci95": [
+            -0.0345,
+            0.3611
+          ]
+        },
+        "summaryCorrect": {
+          "n": 36,
+          "videos": 11,
+          "value": -0.0278,
+          "ci95": [
+            -0.2162,
+            0.1351
+          ]
+        },
+        "factual": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0772,
+          "ci95": [
+            0.015,
+            0.1386
+          ]
+        }
+      }
+    },
+    {
+      "contrast": "answer model on Whisper text: gpt-oss-120b vs Llama",
+      "a": "whisper_gptoss",
+      "b": "whisper_llama",
+      "metrics": {
+        "correct": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0278,
+          "ci95": [
+            -0.0937,
+            0.1538
+          ]
+        },
+        "summaryCorrect": {
+          "n": 36,
+          "videos": 11,
+          "value": -0.0833,
+          "ci95": [
+            -0.2326,
+            0.037
+          ]
+        },
+        "factual": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0067,
+          "ci95": [
+            -0.0265,
+            0.0428
+          ]
+        }
+      }
+    },
+    {
+      "contrast": "answer model on Whisper text: Qwen3.8-27B vs Llama",
+      "a": "whisper_qwen",
+      "b": "whisper_llama",
+      "metrics": {
+        "correct": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0278,
+          "ci95": [
+            -0.1,
+            0.1515
+          ]
+        },
+        "summaryCorrect": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0556,
+          "ci95": [
+            -0.05,
+            0.1724
+          ]
+        },
+        "factual": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0292,
+          "ci95": [
+            -0.0108,
+            0.066
+          ]
+        }
+      }
+    },
+    {
+      "contrast": "clipping the text to the chapter vs not (Llama)",
+      "a": "whisper_llama",
+      "b": "whisper_llama_unclipped",
+      "metrics": {
+        "correct": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.1389,
+          "ci95": [
+            -0.0357,
+            0.2857
+          ]
+        },
+        "summaryCorrect": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.2778,
+          "ci95": [
+            0.0667,
+            0.4737
+          ]
+        },
+        "factual": {
+          "n": 36,
+          "videos": 11,
+          "value": 0.0936,
+          "ci95": [
+            0.0481,
+            0.1381
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "div-23a240154247",
+  "result": {
+    "id": "div-23a240154247",
+    "video": "diverse-k4715CJ0Ii8",
+    "split": "dev",
+    "scores": {
+      "pipeline_llama": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.92
+      },
+      "whisper_llama_unclipped": {
+        "correct": 1,
+        "summaryCorrect": 0,
+        "factual": 0.8
+      },
+      "whisper_llama": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.9
+      },
+      "whisper_sonnet": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.95
+      },
+      "whisper_gptoss": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.8
+      },
+      "whisper_qwen": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.85
+      },
+      "captions_llama": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.96
+      },
+      "captions_sonnet": {
+        "correct": 1,
+        "summaryCorrect": 1,
+        "factual": 0.85
+      }
+    }
+  },
+  "savedAt": "2026-12-07T04:44:07.532Z"
+}

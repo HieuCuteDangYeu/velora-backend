@@ -1,0 +1,29 @@
+{
+  "version": "judge-v2.1",
+  "judge": {
+    "family": "anthropic",
+    "model": "claude-haiku-5-5",
+    "transport": "claude -p, tool-less, settings-less, non-persistent (same as scripts/ops/run-claude-rag-judge.cjs)",
+    "temperature": {
+      "requested": 0,
+      "enforced": false,
+      "why": "The claude CLI has no temperature option and this environment has no Anthropic API key, so the request cannot be pinned to 0. The model id, prompt files and output schema are pinned; sampling noise is what the noise experiment measures."
+    },
+    "output": "JSON schema; one-line reason is generated before the verdict"
+  },
+  "scoring": {
+    "passThreshold": 0.7,
+    "borderlineBand": 0.15,
+    "extraSamples": 2,
+    "nuggetCredit": { "present": 1, "partial": 0.5, "absent": 0 },
+    "nuggetWeight": { "vital": 2, "okay": 1 }
+  },
+  "prompts": {
+    "claims": "prompts/v1/claims.txt",
+    "nuggetsExtract": "prompts/v1/nuggets_extract.txt",
+    "nuggetJudge": "prompts/v1/nugget_judge.txt",
+    "pairwise": "prompts/v1/pairwise.txt"
+  },
+  "deniedJurorFamilies": ["gemma", "llama"],
+  "deniedJurorWhy": "Gemma and Llama 3.3 70B write the answers being judged; a model must not judge its own output."
+}

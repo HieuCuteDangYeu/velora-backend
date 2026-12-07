@@ -1,0 +1,155 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const J = require('./judge.cjs');
+const S = require('./lib/scoring.cjs');
+const L = require('./lib/llm.cjs');
+const D = require('./lib/data.cjs');
+
+const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} !== ${b}`);
+const cfg = { credit: J.SETTINGS.scoring.nuggetCredit, weight: J.SETTINGS.scoring.nuggetWeight };
+
+test('faithfulness, citation recall and precision: known answer', () => {
+  const claims = [
+    { verdict: 'supported', supporting_citations: [1] },
+    { verdict: 'supported', supporting_citations: [1, 2] },
+    { verdict: 'supported', supporting_citations: [] }, // inconsistent: supported but names no citation
+    { verdict: 'not_supported', supporting_citations: [] },
+  ];
+  const m = S.faithfulnessMetrics(claims, 3);
+  assert.equal(m.faithfulness, 3 / 4);
+  assert.equal(m.citationRecall, 2 / 4);
+  near(m.citationPrecision, 2 / 3); // citations 1 and 2 support something, 3 does not
+  assert.equal(m.inconsistent, 1);
+  assert.deepEqual(S.faithfulnessMetrics([], 2).faithfulness, null);
+  assert.equal(S.faithfulnessMetrics([{ verdict: 'supported', supporting_citations: [9] }], 2).citationRecall, 0); // out-of-range citation is ignored
+});
+
+test('nugget recall is vital-weighted; a missing verdict is an error', () => {
+  const nuggets = [{ id: 'n1', importance: 'vital' }, { id: 'n2', importance: 'vital' }, { id: 'n3', importance: 'okay' }];
+  const r = S.nuggetRecall(nuggets, [{ id: 'n1', verdict: 'present' }, { id: 'n2', verdict: 'partial' }, { id: 'n3', verdict: 'absent' }], cfg);
+  near(r.recall, (2 * 1 + 2 * 0.5 + 0) / 5);
+  near(r.vitalRecall, 0.75);
+  assert.deepEqual([r.present, r.partial, r.absent], [1, 1, 1]);
+  assert.throws(() => S.nuggetRecall(nuggets, [{ id: 'n1', verdict: 'present' }], cfg), /no valid verdict for nugget n2/);
+});
+
+test('borderline band is within 0.15 of the 0.7 threshold, edges included', () => {
+  const s = J.SETTINGS.scoring;
+  for (const x of [0.55, 0.7, 0.85]) assert.equal(S.isBorderline(x, s), true, String(x));
+  for (const x of [0.54, 0.86, 1, 0]) assert.equal(S.isBorderline(x, s), false, String(x));
+});
+
+test('a borderline item is judged two more times and averaged; a clear one is judged once', async () => {
+  let calls = 0;
+  const seq = (values) => async () => ({ score: values[calls++] });
+  calls = 0;
+  const clear = await J.withBorderline(seq([0.95, 0, 0]));
+  assert.deepEqual([clear.rejudged, calls, clear.score], [false, 1, 0.95]);
+  calls = 0;
+  const edge = await J.withBorderline(seq([0.7, 0.9, 0.5]));
+  assert.equal(edge.rejudged, true);
+  assert.equal(calls, 3);
+  near(edge.score, 0.7);
+  assert.equal(edge.pass, true); // 0.7 and 0.9 pass, 0.5 fails: majority
+  calls = 0;
+  assert.equal((await J.withBorderline(seq([0.6, 0.6, 0.9]))).pass, false); // 0.6 fails twice... 0.9 once
+});
+
+test('pairwise: only verdicts that survive swapping the order count', () => {
+  assert.deepEqual(S.combinePairwise('1', '2'), { verdict: 'A', consistent: true });
+  assert.deepEqual(S.combinePairwise('2', '1'), { verdict: 'B', consistent: true });
+  assert.deepEqual(S.combinePairwise('tie', 'tie'), { verdict: 'tie', consistent: true });
+  assert.deepEqual(S.combinePairwise('1', '1'), { verdict: 'inconsistent', consistent: false }); // always prefers position 1
+  assert.deepEqual(S.combinePairwise('1', 'tie'), { verdict: 'inconsistent', consistent: false });
+  assert.throws(() => S.combinePairwise('3', '1'));
+  const sum = S.pairwiseSummary([{ verdict: 'A' }, { verdict: 'A' }, { verdict: 'B' }, { verdict: 'tie' }, { verdict: 'inconsistent' }]);
+  assert.deepEqual([sum.A, sum.B, sum.tie, sum.inconsistent, sum.consistentRate, sum.decided], [2, 1, 1, 1, 0.8, 3]);
+});
+
+test('judgePairwise asks twice with the answers swapped and keeps the build labels straight', async () => {
+  // a judge that always prefers the answer containing the word "good"
+  const judge = L.makeFakeJudge((prompt) => {
+    const d = JSON.parse(prompt.split('DATA:\n')[1]);
+    return { reason: 'r', verdict: d.answer1.includes('good') ? '1' : d.answer2.includes('good') ? '2' : 'tie' };
+  });
+  const r = await J.judgePairwise(judge, { question: 'q', goldWindow: 'w', reference: 'r', answerA: 'bad', answerB: 'good one' });
+  assert.deepEqual([r.verdict, r.consistent], ['B', true]);
+  assert.equal(judge.calls.length, 2);
+  // a position-biased judge is caught
+  const biased = L.makeFakeJudge(() => ({ reason: 'r', verdict: '1' }));
+  assert.equal((await J.judgePairwise(biased, { question: 'q', goldWindow: 'w', reference: 'r', answerA: 'a', answerB: 'b' })).verdict, 'inconsistent');
+});
+
+test('jurors from the answer-generating families are refused; a mixed jury reports each judge and the mean', async () => {
+  const mk = (id, family, model) => ({ id, family, model, json: async () => ({}) });
+  await assert.rejects(() => J.runJury([mk('x', 'google', 'gemma-4-e2b')], async () => 1), /gemma/i);
+  await assert.rejects(() => J.runJury([mk('y', 'meta', 'llama-3.3-70b')], async () => 1), /llama/i);
+  const jury = await J.runJury([mk('claude:haiku', 'anthropic', 'claude-haiku-5-5'), mk('codex:gpt', 'openai', 'gpt-x')], async (j) => (j.family === 'anthropic' ? 0.8 : 0.6));
+  assert.deepEqual(jury.perJuror, { 'claude:haiku': 0.8, 'codex:gpt': 0.6 });
+  near(jury.jury, 0.7);
+  assert.equal(jury.multiFamily, true);
+  assert.equal((await J.runJury([mk('a', 'anthropic', 'claude-haiku-5-5')], async () => 1)).multiFamily, false);
+});
+
+test('noise statistics: known answers', () => {
+  near(S.sampleSd([0, 1]), Math.SQRT1_2);
+  assert.equal(S.sampleSd([0.5]), 0);
+  near(S.meanAbsPairDiff([0.6, 0.8, 1.0]), (0.2 + 0.4 + 0.2) / 3);
+  assert.equal(S.meanAbsPairDiff([0.7, 0.7, 0.7]), 0);
+});
+
+test('prompt files are versioned, ask for the reason before the verdict, and are hashed', () => {
+  const hashes = J.promptHashes();
+  assert.equal(Object.keys(hashes).length, 4);
+  for (const name of Object.keys(J.SETTINGS.prompts)) assert.match(J.loadPrompt(name).text, /^prompt: [a-z-]+-v1\n/);
+  for (const [name, schema] of Object.entries({ claims: J.SCHEMAS.claims.properties.claims.items, nuggetJudge: J.SCHEMAS.nuggetJudge.properties.nuggets.items, pairwise: J.SCHEMAS.pairwise })) {
+    const keys = Object.keys(schema.properties);
+    assert.ok(keys.indexOf('reason') < keys.indexOf('verdict'), `${name}: reason must come before verdict`);
+  }
+  assert.equal(J.SETTINGS.judge.model, 'claude-haiku-5-5');
+  assert.equal(J.SETTINGS.judge.temperature.enforced, false);
+});
+
+test('judgeClaims gives the judge the text inside each cited range and scores from the verdicts', async () => {
+  const c = D.loadDevCases().find((x) => x.answerType === 'SEMANTIC_FACTS');
+  const response = D.loadResponses().get(c.id);
+  const ranges = D.citedRanges(c.fixture, response.citations);
+  const judge = L.makeFakeJudge(() => ({ claims: [
+    { claim: 'a', reason: 'r', verdict: 'supported', supporting_citations: [1] },
+    { claim: 'b', reason: 'r', verdict: 'not_supported', supporting_citations: [] },
+  ] }));
+  const r = await J.judgeClaims(judge, { question: c.question, answer: response.answer, ranges });
+  assert.equal(r.faithfulness, 0.5);
+  assert.ok(judge.calls[0].prompt.includes(ranges[0].textInRange.slice(0, 40)));
+  assert.ok(judge.calls[0].prompt.startsWith('prompt: claims-v1'));
+});
+
+test('judgeNuggets refuses a reply that skips a nugget', async () => {
+  const nuggets = [{ id: 'n1', text: 'a', importance: 'vital' }, { id: 'n2', text: 'b', importance: 'okay' }];
+  const judge = L.makeFakeJudge(() => ({ nuggets: [{ id: 'n1', reason: 'r', verdict: 'present' }] }));
+  await assert.rejects(() => J.judgeNuggets(judge, { question: 'q', answer: 'a', goldWindow: 'w', nuggets }), /skipped 1 nugget/);
+});
+
+test('claude judge: pinned model, schema passed, tool-less session, failures retried then thrown', async () => {
+  const seen = [];
+  const run = async (cmd, args) => { seen.push({ cmd, args }); return seen.length < 2 ? { code: 1, stdout: '', stderr: 'boom' } : { code: 0, stdout: JSON.stringify({ structured_output: { ok: true } }), stderr: '' }; };
+  const judge = L.makeClaudeJudge({ model: 'claude-haiku-5-5', run, retries: 2 });
+  assert.deepEqual(await judge.json('p', { type: 'object' }), { ok: true });
+  assert.equal(seen.length, 2);
+  const a = seen[1].args;
+  assert.equal(a[a.indexOf('--model') + 1], 'claude-haiku-5-5');
+  assert.equal(a[a.indexOf('--tools') + 1], '');
+  assert.ok(a.includes('--no-session-persistence'));
+  await assert.rejects(() => L.makeClaudeJudge({ model: 'm', run: async () => ({ code: 1, stdout: '', stderr: 'x' }), retries: 0 }).json('p', {}), /claude judge failed/);
+  assert.throws(() => L.makeClaudeJudge({}), /pinned model/);
+});
+
+test('the 100 selected cases are content types, each with a reference, and the choice is stable', () => {
+  const cases = D.loadDevCases();
+  const a = D.selectCases(cases);
+  const b = D.selectCases([...cases].reverse());
+  assert.equal(a.selected.length, 100);
+  assert.deepEqual(a.selected.map((c) => c.id), b.selected.map((c) => c.id));
+  assert.ok(a.selected.every((c) => D.CONTENT_TYPES.includes(c.answerType) && c.referenceAnswer && c.split === 'DEVELOPMENT'));
+});

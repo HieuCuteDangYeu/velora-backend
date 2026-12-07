@@ -1,0 +1,29 @@
+{
+  "_comment": "What `node eval/freeze.cjs` records. Prompt files are the sources that contain model instructions; judge ids are read from the files that define them, never typed here.",
+  "promptFiles": [
+    "apps/ai-service/src/application/use-cases/build-grounded-answer-revision.use-case.ts",
+    "apps/ai-service/src/application/use-cases/check-context-sufficiency.use-case.ts",
+    "apps/ai-service/src/application/use-cases/classify-rag-input.use-case.ts",
+    "apps/ai-service/src/application/use-cases/context-tool-agent.use-case.ts",
+    "apps/ai-service/src/application/use-cases/generate-draft-answer.use-case.ts",
+    "apps/ai-service/src/application/use-cases/query-router-agent.use-case.ts",
+    "apps/ai-service/src/application/use-cases/rewrite-retrieval-query.use-case.ts",
+    "apps/ai-service/src/application/use-cases/stream-final-answer.use-case.ts",
+    "apps/ai-service/src/application/use-cases/verifier-agent.use-case.ts",
+    "apps/ai-service/src/domain/services/rag-guardrail/rag-output-guardrail.ts",
+    "apps/ai-service/src/infrastructure/adapters/chat-prompt-builder.adapter.ts",
+    "apps/ai-service/src/infrastructure/adapters/deterministic-retrieval-engine.adapter.ts",
+    "apps/ai-service/src/infrastructure/adapters/llm/conversation-summary.prompt.ts",
+    "apps/ai-service/src/infrastructure/adapters/remote-evidence-answer-check.adapter.ts",
+    "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts"
+  ],
+  "judge": [
+    { "name": "judge model (answer benchmark and diverse e2e)", "file": "scripts/ops/run-claude-rag-judge.cjs", "pattern": "const model = '([^']+)'" },
+    { "name": "evaluator contract version", "file": "scripts/ops/rag-evaluation-contract.cjs", "pattern": "EVALUATOR_VERSION = '([^']+)'" }
+  ],
+  "datasets": [
+    { "name": "eval/rag datasets (all tracked fixtures)", "dir": "eval/rag/datasets" },
+    { "name": "answer benchmark v8 (400 cases; untracked, in .benchmarks)", "dir": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01", "only": ["development.json", "held_out.json", "operational.json", "manifest.json"] },
+    { "name": "diverse retrieval raw runs used by saved-run analyses", "dir": ".benchmarks", "only": ["diverse-run6-reel.json", "diverse-run6-whole.json"] }
+  ]
+}

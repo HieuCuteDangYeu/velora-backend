@@ -137,6 +137,23 @@ function buildReport({ fixed, gen = [], judgeReps = 5, genReps = 3, only = null 
   return { rows, paired, decomposition, rejudged, conditions: conds };
 }
 
+/**
+ * A second, independent judge-noise measurement: cases whose regenerations are word-for-word identical, so any spread of
+ * the single judgements is judge noise, on answers the judge prompt was never adjusted on.
+ */
+function identicalNoise(genJudged, genAnswers, { cond = 't0', genReps = 3 } = {}) {
+  const texts = new Map();
+  for (const a of genAnswers.filter((x) => x.condition === cond)) { if (!texts.has(a.caseId)) texts.set(a.caseId, []); texts.get(a.caseId).push(a.answer); }
+  const same = new Set([...texts].filter(([, t]) => t.length === genReps && new Set(t).size === 1).map(([id]) => id));
+  const judged = genJudged.filter((r) => same.has(r.caseId));
+  const stats = {};
+  const rows = Object.entries(GEN_PICKS).map(([name, [kind, pick]]) => {
+    stats[name] = perItem(groupGen(judged, { kind, cond, pick }), genReps);
+    return summarize(`judge noise (${genReps} judgements of identical ${cond} regenerations) | ${name}`, stats[name]);
+  });
+  return { cases: same.size, ofCases: texts.size, rows, paired: pairedDifference(stats['v2 single judgement: combined'], stats['old: overall']) };
+}
+
 const f = (x, d = 3) => (num(x) ? x.toFixed(d) : '');
 function toCsv(rows) {
   const cols = ['row', 'items', 'mean_score', 'mean_sd', 'sd_lo', 'sd_hi', 'mean_mad', 'mad_lo', 'mad_hi', 'rms_sd', 'median_sd', 'items_with_any_change', 'pass_flip_rate'];
@@ -162,6 +179,8 @@ function main(argv) {
   const fixed = readItems(a.fixed);
   const gen = a.gen ? a.gen.split(',').flatMap(readItems) : []; // one run per regeneration condition, comma separated
   const rep = buildReport({ fixed, gen });
+  const identical = a.identical ? identicalNoise(gen, readItems(a.identical)) : null;
+  if (identical) rep.rows.push(...identical.rows);
   let unseen = null;
   if (a['unseen-without']) {
     const seen = new Set(readItems(a['unseen-without']).filter((r) => r.kind === 'v2').map((r) => r.caseId));
@@ -172,23 +191,26 @@ function main(argv) {
   if (!a.out) {
     const source = JSON.parse(fs.readFileSync(path.join(a.fixed, 'manifest.json'), 'utf8'));
     const rel = (d) => path.relative(harness.REPO_ROOT, path.resolve(d));
-    run = harness.openRun({ goal: 'judge-v2-report', flags: { fixed: rel(a.fixed), gen: a.gen ? a.gen.split(',').map(rel) : [], unseenWithout: a['unseen-without'] ? rel(a['unseen-without']) : null, nuggets: source.flags.nuggets },
+    run = harness.openRun({ goal: 'judge-v2-report', flags: { fixed: rel(a.fixed), gen: a.gen ? a.gen.split(',').map(rel) : [], unseenWithout: a['unseen-without'] ? rel(a['unseen-without']) : null, identical: a.identical ? rel(a.identical) : null, nuggets: source.flags.nuggets },
       models: source.models, prompts: source.prompts, dataset: source.dataset });
   }
   const out = run ? run.dir : path.resolve(a.out);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'table.csv'), toCsv(rep.rows));
-  fs.writeFileSync(path.join(out, 'table.md'), toMarkdown(rep));
-  fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({ ...rep, unseen }, null, 2));
+  const note = identical
+    ? `\nIdentical regenerations: ${identical.cases} of ${identical.ofCases} cases. Paired MAD v2 - old on them: ${f(identical.paired.mean)} [95% CI ${f(identical.paired.lo)}, ${f(identical.paired.hi)}] over ${identical.paired.items} items.\n`
+    : '';
+  fs.writeFileSync(path.join(out, 'table.md'), toMarkdown(rep) + note);
+  fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({ ...rep, unseen, identical }, null, 2));
   if (unseen) {
     fs.writeFileSync(path.join(out, 'table-unseen.csv'), toCsv(unseen.rows));
     fs.writeFileSync(path.join(out, 'table-unseen.md'), toMarkdown(unseen));
   }
-  console.log(toMarkdown(rep));
+  console.log(toMarkdown(rep) + note);
   if (unseen) console.log(`--- cases not inspected while the prompt was changed ---\n${toMarkdown(unseen)}`);
   if (run) run.finish([]);
   console.log(`written to ${out}`);
 }
 
 if (require.main === module) { try { main(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exit(1); } }
-module.exports = { buildReport, perItem, bootstrapMean, summarize, toCsv, toMarkdown, decompose };
+module.exports = { identicalNoise, buildReport, perItem, bootstrapMean, summarize, toCsv, toMarkdown, decompose };

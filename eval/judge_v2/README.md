@@ -47,7 +47,8 @@ node eval/judge_v2/gen.cjs --reps 3 --concurrency 1
 node eval/judge_v2/noise.cjs --judge-reps 5 --allow-draft
 # regeneration noise: each regenerated answer judged once
 node eval/judge_v2/noise.cjs --judge-reps 0 --gen <generation run dir> --gen-condition t0.7 --allow-draft
-node eval/judge_v2/noise_report.cjs --fixed <fixed run dir> --gen <regeneration judging run dir>[,<second condition run dir>]
+node eval/judge_v2/noise_report.cjs --fixed <fixed run dir> --gen <regeneration judging run dir>[,<second condition run dir>] \
+  --identical <generation run dir>   # also: judge noise on word-for-word identical regenerations
 # does the quiet judge still catch false statements?
 node eval/judge_v2/probe.cjs --limit 20
 ```

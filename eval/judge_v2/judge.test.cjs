@@ -218,3 +218,17 @@ test('probe: the planted claim is located by its words, and an unrelated claim l
   assert.equal(findPlanted(claims, line).verdict, 'not_supported');
   assert.equal(findPlanted(claims.slice(0, 1), line), null);
 });
+
+test('identical-regeneration noise uses only cases whose answers match word for word', () => {
+  const { identicalNoise } = require('./noise_report.cjs');
+  const answers = [], judged = [];
+  for (let k = 1; k <= 3; k += 1) {
+    answers.push({ condition: 't0', caseId: 'same', answer: 'x' }, { condition: 't0', caseId: 'diff', answer: `y${k}` });
+    for (const caseId of ['same', 'diff']) judged.push({ kind: 'old', label: `gen:t0:rep${k}`, caseId, score: k / 10, dims: {} });
+  }
+  const r = identicalNoise(judged, answers);
+  assert.deepEqual([r.cases, r.ofCases], [1, 2]);
+  const old = r.rows.find((x) => x.row.endsWith('old: overall'));
+  assert.equal(old.items, 1);
+  near(old.mean_sd, 0.1);
+});

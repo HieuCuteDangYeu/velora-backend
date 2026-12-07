@@ -47,7 +47,7 @@ test('search collects one pool per dev question and scope, asks for branch score
   assert.equal(searches.length, 4);
   for (const { data } of searches) {
     assert.equal(data.includeBranchScores, true);
-    assert.equal(data.candidateLimit, 50);
+    assert.equal(data.candidateLimit, 100);
     assert.equal(data.limit, 100);
     assert.ok(data.queryText && data.queryEmbedding);
     assert.equal(data.queryTags, undefined);

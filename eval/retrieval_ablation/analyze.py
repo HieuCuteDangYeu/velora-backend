@@ -122,7 +122,7 @@ def vec(results, config, items, metric):
     return [results[(config, it["itemId"])][metric] for it in items]
 
 
-def table_rows(results, items, config_names, population, metrics, extra_filter=None):
+def table_rows(results, items, config_names, population, metrics, extra_filter=None, uninformative=None):
     rows = []
     for scope in sorted({it["scope"] for it in items}, key=scope_sort):
         sub = [it for it in items if it["scope"] == scope and (extra_filter is None or extra_filter(it))]
@@ -136,17 +136,19 @@ def table_rows(results, items, config_names, population, metrics, extra_filter=N
                 key = METRIC_LABEL.get(m, m)
                 row.update({key: round(v, 4), f"{key}_lo": round(lo, 4), f"{key}_hi": round(hi, 4), f"{key}_ci": fmt(v, lo, hi)})
             row["note"] = A.CONFIGS[name].get("identical_to") and f"identical to {A.CONFIGS[name]['identical_to']} by construction" or ""
+            if uninformative and name in uninformative:
+                row["note"] = f"uninformative: {uninformative[name]}"
             rows.append(row)
     return rows
 
 
-def comparisons(results, items, config_names, population):
+def comparisons(results, items, config_names, population, uninformative=()):
     rows, families = [], defaultdict(list)
     for scope in sorted({it["scope"] for it in items}, key=scope_sort):
         sub = [it for it in items if it["scope"] == scope]
         clusters = [it["fixtureId"] for it in sub]
         for name in config_names:
-            if name == A.BASELINE or A.CONFIGS[name].get("identical_to"):
+            if name == A.BASELINE or A.CONFIGS[name].get("identical_to") or name in uninformative:
                 continue
             if not all((name, it["itemId"]) in results for it in sub) or not sub:
                 continue
@@ -268,6 +270,10 @@ def summarise(args, meta, table, comps, temporal) -> str:
     L.append(f"Convex weights chosen on dev videos only: vector {bw['vector']}, keyword {bw['keyword']}, tag {bw['tag']} "
              f"(mean dev MRR {meta['convex_dev_mrr']:.3f}). All comparisons below are on the test videos.")
     L.append("")
+    L.append("## What the pools hold")
+    for branch, c in meta["branch_coverage"].items():
+        L.append(f"- {branch} branch: returned something in {c['records_with_candidates']} of {c['records']} records, at most {c['max_per_record']} candidates.")
+    L.append("")
     L.append("## Which components help (configuration vs full, test videos)")
     L.append("Significant = Holm-adjusted p < 0.05 on the test AND the cluster-bootstrap interval of the difference excludes 0.")
     L.append("")
@@ -279,8 +285,11 @@ def summarise(args, meta, table, comps, temporal) -> str:
     for name in [n for n in A.CONFIGS if n != A.BASELINE]:
         spec = A.CONFIGS[name]
         if spec.get("identical_to"):
-            verdicts[name] = ("not testable", "identical to full by construction: section summaries are off in production, so removing them changes nothing. "
-                              "Their effect needs the hierarchical retrieval path switched on (not measured here).")
+            verdicts[name] = ("not testable", "identical to full by construction: production does not serve section-level (hierarchical) retrieval. "
+                              "Its effect needs that path switched on (not measured here).")
+            continue
+        if name in meta["uninformative"]:
+            verdicts[name] = ("uninformative", f"{meta['uninformative'][name]}; not tested.")
             continue
         rows = by.get(name, [])
         if not rows:
@@ -304,6 +313,10 @@ def summarise(args, meta, table, comps, temporal) -> str:
     nothelp = [n for n, (lab, _) in verdicts.items() if lab == "no significant difference"]
     L.append(f"Removing these hurts significantly: {', '.join(helps) or 'none'}.")
     L.append(f"No significant difference from full: {', '.join(nothelp) or 'none'}.")
+    blind = [n for n, (lab, _) in verdicts.items() if lab in ("uninformative", "not testable")]
+    L.append(f"Rows that say nothing on this data: {', '.join(blind) or 'none'}.")
+    if meta["uninformative"]:
+        L.append("The tuned convex weights mean nothing when the other branches are empty: every weighting gives the same ranking." if "convex_tuned" in meta["uninformative"] else "")
     L.append("")
     L.append("## Caveats")
     for c in meta["caveats"]:
@@ -313,9 +326,9 @@ def summarise(args, meta, table, comps, temporal) -> str:
 
 CAVEATS = [
     "Gold is the existing rag-diverse-v1 dev split (REVIEWED, verdict answered), not the older 168-question file, which is no longer in the repository. Held-out rows are never read.",
-    "Every configuration re-ranks one pool per question and scope: the top 50 per branch (up to 100 candidates), not production's 200 per branch. The first live run should be compared with the saved diverse-run4/6 numbers as a sanity check.",
-    "The benchmark sends no tags, so the tag branch is empty: no_tag_branch equals full, and no_keyword_branch equals vector only. Those rows measure nothing about tags.",
-    "Section summaries are off in production, so no_section_summaries equals full by construction. The hierarchy-on arm is a separate collector option.",
+    "Every configuration re-ranks one pool per question and scope: up to 100 candidates per branch (the indexer raises the requested pool to the result limit), not the 200 of the saved benchmark runs; the union is cut to 100 by RRF k=60. Check saved_run_check.md.",
+    "The benchmark sends no tags, so the tag branch is empty. The keyword branch requires every word of the query, so full-sentence questions may never match: see 'What the pools hold'.",
+    "Production does not serve section-level retrieval, so no_section_summaries equals full by construction. The generated section summary text is not read at answer time at all.",
     "opening and timestamp questions carry no content words; plain retrieval cannot find them (their routing lives outside retrieval). table_content_only.csv drops them.",
     "p-values treat questions as independent; intervals respect video clustering. Few test videos means wide intervals and low power: non-significant does not mean equal.",
     "Models are judged by overlap with a single gold interval, so a correct nearby moment outside the interval counts as a miss. IoU is limited by chunk length.",
@@ -359,10 +372,11 @@ def main(argv=None) -> int:
     names = list(configs)
     non_convex = [n for n in names if configs[n]["kind"] != "convex"]
 
-    table = table_rows(results, kept_test, names, "test", A.METRICS)
-    table_all = table_rows(results, kept, non_convex, "all-pool-videos", A.METRICS)
-    table_content = table_rows(results, kept_test, names, "test-content-only", A.METRICS, extra_filter=lambda it: it["type"] in CONTENT_TYPES)
-    comps = comparisons(results, kept_test, names, "test") + comparisons(results, kept, non_convex, "all-pool-videos")
+    uninformative = A.uninformative_configs(items, configs)
+    table = table_rows(results, kept_test, names, "test", A.METRICS, uninformative=uninformative)
+    table_all = table_rows(results, kept, non_convex, "all-pool-videos", A.METRICS, uninformative=uninformative)
+    table_content = table_rows(results, kept_test, names, "test-content-only", A.METRICS, extra_filter=lambda it: it["type"] in CONTENT_TYPES, uninformative=uninformative)
+    comps = comparisons(results, kept_test, names, "test", uninformative) + comparisons(results, kept, non_convex, "all-pool-videos", uninformative)
     temporal = temporal_rows(results, kept_test, names, "test")
 
     write_csv(run_dir / "table.csv", table)
@@ -381,6 +395,7 @@ def main(argv=None) -> int:
     meta = {
         "stage": args.stage, "n_items": len(items), "n_videos_pool": len(videos), "split": split,
         "convex_weights": weights, "convex_dev_mrr": grid["best"]["mrr_mean"], "dropped_for_missing_rerank": len(drop),
+        "uninformative": uninformative, "branch_coverage": A.branch_coverage(items),
         "resamples": RESAMPLES, "bootstrap_seed": S.DEFAULT_SEED, "split_seed": args.seed, "caveats": CAVEATS,
         "configs": {n: {k: v for k, v in c.items() if k != "branches"} for n, c in configs.items()},
     }

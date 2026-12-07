@@ -95,9 +95,11 @@ class AnalyzeTests(unittest.TestCase):
         for c in comps:
             self.assertGreaterEqual(float(c["p_holm"]), float(c["p"]) - 1e-12)
             self.assertLessEqual(float(c["p_holm"]), 1.0)
-        # no_tag_branch ranks exactly like full here (no tag scores), so it must show no difference
-        nt = [c for c in comps if c["config"] == "no_tag_branch"]
-        self.assertTrue(all(float(c["diff_vs_full"]) == 0.0 and c["significant"] == "False" for c in nt))
+        # no_tag_branch ranks exactly like full here (no tag scores), so it is reported as uninformative, not tested
+        self.assertNotIn("no_tag_branch", {c["config"] for c in comps})
+        note = next(r for r in read_csv(d / "table.csv") if r["config"] == "no_tag_branch")["note"]
+        self.assertEqual(note, "uninformative: ranks every pool exactly like full")
+        self.assertIn("**no_tag_branch**: uninformative", (d / "summary.md").read_text())
 
     def test_convex_weights_come_from_dev_videos_only(self):
         a = self.run_analysis("a")

@@ -1,0 +1,25 @@
+{
+  "id": "diverse-ZVxiZXgUVZk|w400|r2",
+  "result": {
+    "video": "diverse-ZVxiZXgUVZk",
+    "questionId": "div-eb3c30dbc745",
+    "wordBudget": 400,
+    "rep": 2,
+    "contextWords": 400,
+    "startedAt": "2026-12-07T04:51:20.333Z",
+    "warm": true,
+    "ttftMs": 27.7704800000065,
+    "totalMs": 275.6202869999979,
+    "streamMs": 247.84980699999142,
+    "chunks": 20,
+    "chars": 90,
+    "promptTokens": 537,
+    "outputTokens": 21,
+    "prefillMs": 15.25,
+    "decodeMs": 247.842,
+    "loadMs": 0.950637,
+    "prefillTokPerSec": 35213.11475409836,
+    "decodeTokPerSec": 84.7314014573801
+  },
+  "savedAt": "2026-12-07T04:51:21.061Z"
+}

@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 1,
+  "goal": "streaming-latency-warm",
+  "status": "complete",
+  "git": {
+    "commit": "cb5bd1fcd1efe5fb352d94dbabcc7c82625c9206",
+    "branch": "paper/saved-run-analyses",
+    "dirty": false
+  },
+  "flags": {
+    "warm": true,
+    "url": "http://127.0.0.1:11434",
+    "reps": 2,
+    "wordBudgets": [
+      150,
+      400,
+      800,
+      1500,
+      2200
+    ],
+    "maxNewTokens": 160,
+    "temperature": 0.1,
+    "think": false,
+    "stream": true,
+    "split": "dev",
+    "questionType": "detail",
+    "language": "en",
+    "videos": 9
+  },
+  "models": {
+    "answer": "gemma4:e2b-it-qat",
+    "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "ollamaVersion": "0.40.13",
+    "residentContextLength": 4096
+  },
+  "prompts": {
+    "eval/streaming-latency/run.cjs": "993030e84a92c4c0",
+    "systemPromptSha": "683d06b28f983af4"
+  },
+  "dataset": {
+    "path": "eval/rag/datasets/rag-diverse-v1.jsonl",
+    "sha256": "cda961ccbd3f0fe8f3989d640eaf1e5661b50c07698c1f08253bb9dc0bbf5d3a",
+    "rows": 414,
+    "version": "rag-diverse-v1 dev, en detail, first per video",
+    "captionDir": "test-data/reel-integration/diverse/reference"
+  },
+  "startedAt": "2026-12-07T04:49:45.140Z",
+  "endedAt": "2026-12-07T04:51:22.117Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-07T04:49:45.140Z",
+      "endedAt": "2026-12-07T04:51:22.117Z",
+      "commit": "cb5bd1fcd1efe5fb352d94dbabcc7c82625c9206",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 74,
+    "done": 74,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

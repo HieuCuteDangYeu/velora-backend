@@ -1,0 +1,206 @@
+{
+  "status": "complete",
+  "notPlannedBecauseTranscriptTooShort": 16,
+  "requestsPlanned": 74,
+  "requestsDone": 74,
+  "requested": 74,
+  "skipped": 0,
+  "attempted": 74,
+  "byWordBudget": {
+    "150": {
+      "n": 18,
+      "videos": 9,
+      "promptTokensMedian": 269,
+      "ttftMs": {
+        "mean": 155.5,
+        "ci95": [
+          142.3,
+          171.8
+        ],
+        "median": 149,
+        "p95": 240.4,
+        "max": 240.4
+      },
+      "prefillTokPerSec": {
+        "mean": 2191.5,
+        "ci95": [
+          2103.8,
+          2275.2
+        ]
+      },
+      "decodeTokPerSec": {
+        "mean": 83.5,
+        "ci95": [
+          82.1,
+          85
+        ]
+      },
+      "outputTokensMedian": 19.5,
+      "streamMsMean": {
+        "mean": 251.5,
+        "ci95": [
+          192,
+          308.9
+        ]
+      },
+      "loadMsMax": 1.8
+    },
+    "400": {
+      "n": 16,
+      "videos": 8,
+      "promptTokensMedian": 537.5,
+      "ttftMs": {
+        "mean": 410.7,
+        "ci95": [
+          243.7,
+          723.1
+        ],
+        "median": 259.7,
+        "p95": 2699.8,
+        "max": 2699.8
+      },
+      "prefillTokPerSec": {
+        "mean": 2347.2,
+        "ci95": [
+          2028.1,
+          2527.4
+        ]
+      },
+      "decodeTokPerSec": {
+        "mean": 83.7,
+        "ci95": [
+          82.8,
+          84.5
+        ]
+      },
+      "outputTokensMedian": 19.5,
+      "streamMsMean": {
+        "mean": 270.2,
+        "ci95": [
+          203.9,
+          335.5
+        ]
+      },
+      "loadMsMax": 1.6
+    },
+    "800": {
+      "n": 16,
+      "videos": 8,
+      "promptTokensMedian": 980.5,
+      "ttftMs": {
+        "mean": 422.8,
+        "ci95": [
+          405.8,
+          444.7
+        ],
+        "median": 411.9,
+        "p95": 489.7,
+        "max": 489.7
+      },
+      "prefillTokPerSec": {
+        "mean": 2613.6,
+        "ci95": [
+          2590.9,
+          2640.8
+        ]
+      },
+      "decodeTokPerSec": {
+        "mean": 82.1,
+        "ci95": [
+          81.6,
+          82.6
+        ]
+      },
+      "outputTokensMedian": 27,
+      "streamMsMean": {
+        "mean": 309.9,
+        "ci95": [
+          257.4,
+          356.7
+        ]
+      },
+      "loadMsMax": 1.3
+    },
+    "1500": {
+      "n": 12,
+      "videos": 6,
+      "promptTokensMedian": 1744.5,
+      "ttftMs": {
+        "mean": 714.5,
+        "ci95": [
+          675.9,
+          765
+        ],
+        "median": 686,
+        "p95": 826.8,
+        "max": 826.8
+      },
+      "prefillTokPerSec": {
+        "mean": 2722,
+        "ci95": [
+          2707.6,
+          2735.2
+        ]
+      },
+      "decodeTokPerSec": {
+        "mean": 80.7,
+        "ci95": [
+          80,
+          81.6
+        ]
+      },
+      "outputTokensMedian": 32,
+      "streamMsMean": {
+        "mean": 428.6,
+        "ci95": [
+          306.6,
+          550.7
+        ]
+      },
+      "loadMsMax": 2.1
+    },
+    "2200": {
+      "n": 12,
+      "videos": 6,
+      "promptTokensMedian": 2522.5,
+      "ttftMs": {
+        "mean": 1043.6,
+        "ci95": [
+          986,
+          1115
+        ],
+        "median": 996.4,
+        "p95": 1209.9,
+        "max": 1209.9
+      },
+      "prefillTokPerSec": {
+        "mean": 2729.7,
+        "ci95": [
+          2719.6,
+          2740.2
+        ]
+      },
+      "decodeTokPerSec": {
+        "mean": 79.8,
+        "ci95": [
+          78.4,
+          81.1
+        ]
+      },
+      "outputTokensMedian": 32.5,
+      "streamMsMean": {
+        "mean": 599.7,
+        "ci95": [
+          335.3,
+          889.5
+        ]
+      },
+      "loadMsMax": 3
+    }
+  },
+  "ttftVsPromptTokens": {
+    "requests": 74,
+    "msPerPromptToken": 0.346,
+    "interceptMs": 113
+  }
+}

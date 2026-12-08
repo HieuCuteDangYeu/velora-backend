@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "frozen",
   "model": "claude-haiku-5-5",
   "prompt": "0c3820dd89f158a9",
   "dataset": {
@@ -21,11 +21,6 @@
         {
           "id": "n2",
           "text": "The segment says \"Let the real game begin.\"",
-          "importance": "okay"
-        },
-        {
-          "id": "n3",
-          "text": "The segment names \"The Broken Hero's Return\".",
           "importance": "okay"
         },
         {
@@ -116,7 +111,7 @@
       "nuggets": [
         {
           "id": "n1",
-          "text": "The Broken Hero's Return must not kill them; they need to be kept alive.",
+          "text": "A speaker says not to kill them because they need them alive.",
           "importance": "vital"
         },
         {
@@ -349,11 +344,6 @@
         {
           "id": "n7",
           "text": "A speaker reassures the listener: \"Hey, stay with me. You'll be alright. I got you.\"",
-          "importance": "okay"
-        },
-        {
-          "id": "n8",
-          "text": "The phrase \"The Broken Hero's Return\" appears in the segment.",
           "importance": "okay"
         },
         {
@@ -756,11 +746,6 @@
           "importance": "vital"
         },
         {
-          "id": "n3",
-          "text": "The speaker says that being certain the other would not survive was a mistake.",
-          "importance": "vital"
-        },
-        {
           "id": "n4",
           "text": "Someone responds with \"No!\"",
           "importance": "okay"
@@ -841,8 +826,8 @@
       "nuggets": [
         {
           "id": "n1",
-          "text": "REFERENCE contains no facts: it is only the question \"What happened?\", so no nuggets can be extracted from it.",
-          "importance": "okay"
+          "text": "The first complete sentence is \"What happened?\"",
+          "importance": "vital"
         }
       ]
     },
@@ -851,11 +836,6 @@
       "question": "Summarize what is said in the indexed transcript segment spanning 38.5–85.26 seconds of \"The Silver Bind Episode 23\"; preserve any quantities, negation and uncertainty.",
       "referenceWords": 36,
       "nuggets": [
-        {
-          "id": "n1",
-          "text": "The segment is from Episode 23 of The Silver Bind.",
-          "importance": "okay"
-        },
         {
           "id": "n2",
           "text": "Someone tells another person \"You will live.\"",
@@ -1112,8 +1092,8 @@
       "nuggets": [
         {
           "id": "n1",
-          "text": "The reference contains no transcript sentence; it only says \"good!\".",
-          "importance": "okay"
+          "text": "The first complete sentence is \"good!\"",
+          "importance": "vital"
         }
       ]
     },
@@ -1406,11 +1386,6 @@
         {
           "id": "n2",
           "text": "The man has gray hair.",
-          "importance": "vital"
-        },
-        {
-          "id": "n3",
-          "text": "The man wears a black outfit.",
           "importance": "vital"
         },
         {
@@ -2187,17 +2162,17 @@
         {
           "id": "n2",
           "text": "The man is wearing a black outfit.",
-          "importance": "vital"
+          "importance": "okay"
         },
         {
           "id": "n3",
           "text": "The man is in a sandy area.",
-          "importance": "vital"
+          "importance": "okay"
         },
         {
           "id": "n4",
           "text": "Large stone structures are present.",
-          "importance": "vital"
+          "importance": "okay"
         }
       ]
     },
@@ -2348,11 +2323,6 @@
           "id": "n5",
           "text": "A man in a gray jacket is among the people.",
           "importance": "okay"
-        },
-        {
-          "id": "n6",
-          "text": "A staircase is visible.",
-          "importance": "vital"
         },
         {
           "id": "n7",
@@ -3798,5 +3768,8 @@
         }
       ]
     }
-  }
+  },
+  "reviewedAt": "2026-12-08T10:23:35.639Z",
+  "frozenAt": "2026-12-08T10:23:35.700Z",
+  "contentHash": "92be746d127dcefdb5c26dc5efd2d117"
 }

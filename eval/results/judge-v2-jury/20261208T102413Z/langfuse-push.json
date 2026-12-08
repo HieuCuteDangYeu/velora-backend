@@ -1,0 +1,18 @@
+{
+  "configsCreated": [
+    "judge_v2_4_combined",
+    "judge_v2_4_claim_faithfulness",
+    "judge_v2_4_nugget_recall",
+    "citation_gold_overlap_share_v2_4",
+    "citation_best_gold_iou_v2_4"
+  ],
+  "scores": 763,
+  "byName": {
+    "judge_v2_4_combined": 200,
+    "judge_v2_4_claim_faithfulness": 196,
+    "judge_v2_4_nugget_recall": 200,
+    "citation_gold_overlap_share_v2_4": 99,
+    "citation_best_gold_iou_v2_4": 68
+  },
+  "pushedAt": "2026-12-08T11:15:41.687Z"
+}

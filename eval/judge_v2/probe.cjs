@@ -4,7 +4,7 @@
  * Does Judge v2 still catch false statements? A stable judge that says "supported" to everything would also look quiet.
  * Appends a line taken from a DIFFERENT video to a saved answer and checks that the claim judge marks the planted line
  * not_supported. Only gross fabrications are tested, not subtle ones (a changed number or negation).
- *   node eval/judge_v2/probe.cjs [--limit 20] [--juror copilot:gpt-4.1 --disable-mcp name,name]
+ *   node eval/judge_v2/probe.cjs [--limit 20] [--juror copilot:gpt-4.1 --disable-mcp name,name] [--resume <run dir>]
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -48,7 +48,7 @@ async function main(argv) {
   const transcript = all.filter((c) => c.answerType === 'SEMANTIC_FACTS');
   const cases = transcript.slice(0, limit);
   const fp = D.datasetFingerprint();
-  const run = harness.openRun({ goal: 'judge-v2-probe', flags: { cases: cases.length, planted: 'a line from a different video, appended to the saved answer', judgeVersion: J.SETTINGS.version }, models: { judge: model },
+  const run = harness.openRun({ goal: 'judge-v2-probe', resumeDir: opt('--resume') ? path.resolve(opt('--resume')) : undefined, flags: { cases: cases.length, planted: 'a line from a different video, appended to the saved answer', judgeVersion: J.SETTINGS.version }, models: { judge: model },
     prompts: J.promptHashes(), dataset: { ...harness.describeDataset(path.join(D.DATASET_DIR, 'development.json'), { version: 'v8-development' }), sha256: harness.sha256(fp.development + fp.fixtures) } });
   await run.runItems(cases, async (c) => {
     const response = saved.get(c.id);

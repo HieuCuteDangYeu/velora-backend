@@ -23,7 +23,8 @@ import random
 from typing import Iterable, Sequence
 
 SEED = 20261207
-POOL_PER_BRANCH = 50  # candidateLimit used by the collector (union <= 100 = the search result cap)
+# The indexer raises candidateLimit to at least the result limit (100), so each branch returns up to 100.
+POOL_PER_BRANCH = 100
 RERANK_TOP = 12  # the existing benchmark reranks the top 12
 MIN_OVERLAP_SEC = 5.0
 MIN_GOLD_SHARE = 0.3
@@ -204,6 +205,37 @@ def score_ranking(ranked: Sequence[dict], gold: dict, gold_reel_id: str, pool_re
 
 METRICS = ("rr", "r1", "r5", "ndcg10", "hit30")
 TEMPORAL = ("iou", "iou_ge_03", "iou_ge_05", "iou_ge_07")
+
+
+# ---------------------------------------------------------------- what the data can tell apart
+
+
+def branch_coverage(items: Sequence[dict]) -> dict[str, dict]:
+    """Per branch: in how many pools it returned anything, and the most it returned. 0 pools = the branch never fired."""
+    out = {}
+    for branch, field in (("vector", "vectorRank"), ("keyword", "keywordRank"), ("tag", "tagRank")):
+        counts = [sum(1 for c in it["candidates"] if c.get(field) is not None) for it in items]
+        out[branch] = {"records_with_candidates": sum(1 for n in counts if n), "records": len(counts), "max_per_record": max(counts, default=0)}
+    return out
+
+
+def uninformative_configs(items: Sequence[dict], configs: dict[str, dict]) -> dict[str, str]:
+    """Configurations that cannot say anything against full on this data, found from the pools. -> {name: why}"""
+    base = configs[BASELINE]
+    out = {}
+    fired = [b for b, c in branch_coverage(items).items() if c["records_with_candidates"]]
+    only = fired[0] if len(fired) == 1 else None
+    for name, spec in configs.items():
+        if name == BASELINE or spec.get("identical_to") or spec.get("rerank") != base.get("rerank"):
+            continue
+        ranked = [(rank_config(it["candidates"], spec), rank_config(it["candidates"], base)) for it in items]
+        if all(not mine for mine, _ in ranked):
+            out[name] = "returns no candidate for any question"
+        elif all([c["id"] for c in mine] == [c["id"] for c in full] for mine, full in ranked):
+            out[name] = "ranks every pool exactly like full"
+        elif only and (spec["weights"][only] > 0 if spec["kind"] == "convex" else only in spec["branches"]):
+            out[name] = f"only the {only} branch returned anything, so it can differ from full only in the order of exact ties"
+    return out
 
 
 # ---------------------------------------------------------------- split and convex tuning

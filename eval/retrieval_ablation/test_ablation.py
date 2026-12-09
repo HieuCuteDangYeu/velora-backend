@@ -163,5 +163,22 @@ class SplitAndGridTests(unittest.TestCase):
                          ["<10min", "<10min", "10-60min", "10-60min", "60-120min"])
 
 
+class CoverageTests(unittest.TestCase):
+    def test_an_empty_branch_makes_the_rows_that_depend_on_it_uninformative(self):
+        pool = [{"id": f"c{i}", "vectorRank": i + 1, "vectorDistance": 0.1 * (i + 1)} for i in range(4)]
+        items = [{"candidates": pool}]
+        configs = {n: dict(s, weights={"vector": 0.7, "keyword": 0.3, "tag": 0.0}) if s["kind"] == "convex" else s for n, s in A.CONFIGS.items()}
+        why = A.uninformative_configs(items, configs)
+        self.assertEqual(why["keyword_only"], "returns no candidate for any question")
+        for name in ("vector_only", "no_keyword_branch", "rrf_k10", "rrf_k100", "convex_tuned"):
+            self.assertEqual(why[name], "ranks every pool exactly like full", name)
+        self.assertNotIn("no_reranker", why)
+        self.assertEqual(A.branch_coverage(items)["keyword"], {"records_with_candidates": 0, "records": 1, "max_per_record": 0})
+        tied = [{"candidates": [{"id": "b", "vectorRank": 1, "vectorDistance": 0.1}, {"id": "a", "vectorRank": 2, "vectorDistance": 0.1}]}]
+        self.assertIn("order of exact ties", A.uninformative_configs(tied, configs)["convex_tuned"])
+        both = [{"candidates": [dict(c, keywordRank=4 - i, keywordScore=float(i)) for i, c in enumerate(pool)]}]
+        self.assertNotIn("vector_only", A.uninformative_configs(both, configs))
+
+
 if __name__ == "__main__":
     unittest.main()

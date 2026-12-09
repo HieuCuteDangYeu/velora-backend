@@ -1,0 +1,13 @@
+population,scope,config,test,metric,n_questions,n_videos,diff_vs_full,diff_lo,diff_hi,p,config_only,full_only,p_holm,significant,direction,nonzero_pairs,exact
+test,reel,no_reranker,mcnemar_recall5,recall5,102,9,-0.0098,-0.0722,0.0459,1.0,3,4,1.0,False,worse,,
+test,reel,no_reranker,permutation_rr,mrr,102,9,-0.0292,-0.0832,0.0219,0.3384661533846615,,,0.3384661533846615,False,worse,42,False
+test,mixed:4,no_reranker,mcnemar_recall5,recall5,102,9,-0.0098,-0.0695,0.04,1.0,2,3,1.0,False,worse,,
+test,mixed:4,no_reranker,permutation_rr,mrr,102,9,-0.0167,-0.0774,0.0469,0.5873412658734126,,,0.5873412658734126,False,worse,39,False
+test,whole,no_reranker,mcnemar_recall5,recall5,102,9,0.0294,0.0,0.0635,0.375,4,1,0.375,False,better,,
+test,whole,no_reranker,permutation_rr,mrr,102,9,-0.0117,-0.0662,0.0499,0.7110288971102889,,,0.7110288971102889,False,worse,41,False
+all-pool-videos,reel,no_reranker,mcnemar_recall5,recall5,242,22,0.0041,-0.0359,0.0396,1.0,11,10,1.0,False,better,,
+all-pool-videos,reel,no_reranker,permutation_rr,mrr,242,22,-0.0112,-0.0484,0.0291,0.541945805419458,,,0.541945805419458,False,worse,92,False
+all-pool-videos,mixed:4,no_reranker,mcnemar_recall5,recall5,242,22,0.0083,-0.0235,0.0369,0.803619384765625,9,7,0.803619384765625,False,better,,
+all-pool-videos,mixed:4,no_reranker,permutation_rr,mrr,242,22,-0.0041,-0.0385,0.0312,0.8315168483151685,,,0.8315168483151685,False,worse,88,False
+all-pool-videos,whole,no_reranker,mcnemar_recall5,recall5,242,22,0.0331,0.0,0.0714,0.057373046875,11,3,0.057373046875,False,better,,
+all-pool-videos,whole,no_reranker,permutation_rr,mrr,242,22,-0.0076,-0.0437,0.0294,0.6935306469353064,,,0.6935306469353064,False,worse,80,False

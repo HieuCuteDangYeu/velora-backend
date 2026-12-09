@@ -5,7 +5,7 @@
  * the content-service container exactly like eval/rag/diverse-live-eval.cjs (see README for the docker recipe).
  *
  *   search   one candidate pool per (dev question, scope): embeds the question, calls index.search_chunks with
- *            queryText + queryEmbedding, candidateLimit 50, limit 100 and includeBranchScores, so every
+ *            queryText + queryEmbedding, candidateLimit 100, limit 100 and includeBranchScores, so every
  *            configuration (vector only, keyword only, RRF k, convex weights) can be re-ranked offline from it.
  *   rerank   scores the candidates analyze.py asks for (needed_rerank.json) with ai.rerank_texts, 12 at a time.
  *
@@ -22,7 +22,8 @@ const div = require('../rag/diverse-live-eval.cjs');
 const runner = require('../rag/semantic-live-eval.cjs');
 
 const GOAL = 'retrieval';
-const POOL_PER_BRANCH = 50; // 2 branches => at most 100 candidates, the search result cap
+// The indexer raises candidateLimit to at least `limit`, so asking for less than RESULT_LIMIT changes nothing.
+const POOL_PER_BRANCH = 100;
 const RESULT_LIMIT = 100;
 const RERANK_BATCH = 12;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -105,7 +106,8 @@ async function runSearch(args, deps = runner.rabbitDeps()) {
   const counters = { retried: 0 };
   const rpc = makeRpc(deps, { retries: Number(args.retries ?? 3), retryDelay: Number(args['retry-delay-ms'] ?? 2000) }, counters);
   const ai = deps.client('ai_queue');
-  const index = deps.client('reel_index_query');
+  // INDEX_RABBITMQ_URL points index searches at a side indexer on its own broker; embeddings stay on RABBITMQ_URL.
+  const index = deps.client('reel_index_query', process.env.INDEX_RABBITMQ_URL);
   await Promise.all([ai.connect(), index.connect()]);
   const embeddings = new Map();
   const delay = Number(args['delay-ms'] ?? 150);

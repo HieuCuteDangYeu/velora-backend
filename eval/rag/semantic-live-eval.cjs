@@ -91,11 +91,11 @@ function rabbitDeps() {
   return {
     firstValueFrom,
     timeout,
-    client: (queue) =>
+    client: (queue, url = process.env.RABBITMQ_URL) =>
       ClientProxyFactory.create({
         transport: Transport.RMQ,
         options: {
-          urls: [process.env.RABBITMQ_URL],
+          urls: [url],
           queue,
           queueOptions: { durable: true },
         },

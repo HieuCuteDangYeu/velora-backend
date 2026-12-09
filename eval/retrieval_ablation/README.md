@@ -1,7 +1,6 @@
 # retrieval_ablation: which retrieval parts matter
 
-Status: **tooling built and tested on synthetic data; no live run yet, so there are no results here.** Numbers appear only after the
-collector has run against the live index (steps below). Nothing in this directory states a measured result.
+First live run: 2026-12-08, `eval/results/retrieval/20261207T191510Z/` (read `NOTES.md` there first).
 
 ## What is compared
 
@@ -31,8 +30,8 @@ significant only when the Holm-adjusted p < 0.05 **and** the cluster-bootstrap i
 
 - **Not the 168-question file.** That version of `rag-diverse-v1.jsonl` (27 videos) is not in the repository; the file now has 414 rows over 35 videos and the saved runs record only ids. This uses the current dev split filtered to `REVIEWED` + verdict `answered` (242 rows, 22 videos). Held-out rows are never read (`selectSplit` refuses them).
 - **The 60/40 video split is inside the dev videos.** Splitting all videos would put held-out videos into tuning. Seeded (20261207), by video.
-- **Pool size.** One search per question returns the top 50 per branch (at most 100 candidates, the search result cap), not production's 200 per branch, so offline re-fusion equals what the SQL would do on that pool. Check the first run's `full` row against the saved `.benchmarks/diverse-run6-*` numbers.
-- **The tag branch is empty.** The benchmark sends no tags, so `no_tag_branch` = `full` and `no_keyword_branch` = `vector_only`. Those rows say nothing about tags.
+- **Pool size.** Up to 100 candidates per branch (the indexer raises a smaller request to the result limit), cut to 100 after fusion; the saved benchmark runs used 200. `compare_saved.py` checks a run against `.benchmarks/diverse-run6-*`.
+- **The tag branch is empty** (the benchmark sends no tags), and **the keyword branch never fired** on the first live run: `websearch_to_tsquery` requires every word, and no full question matched. `analyze.py` finds such rows from the pools and does not test them.
 - **Reranker scores are per (question, text)**, so each config's top 12 is re-ordered from scores collected once for the union of needed texts. The model id is not reported by the RPC.
 - `opening` and `timestamp` questions cannot be answered by plain retrieval (their routing is outside retrieval); `table_content_only.csv` drops them.
 
@@ -40,6 +39,10 @@ significant only when the Holm-adjusted p < 0.05 **and** the cluster-bootstrap i
 
 The collector needs RabbitMQ and the **indexer built from this branch** (it must accept `includeBranchScores`; an older indexer makes the collector
 fail every item with a clear error). Same container recipe as `eval/rag/diverse-live-eval.cjs`:
+
+To avoid restarting the live indexer, run the branch's indexer beside it on a private RabbitMQ with a read-only
+database session, and set `INDEX_RABBITMQ_URL` for the collector (embeddings and reranking stay on `RABBITMQ_URL`).
+`side-indexer.compose.yml` is that stack.
 
 ```sh
 # 1. collect pools (read-only; resumable with --resume <dir>); copy eval/lib, eval/rag and eval/retrieval_ablation into the container first

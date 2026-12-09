@@ -1,0 +1,8 @@
+config,planned,answered_ok,failed,timeout,not_run,judged_cases,scored_cases,combined_mean,combined_lo,combined_hi,pass_rate,pass_lo,pass_hi,faithfulness_answered,faithfulness_lo,faithfulness_hi,answered_n,nugget_recall,abstention_rate,abstentions,abstention_precision,abstention_recall,gold_abstention_cases,degraded_fallbacks,gold_overlap_share,best_iou
+full,160,160,0,0,0,68,68,0.9209,0.8529,0.9759,0.9118,0.8206,0.9589,0.9488,0.8993,0.9845,66,not computed (no frozen nuggets for held-out cases),0.2875,46,0.5217,1.0000,24,9,1.0000,1.0000
+naive_rag,160,160,0,0,0,68,41,0.2422,0.0988,0.4018,0.2439,0.1383,0.3934,0.2422,0.0988,0.4018,41,not computed (no frozen nuggets for held-out cases),0.0000,0,,0.0000,24,136,0.6933,0.6458
+no_verifier,160,160,0,0,0,68,68,0.8430,0.7561,0.9168,0.8529,0.7500,0.9181,0.8556,0.7675,0.9278,67,not computed (no frozen nuggets for held-out cases),0.2812,45,0.5333,1.0000,24,8,1.0000,0.8750
+no_sufficiency_check,160,160,0,0,0,68,64,0.8639,0.8011,0.9280,0.8750,0.7723,0.9353,0.8639,0.8011,0.9280,64,not computed (no frozen nuggets for held-out cases),0.0063,1,0.0000,0.0000,24,50,1.0000,0.9375
+transcript_only,160,160,0,0,0,68,68,0.5248,0.4332,0.6315,0.5294,0.4124,0.6433,0.9914,0.9793,1.0000,36,not computed (no frozen nuggets for held-out cases),0.4750,76,0.3158,1.0000,24,10,1.0000,0.7500
+no_reranker,160,160,0,0,0,68,68,0.9350,0.8835,0.9806,0.9412,0.8583,0.9769,0.9781,0.9381,0.9982,65,not computed (no frozen nuggets for held-out cases),0.2938,47,0.5106,1.0000,24,10,1.0000,1.0000
+no_evidence_guardrail,160,160,0,0,0,68,68,0.9264,0.8670,0.9777,0.9265,0.8391,0.9682,0.9545,0.9093,0.9906,66,not computed (no frozen nuggets for held-out cases),0.2875,46,0.5217,1.0000,24,10,1.0000,0.9583

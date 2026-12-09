@@ -15,6 +15,8 @@ const path = require('node:path');
 const { httpRequest, push } = require('../judge_v2/push_langfuse.cjs');
 const { sha256 } = require('../lib/run-harness.cjs');
 
+// Item ids are project-wide in Langfuse and the older benchmark datasets already use the bare case ids.
+const itemId = (caseId) => `gen-ablation-v8:${caseId}`;
 const DATASET = 'velora-gen-ablation-heldout-v8';
 // existing Judge v2.4 score configs are reused; names for the new metrics are new configs
 const SCORE_NAMES = { combined: 'judge_v2_4_combined', faithfulness: 'judge_v2_4_claim_faithfulness', goldOverlapShare: 'citation_gold_overlap_share_v2_4', bestGoldIou: 'citation_best_gold_iou_v2_4',
@@ -57,12 +59,12 @@ async function link(args) {
   const cases = new Map(readItems(genDir).map((i) => [i.caseId, i]));
   for (const id of cases.keys()) {
     const i = cases.get(id);
-    await request('POST', '/api/public/dataset-items', { datasetName: DATASET, id, input: { caseId: id }, metadata: { bucket: i.bucket, answerType: i.answerType } });
+    await request('POST', '/api/public/dataset-items', { datasetName: DATASET, id: itemId(id), input: { caseId: id }, metadata: { bucket: i.bucket, answerType: i.answerType } });
   }
   for (const [runName, run] of Object.entries(runs)) {
     const flags = manifest.flags.configs[run.config];
     for (const it of run.items) {
-      await request('POST', '/api/public/dataset-run-items', { runName, runDescription: `generation ablation, config ${run.config}`, datasetItemId: it.caseId, traceId: it.traceId,
+      await request('POST', '/api/public/dataset-run-items', { runName, runDescription: `generation ablation, config ${run.config}`, datasetItemId: itemId(it.caseId), traceId: it.traceId,
         metadata: { config: run.config, overrides: flags, defaults: manifest.flags.defaults, gitCommit: manifest.git.commit, freezeTag: manifest.flags.freezeTag, judge: 'judge-v2.4', models: manifest.models } });
     }
   }

@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "stoppedAt": null,
+  "skippedBecauseTimeRanOut": [],
+  "byConfig": {
+    "full": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    },
+    "naive_rag": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    },
+    "no_verifier": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    },
+    "no_sufficiency_check": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    },
+    "transcript_only": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    },
+    "no_reranker": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    },
+    "no_evidence_guardrail": {
+      "planned": 160,
+      "saved": 160,
+      "ok": 160,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    }
+  },
+  "failures": [],
+  "notRun": {
+    "no_section_summaries": "Goal 2 found section summaries are never read at answer time: USE_SECTION_SUMMARIES only switches section-level transcript search, and serving has it off, so this row would equal full."
+  }
+}

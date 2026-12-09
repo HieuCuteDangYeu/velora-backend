@@ -1,0 +1,8 @@
+config,visual_cases,scored,combined_mean,combined_lo,combined_hi,pass_rate,abstention_rate,best_iou
+full,20,20,0.8929,0.7293,1.0000,0.9000,0.1000,
+naive_rag,20,11,0.2955,0.0750,0.5556,0.2727,0.0000,
+no_verifier,20,20,0.8854,0.7500,0.9921,0.9000,0.0500,
+no_sufficiency_check,20,20,0.9845,0.9586,1.0000,1.0000,0.0000,
+transcript_only,20,20,0.0000,0.0000,0.0000,0.0000,1.0000,
+no_reranker,20,20,0.8429,0.6767,0.9911,0.8500,0.1500,
+no_evidence_guardrail,20,20,0.8958,0.7368,1.0000,0.9000,0.1000,

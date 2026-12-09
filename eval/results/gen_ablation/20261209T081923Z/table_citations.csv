@@ -1,0 +1,15 @@
+config,questions,n,gold_overlap_share,best_iou
+full,question names the range (trivial),60,1.0000,1.0000
+full,question does not name the range,8,1.0000,1.0000
+naive_rag,question names the range (trivial),60,0.6667,0.6750
+naive_rag,question does not name the range,8,0.9333,0.5000
+no_verifier,question names the range (trivial),60,1.0000,0.8500
+no_verifier,question does not name the range,8,1.0000,1.0000
+no_sufficiency_check,question names the range (trivial),60,1.0000,0.9250
+no_sufficiency_check,question does not name the range,8,1.0000,1.0000
+transcript_only,question names the range (trivial),60,1.0000,0.7000
+transcript_only,question does not name the range,8,1.0000,1.0000
+no_reranker,question names the range (trivial),60,1.0000,1.0000
+no_reranker,question does not name the range,8,1.0000,1.0000
+no_evidence_guardrail,question names the range (trivial),60,1.0000,0.9500
+no_evidence_guardrail,question does not name the range,8,1.0000,1.0000

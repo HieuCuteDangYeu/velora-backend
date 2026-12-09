@@ -7,6 +7,10 @@
  *   search   one candidate pool per (dev question, scope): embeds the question, calls index.search_chunks with
  *            queryText + queryEmbedding, candidateLimit 100, limit 100 and includeBranchScores, so every
  *            configuration (vector only, keyword only, RRF k, convex weights) can be re-ranked offline from it.
+ *            --query-source <json>  {caseId: query string | {queries: [..]}}: the strings production's router/planner sent to
+ *                                   retrieval. A row listed there is searched (embedding, keyword text, rerank) with that string, the
+ *                                   others with the question. The first query is used when there are several.
+ *            --keyword-mode any_words  sends fusion.keywordQueryMode (OR of the words, ts_rank); default all_words changes nothing.
  *   rerank   scores the candidates analyze.py asks for (needed_rerank.json) with ai.rerank_texts, 12 at a time.
  *
  * Only the dev split is ever read (eval/lib/splits.cjs refuses held-out rows). Nothing is written to the index.
@@ -77,6 +81,20 @@ function writeJson(file, value) {
   fs.renameSync(tmp, file);
 }
 
+/** Query strings per case id from a --query-source file; a bad entry is an error, not a silent fallback to the question. */
+function loadQuerySource(file) {
+  if (!file) return { map: new Map(), sha256: null };
+  const raw = fs.readFileSync(file);
+  const obj = JSON.parse(raw.toString('utf8'));
+  const map = new Map();
+  for (const [id, v] of Object.entries(obj)) {
+    const text = typeof v === 'string' ? v : Array.isArray(v?.queries) ? v.queries[0] : undefined;
+    if (typeof text !== 'string' || !text.trim()) throw new Error(`query source: no usable query for ${id}`);
+    map.set(id, text.trim());
+  }
+  return { map, sha256: crypto.createHash('sha256').update(raw).digest('hex') };
+}
+
 async function runSearch(args, deps = runner.rabbitDeps()) {
   const all = sem.parseJsonl(fs.readFileSync(args.cases, 'utf8'));
   // The held-out split is refused here, not just filtered: tuning and ablation use dev videos only.
@@ -88,6 +106,10 @@ async function runSearch(args, deps = runner.rabbitDeps()) {
   const unbound = [...new Set(rows.filter((r) => !div.resolveReelId(map, r.fixtureId)).map((r) => r.fixtureId))];
   if (!bound.length) throw new Error('no dev row has an indexed reel');
   const scopes = String(args.scopes ?? 'reel,mixed:4,whole').split(',');
+  const keywordMode = String(args['keyword-mode'] ?? 'all_words');
+  if (keywordMode !== 'all_words' && keywordMode !== 'any_words') throw new Error('--keyword-mode must be all_words or any_words');
+  const querySource = loadQuerySource(args['query-source']);
+  const queryFor = (row) => (querySource.map.has(row.id) ? { text: querySource.map.get(row.id), from: 'production' } : { text: row.question, from: 'question' });
 
   const planned = bound.flatMap((row) => scopes.map((scope) => ({ id: `${row.id}|${scope}`, row, scope })));
   const casesSha = crypto.createHash('sha256').update(fs.readFileSync(args.cases)).digest('hex');
@@ -97,7 +119,9 @@ async function runSearch(args, deps = runner.rabbitDeps()) {
     resultsRoot: args['results-root'] ? path.resolve(args['results-root']) : undefined,
     git: args['git-commit'] ? { commit: String(args['git-commit']), branch: String(args['git-branch'] ?? 'unknown'), dirty: false } : undefined,
     flags: { stage: 'search', scopes, poolPerBranch: POOL_PER_BRANCH, resultLimit: RESULT_LIMIT, split: 'dev', verdict: 'answered',
-      types: args.types ?? 'all', reelMapSha256: crypto.createHash('sha256').update(mapRaw).digest('hex'), unboundFixtures: unbound },
+      types: args.types ?? 'all', keywordQueryMode: keywordMode,
+      querySource: args['query-source'] ? { sha256: querySource.sha256, rowsWithProductionQuery: bound.filter((r) => querySource.map.has(r.id)).length, rows: bound.length } : 'question',
+      reelMapSha256: crypto.createHash('sha256').update(mapRaw).digest('hex'), unboundFixtures: unbound },
     models: { embedding: 'ai.generate_embedding RETRIEVAL_QUERY (model and version recorded on every item)', reranker: 'ai.rerank_texts (the RPC does not report a model id)' },
     prompts: {},
     dataset: { ...harness.describeDataset(args.cases, { version: 'rag-diverse-v1' }), sha256: casesSha },
@@ -113,27 +137,30 @@ async function runSearch(args, deps = runner.rabbitDeps()) {
   const delay = Number(args['delay-ms'] ?? 150);
 
   const stats = await run.runItems(planned, async ({ id, row, scope }) => {
+    const query = queryFor(row);
     if (!embeddings.has(row.id)) {
-      embeddings.set(row.id, (await rpc(ai, 'ai.generate_embedding', { text: row.question, taskType: 'RETRIEVAL_QUERY' }, 20000)).embedding);
+      embeddings.set(row.id, (await rpc(ai, 'ai.generate_embedding', { text: query.text, taskType: 'RETRIEVAL_QUERY' }, 20000)).embedding);
     }
     const embedding = embeddings.get(row.id);
     const reelIds = div.scopeFor(scope, row, map);
     const hits = await rpc(index, 'index.search_chunks', {
-      queryText: row.question, queryEmbedding: embedding.values,
+      queryText: query.text, queryEmbedding: embedding.values,
       queryEmbeddingModel: embedding.model, queryEmbeddingVersion: embedding.version,
       limit: RESULT_LIMIT, candidateLimit: POOL_PER_BRANCH, includeBranchScores: true,
+      // the index's retrieval override (the same object the ai-service builds from the flags); only for the non-default mode
+      ...(keywordMode === 'any_words' ? { fusion: { fusionMode: 'rrf', rrfK: 60, convexWeights: { vector: 1, keyword: 1, tag: 1 }, keywordQueryMode: 'any_words' } } : {}),
       ...(reelIds ? { filters: { reelIds } } : {}),
     }, 20000);
     if (!Array.isArray(hits)) throw new Error('search returned a non-array');
     assertBranchScores(hits);
     writeJson(path.join(run.dir, 'texts', `${harness.itemKey(id)}.json`), {
-      itemId: id, question: row.question, texts: Object.fromEntries(hits.map((h) => [h.id, runner.rerankText(h, null)])),
+      itemId: id, question: query.text, texts: Object.fromEntries(hits.map((h) => [h.id, runner.rerankText(h, null)])),
     });
     await sleep(delay);
     return {
       caseId: row.id, scope, fixtureId: row.fixtureId, type: row.type, datasetSplit: row.split, durationBand: row.stratum.durationBand,
       language: row.questionLanguage, crossLingual: Boolean(row.crossLingual), goldReelId: div.resolveReelId(map, row.fixtureId),
-      gold: row.gold, question: row.question, poolPerBranch: POOL_PER_BRANCH, resultLimit: RESULT_LIMIT,
+      gold: row.gold, question: row.question, queryText: query.text, queryFrom: query.from, keywordQueryMode: keywordMode, poolPerBranch: POOL_PER_BRANCH, resultLimit: RESULT_LIMIT,
       embedding: { model: embedding.model, version: embedding.version },
       indexVersions: [...new Set(hits.map((h) => h.indexVersion).filter(Boolean))].sort(),
       candidates: hits.map(toCandidate),

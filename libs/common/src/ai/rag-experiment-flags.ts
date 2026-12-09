@@ -349,29 +349,27 @@ export interface RagRetrievalFlagsForIndex {
   fusionMode: RagFusionMode;
   rrfK: number;
   convexWeights: RagConvexWeights;
+  /** Keyword branch query form; present only when it differs from the default (`all_words`). */
+  keywordQueryMode?: RagKeywordQueryMode;
 }
 
 export function toIndexFusionOptions(
   flags: RagExperimentFlags,
 ): RagRetrievalFlagsForIndex | undefined {
   const d = DEFAULT_RAG_EXPERIMENT_FLAGS;
-  // Weights only matter in convex mode, so rrf with the default k is the unchanged SQL path.
-  if (flags.FUSION_MODE === d.FUSION_MODE && flags.RRF_K === d.RRF_K) {
+  const anyWords = flags.KEYWORD_QUERY_MODE !== d.KEYWORD_QUERY_MODE;
+  // Weights only matter in convex mode, so rrf with the default k and the default keyword query is the unchanged SQL path.
+  if (
+    flags.FUSION_MODE === d.FUSION_MODE &&
+    flags.RRF_K === d.RRF_K &&
+    !anyWords
+  ) {
     return undefined;
   }
   return {
     fusionMode: flags.FUSION_MODE,
     rrfK: flags.RRF_K,
     convexWeights: normalizedConvexWeights(flags.CONVEX_WEIGHTS),
+    ...(anyWords ? { keywordQueryMode: flags.KEYWORD_QUERY_MODE } : {}),
   };
-}
-
-/** The keyword query mode to send to the index: absent for the default, so the request is unchanged. */
-export function toIndexKeywordQueryMode(
-  flags: RagExperimentFlags,
-): RagKeywordQueryMode | undefined {
-  return flags.KEYWORD_QUERY_MODE ===
-    DEFAULT_RAG_EXPERIMENT_FLAGS.KEYWORD_QUERY_MODE
-    ? undefined
-    : flags.KEYWORD_QUERY_MODE;
 }

@@ -117,3 +117,48 @@ test('a candidate whose text was not stored is reported as failed, never scored 
   assert.equal(out.failed, 1);
   assert.equal(fs.existsSync(path.join(res.dir, 'rerank', `${h.itemKey('a1|reel')}.json`)), false);
 });
+
+test('without the new options the request is the old one: question as query text, no keywordQueryMode', async () => {
+  const s = setup();
+  const calls = [];
+  const res = await collect.runSearch(common(s, { scopes: 'reel' }), fakeDeps({ hits: goodHits, calls }));
+  for (const { data } of calls.filter((c) => c.pattern === 'index.search_chunks')) {
+    assert.match(data.queryText, /^question /);
+    assert.ok(!('fusion' in data));
+  }
+  const m = JSON.parse(fs.readFileSync(path.join(res.dir, 'manifest.json'), 'utf8'));
+  assert.equal(m.flags.keywordQueryMode, 'all_words');
+  assert.equal(m.flags.querySource, 'question');
+});
+
+test('a query source replaces the question for the rows it lists (embedding, keyword text, rerank text) and is recorded', async () => {
+  const s = setup();
+  const src = path.join(s.dir, 'queries.json');
+  fs.writeFileSync(src, JSON.stringify({ a1: 'rewritten a1', zz: { queries: ['unused', 'x'] } }));
+  const calls = [];
+  const res = await collect.runSearch(common(s, { scopes: 'reel', 'query-source': src }), fakeDeps({ hits: goodHits, calls }));
+  const emb = calls.filter((c) => c.pattern === 'ai.generate_embedding').map((c) => c.data.text).sort();
+  assert.deepEqual(emb, ['question b1', 'rewritten a1']);
+  const sent = calls.filter((c) => c.pattern === 'index.search_chunks').map((c) => c.data.queryText).sort();
+  assert.deepEqual(sent, ['question b1', 'rewritten a1']);
+  const item = JSON.parse(fs.readFileSync(path.join(res.dir, 'items', `${h.itemKey('a1|reel')}.json`), 'utf8'));
+  assert.deepEqual([item.result.question, item.result.queryText, item.result.queryFrom], ['question a1', 'rewritten a1', 'production']);
+  const other = JSON.parse(fs.readFileSync(path.join(res.dir, 'items', `${h.itemKey('b1|reel')}.json`), 'utf8'));
+  assert.equal(other.result.queryFrom, 'question');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(res.dir, 'texts', `${h.itemKey('a1|reel')}.json`), 'utf8')).question, 'rewritten a1');
+  const m = JSON.parse(fs.readFileSync(path.join(res.dir, 'manifest.json'), 'utf8'));
+  assert.deepEqual([m.flags.querySource.rowsWithProductionQuery, m.flags.querySource.rows], [1, 2]);
+  assert.match(m.flags.querySource.sha256, /^[0-9a-f]{64}$/);
+});
+
+test('--keyword-mode any_words is sent to the index; an unknown mode or an empty query entry is refused', async () => {
+  const s = setup();
+  const calls = [];
+  const res = await collect.runSearch(common(s, { scopes: 'reel', 'keyword-mode': 'any_words' }), fakeDeps({ hits: goodHits, calls }));
+  assert.ok(calls.filter((c) => c.pattern === 'index.search_chunks').every((c) => c.data.fusion.keywordQueryMode === 'any_words' && c.data.fusion.fusionMode === 'rrf' && c.data.fusion.rrfK === 60));
+  assert.equal(JSON.parse(fs.readFileSync(path.join(res.dir, 'manifest.json'), 'utf8')).flags.keywordQueryMode, 'any_words');
+  await assert.rejects(collect.runSearch(common(s, { 'keyword-mode': 'some' }), fakeDeps({ hits: goodHits, calls: [] })), /keyword-mode/);
+  const bad = path.join(s.dir, 'bad.json');
+  fs.writeFileSync(bad, JSON.stringify({ a1: '  ' }));
+  await assert.rejects(collect.runSearch(common(s, { 'query-source': bad }), fakeDeps({ hits: goodHits, calls: [] })), /no usable query/);
+});

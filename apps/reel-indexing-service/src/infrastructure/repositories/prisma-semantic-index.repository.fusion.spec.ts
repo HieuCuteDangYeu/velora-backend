@@ -158,10 +158,17 @@ describe('semantic search fusion', () => {
     expect(withScores.sql).toContain('1.0 / (60 + v.rank)');
   });
 
-  it('an explicit all_words keyword mode is the same query as no mode', () => {
+  const fusionWith = (keywordQueryMode?: 'all_words' | 'any_words') => ({
+    fusionMode: 'rrf' as const,
+    rrfK: 60,
+    convexWeights: { vector: 1, keyword: 1, tag: 1 },
+    ...(keywordQueryMode ? { keywordQueryMode } : {}),
+  });
+
+  it('an explicit all_words keyword mode is the same query as no override', () => {
     expect(
       build(
-        { ...embedded, keywordQueryMode: 'all_words' },
+        { ...embedded, fusion: fusionWith('all_words') },
         'ReelChunk',
         external,
       ),
@@ -171,7 +178,7 @@ describe('semantic search fusion', () => {
   it('any_words ORs the parsed words and ranks by ts_rank; the default stays websearch_to_tsquery', () => {
     const plain = build(embedded, 'ReelChunk', external);
     const any = build(
-      { ...embedded, keywordQueryMode: 'any_words' },
+      { ...embedded, fusion: fusionWith('any_words') },
       'ReelChunk',
       external,
     );
@@ -192,7 +199,11 @@ describe('semantic search fusion', () => {
 
   it('any_words scores the keyword branch with ts_rank when branch scores are requested', () => {
     const q = build(
-      { ...embedded, keywordQueryMode: 'any_words', includeBranchScores: true },
+      {
+        ...embedded,
+        fusion: fusionWith('any_words'),
+        includeBranchScores: true,
+      },
       'ReelChunk',
       external,
     );
@@ -206,7 +217,7 @@ describe('semantic search fusion', () => {
     expect(() =>
       repository().normalizeSearch({
         ...base,
-        keywordQueryMode: 'some' as never,
+        fusion: { ...fusionWith(), keywordQueryMode: 'some' as never },
       }),
     ).toThrow(/keywordQueryMode/);
   });

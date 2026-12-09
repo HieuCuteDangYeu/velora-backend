@@ -45,6 +45,7 @@ interface NormalizedFusion {
   mode: 'rrf' | 'convex';
   rrfK: number;
   weights: { vector: number; keyword: number; tag: number };
+  anyWords: boolean;
 }
 
 interface SearchRow {
@@ -649,7 +650,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     // any_words (ablation only): the OR of the words, ranked by ts_rank. The words come from the same
     // parser that built the index (to_tsvector 'simple'), quoted with quote_literal, so no query text can
     // add an operator. A text with no words yields a NULL query and matches nothing.
-    const anyWords = normalized.keywordQueryMode === 'any_words';
+    const anyWords = normalized.fusion?.anyWords === true;
     const tsQuery = anyWords
       ? Prisma.sql`(SELECT to_tsquery('simple', string_agg(quote_literal(w.lexeme), ' | '))
           FROM unnest(to_tsvector('simple', ${normalized.queryText})) AS w)`
@@ -1186,7 +1187,6 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     candidateLimit: number;
     fusion?: NormalizedFusion;
     includeBranchScores?: boolean;
-    keywordQueryMode?: 'any_words';
   } {
     const queryText = input.queryText?.trim() ?? '';
     const queryTags = this.cleanStrings(input.queryTags);
@@ -1232,23 +1232,20 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       ),
       ...(input.fusion ? { fusion: this.normalizeFusion(input.fusion) } : {}),
       ...(input.includeBranchScores ? { includeBranchScores: true } : {}),
-      ...this.normalizeKeywordQueryMode(input.keywordQueryMode),
     };
-  }
-
-  /** Only `any_words` changes the query; an unknown value is an error so a mislabelled experiment cannot run. */
-  private normalizeKeywordQueryMode(
-    mode: unknown,
-  ): { keywordQueryMode: 'any_words' } | Record<string, never> {
-    if (mode === undefined || mode === 'all_words') return {};
-    if (mode === 'any_words') return { keywordQueryMode: 'any_words' };
-    throw new Error('keywordQueryMode must be all_words or any_words');
   }
 
   /** Validated fusion override. An invalid one is an error: a mislabelled experiment must not run. */
   private normalizeFusion(
     fusion: NonNullable<SemanticIndexSearchRequest['fusion']>,
   ): NormalizedFusion {
+    if (
+      fusion.keywordQueryMode !== undefined &&
+      fusion.keywordQueryMode !== 'all_words' &&
+      fusion.keywordQueryMode !== 'any_words'
+    ) {
+      throw new Error('fusion.keywordQueryMode must be all_words or any_words');
+    }
     if (fusion.fusionMode !== 'rrf' && fusion.fusionMode !== 'convex') {
       throw new Error('fusion.fusionMode must be rrf or convex');
     }
@@ -1275,6 +1272,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       mode: fusion.fusionMode,
       rrfK: fusion.rrfK,
       weights: { vector: vector!, keyword: keyword!, tag: tag! },
+      anyWords: fusion.keywordQueryMode === 'any_words',
     };
   }
 

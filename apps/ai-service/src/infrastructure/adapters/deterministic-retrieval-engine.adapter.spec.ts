@@ -1427,6 +1427,7 @@ describe('DeterministicRetrievalEngineAdapter', () => {
   });
 });
 
+
 describe('component flags in retrieval', () => {
   const withFlags = <T>(
     overrides: Partial<RagExperimentFlags>,
@@ -1497,25 +1498,23 @@ describe('component flags in retrieval', () => {
     });
   });
 
-  it('sends keywordQueryMode only for any_words, and only with the keyword branch on', async () => {
+  it('KEYWORD_QUERY_MODE=any_words reaches the index inside the fusion override, and only then', async () => {
     const { adapter, searchChunks } = buildAdapter({});
-    await retrieve(adapter);
-    expect(firstChunkRequest(searchChunks)).not.toHaveProperty(
-      'keywordQueryMode',
-    );
-    searchChunks.mockClear();
     await withFlags({ KEYWORD_QUERY_MODE: 'any_words' }, () =>
       retrieve(adapter),
     );
-    expect(firstChunkRequest(searchChunks).keywordQueryMode).toBe('any_words');
-    searchChunks.mockClear();
-    await withFlags(
-      { KEYWORD_QUERY_MODE: 'any_words', USE_KEYWORD_BRANCH: false },
-      () => retrieve(adapter),
-    );
     const request = firstChunkRequest(searchChunks);
-    expect(request).not.toHaveProperty('keywordQueryMode');
-    expect(request).not.toHaveProperty('queryText');
+    expect(request.fusion).toMatchObject({
+      fusionMode: 'rrf',
+      rrfK: 60,
+      keywordQueryMode: 'any_words',
+    });
+    expect(request.queryText).toBe('noodle recipe #food');
+    searchChunks.mockClear();
+    await withFlags({ KEYWORD_QUERY_MODE: 'all_words' }, () =>
+      retrieve(adapter),
+    );
+    expect(firstChunkRequest(searchChunks)).not.toHaveProperty('fusion');
   });
 
   it('USE_FRAME_EVIDENCE=false never searches visual scenes and never returns VISUAL evidence', async () => {

@@ -7,7 +7,6 @@ import {
   readRagExperimentFlagsFromEnv,
   resolveRagExperimentFlags,
   toIndexFusionOptions,
-  toIndexKeywordQueryMode,
 } from './rag-experiment-flags';
 
 const GATE = { AI_EVAL_OVERRIDES_ENABLED: 'true' };
@@ -189,16 +188,18 @@ describe('rag experiment flags', () => {
 
   it('KEYWORD_QUERY_MODE defaults to all_words, is settable per request and is validated', () => {
     expect(DEFAULT_RAG_EXPERIMENT_FLAGS.KEYWORD_QUERY_MODE).toBe('all_words');
-    expect(
-      toIndexKeywordQueryMode(DEFAULT_RAG_EXPERIMENT_FLAGS),
-    ).toBeUndefined();
+    expect(toIndexFusionOptions(DEFAULT_RAG_EXPERIMENT_FLAGS)).toBeUndefined();
     const ok = resolveRagExperimentFlags({
       env: GATE,
       override: { KEYWORD_QUERY_MODE: 'ANY_WORDS' },
     });
     expect(ok.overrideError).toBeUndefined();
     expect(ok.nonDefault).toEqual(['KEYWORD_QUERY_MODE']);
-    expect(toIndexKeywordQueryMode(ok.flags)).toBe('any_words');
+    expect(toIndexFusionOptions(ok.flags)).toMatchObject({
+      fusionMode: 'rrf',
+      rrfK: 60,
+      keywordQueryMode: 'any_words',
+    });
     const bad = resolveRagExperimentFlags({
       env: GATE,
       override: { KEYWORD_QUERY_MODE: 'some_words' },

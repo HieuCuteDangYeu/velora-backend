@@ -1,8 +1,10 @@
 {
   "note": "sha256 of the git-ignored held-out nugget files. The files themselves are never committed.",
-  "status": "draft (awaiting the owner review)",
+  "status": "frozen by the owner",
+  "frozenAt": "2026-12-09T21:12:11.099Z",
+  "contentHash": "a59b3fda2e6086373a8d5a093a59fed4",
   "files": {
-    "heldout-68.json": "e8b06fe0092144a70233daf3e40cf2e3428285002da8cdc91c59e5c68c383b00",
+    "heldout-68.json": "81740fe1bd5e5fc8c01771cfb0f9c72899e7c451822d19ee1326c540467b5713",
     "heldout-68.review.csv": "28e33fdd6ec7c3ec79b52074440c1f3bcc3ca80e36e1b383939fda16fb79cb67",
     "heldout-68.references.json": "2e7451f300bffae85cd4172fea774880c47e862ce309c5eaef14733fb5a19cd9"
   }

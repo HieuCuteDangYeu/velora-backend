@@ -1,4 +1,7 @@
-import type { RagRetrievalFlagsForIndex } from '@common/ai/rag-experiment-flags';
+import type {
+  RagKeywordQueryMode,
+  RagRetrievalFlagsForIndex,
+} from '@common/ai/rag-experiment-flags';
 import type {
   ReelSourceLengthClass,
   ReelSourceOrientation,
@@ -56,6 +59,11 @@ export interface SemanticIndexSearchRequest {
    * built-in reciprocal rank fusion with k = 60; it is sent only when an experiment changes it.
    */
   fusion?: RagRetrievalFlagsForIndex;
+  /**
+   * Keyword branch query form (KEYWORD_QUERY_MODE). Absent means `all_words`: websearch_to_tsquery, every word
+   * required. `any_words` ORs the words and ranks by ts_rank. Sent only when an experiment changes it.
+   */
+  keywordQueryMode?: RagKeywordQueryMode;
   /**
    * Return the raw keyword and tag scores next to the ranks, so an experiment can re-fuse one candidate
    * pool offline. Off by default; the query is unchanged without it.

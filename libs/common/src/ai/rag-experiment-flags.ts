@@ -12,6 +12,13 @@
  */
 export type RagFusionMode = 'rrf' | 'convex';
 
+/**
+ * How the keyword branch turns the query text into a full-text query.
+ * `all_words`: websearch_to_tsquery, every word must occur in the chunk (today's behaviour).
+ * `any_words`: the OR of the words, ranked by ts_rank.
+ */
+export type RagKeywordQueryMode = 'all_words' | 'any_words';
+
 export interface RagConvexWeights {
   vector: number;
   keyword: number;
@@ -37,6 +44,8 @@ export interface RagExperimentFlags {
   USE_VECTOR_BRANCH: boolean;
   /** Frame (visual scene) evidence. Off: no visual-scene search and no VISUAL evidence. */
   USE_FRAME_EVIDENCE: boolean;
+  /** How the keyword branch builds its full-text query (see RagKeywordQueryMode). Only matters while USE_KEYWORD_BRANCH is on. */
+  KEYWORD_QUERY_MODE: RagKeywordQueryMode;
   FUSION_MODE: RagFusionMode;
   /** The k of reciprocal rank fusion, 1 / (k + rank). */
   RRF_K: number;
@@ -59,6 +68,7 @@ export const DEFAULT_RAG_EXPERIMENT_FLAGS: Readonly<RagExperimentFlags> =
     USE_TAG_BRANCH: true,
     USE_VECTOR_BRANCH: true,
     USE_FRAME_EVIDENCE: true,
+    KEYWORD_QUERY_MODE: 'all_words',
     FUSION_MODE: 'rrf',
     RRF_K: 60,
     CONVEX_WEIGHTS: Object.freeze({ vector: 0.6, keyword: 0.3, tag: 0.1 }),
@@ -131,6 +141,15 @@ function parseOne(name: keyof RagExperimentFlags, raw: unknown): Parsed {
     return v === undefined
       ? { ok: false, error: `${name} must be true or false` }
       : { ok: true, value: v };
+  }
+  if (name === 'KEYWORD_QUERY_MODE') {
+    const v = typeof raw === 'string' ? raw.trim().toLowerCase() : raw;
+    return v === 'all_words' || v === 'any_words'
+      ? { ok: true, value: v }
+      : {
+          ok: false,
+          error: 'KEYWORD_QUERY_MODE must be all_words or any_words',
+        };
   }
   if (name === 'FUSION_MODE') {
     const v = typeof raw === 'string' ? raw.trim().toLowerCase() : raw;
@@ -345,4 +364,14 @@ export function toIndexFusionOptions(
     rrfK: flags.RRF_K,
     convexWeights: normalizedConvexWeights(flags.CONVEX_WEIGHTS),
   };
+}
+
+/** The keyword query mode to send to the index: absent for the default, so the request is unchanged. */
+export function toIndexKeywordQueryMode(
+  flags: RagExperimentFlags,
+): RagKeywordQueryMode | undefined {
+  return flags.KEYWORD_QUERY_MODE ===
+    DEFAULT_RAG_EXPERIMENT_FLAGS.KEYWORD_QUERY_MODE
+    ? undefined
+    : flags.KEYWORD_QUERY_MODE;
 }

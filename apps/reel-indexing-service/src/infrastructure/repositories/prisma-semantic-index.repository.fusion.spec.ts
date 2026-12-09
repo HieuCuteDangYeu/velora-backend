@@ -158,6 +158,59 @@ describe('semantic search fusion', () => {
     expect(withScores.sql).toContain('1.0 / (60 + v.rank)');
   });
 
+  it('an explicit all_words keyword mode is the same query as no mode', () => {
+    expect(
+      build(
+        { ...embedded, keywordQueryMode: 'all_words' },
+        'ReelChunk',
+        external,
+      ),
+    ).toEqual(build(embedded, 'ReelChunk', external));
+  });
+
+  it('any_words ORs the parsed words and ranks by ts_rank; the default stays websearch_to_tsquery', () => {
+    const plain = build(embedded, 'ReelChunk', external);
+    const any = build(
+      { ...embedded, keywordQueryMode: 'any_words' },
+      'ReelChunk',
+      external,
+    );
+    expect(plain.sql).toContain("websearch_to_tsquery('simple'");
+    expect(plain.sql).not.toContain('string_agg');
+    expect(any.sql).not.toContain('websearch_to_tsquery');
+    expect(any.sql).toContain(
+      "to_tsquery('simple', string_agg(quote_literal(w.lexeme), ' | '))",
+    );
+    expect(any.sql).toContain('ts_rank(t."searchVector"');
+    expect(any.sql).not.toContain('ts_rank_cd');
+    // the query text is only ever a bound parameter, never part of the SQL text
+    expect(any.sql).not.toContain('noodle');
+    expect(any.values).toContain('noodle recipe');
+    // fusion and the vector/tag branches are untouched
+    expect(any.sql).toContain('1.0 / (60 + v.rank)');
+  });
+
+  it('any_words scores the keyword branch with ts_rank when branch scores are requested', () => {
+    const q = build(
+      { ...embedded, keywordQueryMode: 'any_words', includeBranchScores: true },
+      'ReelChunk',
+      external,
+    );
+    expect(q.sql).toMatch(
+      /ts_rank\(t\."searchVector", \(SELECT to_tsquery[\s\S]*\) AS score/,
+    );
+    expect(q.sql).toContain('k.score AS "keywordScore"');
+  });
+
+  it('rejects an unknown keyword query mode', () => {
+    expect(() =>
+      repository().normalizeSearch({
+        ...base,
+        keywordQueryMode: 'some' as never,
+      }),
+    ).toThrow(/keywordQueryMode/);
+  });
+
   it('rejects an invalid fusion override instead of running another configuration', () => {
     const repo = repository();
     const bad = [

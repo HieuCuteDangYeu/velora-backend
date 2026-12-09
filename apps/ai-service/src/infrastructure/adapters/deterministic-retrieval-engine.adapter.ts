@@ -1,6 +1,9 @@
 import { isLongRangeTurn } from '@ai/domain/services/long-range-turn';
 import { currentExperimentFlags } from '@ai/domain/services/rag-experiment-scope';
-import { toIndexFusionOptions } from '@common/ai/rag-experiment-flags';
+import {
+  toIndexFusionOptions,
+  toIndexKeywordQueryMode,
+} from '@common/ai/rag-experiment-flags';
 import { trimTranscriptToWindow } from '@ai/domain/services/transcript-window-trim';
 import {
   requiresReelCoverage,
@@ -787,9 +790,11 @@ export class DeterministicRetrievalEngineAdapter implements IRetrievalEngine {
     | 'sourceTimestampSec'
     | 'sourceTimestampEndSec'
     | 'fusion'
+    | 'keywordQueryMode'
   > {
     const flags = currentExperimentFlags();
     const fusion = toIndexFusionOptions(flags);
+    const keywordQueryMode = toIndexKeywordQueryMode(flags);
     const sourceConstraints = {
       ...(input.sourceOrder ? { sourceOrder: input.sourceOrder } : {}),
       ...this.temporalSearchConstraints(input, evidenceType),
@@ -809,7 +814,12 @@ export class DeterministicRetrievalEngineAdapter implements IRetrievalEngine {
     }
     return {
       ...sourceConstraints,
-      ...(flags.USE_KEYWORD_BRANCH ? { queryText: input.queryText } : {}),
+      ...(flags.USE_KEYWORD_BRANCH
+        ? {
+            queryText: input.queryText,
+            ...(keywordQueryMode ? { keywordQueryMode } : {}),
+          }
+        : {}),
       ...vector,
       ...(flags.USE_TAG_BRANCH
         ? { queryTags: this.extractExplicitQueryTags(input.queryText) }

@@ -1,0 +1,82 @@
+{
+  "id": "div-36ed4f2ed8da|reel",
+  "result": {
+    "caseId": "div-36ed4f2ed8da",
+    "scope": "reel",
+    "fixtureId": "diverse-SKGigfdYHdI",
+    "type": "detail",
+    "datasetSplit": "dev",
+    "durationBand": "under-3min",
+    "language": "vi",
+    "crossLingual": false,
+    "goldReelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+    "gold": {
+      "startSec": 93.119,
+      "endSec": 140.44
+    },
+    "question": "Trong ca khúc về mối tình gắn với rau muống biển, nhạc sĩ đã dùng đặc điểm nào của bông hoa để làm câu chuyện thêm duyên?",
+    "queryText": "Trong ca khúc về mối tình gắn với rau muống biển, nhạc sĩ đã dùng đặc điểm nào của bông hoa để làm câu chuyện thêm duyên?",
+    "queryFrom": "question",
+    "keywordQueryMode": "any_words",
+    "poolPerBranch": 100,
+    "resultLimit": 100,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "version": "bge-m3-tei-v1"
+    },
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "candidates": [
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:3",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 102.4915,
+        "endTime": 141.7315,
+        "vectorRank": 1,
+        "vectorDistance": 0.39503413,
+        "keywordRank": 1,
+        "keywordScore": 0.08255798,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:2",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 69.9,
+        "endTime": 114.5715,
+        "vectorRank": 2,
+        "vectorDistance": 0.49793600000000005,
+        "keywordRank": 2,
+        "keywordScore": 0.08036896,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:0",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 0.24,
+        "endTime": 45.18,
+        "vectorRank": 3,
+        "vectorDistance": 0.66229776,
+        "keywordRank": 3,
+        "keywordScore": 0.0790793,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:1",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 35.7,
+        "endTime": 79.9315,
+        "vectorRank": 4,
+        "vectorDistance": 0.68881306,
+        "keywordRank": 4,
+        "keywordScore": 0.066273004,
+        "tagRank": null,
+        "tagScore": null
+      }
+    ]
+  },
+  "savedAt": "2026-12-09T09:24:29.173Z"
+}

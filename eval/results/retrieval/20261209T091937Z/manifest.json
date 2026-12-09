@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 1,
+  "goal": "retrieval",
+  "status": "complete",
+  "git": {
+    "commit": "0fe6c9d7",
+    "branch": "paper/retrieval-ablation-2",
+    "dirty": false
+  },
+  "flags": {
+    "stage": "search",
+    "scopes": [
+      "reel",
+      "mixed:4",
+      "whole"
+    ],
+    "poolPerBranch": 100,
+    "resultLimit": 100,
+    "split": "dev",
+    "verdict": "answered",
+    "types": "all",
+    "keywordQueryMode": "any_words",
+    "querySource": "question",
+    "reelMapSha256": "abc255bf0d6e4a223d9771ab429577baa753a17337bbb88024662d6bc32e9712",
+    "unboundFixtures": []
+  },
+  "models": {
+    "embedding": "ai.generate_embedding RETRIEVAL_QUERY (model and version recorded on every item)",
+    "reranker": "ai.rerank_texts (the RPC does not report a model id)"
+  },
+  "prompts": {},
+  "dataset": {
+    "path": "eval/rag/datasets/rag-diverse-v1.jsonl",
+    "sha256": "cda961ccbd3f0fe8f3989d640eaf1e5661b50c07698c1f08253bb9dc0bbf5d3a",
+    "rows": 414,
+    "version": "rag-diverse-v1"
+  },
+  "startedAt": "2026-12-09T09:19:37.979Z",
+  "endedAt": "2026-12-09T09:35:21.042Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-09T09:19:37.979Z",
+      "endedAt": "2026-12-09T09:35:21.042Z",
+      "commit": "0fe6c9d7",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 726,
+    "done": 726,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

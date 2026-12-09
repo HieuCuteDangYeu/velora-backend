@@ -1,5 +1,7 @@
 # Goal 2b status (branch `paper/retrieval-ablation-2`, 2026-12-09)
 
+**Finished 2026-12-09 (evening).** Both live runs are in `eval/results/retrieval/20261209T090358Z` (a) and `20261209T091937Z` (b); the answers to step 1 and step 4 are in `20261209T091937Z/NOTES.md`. The text below is the earlier status, kept for the record; its "Blocked" part no longer applies (the homelab engine was restarted, see memory `homelab-orbstack-freeze-20261209`).
+
 **The two live runs have not been done, so there is no `eval/results/retrieval/<ts>/` for 2b yet.** What exists and what is missing:
 
 ## Done and tested

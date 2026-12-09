@@ -1,6 +1,6 @@
 # retrieval_ablation: which retrieval parts matter
 
-First live run: 2026-12-08, `eval/results/retrieval/20261207T191510Z/` (read `NOTES.md` there first).
+First live run: 2026-12-08, `eval/results/retrieval/20261207T191510Z/` (read `NOTES.md` there first). Goal 2b (production planner queries, and `KEYWORD_QUERY_MODE=any_words`): `eval/results/retrieval/20261209T091937Z/NOTES.md`. Extra collector options: `--query-source <json>` and `--keyword-mode any_words`; `langfuse_queries.cjs` extracts the planner queries from Langfuse.
 
 ## What is compared
 

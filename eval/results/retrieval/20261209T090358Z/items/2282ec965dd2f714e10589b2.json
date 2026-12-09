@@ -1,0 +1,82 @@
+{
+  "id": "div-90648dc37dbb|reel",
+  "result": {
+    "caseId": "div-90648dc37dbb",
+    "scope": "reel",
+    "fixtureId": "diverse-NNTzPbHtlRY",
+    "type": "opening",
+    "datasetSplit": "dev",
+    "durationBand": "3-10min",
+    "language": "en",
+    "crossLingual": true,
+    "goldReelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+    "gold": {
+      "startSec": 5.24,
+      "endSec": 55.6
+    },
+    "question": "What is the first thing said in this video?",
+    "queryText": "What is the first thing said in this video?",
+    "queryFrom": "question",
+    "keywordQueryMode": "all_words",
+    "poolPerBranch": 100,
+    "resultLimit": 100,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "version": "bge-m3-tei-v1"
+    },
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "candidates": [
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:1",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 74.62,
+        "endTime": 111.370155,
+        "vectorRank": 1,
+        "vectorDistance": 0.5426326699999999,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:2",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 130.25015,
+        "endTime": 174.43015,
+        "vectorRank": 2,
+        "vectorDistance": 0.5534718599999999,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:3",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 151.27016,
+        "endTime": 209.61,
+        "vectorRank": 3,
+        "vectorDistance": 0.5538198400000001,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:0",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 30,
+        "endTime": 72.58,
+        "vectorRank": 4,
+        "vectorDistance": 0.5576663,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      }
+    ]
+  },
+  "savedAt": "2026-12-09T09:08:53.573Z"
+}

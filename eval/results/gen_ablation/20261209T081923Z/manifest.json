@@ -120,5 +120,17 @@
     "done": 1120,
     "missing": 0,
     "errorLogLines": 0
+  },
+  "archive": {
+    "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_20261209T081923Z_per_item.tar.gz",
+    "sha256": "dfe7ddb1ab067f4b008d3914cde551291a0b5c5cbe4f3b56a082c03cdfa6a237",
+    "contents": [
+      "gen_ablation/20261209T081923Z/items (1,120 answers and traces)",
+      "gen_ablation/20261209T081923Z/retried",
+      "gen_ablation/20261209T081923Z/worker.log",
+      "gen_ablation_judge/20261209T095653Z/items (1,120 Judge v2.4 items)",
+      "gen_ablation_judge/20261209T095653Z/errors.jsonl"
+    ],
+    "note": "Held-out data. Kept outside the repo (public); not committed."
   }
 }

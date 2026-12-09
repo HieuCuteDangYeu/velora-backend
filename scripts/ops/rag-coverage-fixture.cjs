@@ -188,6 +188,13 @@ function createFixturePorts(fixture) {
           ? [...allowed]
           : [];
       },
+      // Titles of the chats's shared reels keyed by id, as the content service returns them (the implied-scope step uses them).
+      async resolveReelContextTitles({ userId, conversationId }) {
+        if (userId !== fixture.userId || conversationId !== fixture.conversationId) return {};
+        return Object.fromEntries(
+          [...allowed].map((id) => [id, documents.get(id)?.title]).filter(([, title]) => title),
+        );
+      },
       async searchPublicReels({ query, viewerId, limit = 6 }) {
         const terms =
           String(query ?? '')

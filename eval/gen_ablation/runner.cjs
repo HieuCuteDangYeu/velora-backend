@@ -71,6 +71,15 @@ async function generate(args) {
     dataset: { ...harness.describeDataset(dsFile, { version: 'v8-held-out' }), sha256: harness.sha256(fs.readFileSync(dsFile) + fs.readFileSync(path.join(L.DATASET_DIR, 'held_out-fixtures.json'))) },
   });
   fs.writeFileSync(path.join(run.dir, 'production-settings.json'), `${JSON.stringify(description, null, 2)}\n`, { mode: 0o600 });
+  if (args['retry-failed']) {
+    // failed and timed-out items are set aside (kept under retried/) and run again; ok items are never touched
+    const retried = path.join(run.dir, 'retried');
+    fs.mkdirSync(retried, { recursive: true });
+    for (const f of fs.readdirSync(path.join(run.dir, 'items'))) {
+      const file = path.join(run.dir, 'items', f);
+      if (JSON.parse(fs.readFileSync(file, 'utf8')).result.status !== 'ok') fs.renameSync(file, path.join(retried, f));
+    }
+  }
   const client = new L.WorkerClient({ env, logFile: path.join(run.dir, 'worker.log') });
   const planned = configs.flatMap((cfg) => cases.map((c) => ({ id: `${cfg.name}|${c.id}`, cfg, c })));
   const skippedConfigs = new Set();

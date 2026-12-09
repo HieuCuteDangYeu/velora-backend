@@ -1,0 +1,175 @@
+{
+  "manifestVersion": 1,
+  "goal": "gen_ablation (goal 4b: paper-ready results)",
+  "status": "complete",
+  "git": {
+    "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08",
+    "branch": "paper/gen-ablation",
+    "dirty": false,
+    "note": "commit of the base generation run; see generationRuns for each configuration"
+  },
+  "flags": {
+    "judge": "judge-v2.4 (scored separately)",
+    "configs": {
+      "full": {},
+      "naive_rag": {
+        "NAIVE_RAG": true
+      },
+      "no_verifier": {
+        "USE_VERIFIER": false
+      },
+      "no_sufficiency_check": {
+        "USE_SUFFICIENCY_CHECK": false
+      },
+      "transcript_only": {
+        "USE_FRAME_EVIDENCE": false
+      },
+      "no_reranker": {
+        "USE_RERANKER": false
+      },
+      "no_evidence_guardrail": {
+        "USE_EVIDENCE_GUARDRAIL": false
+      }
+    },
+    "defaults": {
+      "USE_RERANKER": true,
+      "USE_SUFFICIENCY_CHECK": true,
+      "USE_VERIFIER": true,
+      "USE_EVIDENCE_GUARDRAIL": true,
+      "USE_SECTION_SUMMARIES": true,
+      "USE_KEYWORD_BRANCH": true,
+      "USE_TAG_BRANCH": true,
+      "USE_VECTOR_BRANCH": true,
+      "USE_FRAME_EVIDENCE": true,
+      "FUSION_MODE": "rrf",
+      "RRF_K": 60,
+      "CONVEX_WEIGHTS": {
+        "vector": 0.6,
+        "keyword": 0.3,
+        "tag": 0.1
+      },
+      "NAIVE_RAG": false,
+      "NAIVE_TOP_K": 8
+    },
+    "retries": 2,
+    "timeoutMs": 420000,
+    "path": "fixture replay, real workflow and models",
+    "cases": 160,
+    "notRun": {
+      "no_section_summaries": "Goal 2 found section summaries are never read at answer time: USE_SECTION_SUMMARIES only switches section-level transcript search, and serving has it off, so this row would equal full."
+    },
+    "freezeTag": "paper-freeze-20261209",
+    "langfuse": true
+  },
+  "models": {
+    "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+    "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+    "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+    "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+    "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+    "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+    "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+    "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+    "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+    "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+    "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+    "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+    "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+    "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "hostedAnswer": {
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "roles": "ANSWER",
+      "jsonSchema": "true"
+    },
+    "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)"
+  },
+  "prompts": {
+    "aiServiceBuild": "ba0553d1c5226a62",
+    "productionSettingsSha256": "682ec241f81776f1"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/held_out.json",
+    "sha256": "41bb881d17db73c82962691f2934b5ace9ca9ec9b6438dca0907a2402c713278",
+    "rows": null,
+    "version": "v8-held-out"
+  },
+  "startedAt": "2026-12-09T08:19:23.770Z",
+  "endedAt": "2026-12-09T14:52:45.092Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-09T08:19:23.770Z",
+      "endedAt": null,
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-09T09:20:06.680Z",
+      "endedAt": null,
+      "commit": "79815b2023eee1f45d66cd88235782edb48e95e3",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-09T11:08:10.038Z",
+      "endedAt": "2026-12-09T14:52:45.092Z",
+      "commit": "390ec68ff78d250e4411411ff632303be014fac7",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "fromBase": 960,
+    "fromNaive": 160,
+    "superseded": 160
+  },
+  "archive": {
+    "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_20261209T081923Z_per_item.tar.gz",
+    "sha256": "dfe7ddb1ab067f4b008d3914cde551291a0b5c5cbe4f3b56a082c03cdfa6a237",
+    "contents": [
+      "gen_ablation/20261209T081923Z/items (1,120 answers and traces)",
+      "gen_ablation/20261209T081923Z/retried",
+      "gen_ablation/20261209T081923Z/worker.log",
+      "gen_ablation_judge/20261209T095653Z/items (1,120 Judge v2.4 items)",
+      "gen_ablation_judge/20261209T095653Z/errors.jsonl"
+    ],
+    "note": "Held-out data. Kept outside the repo (public); not committed."
+  },
+  "generationRuns": {
+    "full": {
+      "run": "20261209T081923Z",
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08"
+    },
+    "naive_rag": {
+      "run": "20261209T155155Z",
+      "commit": "cab2783135812a2300db791852214e9b946b6016"
+    },
+    "no_verifier": {
+      "run": "20261209T081923Z",
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08"
+    },
+    "no_sufficiency_check": {
+      "run": "20261209T081923Z",
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08"
+    },
+    "transcript_only": {
+      "run": "20261209T081923Z",
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08"
+    },
+    "no_reranker": {
+      "run": "20261209T081923Z",
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08"
+    },
+    "no_evidence_guardrail": {
+      "run": "20261209T081923Z",
+      "commit": "8e6fa244d2684d6cd4b2ae3f86499debaeb49c08"
+    }
+  },
+  "changes": {
+    "naive_rag": {
+      "regenerated": true,
+      "commit": "cab2783135812a2300db791852214e9b946b6016",
+      "why": "NAIVE_RAG route demanded transcript and visual evidence of every answer (router-derived contract); 136 of 160 first-run turns ended in the no-context fallback",
+      "supersededRun": "20261209T081923Z"
+    }
+  },
+  "assembledAt": "2026-12-09T16:39:18.715Z"
+}

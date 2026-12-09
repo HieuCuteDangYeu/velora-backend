@@ -1,6 +1,6 @@
 # Generation ablation, 160 held-out cases: paper-ready results (goal 4b)
 
-Status: DRAFT. Tables, the nugget-based combined score and the archive are added after the owner has reviewed and frozen the held-out nuggets.
+Status: final. Held-out nuggets frozen by the owner (content hash `a59b3fda2e6086373a8d5a093a59fed4`); nugget recall and the combined score (mean of claim faithfulness and nugget recall, borderline rule on that mean) are in `table.csv`. Judge run `20261209T211238Z`. The per-item files (answers, judge items, traces) are in the archive named in `manifest.json` (`archive.path`, `archive.sha256`), not in git. The nugget files are git-ignored; only their sha256 is committed (`eval/nuggets/heldout-68.sha256.json`).
 
 ## Scope
 This is a fixture replay with retrieval held fixed: lexical retrieval on the frozen fixtures and a stubbed reranker. It isolates the generation steps (answer, sufficiency check, verifier, evidence guardrail, frame evidence). Retrieval components are covered by Goal 2b. `no_reranker` cannot differ from `full` in this setting, so it is out of the headline table and stays in `comparisons.csv`, marked uninformative in replay.
@@ -37,3 +37,37 @@ The single abstention-precision number (which mixed access denials and clarifica
 - ABSTENTION cases (24): abstention recall;
 - ACCESS_DENIAL (16) and CLARIFICATION (4): how the turn ended (refusal, synthesized answer, fallback), in `table_refusal_clarify.csv`. These are behaviour, not abstention errors.
 Abstained means `recommendedAction == REFUSE_NO_CONTEXT` or `finalFailureSource == NO_CONTEXT` (fixed from the dev responses before any held-out answer was read).
+
+## Results (68 judged content cases; each config vs `full`; significant = Holm p < 0.05 and a 95% CI (resampled by video) that excludes 0)
+
+| config | combined (CI) | nugget recall (CI) | pass at 0.7 | claim faithfulness | verdict vs full |
+|---|---|---|---|---|---|
+| full | 0.843 (0.796-0.885) | 0.762 (0.713-0.809) | 0.852 | 0.952 | baseline |
+| naive_rag | 0.302 (0.241-0.354) | 0.391 (0.320-0.458) | 0.147 | 0.199 | significantly worse on all four |
+| transcript_only | 0.496 (0.408-0.598) | 0.469 (0.382-0.568) | 0.529 | 0.990 | combined, recall, pass significantly worse; faithfulness not different |
+| no_sufficiency_check | 0.724 (0.675-0.777) | 0.644 (0.587-0.703) | 0.735 | 0.854 | combined (Holm 0.045) and recall (0.014) significantly lower; pass and faithfulness not |
+| no_verifier | 0.778 (0.719-0.832) | 0.721 (0.650-0.790) | 0.676 | 0.848 | combined (Holm 0.045), pass (0.047) and faithfulness (0.008) significantly lower; recall not |
+| no_evidence_guardrail | 0.842 (0.798-0.883) | 0.763 (0.717-0.809) | 0.852 | 0.949 | no difference |
+
+The two Holm values of 0.045 and 0.047 are close to the threshold; read those two rows as "probably lower", not as settled. `comparisons.csv` has every difference, interval, p and Holm p; `table.csv` carries them per config.
+
+VISUAL questions (the 20 SCENE_DESCRIPTION cases, `table_visual.csv`): full 0.804, no_verifier 0.842, no_sufficiency_check 0.895, no_evidence_guardrail 0.797, none different from full. transcript_only and naive_rag score 0.000 (significant): without frame evidence the bot abstains on every one (transcript_only), and naive_rag answers that the visual evidence is not provided, because the lexical fixture retrieval returns transcript chunks for these questions.
+
+## Abstention, three separate numbers (`table.csv`, `table_refusal_clarify.csv`)
+| config | false abstention on the 68 content cases | abstention recall on the 24 ABSTENTION cases |
+|---|---|---|
+| full | 2/68 | 24/24 |
+| naive_rag | 0/68 | 0/24 |
+| no_verifier | 1/68 | 24/24 |
+| no_sufficiency_check | 0/68 | 0/24 |
+| transcript_only | 32/68 | 24/24 |
+| no_evidence_guardrail | 2/68 | 24/24 |
+
+Only transcript_only differs significantly on false abstention (47% vs 3%). naive_rag and no_sufficiency_check have no sufficiency step, so they lose all 24 abstentions. ACCESS_DENIAL (16) and CLARIFICATION (4), as behaviour: full, no_verifier, transcript_only and no_evidence_guardrail refuse all 16 access denials; no_sufficiency_check refuses none (8 synthesized answers, 8 workflow fallbacks) and naive_rag refuses none (16 synthesized answers). Clarifications: full ends 4/4 in a refusal-route turn (3 of them with a synthesized clarifying answer); naive_rag 0/4; no_sufficiency_check 1/4. naive_rag's "evidence not provided" answers are synthesized, not abstentions by the rule above, so its abstention numbers understate those soft refusals.
+
+## Other notes
+- Latency (p50 / p95, end to end, ms): full 14,146 / 50,575; naive_rag 17,954 / 40,005; no_verifier 13,346 / 56,508; no_sufficiency_check 16,115 / 55,491; transcript_only 6,463 / 46,575; no_evidence_guardrail 16,890 / 54,864. Per-step numbers are in `table_latency.csv`. One naive_rag trace had no observations in Langfuse (ingestion lag), so its per-step Langfuse rows have 159 traces.
+- Failed or timed-out items: none in any config (`failures.csv` is empty; `generation-summary.json`).
+- Replay caveat found while debugging: the fixture content port has no `getReelDescription`, so chapter-title resolution logs "Chapter title resolution failed" for every config in this replay (same for all configs, not fixed here).
+- Langfuse: experiments `<config>__<sha>` (`naive_rag__cab27831` is new; the six others keep `__8e6fa244`); scores are the nugget-based ones; the earlier naive_rag experiment `naive_rag__8e6fa244` is superseded and still in Langfuse.
+- Combined for an abstention on an answerable question is 0 (recall 0). Pass is combined >= 0.7.

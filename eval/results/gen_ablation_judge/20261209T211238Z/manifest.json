@@ -1,0 +1,62 @@
+{
+  "manifestVersion": 1,
+  "goal": "gen_ablation_judge",
+  "status": "complete",
+  "git": {
+    "commit": "5b18067b39eca0057dbdc5539bc9f238def89a77",
+    "branch": "paper/gen-ablation-2",
+    "dirty": false
+  },
+  "flags": {
+    "judgeVersion": "judge-v2.4",
+    "generationRun": "20261209T163918Z",
+    "judgedTypes": [
+      "SEMANTIC_FACTS",
+      "SCENE_DESCRIPTION",
+      "MULTIMODAL_FACTS",
+      "MULTI_SOURCE_FACTS",
+      "QUOTE"
+    ],
+    "nuggets": {
+      "set": "heldout-68",
+      "status": "frozen",
+      "contentHash": "a59b3fda2e6086373a8d5a093a59fed4"
+    },
+    "reusedFrom": "20261209T163921Z",
+    "abstainedAnswerScore": 0,
+    "pass": 0.7,
+    "juror": "claude only (Codex optional, not used)"
+  },
+  "models": {
+    "judge": "claude-haiku-4-5-20251001",
+    "temperature": "0, enforced (MAX_THINKING_TOKENS=0, CLAUDE_CODE_EXTRA_BODY temperature 0)"
+  },
+  "prompts": {
+    "prompts/v3/claims.txt": "3dc687221a9128f6",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/held_out.json",
+    "sha256": "41bb881d17db73c82962691f2934b5ace9ca9ec9b6438dca0907a2402c713278",
+    "rows": null,
+    "version": "v8-held-out"
+  },
+  "startedAt": "2026-12-09T21:12:38.860Z",
+  "endedAt": "2026-12-09T21:32:21.025Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-09T21:12:38.860Z",
+      "endedAt": "2026-12-09T21:32:21.025Z",
+      "commit": "5b18067b39eca0057dbdc5539bc9f238def89a77",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 1120,
+    "done": 1120,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

@@ -57,17 +57,22 @@ async function link(args) {
   const summary = { dataset: DATASET, experiments: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.items.length])), scores: scores.length };
   if (!args.apply) return console.log(JSON.stringify({ dryRun: true, ...summary }, null, 2));
   const request = httpRequest();
-  await request('POST', '/api/public/datasets', { name: DATASET, description: 'v8 held-out cases (160) for the generation ablation; ids and metadata only', metadata: { datasetSha256: manifest.dataset.sha256 } });
-  const cases = new Map(readItems(genDir).map((i) => [i.caseId, i]));
-  for (const id of cases.keys()) {
-    const i = cases.get(id);
-    await request('POST', '/api/public/dataset-items', { datasetName: DATASET, id: itemId(id), input: { caseId: id }, metadata: { bucket: i.bucket, answerType: i.answerType } });
-  }
-  for (const [runName, run] of Object.entries(runs)) {
-    const flags = manifest.flags.configs[run.config];
-    for (const it of run.items) {
-      await request('POST', '/api/public/dataset-run-items', { runName, runDescription: `generation ablation, config ${run.config}`, datasetItemId: itemId(it.caseId), traceId: it.traceId,
-        metadata: { config: run.config, overrides: flags, defaults: manifest.flags.defaults, gitCommit: manifest.generationRuns?.[run.config]?.commit ?? manifest.git.commit, freezeTag: manifest.flags.freezeTag, judge: 'judge-v2.4', models: manifest.models } });
+  // --scores-only: experiments and run items already exist (their scores are being corrected); --no-dataset-items: the 160 dataset items exist
+  if (!args['scores-only']) {
+    if (!args['no-dataset-items']) {
+      await request('POST', '/api/public/datasets', { name: DATASET, description: 'v8 held-out cases (160) for the generation ablation; ids and metadata only', metadata: { datasetSha256: manifest.dataset.sha256 } });
+      const cases = new Map(readItems(genDir).map((i) => [i.caseId, i]));
+      for (const id of cases.keys()) {
+        const i = cases.get(id);
+        await request('POST', '/api/public/dataset-items', { datasetName: DATASET, id: itemId(id), input: { caseId: id }, metadata: { bucket: i.bucket, answerType: i.answerType } });
+      }
+    }
+    for (const [runName, run] of Object.entries(runs)) {
+      const flags = manifest.flags.configs[run.config];
+      for (const it of run.items) {
+        await request('POST', '/api/public/dataset-run-items', { runName, runDescription: `generation ablation, config ${run.config}`, datasetItemId: itemId(it.caseId), traceId: it.traceId,
+          metadata: { config: run.config, overrides: flags, defaults: manifest.flags.defaults, gitCommit: manifest.generationRuns?.[run.config]?.commit ?? manifest.git.commit, freezeTag: manifest.flags.freezeTag, judge: 'judge-v2.4', models: manifest.models } });
+      }
     }
   }
   const pushed = await push(scores, request);

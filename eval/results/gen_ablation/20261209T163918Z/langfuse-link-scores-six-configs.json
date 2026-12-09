@@ -1,0 +1,14 @@
+{
+  "dataset": "velora-gen-ablation-heldout-v8",
+  "experiments": {
+    "no_sufficiency_check__8e6fa244": 160,
+    "no_verifier__8e6fa244": 160,
+    "no_evidence_guardrail__8e6fa244": 160,
+    "no_reranker__8e6fa244": 160,
+    "full__8e6fa244": 160,
+    "transcript_only__8e6fa244": 160
+  },
+  "scores": 3205,
+  "configsCreated": [],
+  "linkedAt": "2026-12-09T21:39:32.425Z"
+}

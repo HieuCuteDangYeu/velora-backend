@@ -1,0 +1,9 @@
+{
+  "dataset": "velora-gen-ablation-heldout-v8",
+  "experiments": {
+    "naive_rag__cab27831": 160
+  },
+  "scores": 497,
+  "configsCreated": [],
+  "linkedAt": "2026-12-09T21:35:05.770Z"
+}

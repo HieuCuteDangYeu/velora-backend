@@ -122,16 +122,9 @@
     "superseded": 160
   },
   "archive": {
-    "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_20261209T081923Z_per_item.tar.gz",
-    "sha256": "dfe7ddb1ab067f4b008d3914cde551291a0b5c5cbe4f3b56a082c03cdfa6a237",
-    "contents": [
-      "gen_ablation/20261209T081923Z/items (1,120 answers and traces)",
-      "gen_ablation/20261209T081923Z/retried",
-      "gen_ablation/20261209T081923Z/worker.log",
-      "gen_ablation_judge/20261209T095653Z/items (1,120 Judge v2.4 items)",
-      "gen_ablation_judge/20261209T095653Z/errors.jsonl"
-    ],
-    "note": "Held-out data. Kept outside the repo (public); not committed."
+    "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_4b_20261209T163918Z_per_item.tar.gz",
+    "sha256": "ec7b9e8aa805e971e53d0de8b7c70e299e5e50d904ee37597f5f0834f057b9d6",
+    "note": "Held-out data (answers, judge items, traces). Kept outside the repo (public); not committed."
   },
   "generationRuns": {
     "full": {
@@ -171,5 +164,22 @@
       "supersededRun": "20261209T081923Z"
     }
   },
-  "assembledAt": "2026-12-09T16:39:18.715Z"
+  "assembledAt": "2026-12-09T16:39:18.715Z",
+  "judge": {
+    "version": "judge-v2.4",
+    "scoreRun": "20261209T211238Z",
+    "juror": "claude-haiku-4-5-20251001, temperature 0 (Codex juror not used)"
+  },
+  "heldOutNuggets": {
+    "set": "heldout-68",
+    "status": "frozen",
+    "contentHash": "a59b3fda2e6086373a8d5a093a59fed4",
+    "frozenAt": "2026-12-09T21:12:11.099Z",
+    "files": {
+      "heldout-68.json": "81740fe1bd5e5fc8c01771cfb0f9c72899e7c451822d19ee1326c540467b5713",
+      "heldout-68.review.csv": "28e33fdd6ec7c3ec79b52074440c1f3bcc3ca80e36e1b383939fda16fb79cb67",
+      "heldout-68.references.json": "2e7451f300bffae85cd4172fea774880c47e862ce309c5eaef14733fb5a19cd9"
+    },
+    "note": "hashes only; the files hold held-out answers and are git-ignored"
+  }
 }

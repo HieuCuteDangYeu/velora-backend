@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../.gen-ablation-build",
+    "rootDir": "../..",
+    "incremental": false,
+    "noEmit": false,
+    "declaration": false,
+    "sourceMap": false,
+    "skipLibCheck": true,
+    "noEmitOnError": false
+  },
+  "include": ["../../apps/ai-service/src/**/*.ts", "../../libs/common/src/**/*.ts"],
+  "exclude": ["../../**/*.spec.ts", "../../**/*.test.ts", "../../node_modules"]
+}

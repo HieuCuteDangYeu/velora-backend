@@ -403,7 +403,9 @@ function redactEvaluationSnapshot(value) {
     activeCaseId = row.id;
     if (request.keyStartIndex != null)
       keyPool.roundRobinIndex = request.keyStartIndex;
-    if (seen.has(row.id)) {
+    // An ablation run asks for the same case under several configurations in one process; the duplicate guard keys on both.
+    const seenKey = request.runKey ? `${row.id}|${request.runKey}` : row.id;
+    if (seen.has(seenKey)) {
       console.log(
         '__RESULT__' +
           JSON.stringify({
@@ -413,13 +415,19 @@ function redactEvaluationSnapshot(value) {
       );
       continue;
     }
-    seen.add(row.id);
+    seen.add(seenKey);
     trace = undefined;
     ports = createFixturePorts(fixture);
     currentFixture = fixture;
     toolCallCount = 0;
     try {
-      const output = await workflow.execute(runtimeInput(row, fixture));
+      // `experimentFlags` (a complete RagExperimentFlags) is passed by eval/gen_ablation only; absent, the turn is unchanged.
+      const output = await workflow.execute({
+        ...runtimeInput(row, fixture),
+        ...(request.experimentFlags
+          ? { experimentFlags: request.experimentFlags }
+          : {}),
+      });
       console.log(
         '__RESULT__' +
           JSON.stringify({

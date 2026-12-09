@@ -1,0 +1,11 @@
+{
+  "configsCreated": [],
+  "scores": 1200,
+  "byName": {
+    "judge_old_prompts_noise_overall": 300,
+    "judge_v2_4_noise_combined": 300,
+    "judge_v2_4_noise_claim_faithfulness": 300,
+    "judge_v2_4_noise_nugget_recall": 300
+  },
+  "pushedAt": "2026-12-09T07:33:20.788Z"
+}

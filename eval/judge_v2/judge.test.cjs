@@ -400,6 +400,23 @@ test('the control row adds the old prompts on the v2 model to the fixed answers 
   assert.deepEqual(kindsFor('fixed', false), ['old', 'v2']);
 });
 
+test('Langfuse noise push: one score per judgement and kind, new names, frozen nuggets only', () => {
+  const P = require('./push_langfuse.cjs');
+  const manifest = { flags: { judgeVersion: 'judge-v2.4', nuggets: { status: 'frozen', hash: 'h' } } };
+  const items = [
+    { kind: 'v2', label: 'fixed', rep: 1, caseId: 'c', score: 0.8, samples: [{ faithfulness: 1, recall: 0.5 }, { faithfulness: 0.5, recall: 0.5 }] },
+    { kind: 'v2', label: 'fixed', rep: 2, caseId: 'c', score: 0.8, samples: [{ faithfulness: 1, recall: 0.5 }] },
+    { kind: 'old', label: 'fixed', rep: 1, caseId: 'c', score: 0.6 },
+    { kind: 'oldctl', label: 'fixed', rep: 1, caseId: 'c', score: 0.7 },
+  ];
+  const scores = P.noiseScoresOf(manifest, items, 'n1');
+  assert.equal(scores.length, 3 + 3 + 1 + 1);
+  assert.equal(new Set(scores.map((s) => s.id)).size, scores.length);
+  assert.equal(scores.find((s) => s.name === 'judge_v2_4_noise_claim_faithfulness' && s.metadata.rep === 1).value, 0.75);
+  assert.ok(scores.every((s) => !/jury|^judge_v2_4_(combined|claim|nugget)/.test(s.name)));
+  assert.throws(() => P.noiseScoresOf({ flags: { judgeVersion: 'judge-v2.4', nuggets: { status: 'draft' } } }, items, 'n1'), /not frozen/);
+});
+
 test('Langfuse push: new configs once, numbers only, judge-free values once per case, draft nuggets refused', async () => {
   const P = require('./push_langfuse.cjs');
   const manifest = { flags: { judgeVersion: 'judge-v2.4', nuggets: { status: 'frozen', hash: 'h' } } };

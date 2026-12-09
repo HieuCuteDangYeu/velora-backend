@@ -63,6 +63,8 @@ function buildWorkerEnv({ envFile, langfuse }) {
   const prod = parseEnvFile(envFile);
   const env = { PATH: process.env.PATH, HOME: process.env.HOME, NODE_ENV: 'production', NODE_PATH: path.join(REPO_ROOT, 'node_modules') };
   for (const [k, v] of Object.entries(prod)) if (ALLOW.test(k) && !DENY.test(k) && !/^OLLAMA_BASE_URL$/.test(k)) env[k] = v;
+  // Storage clients are constructed at start-up and never called in a fixture replay; they need a value, not a real bucket.
+  for (const k of ['R2_ACCOUNT_ID', 'R2_BUCKET_NAME', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_PUBLIC_DOMAIN']) env[k] = 'unused-in-fixture-replay';
   env.OLLAMA_TEXT_BASE_URL = 'http://127.0.0.1:11434'; // the laptop's Ollama is the host production's reverse tunnel points at
   Object.assign(env, {
     RAG_COMPILED_AI_BASE: COMPILED_BASE,
@@ -92,10 +94,10 @@ class WorkerClient {
     const up = new Promise((res, rej) => { ready = res; fail = rej; });
     readline.createInterface({ input: this.child.stdout }).on('line', (line) => {
       if (line.startsWith('__READY__')) ready();
-      else if (line.startsWith('__BOOT_FAILURE__')) fail(new Error(line.slice(16)));
+      else if (line.startsWith('__BOOT_FAILURE__')) { this.bootFailure = line.slice(16); fail(Object.assign(new Error(`worker boot failure: ${line.slice(16)}`), { fatal: true })); }
       else if (line.startsWith('__RESULT__') && this.pending) { const p = this.pending; this.pending = null; p.resolve(JSON.parse(line.slice(10))); } else if (!line.startsWith('__USAGE__')) log.write(`${line}\n`);
     });
-    this.child.on('exit', (code) => { fail(new Error(`worker exited (${code}) before it was ready`)); if (this.pending) { const p = this.pending; this.pending = null; p.reject(Object.assign(new Error(`worker exited (${code}) during a request`), { crashed: true })); } this.child = null; });
+    this.child.on('exit', (code) => { fail(Object.assign(new Error(`worker exited (${code}) before it was ready${this.bootFailure ? `: ${this.bootFailure}` : ''}`), { fatal: true })); if (this.pending) { const p = this.pending; this.pending = null; p.reject(Object.assign(new Error(`worker exited (${code}) during a request`), { crashed: true })); } this.child = null; });
     await Promise.race([up, new Promise((_, rej) => setTimeout(() => rej(new Error('worker not ready after 300 s')), 300_000))]);
   }
   async request(payload, timeoutMs) {

@@ -75,6 +75,7 @@ async function generate(args) {
   const planned = configs.flatMap((cfg) => cases.map((c) => ({ id: `${cfg.name}|${c.id}`, cfg, c })));
   const skippedConfigs = new Set();
   let stoppedAt = null;
+  let fatalError = null;
 
   const attempt = async (cfg, c, flags, n) => {
     const t0 = Date.now();
@@ -82,10 +83,11 @@ async function generate(args) {
       const res = await client.request({ row: c.row, fixture: c.fixture, experimentFlags: flags, runKey: `${cfg.name}#${n}` }, timeoutMs);
       if (res.error) return { ok: false, kind: 'workflow_error', error: res.error, wallMs: Date.now() - t0 };
       return { ok: true, res, wallMs: Date.now() - t0 };
-    } catch (e) { return { ok: false, kind: e.timeout ? 'timeout' : e.crashed ? 'crash' : 'error', error: { message: e.message }, wallMs: Date.now() - t0 }; }
+    } catch (e) { if (e.fatal) { fatalError = e; throw e; } return { ok: false, kind: e.timeout ? 'timeout' : e.crashed ? 'crash' : 'error', error: { message: e.message }, wallMs: Date.now() - t0 }; }
   };
 
   await run.runItems(planned, async ({ cfg, c }) => {
+    if (fatalError) throw fatalError; // a worker that cannot start is not a failed item: stop and say so
     if (deadline && Date.now() > deadline.getTime()) { stoppedAt ??= new Date().toISOString(); skippedConfigs.add(cfg.name); throw new Error('deadline reached; item not run'); }
     const flags = { ...DEFAULTS, ...cfg.overrides, CONVEX_WEIGHTS: { ...DEFAULTS.CONVEX_WEIGHTS } };
     const attempts = [];
@@ -107,6 +109,7 @@ async function generate(args) {
   process.stderr.write('\n');
   await client.stop();
 
+  if (fatalError) { run.finish(planned.map((p) => p.id), { failed: true }); throw new Error(`${fatalError.message} (nothing was recorded as an item for it)`); }
   const fin = run.finish(planned.map((p) => p.id));
   const items = run.readItems().map((x) => x.result);
   const byConfig = Object.fromEntries(configs.map((cfg) => {

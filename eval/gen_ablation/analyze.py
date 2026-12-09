@@ -14,6 +14,10 @@ from velora_stats import paired_bootstrap_ci, paired_permutation_test, mcnemar_t
 
 ORDER = ["full", "naive_rag", "no_verifier", "no_sufficiency_check", "transcript_only", "no_reranker", "no_evidence_guardrail"]
 ALPHA = 0.05
+# Run in a fixture replay: retrieval is lexical on the fixtures and the reranker is stubbed, so this config cannot differ from `full`.
+# It stays in comparisons.csv, marked, and is left out of the headline table.
+UNINFORMATIVE = {"no_reranker": "uninformative in a fixture replay (the reranker is stubbed, so it cannot differ from full)"}
+CONTENT = "68 judged content cases"
 
 
 def read_items(d):
@@ -76,8 +80,9 @@ def run(gen_dir, score_dir, latency_file=None):
     judged = {c: [r for r in by_cfg[c] if r["judgedType"]] for c in configs}
     planned = gen_manifest["flags"].get("cases", 160)
 
-    # -------- per-configuration table
+    # -------- per-configuration rows (written after the comparisons so their statistics can be merged in)
     rows = []
+    has_nuggets = any(r.get("nuggetRecall") is not None for r in sc)
     for c in configs:
         g = [x for x in gen if x["config"] == c]
         ok = [x for x in g if x["status"] == "ok"]
@@ -89,8 +94,10 @@ def run(gen_dir, score_dir, latency_file=None):
         pr = wilson_interval(sum(1 for r in passes if r["pass"]), len(passes)) if passes else None
         answered = [r for r in j if r.get("faithfulness") is not None]
         fa = boot_mean([r["faithfulness"] for r in answered], [r["cluster"] for r in answered])
+        rec_rows = [r for r in j if r.get("nuggetRecall") is not None]
+        nr = boot_mean([r["nuggetRecall"] for r in rec_rows], [r["cluster"] for r in rec_rows]) if rec_rows else (None, None, None)
         allr = by_cfg[c]
-        abst = [r for r in allr if r["abstained"]]
+        content_abst = [r for r in j if r["abstained"]]
         gold_abst = [r for r in allr if r["answerType"] == "ABSTENTION"]
         both = [r for r in gold_abst if r["abstained"]]
         iou_all = [r["citation"]["bestGoldIou"] for r in j if r.get("citation") and r["citation"]["bestGoldIou"] is not None]
@@ -98,21 +105,30 @@ def run(gen_dir, score_dir, latency_file=None):
         rows.append({"config": c, "planned": planned, "answered_ok": len(ok), "failed": sum(1 for x in g if x["status"] == "failed"), "timeout": sum(1 for x in g if x["status"] == "timeout"),
                      "not_run": planned - len(g), "judged_cases": len(j), "scored_cases": len(scored),
                      "combined_mean": cm[0], "combined_lo": cm[1], "combined_hi": cm[2],
+                     "nugget_recall": nr[0] if has_nuggets else "not computed", "nugget_recall_lo": nr[1], "nugget_recall_hi": nr[2],
                      "pass_rate": pr["p"] if pr else None, "pass_lo": pr["lo"] if pr else None, "pass_hi": pr["hi"] if pr else None,
                      "faithfulness_answered": fa[0], "faithfulness_lo": fa[1], "faithfulness_hi": fa[2], "answered_n": len(answered),
-                     "nugget_recall": "not computed (no frozen nuggets for held-out cases)",
-                     "abstention_rate": len(abst) / len(allr) if allr else None, "abstentions": len(abst),
-                     "abstention_precision": len(both) / len(abst) if abst else None, "abstention_recall": len(both) / len(gold_abst) if gold_abst else None,
-                     "gold_abstention_cases": len(gold_abst), "degraded_fallbacks": sum(1 for r in allr if r["degraded"]),
-                     "gold_overlap_share": mean(ov_all), "best_iou": mean(iou_all)})
-    write_csv(os.path.join(gen_dir, "table.csv"), rows)
+                     # three separate abstention numbers; ACCESS_DENIAL and CLARIFICATION are in table_refusal_clarify.csv, not here
+                     "false_abstention_rate": len(content_abst) / len(j) if j else None, "false_abstentions": len(content_abst), "content_cases": len(j),
+                     "abstention_recall": len(both) / len(gold_abst) if gold_abst else None, "abstention_recall_hits": len(both), "abstention_cases": len(gold_abst),
+                     "degraded_fallbacks_all_160": sum(1 for r in allr if r["degraded"]), "degraded_fallbacks_content": sum(1 for r in j if r["degraded"]),
+                     "gold_overlap_share": mean(ov_all), "best_iou": mean(iou_all), "note": UNINFORMATIVE.get(c, "")})
 
-    # -------- comparisons with full: each metric within one population is a Holm family
-    populations = {"all judged answers": lambda r: True, "VISUAL questions": lambda r: r["bucket"] == "VISUAL"}
-    metrics = [("combined", "numeric", "judged"), ("pass", "binary", "judged"), ("faithfulness", "numeric", "judged"),
-               ("abstained", "binary", "all"), ("gold_overlap_all", "numeric", "judged"), ("best_iou_all", "numeric", "judged"),
-               ("gold_overlap_nontrivial", "numeric", "judged"), ("best_iou_nontrivial", "numeric", "judged"),
-               ("gold_overlap_trivial", "numeric", "judged"), ("best_iou_trivial", "numeric", "judged")]
+    # -------- comparisons with full: each (population, metric) is one Holm family
+    VISUAL = "VISUAL questions (SCENE_DESCRIPTION)"
+    ctype = lambda t: (lambda r: r["answerType"] == t)  # noqa: E731
+    specs = []  # (population, row filter, scope, metric, kind)
+    cit = ["gold_overlap_all", "best_iou_all", "gold_overlap_nontrivial", "best_iou_nontrivial", "gold_overlap_trivial", "best_iou_trivial"]
+    for pop, keep in ((CONTENT, lambda r: True), (VISUAL, lambda r: r["bucket"] == "VISUAL")):
+        specs += [(pop, keep, "judged", "combined", "numeric"), (pop, keep, "judged", "pass", "binary"), (pop, keep, "judged", "faithfulness", "numeric")]
+        if has_nuggets:
+            specs.append((pop, keep, "judged", "nugget_recall", "numeric"))
+        specs += [(pop, keep, "judged", m, "numeric") for m in cit]
+    # abstention, reported as separate behaviours (never one pooled number)
+    specs += [("content questions: false abstention (abstained although the answer is in the video)", lambda r: True, "judged", "abstained", "binary"),
+              ("ABSTENTION cases: abstention recall", ctype("ABSTENTION"), "all", "abstained", "binary"),
+              ("ACCESS_DENIAL: ended in refusal", ctype("ACCESS_DENIAL"), "all", "abstained", "binary"),
+              ("CLARIFICATION: ended in refusal", ctype("CLARIFICATION"), "all", "abstained", "binary")]
 
     def derived(r):
         c = r.get("citation") or {}
@@ -123,30 +139,45 @@ def run(gen_dir, score_dir, latency_file=None):
         r["best_iou_trivial"] = c.get("bestGoldIou") if t else None
         r["gold_overlap_nontrivial"] = c.get("goldOverlapShare") if not t else None
         r["best_iou_nontrivial"] = c.get("bestGoldIou") if not t else None
+        r["nugget_recall"] = r.get("nuggetRecall")
         r["abstained"] = 1 if r["abstained"] else 0
         r["pass"] = None if r.get("pass") is None else (1 if r["pass"] else 0)
         return r
 
     comparisons = []
-    for pop, keep in populations.items():
-        for metric, kind, scope in metrics:
-            fam = []
-            full_rows = [derived(r) for r in (judged["full"] if scope == "judged" else by_cfg["full"]) if keep(r)]
-            for c in configs:
-                if c == "full":
-                    continue
-                cfg_rows = [derived(r) for r in (judged[c] if scope == "judged" else by_cfg[c]) if keep(r)]
-                res = compare(cfg_rows, full_rows, "faithfulness" if metric == "faithfulness" else metric, kind)
-                if res:
-                    fam.append({"population": pop, "metric": metric, "config": c, **res})
-            if fam:
-                adj = holm_correction([x["p"] for x in fam])["adjusted"]
-                for x, a in zip(fam, adj):
-                    x["p_holm"] = a
-                    x["significant"] = bool(a < ALPHA and (x["lo"] > 0 or x["hi"] < 0))
-                    x["direction"] = "higher than full" if x["diff"] > 0 else "lower than full" if x["diff"] < 0 else "same"
-                comparisons += fam
+    for pop, keep, scope, metric, kind in specs:
+        fam = []
+        full_rows = [derived(r) for r in (judged["full"] if scope == "judged" else by_cfg["full"]) if keep(r)]
+        for c in configs:
+            if c == "full":
+                continue
+            cfg_rows = [derived(r) for r in (judged[c] if scope == "judged" else by_cfg[c]) if keep(r)]
+            res = compare(cfg_rows, full_rows, metric, kind)
+            if res:
+                fam.append({"population": pop, "metric": metric, "config": c, **res})
+        if fam:
+            adj = holm_correction([x["p"] for x in fam])["adjusted"]
+            for x, a in zip(fam, adj):
+                x["p_holm"] = a
+                x["significant"] = bool(a < ALPHA and (x["lo"] > 0 or x["hi"] < 0))
+                x["direction"] = "higher than full" if x["diff"] > 0 else "lower than full" if x["diff"] < 0 else "same"
+                x["note"] = UNINFORMATIVE.get(x["config"], "")
+            comparisons += fam
     write_csv(os.path.join(gen_dir, "comparisons.csv"), comparisons)
+
+    # -------- headline table: one row per informative config, with each metric's difference to full, its interval and Holm p
+    def stat(c, metric):
+        return next((x for x in comparisons if x["config"] == c and x["metric"] == metric and x["population"] == CONTENT), None)
+    headline = []
+    for row in rows:
+        if row["config"] in UNINFORMATIVE:
+            continue
+        for m in ("combined", "nugget_recall", "pass", "faithfulness"):
+            x = stat(row["config"], m) if row["config"] != "full" else None
+            row.update({f"{m}_diff_vs_full": x["diff"] if x else None, f"{m}_diff_lo": x["lo"] if x else None, f"{m}_diff_hi": x["hi"] if x else None,
+                        f"{m}_p_holm": x["p_holm"] if x else None, f"{m}_significant": x["significant"] if x else None, f"{m}_n_paired": x["n"] if x else None})
+        headline.append(row)
+    write_csv(os.path.join(gen_dir, "table.csv"), headline)
 
     # -------- VISUAL table
     vrows = []
@@ -155,10 +186,12 @@ def run(gen_dir, score_dir, latency_file=None):
         scored = [r for r in v if r.get("combined") is not None]
         cm = boot_mean([r["combined"] for r in scored], [r["cluster"] for r in scored])
         passes = [r for r in v if r.get("pass") is not None]
+        rr = [r for r in v if r.get("nuggetRecall") is not None]
         vrows.append({"config": c, "visual_cases": len(v), "scored": len(scored), "combined_mean": cm[0], "combined_lo": cm[1], "combined_hi": cm[2],
+                      "nugget_recall": mean([r["nuggetRecall"] for r in rr]) if rr else None,
                       "pass_rate": (sum(1 for r in passes if r["pass"]) / len(passes)) if passes else None,
                       "abstention_rate": mean([1.0 if r["abstained"] else 0.0 for r in by_cfg[c] if r["bucket"] == "VISUAL"]),
-                      "best_iou": mean([r["citation"]["bestGoldIou"] for r in v if r.get("citation")])})
+                      "best_iou": mean([r["citation"]["bestGoldIou"] for r in v if r.get("citation")]), "note": UNINFORMATIVE.get(c, "")})
     write_csv(os.path.join(gen_dir, "table_visual.csv"), vrows)
 
     # -------- citation table split by whether the question names the time range
@@ -169,6 +202,18 @@ def run(gen_dir, score_dir, latency_file=None):
             crows.append({"config": c, "questions": label, "n": len(rr), "gold_overlap_share": mean([r["citation"]["goldOverlapShare"] for r in rr]),
                           "best_iou": mean([r["citation"]["bestGoldIou"] for r in rr])})
     write_csv(os.path.join(gen_dir, "table_citations.csv"), crows)
+
+    # -------- ACCESS_DENIAL and CLARIFICATION: how the turn ended (refusal or answer); behaviour, not abstention errors
+    brows = []
+    gen_by_key = {(x["config"], x["caseId"]): x for x in gen}
+    for c in configs:
+        for t in ("ACCESS_DENIAL", "CLARIFICATION"):
+            rr = [r for r in by_cfg[c] if r["answerType"] == t]
+            ended = [gen_by_key[(c, r["caseId"])]["trace"] for r in rr if (c, r["caseId"]) in gen_by_key]
+            brows.append({"config": c, "answer_type": t, "n": len(rr), "ended_in_refusal": sum(1 for r in rr if r["abstained"]),
+                          "produced_a_synthesized_answer": sum(1 for x in ended if x.get("finalizationMode", "").startswith("SYNTHESIZED")),
+                          "workflow_failure_fallback": sum(1 for r in rr if r["degraded"]), "note": UNINFORMATIVE.get(c, "")})
+    write_csv(os.path.join(gen_dir, "table_refusal_clarify.csv"), brows)
 
     # -------- abstention by gold answer type
     arows = []

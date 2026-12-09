@@ -60,7 +60,7 @@ test('analysis: tables, Holm over configurations, a clear difference is signific
   const put = (d, r) => fs.writeFileSync(path.join(d, 'items', `${n++}.json`), JSON.stringify({ id: String(n), result: r }));
   const mk = (cfg, i) => ({ config: cfg, caseId: `c${i}`, answerType: 'SEMANTIC_FACTS', bucket: i % 4 === 0 ? 'VISUAL' : 'TRANSCRIPT', abstained: false, degraded: false, judgedType: true, namesTimeRange: i % 5 === 0,
     cluster: `v${i % 10}`, citation: { goldOverlapShare: 1, bestGoldIou: 0.5, timedCitations: 1, goldIntervals: 1, pointGoldIntervals: 0 } });
-  for (const cfg of ['full', 'naive_rag', 'no_verifier']) for (let i = 0; i < 30; i += 1) {
+  for (const cfg of ['full', 'naive_rag', 'no_verifier', 'no_reranker']) for (let i = 0; i < 30; i += 1) {
     put(gen, { config: cfg, caseId: `c${i}`, status: 'ok', attempts: [{ n: 1, kind: 'ok' }], wallMs: 1000 + i, trace: { latencyMs: 900 + i, nodeTimings: { draftAnswerNode: 100 + i }, skippedNodes: [] } });
     const base = 0.9 - (i % 3) * 0.05;
     const v = cfg === 'naive_rag' ? base - 0.3 - (i % 4) * 0.01 : base + (cfg === 'no_verifier' ? (i % 2 ? 0.01 : -0.01) : 0);
@@ -70,11 +70,31 @@ test('analysis: tables, Holm over configurations, a clear difference is signific
   execFileSync('python3', ['-I', py, gen, sc], { cwd: path.join(__dirname, '..', 'stats') });
   const comps = fs.readFileSync(path.join(gen, 'comparisons.csv'), 'utf8').trim().split('\n').map((l) => l.split(','));
   const head = comps[0]; const idx = (k) => head.indexOf(k);
-  const row = (cfg, metric, pop = 'all judged answers') => comps.slice(1).find((r) => r[idx('config')] === cfg && r[idx('metric')] === metric && r[idx('population')] === pop);
+  const row = (cfg, metric, pop = '68 judged content cases') => comps.slice(1).find((r) => r[idx('config')] === cfg && r[idx('metric')] === metric && r[idx('population')] === pop);
   assert.equal(row('naive_rag', 'combined')[idx('significant')], 'True');
   assert.ok(Number(row('naive_rag', 'combined')[idx('diff')]) < -0.25);
   assert.equal(row('no_verifier', 'combined')[idx('significant')], 'False');
-  assert.ok(row('naive_rag', 'combined', 'VISUAL questions'));
+  assert.ok(row('naive_rag', 'combined', 'VISUAL questions (SCENE_DESCRIPTION)'));
   for (const f of ['table.csv', 'table_visual.csv', 'table_latency.csv', 'table_citations.csv', 'failures.csv', 'analysis.json']) assert.ok(fs.existsSync(path.join(gen, f)), f);
   assert.match(fs.readFileSync(path.join(gen, 'table.csv'), 'utf8'), /no_verifier/);
+  // no_reranker is out of the headline table and stays in comparisons.csv, marked
+  assert.doesNotMatch(fs.readFileSync(path.join(gen, 'table.csv'), 'utf8'), /no_reranker/);
+  assert.match(row('no_reranker', 'combined').join(','), /uninformative in a fixture replay/);
+  // the head table carries the difference, interval and Holm p of each metric
+  const table = fs.readFileSync(path.join(gen, 'table.csv'), 'utf8').trim().split('\n').map((l) => l.split(','));
+  for (const col of ['combined_diff_vs_full', 'combined_p_holm', 'nugget_recall_lo', 'false_abstention_rate', 'abstention_recall']) assert.ok(table[0].includes(col), col);
+  assert.ok(!table[0].includes('abstention_precision') && !table[0].includes('abstention_rate'));
+  assert.ok(fs.existsSync(path.join(gen, 'table_refusal_clarify.csv')));
+});
+
+test('nugget mode: combined is the mean of faithfulness and nugget recall; an abstention on an answerable question is 0', async () => {
+  const S = require('./score.cjs');
+  const c = { id: 'x', answerType: 'SEMANTIC_FACTS', bucket: 'TRANSCRIPT', question: 'q', referenceAnswer: 'ref', relevantEvidenceIds: [], fixture: { chunks: [] } };
+  const item = { config: 'full', answer: 'a', citations: [], trace: {} };
+  const rec = S.recordWithNuggets(c, item, { score: 0.8, pass: true, rejudged: false, samples: [{ faithfulness: 1, recall: 0.6, vitalRecall: 0.5, claims: 2, nuggetCounts: { present: 1, partial: 1, absent: 0 } }] });
+  assert.equal(rec.combined, 0.8); assert.equal(rec.faithfulness, 1); assert.equal(rec.nuggetRecall, 0.6); assert.equal(rec.pass, true);
+  const abst = S.recordWithNuggets(c, { ...item, trace: { recommendedAction: 'REFUSE_NO_CONTEXT' } }, null);
+  assert.equal(abst.combined, 0); assert.equal(abst.nuggetRecall, 0); assert.equal(abst.pass, false);
+  const other = S.recordWithNuggets({ ...c, answerType: 'ACCESS_DENIAL', referenceAnswer: null }, item, null);
+  assert.equal(other.judgedType, false); assert.equal(other.combined, undefined);
 });

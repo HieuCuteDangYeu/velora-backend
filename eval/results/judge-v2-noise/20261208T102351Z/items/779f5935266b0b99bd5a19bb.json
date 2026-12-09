@@ -1,0 +1,76 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0133|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0133",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5922,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": null,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 0,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 7
+        },
+        "claimList": [],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER refuses to provide information; it does not state that a woman in a pink dress and a man in a black suit stand in a hallway.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER refuses to provide information; it does not state details about the hallway's floor or chandelier.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER refuses to provide information; it does not state what anyone said about returning gifts or leaving the house.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER refuses to provide information; it does not state what was said about commotion, attacks, or bumping into someone.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER refuses to provide information; it does not state what Mom said about a tantrum or vacation.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER refuses to provide information; it does not state what Darius said about sending someone away or being cousins.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER refuses to provide information; it does not state what was said about going back or calling Aunt Ronnie.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 0,
+      "timedCitations": 0,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": null,
+      "bestGoldIou": 0
+    }
+  },
+  "savedAt": "2026-12-08T19:14:04.204Z"
+}

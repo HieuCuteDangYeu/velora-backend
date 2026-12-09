@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8328,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted text occurs in the segment from 38.5 to 85.26 seconds",
+            "reason": "The 38.5–85.26s range ends at 'I gave you one'; the answer continues with text only found in later ranges extending past 85.26s",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n2",
+            "reason": "The ANSWER contains the exact phrase \"You will live\" spoken by a character.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER contains the exact phrase \"Oh, come on\" spoken by a character.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER contains the exact phrase \"Stay alive\" spoken by a character.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER contains the exact phrase \"That's enough!\" spoken by a character.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER contains the exact phrase \"You spent everything you have!\" spoken by a character.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER contains both the call for a healer and the exact phrase \"You need a healer!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER contains the exact phrase calling someone \"reckless, impossible, infuriating woman.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER includes \"I gave you one order, one order, and you disobeyed it\" which completes the cut-off line from the gold window, showing the full meaning is available.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:02:50.674Z"
+}

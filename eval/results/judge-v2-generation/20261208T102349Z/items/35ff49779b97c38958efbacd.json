@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0092",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0092",
+    "condition": "t0",
+    "answer": "A person wearing black pants and shoes stands next to a scythe on a wet, blood-stained ground with a yellow evidence marker.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b4f75840-b0b8-4031-b843-95f434b5b069",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 14",
+        "startTime": 28,
+        "endTime": 28,
+        "quote": "A person wearing black pants and shoes stands next to a scythe on a wet, blood-stained ground with a yellow evidence marker. scythe black shoes black pants yellow evidence marker blood stains"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:41:34.408Z"
+}

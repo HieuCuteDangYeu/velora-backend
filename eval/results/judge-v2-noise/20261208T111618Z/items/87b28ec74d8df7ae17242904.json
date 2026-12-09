@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0023|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6224,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The text includes \"I had the chance to kill you back then. I was certain you wouldn't survive. That was my mistake. No! I have a father. He raised me. He's my father! Unfortunately, so am I. the-broken-hero-s-return. When\"",
+            "reason": "This exact text appears in the [30.96s-91.38s] cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text includes \"the chance to kill you back then. I was certain you wouldn't survive. That was my mistake. No! I have a father. He raised me. He's my father! Unfortunately, so am I. the-broken-hero-s-return. When Eve pul.. narto-drama.\"",
+            "reason": "The phrase \"When Eve pul.. narto-drama.\" is not in the [30.96s-91.38s] range; it appears only in ranges extending beyond 91.38s.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'I had the chance to kill you back then,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER explicitly states 'I was certain you wouldn't survive,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly includes 'No!' as a standalone response, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER explicitly states 'I have a father,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER explicitly states 'He raised me,' which conveys that the father raised the speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER explicitly states both 'He's my father!' and 'Unfortunately, so am I,' matching the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:04:28.946Z"
+}

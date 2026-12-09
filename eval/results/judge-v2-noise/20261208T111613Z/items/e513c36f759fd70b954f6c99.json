@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0092|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0092",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5173,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "recall": 0.9375,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A person is wearing black pants",
+            "reason": "Explicitly stated in cited text: 'black pants'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A person is wearing shoes",
+            "reason": "Explicitly stated in cited text: 'black shoes'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The person stands next to a scythe",
+            "reason": "Explicitly stated in cited text: 'stands next to a scythe'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The ground is wet",
+            "reason": "Explicitly stated in cited text: 'wet, blood-stained ground'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The ground is blood-stained",
+            "reason": "Explicitly stated in cited text: 'blood-stained ground' and 'blood stains'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a yellow evidence marker",
+            "reason": "Explicitly stated in cited text: 'yellow evidence marker'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'A person wearing black pants and shoes stands next to a scythe', directly confirming the person stands beside a curved scythe.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer explicitly states 'A person wearing black pants and shoes', matching the nugget's requirement for black trousers and black shoes.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer describes 'wet, blood-stained ground' but does not characterize it as 'glossy and dark'; wet and blood-stained does not confirm glossy or dark appearance.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states 'blood-stained ground' which confirms dark red stains are present on the ground.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly mentions 'a yellow evidence marker', confirming a yellow marker is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer does not mention any readable text, and the gold window lists only visual elements (scythe, shoes, pants, marker, blood stains) with no text items, supporting the absence of legible text.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:15:28.193Z"
+}

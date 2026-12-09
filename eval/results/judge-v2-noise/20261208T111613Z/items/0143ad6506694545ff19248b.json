@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0136|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0136",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5256,
+    "score": 0.8958333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8958333333333333,
+        "faithfulness": 1,
+        "recall": 0.7916666666666666,
+        "vitalRecall": 0.9,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "At 16 seconds, there is a close-up shot of a man with gray hair and a black shirt.",
+            "reason": "The visual evidence at [16s-16s] directly states this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Darius asks if there is a problem.",
+            "reason": "The transcript contains 'Darius is there a problem?' which matches this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Darius suggests another girl who is more compliant.",
+            "reason": "The transcript states 'we can get you another girl, someone more... compliant?' which supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Darius states 'I want this one. pardon? i said i want this one. i'm taking why? her with me.'",
+            "reason": "The transcript contains these exact words in this sequence.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Darius offers to 'depot at two million dollars.'",
+            "reason": "The transcript states 'i'll just... depot at two million dollars' which matches the quoted phrase.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone confirms 'Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?'",
+            "reason": "The transcript contains these exact words in this sequence.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A close-up shot of a man with gray hair and a black shirt.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER paraphrases the offer but omits the specific phrase 'more... compliant' and the question about liking the service.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'i want this one' and 'i'm taking her with me' but the phrasing is fragmented in the quote.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'depot at two million dollars' which matches the gold window's price mention.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact quote: 'Of course, Mr. Darius. Absolutely. She's yours. Take her.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'What is wrong with you? Who are you?' but omits 'what the hell was going on?'",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include the refusal-style line 'you can't' that appears in the gold window.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:15:48.164Z"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0178|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 26094,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 16's first segment contains: \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "The exact text appears in the cited range [0s-41.98s] of the Episode 16 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1's first segment contains the dialogue starting with \"I have to do this. For her...\" and ending with \"...She calms his savage wolf.. narto-drama.\"",
+            "reason": "The exact text appears in the cited range [0s-58.48s] of the Episode 1 transcript.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Darius? On a wheelchair? How did this happen?' which directly matches the nugget's description of opening with a question about Darius being in a wheelchair and how it happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the line 'It's a long story' which matches the nugget's requirement that Episode 16 has a line saying it is a long story.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains 'Sariah, please take him upstairs' which directly matches the nugget's requirement about asking Sariah to take him upstairs.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Sam, a sister' which matches the nugget's requirement that Episode 16 has a line referring to Sam as a sister.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' which directly matches all three components of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Miranda, what are you doing here?' which directly matches the nugget's requirement of confronting Miranda with this question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I've brought your child. She's our baby. Let's raise her together' which matches all three required elements: bringing his child, that the baby is theirs, and raising her together.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes both 'I can't do it alone' and 'What child?' but these are spoken by different characters in the transcript, not by the same character as the nugget implies.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER contains 'I told you to abort that thing' and 'You're a monster! What sort of man abandons his own child?' which matches both required statements about aborting the child and calling someone a monster for abandoning his child.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:15:23.020Z"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0009|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6589,
+    "score": 0.7708333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7708333333333333,
+        "faithfulness": 0.875,
+        "recall": 0.6666666666666666,
+        "vitalRecall": 0.7,
+        "claims": 8,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 3,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Leyen says, \"seize her.\"",
+            "reason": "The exact phrase \"seize her\" appears in the transcript at the start.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He states that \"Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment.\"",
+            "reason": "This exact statement appears verbatim in the transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He claims that the person tried to murder his bondmate under his own roof.",
+            "reason": "The transcript states \"You just tried to murder my bondmate, under my own roof.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He states that she is \"nothing! A lowborn weed choking the legacy of House Silverthorn!\"",
+            "reason": "This exact phrase appears in the transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He declares that he would do it again, \"a thousand times!\"",
+            "reason": "The transcript states \"I would do it again, a thousand times!\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He states that by the authority vested in him as Lord of House Silverthorn, he is stripping the person of their seat on the Silver Council, revoking their access to the family wards, and placing them under house arrest pending trial for attempted murder of a bondmate to this house.",
+            "reason": "The transcript contains this statement with minor wording variation (\"I hereby strip\" vs \"stripping\"), but conveys the same facts and actions.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He also states, \"She was going to kill me. She was gonna pour that into my mouth and watch me die.\"",
+            "reason": "This exact statement appears in the transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He swears this on his mother's soul, on the undying stars, and on the blood that binds them.",
+            "reason": "The transcript states \"I swear this on my mother's soul, on the undying stars, on the blood that binds us.\" The final phrase is \"binds us\" not \"binds them.\"",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states Leyen says 'seize her' but does not mention the speaker asking 'what is the meaning of this'—that question is attributed to the speaker in the gold window, not stated in the answer.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not mention the speaker bringing a peace offering; this fact is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states exactly: 'Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands'—matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states 'breachwaith poison, forged in the sanded lands, punishable by eternal banishment'—matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states 'the person tried to murder his bondmate under his own roof' but attributes this to Leyen, not the speaker; the gold window shows the speaker is accusing Leyen, not the reverse.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states the speaker calls the person 'nothing! A lowborn weed choking the legacy of House Silverthorn!'—matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states 'He declares that he would do it again, \"a thousand times!\"'—matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER states the speaker strips 'the person' of their seat on the Silver Council, revokes access to family wards, and places them under house arrest—matches the nugget about Leyen.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER states 'She was going to kill me. She was gonna pour that into my mouth and watch me die'—but this refers to the bondmate's intent toward the speaker, not the speaker's statement about the bondmate's intent toward the speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER states the speaker swears on mother's soul, undying stars, and blood that binds them, but says 'She will never touch you again' (about the bondmate not touching Leyen), not about the bondmate not touching the speaker.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:16:02.769Z"
+}

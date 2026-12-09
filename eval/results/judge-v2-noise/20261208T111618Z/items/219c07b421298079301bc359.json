@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0008|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0008",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5391,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment from 13.84 to 81.96 seconds contains the dialogue: \"bitch. What do you say? Should I cut her neck now, or after you refuse? When Eve pul... When Eve pul-drama. Wake the commander. Now. Qtar! Give Lord Jade. We it to me. found the crystal.\"",
+            "reason": "The exact quoted text appears verbatim in the cited range [13.84s-81.96s] of the transcript.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER includes the exact phrase 'Should I cut her neck now, or after you refuse?' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains 'Now.' as a standalone statement in the dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Wake the commander. Now.' which directly states someone is told to wake the commander.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Give Lord Jade. We it to me.' which matches the reference's unclear object; the nugget correctly notes the object is not clear.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'found the crystal.' which matches the nugget's claim that someone says they found the crystal.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'When Eve pul... When Eve pul-drama.' which preserves the cut-off line and its unclear meaning as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Qtar!' as called out in the dialogue, preserving the name/exclamation with its unclear meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER reproduces the fragmentary reference with mis-heard words ('We it to me') and unclear segments, confirming the full meaning and uncertainty cannot be confirmed.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:25:06.997Z"
+}

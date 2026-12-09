@@ -1,0 +1,227 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0184|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0184",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 8249,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 28,
+        "supported": 28,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 3 contains: \"She-Human Temptation Please. Don't make me do this.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"this particular client is one of the richest we've ever had.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"he's powerful and I will not keep him waiting\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"Now get up. My ch-chest.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"She calms his savage wolf\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"That trick's not gonna work today\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"A single tear slipped down my cheek as swallowed me whole.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"I was gonna spread my legs for a stranger.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"Make sure to stay on the bed.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"Sit on the bed quickly.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains: \"If I open this door and you're not on the bed, I'll kill you.\"",
+            "reason": "Text appears in Episode 3 cited range [0s-60.352s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I have to do this.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"For her.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"He has to see her.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"He has to understand.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"Miranda, what are you doing here?\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"Cornelius, please.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I've brought your child.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"She's our baby.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"Let's raise her together.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I can't do it alone.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"What child?\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I told you to abort that thing.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"Get out of here.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"You're a monster!\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"What sort of man abandons his own child?\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"Shut up.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"She calms his savage wolf..\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER includes \"She-Human Temptation Please. Don't make me do this.\" in Episode 3, matching the pleading line.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"this particular client is one of the richest we've ever had\" and \"he's powerful and I will not keep him waiting\" in Episode 3.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes \"Now get up. My ch-chest.\" and \"That trick's not gonna work today\" in Episode 3.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"A single tear slipped down my cheek as swallowed me whole\" and \"I was gonna spread my legs for a stranger\" in Episode 3.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the threat \"If I open this door and you're not on the bed, I'll kill you\" and orders \"Make sure to stay on the bed\" and \"Sit on the bed quickly\" in Episode 3.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states \"I have to do this. For her. He has to see her. He has to understand.\" in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes \"Miranda, what are you doing here?\" and \"Cornelius, please.\" in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states \"I've brought your child. She's our baby. Let's raise her together. I can't do it alone.\" in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes \"I told you to abort that thing,\" \"Get out of here. You're a monster!\" and \"What sort of man abandons his own child?\" in Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:02:46.006Z"
+}

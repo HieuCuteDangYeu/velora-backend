@@ -1,0 +1,92 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0127|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0127",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 9473,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A medical professional in blue scrubs tends to a patient's heavily bandaged and blood-stained leg in a hospital setting at 26.64 seconds",
+            "reason": "The cited visual text directly states this exact description with all matching details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says the quoted transcript text during 0–44.66 seconds",
+            "reason": "The cited transcript text contains the exact words and phrases quoted, including all dialogue about the wound, surgery, and Mr. Devonia's behavior.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A medical professional in blue scrubs tends to a patient's heavily bandaged and blood‑stained leg in a hospital setting.' This matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'in a hospital setting' as the visible setting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention frame tags or list hospital bed, medical equipment, or other tagged elements; it only describes what is visually present.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the speech: 'Don't let go of his hands, Sariah... Please, treat his wound. He's losing too much blood.' This matches the nugget's core content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the speech: 'Look at him. He's calm now.' This directly states the patient is calm.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states: 'Some of the tissues and muscles are badly damaged. He might need to undergo surgery.' This matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes: 'He strangled a nurse. He strangled a nurse, he destroyed things. He was extremely aggressive.' This covers all elements of Mr. Devonia's discussed behavior.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER ends with the speech: 'I'm sorry, doctor.' This matches the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T19:11:54.336Z"
+}

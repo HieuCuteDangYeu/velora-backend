@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0006|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0006",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5413,
+    "score": 0.95,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.95,
+        "faithfulness": 1,
+        "recall": 0.9,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "\"What the fuck? Rerr!\" occurs in the segment",
+            "reason": "Text appears in the 10.02–77.82s citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Honestly, I've wanted to renovate at this dump for years.\" occurs in the segment",
+            "reason": "Text appears in the 10.02–77.82s citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"So, thank you.\" occurs in the segment",
+            "reason": "Text appears in the 10.02–77.82s citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I don't care who you are.\" occurs in the segment",
+            "reason": "Text appears in the 10.02–77.82s citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"With power like yours, I could conquer any nation I wanted.\" occurs in the segment",
+            "reason": "Text appears in the 10.02–77.82s citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Crush\" occurs in the segment",
+            "reason": "Text appears in the 10.02–77.82s citation",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'I've wanted to renovate at this dump for years' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains the exact phrase 'I don't care who you are' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'With power like yours, I could conquer any nation I wanted' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the exact phrase 'So, thank you' as required by the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not include the word 'powerful?' or any question asking about power; the segment ends with 'Crush'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains the exact exclamation 'What the fuck?' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes the sound 'Rerr!' exactly as specified in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:23:43.824Z"
+}

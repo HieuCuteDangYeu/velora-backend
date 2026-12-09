@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7197,
+    "score": 0.4772727272727273,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.4772727272727273,
+        "faithfulness": 0,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment from 46.26 to 115.96669 seconds says the full quoted text including 'still couldn't protect the people who mattered most. What did you say? Don't talk about Outrider like you knew him...' and all subsequent lines through 'How the hell did you know that was gonna happen?'",
+            "reason": "The cited text at [46.26s-115.96669s] ends at 'he' and does not contain the majority of the claimed quoted content; later segments show continuation but not within the specified range.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states \"Comm power 33%\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states \"Combat power 32%\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact question: \"You seriously think you're gonna replace Outrider with numbers like that?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"You shouldn't try to replace Outrider\" which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact reassurance: \"You'll be alright. I got you.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains \"32?\" as a standalone question line in the transcript.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes \"For all his power, he\" but continues with \"still couldn't protect the people who mattered most\" rather than ending mid-sentence as the nugget states.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:24:19.283Z"
+}

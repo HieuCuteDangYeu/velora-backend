@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0086|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0086",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4966,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.75,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A young girl in a yellow dress is visible",
+            "reason": "Explicitly stated in cited text: 'A young girl in a yellow dress'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Three men in suits are visible",
+            "reason": "Explicitly stated in cited text: 'three men in suits'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A hallway with ornate decorations is visible",
+            "reason": "Explicitly stated in cited text: 'hallway with ornate decorations'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A chandelier is visible",
+            "reason": "Explicitly listed in cited text: 'chandelier'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Portraits are visible",
+            "reason": "Explicitly listed in cited text: 'portraits'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A door is visible",
+            "reason": "Explicitly listed in cited text: 'door'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A window is visible",
+            "reason": "Explicitly listed in cited text: 'window'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A black-and-white floor is visible",
+            "reason": "Explicitly listed in cited text: 'black and white floor'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a young girl in a yellow dress' and 'three men in suits' but says she is 'between' them only in the GOLD_WINDOW; ANSWER lists them as separate objects without the spatial relationship.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'a hallway with ornate decorations', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists 'a chandelier' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly lists 'portraits' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER explicitly states 'a door' and 'a window' are visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER explicitly states 'a black‑and‑white floor', matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T16:07:32.128Z"
+}

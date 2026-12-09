@@ -1,0 +1,127 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0185|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7736,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 4 opens with \"Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly?\"",
+            "reason": "These exact words appear in the Episode 4 cited range starting at 0.38s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 4 contains \"Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass.\"",
+            "reason": "These exact words appear in the Episode 4 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 4 contains \"What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac?\"",
+            "reason": "These exact words appear in the Episode 4 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 4 contains \"come with me right now In the lead! Why are you? Wait, why are you?\"",
+            "reason": "These exact words appear in the Episode 4 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here?\"",
+            "reason": "These exact words appear in the Episode 1 cited range starting at 0s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child?\"",
+            "reason": "These exact words appear in the Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "These exact words appear in the Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 4 opens with a series of questions and commands about a sexual encounter.",
+            "reason": "The cited Episode 4 text begins with questions about virginity loss and commands like \"Get your clothes off\" and \"Turn around,\" supporting this characterization.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with a dialogue about a child and parental responsibility.",
+            "reason": "The cited Episode 1 text begins with dialogue about bringing a child and raising her together, directly supporting this characterization.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER directly states Episode 4 opens with questions about whether this was happening and how the speaker would lose their virginity.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the exact statement about a stranger in a cold room the speaker did not walk into willingly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains the commands to get clothes off, turn around, and get on hands and knees with face toward the man's ass.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes questions about whether the man is a maniac, what he meant, and whether he was British despite his accent not being British.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Episode 1 opens with a speaker saying they have to do this for her and that he has to see her and understand.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes Miranda arriving, saying she brought Cornelius's child, that it's theirs, and they should raise her together because she cannot do it alone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER contains both the command to abort the child and get out, and the statement that a man who abandons his own child is a monster.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states both episodes end with \"She calms his savage wolf\" with Episode 4 adding \"mate\" and Episode 1 adding \"narto-drama\".",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:08:24.187Z"
+}

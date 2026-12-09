@@ -1,0 +1,97 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0137|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0137",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6932,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a black and white uniform is gesturing with her hands, wearing a bow tie apron.",
+            "reason": "The cited visual evidence at 33.6s explicitly states this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says the quoted dialogue from 'Hors Bessie' through 'Could I really feel safe, Tear?'",
+            "reason": "The cited transcript (0.56–65.5s) contains the exact quoted passage verbatim.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a black and white uniform is gesturing with her hands' at the visual frame, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'wearing a bow tie apron' in the visual description, matching the nugget's reference to bow tie apron.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER transcript includes 'Get her out of that blanket. Make sure she showers properly' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER transcript includes 'Then bring her downstairs to have dinner with me. Get her clean clothes' matching both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER transcript includes 'And handle her with care' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Don't touch me. We just want to remove the blanket and do as the alpha instructed' matching both the woman's statement and staff reply.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Would you like me to do what they're supposed to do instead? What? Should I bathe you? No!' matching the offer and refusal, though the exact phrasing differs slightly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?' matching the nugget's description and ending question.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:02:50.616Z"
+}

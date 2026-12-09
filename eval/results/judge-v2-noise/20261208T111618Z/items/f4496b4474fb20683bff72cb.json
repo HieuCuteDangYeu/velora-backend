@@ -1,0 +1,52 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0016|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0016",
+    "answerType": "QUOTE",
+    "ms": 6568,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the 11.54–69.22s range is 'please, help her.'",
+            "reason": "The cited text shows 'please, help her.' is a fragment; the complete sentence is 'Yes, please, help her.' The answer omits the opening word 'Yes.'",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states exactly \"please, help her.\" which matches the first complete sentence in the indexed transcript segment shown in GOLD_WINDOW.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:26:41.088Z"
+}

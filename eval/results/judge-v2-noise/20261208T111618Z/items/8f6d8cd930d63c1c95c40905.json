@@ -1,0 +1,197 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7379,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 23,
+        "supported": 23,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Sareia says, \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says, \"Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry.\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says, \"If you don't accept them, it means you don't forgive Sareia- me.\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says, \"My heart was pounding so fast.\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says, \"To Soraya, I'm really sorry for the things I said to you.\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says, \"I know I can't unsay it, but I can at least make things better.\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says, \"Net. Darius. Why are you blushing, Soria? Did Stop it. you like the gifts? It wasn't your idea to get the gifts, was it?\"",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s), including the fragmented/garbled portions.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"I have to do this. For her.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"He has to see her.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"He has to understand.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"Miranda, what are you doing here?\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"Cornelius, please.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"I've brought your child.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"She's our baby.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"Let's raise her together.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"I can't do it alone.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"What child?\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"I told you to abort that thing.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"Get out of here.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"You're a monster!\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"What sort of man abandons his own child?\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"Shut up.\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character says, \"She calms his savage wolf..\"",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Sareia says 'Oh, thank you, Prince Charming, for saving me from your arrogant little cousin' in Episode 19's opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states Sareia says she got gifts to apologize for what she said two days ago and asks to be heard out.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states Sareia apologizes to Soraya for things she said, admitting she can't unsay them but can make things better.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states Miranda says 'I've brought your child' and 'She's our baby. Let's raise her together. I can't do it alone' but does not attribute these to Miranda by name in Episode 1.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'I told you to abort that thing,' 'You're a monster!' and 'What sort of man abandons his own child?' in Episode 1's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states Darius asks Soria why she is blushing, whether she liked the gifts, and if the gifts were her idea.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER uses 'A character says' for Episode 1 lines, confirming no speaker labels are provided in the transcript.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact lines 'I have to do this. For her. He has to see her. He has to understand' in Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:03:48.589Z"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0176|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6323,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 14 opening: \"She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch.\"",
+            "reason": "Cited text shows \"She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 opening: \"I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon.\"",
+            "reason": "Cited text contains \"I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 opening: \"Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "reason": "Cited text includes \"Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening: \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child.\"",
+            "reason": "Cited text contains these exact words in sequence.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening: \"She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing.\"",
+            "reason": "Cited text includes these exact words in sequence.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening: \"Get out of here. You're a monster! What sort of man abandons his own child? Shut up.\"",
+            "reason": "Cited text contains these exact words in sequence.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14's opening segment centers on Darius, the Patriarch and a weapon.",
+            "reason": "Cited text discusses Darius, references to the Patriarch and his signature weapon, and Darius being taken to the hospital.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a personal conflict about a child and emotional pleas.",
+            "reason": "Cited text shows dialogue about a child, emotional statements like \"I can't do it alone\", and conflict between characters about the child.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'She calms his asses Mr. Ken' which matches the garbled caption line in Episode 14.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius' matching the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Dammit, Darius. I'll take you to the hospital. Just hold on' matching the nugget's sequence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'I've brought your child. She's our baby. Let's raise her together' matching Miranda's statements in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I can't do it alone' which is Miranda's exact line from the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'What child? I told you to abort that thing. Get out of here' matching the speaker's responses in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'You're a monster! What sort of man abandons his own child?' matching the speaker's accusations in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:05:20.120Z"
+}

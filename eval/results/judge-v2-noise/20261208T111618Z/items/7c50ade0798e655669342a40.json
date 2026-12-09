@@ -1,0 +1,117 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0002|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7442,
+    "score": 0.6515151515151515,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6515151515151515,
+        "faithfulness": 0.6363636363636364,
+        "recall": 0.6666666666666666,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The segment mentions the title",
+            "reason": "The title 'The Broken Hero's Return' appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text asks 'Are you sure he'll come?'",
+            "reason": "This exact phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Absolutely, he won't be able to resist'",
+            "reason": "This phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'He's addicted to their admiration'",
+            "reason": "This phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'He needs their love'",
+            "reason": "This phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'That's his weakness'",
+            "reason": "This phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'No signal!'",
+            "reason": "This phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'I don't know how much longer I can keep these little darlings inside'",
+            "reason": "This phrase does not appear anywhere in the cited text range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Someone says 'They're hungry'",
+            "reason": "This phrase does not appear in the cited text range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Someone says 'Then let them out'",
+            "reason": "This phrase does not appear in the cited text range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Someone says 'When Eve pul...'",
+            "reason": "This phrase does not appear in the cited text range.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER does not mention asking about twists waiting for us tonight; it jumps directly to the title and the dialogue about whether he'll come.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not include the phrase \"Let the real game begin\" which appears in the GOLD_WINDOW but is missing from the ANSWER text.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states \"Are you sure he'll come?\" which directly matches the nugget's description of someone asking whether he is sure he'll come.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states \"Absolutely, he won't be able to resist\" which matches the nugget's claim that the answer is absolutely and he won't be able to resist.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:00:56.856Z"
+}

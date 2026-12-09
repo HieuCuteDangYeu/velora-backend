@@ -1,0 +1,122 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0017|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0017",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5295,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A speaker says \"Shhhhhh. Why have you brought me beyond the wards?\"",
+            "reason": "Exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A speaker thought they were to discuss the contract terms.",
+            "reason": "Cited text states \"I thought we were to discuss the contract terms.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker's sanctuary has existed since they were an elfling of 30 summers.",
+            "reason": "Cited text states \"This is my sanctuary since I was an elfling of 30 summers.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says the listener is the first soul they have ever led to this place.",
+            "reason": "Cited text states \"You are the first soul I have ever led here.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker is only the listener's contracted bondmate.",
+            "reason": "Cited text states \"I am only your contracted bondmate.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker has navigated the venomous politics of the Silver Council for a thousand years.",
+            "reason": "Cited text states \"For a thousand years I have navigated the venomous politics of the Silver Council.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Every smile hides a blade.",
+            "reason": "Exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Every alliance conceals treachery.",
+            "reason": "Exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER begins with \"Shhhhhh.\" exactly as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER contains the exact question and reasoning: \"Why have you brought me beyond the wards? I thought we were to discuss the contract terms.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states \"This is my sanctuary since I was an elfling of 30 summers\" matching all details in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states \"You are the first soul I have ever led here\" which directly matches the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER contains both parts: \"I am only your contracted bondmate\" and \"Why-why would you show me this?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states \"For a thousand years I have navigated the venomous politics of the Silver Council\" exactly as described.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER includes both statements: \"Every smile hides a blade. Every alliance conceals treachery.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER text ends with \"I\" mid-sentence, confirming the segment cuts off incomplete as stated in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:20:07.724Z"
+}

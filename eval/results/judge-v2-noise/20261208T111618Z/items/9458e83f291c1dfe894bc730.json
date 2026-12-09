@@ -1,0 +1,52 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0010|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0010",
+    "answerType": "QUOTE",
+    "ms": 6056,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": 0,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the 0.82–51.6 second range is \"him with everything you've got! It's been a long time, my old friend. The Broken Hero's Return Impossible.\"",
+            "reason": "The answer quotes three sentences/phrases, but the question asks for only the first complete sentence, which is \"him with everything you've got!\" The answer includes two additional sentences beyond the first.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes a longer passage including a fragment and multiple sentences, not isolating the first complete sentence as claimed in the nugget.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:25:17.354Z"
+}

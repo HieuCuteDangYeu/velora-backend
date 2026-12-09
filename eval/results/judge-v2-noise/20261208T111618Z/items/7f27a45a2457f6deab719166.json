@@ -1,0 +1,132 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0023|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7204,
+    "score": 0.9166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 0.8333333333333334,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 12,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment contains \"I had the chance to kill you back then.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"I was certain you wouldn't survive.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"That was my mistake.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"No!\"",
+            "reason": "This word appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"I have a father.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"He raised me.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"He's my father!\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"Unfortunately, so am I.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"the-broken-hero-s-return.\"",
+            "reason": "This phrase appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"When\"",
+            "reason": "This word appears in the [30.96s-91.38s] range of the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The transcript segment contains \"you. you. That's not true!\"",
+            "reason": "This phrase appears only in the [29.22s-61.36s] range, which starts before the requested 30.96s start time.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The transcript segment contains \"When Eve pul.. narto-drama.\"",
+            "reason": "This phrase appears in the [31.24s-91.48s] range, which extends beyond the requested 91.38s end time.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'I had the chance to kill you back then' multiple times, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER explicitly states 'I was certain you wouldn't survive' multiple times, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes 'No!' as a standalone response in the transcript, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER explicitly states 'I have a father' multiple times, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER explicitly states 'He raised me' multiple times, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER explicitly states both 'He's my father!' and 'Unfortunately, so am I' in sequence, matching the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:03:01.958Z"
+}

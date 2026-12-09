@@ -1,0 +1,147 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0018|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0018",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6389,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 11,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"You're back.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"in no condition to fight.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I'm fine.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"They're my soldiers.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I can't leave them behind.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"They're my responsibility.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Outrider, where are you?\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"is for you.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What is this?\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Amazing.\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"This crystal can make me\"",
+            "reason": "Exact phrase appears in the 3.5–80.68s cited text; answer ends mid-sentence.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER contains the exact phrase \"You're back.\" at the beginning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states \"in no condition to fight\" which matches the nugget's claim that the speaker says this.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER contains the exact phrase \"I'm fine.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER contains the exact phrase \"They're my soldiers.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states \"I can't leave them behind\" which matches the nugget's claim about not leaving soldiers behind.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states \"They're my responsibility\" which matches the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER contains \"Outrider, where are you?\" and the garbled phrase \"is for you\" as noted in the nugget; the addressee ambiguity is acknowledged in the nugget itself.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER contains the exact phrase \"What is this?\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER contains the exact word \"Amazing.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER ends with \"This crystal can make me\" which matches the nugget's description of the cut-off sentence.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:22:39.059Z"
+}

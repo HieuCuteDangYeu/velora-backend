@@ -1,0 +1,136 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0075|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0075",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 12334,
+    "score": 0.8000000000000002,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8,
+        "faithfulness": 1,
+        "recall": 0.6,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters are in a stone room with arches.",
+            "reason": "The cited text at 80s explicitly states this exact description.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'fantasy characters' which matches 'costumed humanoid figures' in meaning and visibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'stone room with arches', matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the readable text 'This pathetic creature' that appears in the gold window.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8,
+        "faithfulness": 1,
+        "recall": 0.6,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters are in a stone room with arches.",
+            "reason": "The cited text at 80s explicitly states this exact description.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'fantasy characters' which matches 'costumed humanoid figures' in meaning and visibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'stone room with arches', matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the readable text 'This pathetic creature' that appears in the gold window.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.8,
+        "faithfulness": 1,
+        "recall": 0.6,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A group of fantasy characters are in a stone room with arches.",
+            "reason": "The cited text at 80s explicitly states this exact description.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'fantasy characters' which matches 'costumed humanoid figures' in meaning and visibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'stone room with arches', matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the readable text 'This pathetic creature' that appears in the gold window.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T16:03:07.378Z"
+}

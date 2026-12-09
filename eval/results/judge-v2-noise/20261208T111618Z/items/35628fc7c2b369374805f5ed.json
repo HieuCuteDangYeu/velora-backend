@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0009|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6635,
+    "score": 0.48333333333333334,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.48333333333333334,
+        "faithfulness": 0,
+        "recall": 0.9666666666666667,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment contains the quoted dialogue beginning with 'Leyen commands, Seize her' and continuing through 'on the blood that binds us.'",
+            "reason": "The cited text shows 'Leyen, seize her' (addressing Leyen) not 'Leyen commands'; the word 'commands' is not in the transcript and misattributes the speaker.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Leyen commands, \"Seize her. What is the meaning of this?\"' which matches the nugget's core claim about ordering seizure and asking the meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'I brought a peace offering!' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'breachwaith poison, forged in the sanded lands, punishable by eternal banishment' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'You just tried to murder my bondmate, under my own roof' which matches the nugget's claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'She is nothing! A lowborn weed choking the legacy of House Silverthorn!' which matches the nugget's quoted phrases.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I would do it again, a thousand times!' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes all three actions: 'strip you of your seat on the Silver Council, revoke your access to the family wards, and place you under house arrest pending trial for attempted murder of a bondmate' with the Lord authority claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'She was gonna pour that into my mouth and watch me die' which matches the nugget's claim about pouring poison into the speaker's mouth.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER includes 'I swear this on my mother's soul, on the undying stars, on the blood that binds us' but the oath is about the bondmate never touching the speaker again, not about never touching Leyen; the target of protection is incorrect.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:03:25.977Z"
+}

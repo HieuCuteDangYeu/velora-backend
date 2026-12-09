@@ -1,0 +1,107 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0020|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0020",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 12751,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker says that \"they control us through the media\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker urges listeners to \"believe only your own eyes\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker states \"I'm here to see one of your patients\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says \"Follow me\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker addresses someone as \"Mom?\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says \"I have been waiting for you\"",
+            "reason": "This exact phrase appears in the transcript text within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker mentions \"He was right in my...\"",
+            "reason": "The transcript shows this phrase continues as \"He was right in my hands\" within the cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: \"they control us through the media\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states exactly: \"believe only your own eyes\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states exactly: \"I'm here to see one of your patients\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states exactly: \"Follow me\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states both parts: \"addresses someone as 'Mom?'\" and \"says, 'I have been waiting for you'\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states the incomplete sentence: \"Finally, they mention, 'He was right in my...'\" with ellipsis indicating mid-sentence cutoff",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:04:28.407Z"
+}

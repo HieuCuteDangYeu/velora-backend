@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0080|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0080",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4832,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Three humanoid alien figures are visible",
+            "reason": "Cited text explicitly states 'Three humanoid alien figures'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One is a green female in the center",
+            "reason": "Cited text states 'one green female in the center'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Two others are on either side",
+            "reason": "Cited text states 'two others on either side'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The green female figure has golden jewelry",
+            "reason": "Cited text includes 'golden jewelry' describing the green female figure",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'one green female in the center', directly confirming a green-skinned humanoid figure at the center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'two others on either side' of the green female, confirming humanoid figures flanking the center figure, though it doesn't specify they are pale.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER makes no mention of an ornate room or any room setting; only describes the figures themselves.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'The green female figure has golden jewelry', confirming gold-colored accessories are visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not address readable text at all; it only describes visible figures and jewelry, leaving this claim unverified.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T21:11:10.278Z"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7823,
+    "score": 0.775,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.775,
+        "faithfulness": 0.75,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 4,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "Text states 'Under Imperial law, only the Emperor may produce offspring' in multiple segments within range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "Text states 'Lord Jade, you are under arrest' in multiple segments within range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a mention of the Planet overheating level 46%.",
+            "reason": "Text contains 'Planet overheating level 46%' in multiple segments within range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't have time. He's already started. Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return.\"",
+            "reason": "Cited text supports dialogue through 'Only you can help me' but does not include 'This is what you need. What is this? Press the button. The Broken Hero's Return.'",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law states that only the Emperor may produce offspring' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Lord Jade is under arrest' which matches the nugget's meaning of being told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Planet overheating level 46%' - exact match to the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes both quoted phrases: 'Mom, I'm sorry' and 'It's not your fault' in the dialogue section.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both 'My son' and 'My boy' in the quoted dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER continues the dialogue beyond where the gold window ends ('We don't have time...'), so it states content that was cut off mid-sentence in the source, contradicting the nugget's assertion that the rest is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:23:29.299Z"
+}

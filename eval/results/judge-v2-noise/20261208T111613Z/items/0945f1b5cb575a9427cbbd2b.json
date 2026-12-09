@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0082|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0082",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4485,
+    "score": 0.8035714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8035714285714286,
+        "faithfulness": 0.75,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white spacesuit with a black and red collar is visible",
+            "reason": "The cited visual text explicitly states this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man looks directly at the camera",
+            "reason": "The cited visual text explicitly states 'looks directly at the camera'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man has a serious expression",
+            "reason": "The cited visual text explicitly states 'with a serious expression'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The readable text is 'I hope you understand now spacesuit collar man'",
+            "reason": "The cited text shows 'I hope you understand now' and 'spacesuit collar man' as separate text elements, not as one continuous phrase.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a man' but does not mention a mustache; this detail is absent from the answer.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer explicitly states 'A man in a white spacesuit', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'black and red collar' but nugget specifies 'dark collar with red accents'; 'black and red' is more specific than 'dark with red accents' and matches the intent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states 'looks directly at the camera', which matches 'The man faces the camera'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes the readable text 'I hope you understand now' in the stated readable text section, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:19:11.217Z"
+}

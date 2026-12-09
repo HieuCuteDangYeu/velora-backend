@@ -1,0 +1,262 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0182|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 10139,
+    "score": 0.8333333333333334,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8333333333333334,
+        "faithfulness": 0.8,
+        "recall": 0.8666666666666667,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 35,
+        "supported": 28,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"She-human Vivian, Temptation why are there so She- many hickeys on your neck?\"",
+            "reason": "Transcript shows \"She-human Vivian, Temptation why are there so She- many hickeys on your neck?\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- Look at your arm. You have two more.\"",
+            "reason": "Transcript contains \"She- Look at your arm. You have two more.\" - supported in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- Was the man a monster?\"",
+            "reason": "Transcript shows \"She- Was the man a monster?\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- Well, I guess he couldn't get enough of me.\"",
+            "reason": "Transcript contains \"She- Well, I guess he couldn't get enough of me.\" - supported in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- You seem to really love this.\"",
+            "reason": "Transcript shows \"She- You seem to really love this.\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- Are you really going to let them use your body this way?\"",
+            "reason": "Transcript shows \"Are you really going to let them use your body this way?\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"She- Wake up, Sariah.\"",
+            "reason": "Transcript shows \"She- Wake up, Sariah.\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- This is our life now.\"",
+            "reason": "Transcript shows \"This is our life now.\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"She- No.\"",
+            "reason": "Transcript shows \"She- No.\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- There was no way I was gonna let that be my reality.\"",
+            "reason": "Transcript shows \"She- There was no way I was gonna let that be my reality.\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She- spread my legs for a stranger?\"",
+            "reason": "Transcript shows \"spread my legs for a stranger?\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"She- let just any man shove him side me like I was some toy?\"",
+            "reason": "Transcript shows \"let just any man shove him side me like I was some toy?\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"She- no way.\"",
+            "reason": "Transcript shows \"no way.\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"She- Sariah, step up. please.\"",
+            "reason": "Transcript shows \"Sariah, step up. please.\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"She- I can't attend to a client.\"",
+            "reason": "Transcript shows \"I can't attend to a client.\" without the \"She-\" prefix in the cited text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "\"what do you mean?\"",
+            "reason": "Transcript contains \"what do you mean?\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"you're in a brothel, you work.\"",
+            "reason": "Transcript contains \"you're in a brothel, you work.\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his savage wolf-race-human-temptation.\"",
+            "reason": "Transcript shows \"She calms his savage wolf-race-human-temptation.\" - exact match in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I have to do this.\"",
+            "reason": "Transcript contains \"I have to do this.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"For her.\"",
+            "reason": "Transcript contains \"For her.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Transcript contains \"He has to see her.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Transcript contains \"He has to understand.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Transcript contains \"Miranda, what are you doing here?\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Transcript contains \"Cornelius, please.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Transcript contains \"I've brought your child.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Transcript contains \"She's our baby.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Transcript contains \"Let's raise her together.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Transcript contains \"I can't do it alone.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Transcript contains \"What child?\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Transcript contains \"I told you to abort that thing.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Transcript contains \"Get out of here.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Transcript contains \"You're a monster!\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Transcript contains \"What sort of man abandons his own child?\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Transcript contains \"Shut up.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Transcript shows \"She calms his savage wolf.. narto-drama.\" - exact match in Episode 1 cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer includes the question about hickeys on the neck but omits the response \"It's not that many. Just about three.\"",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states \"She- Look at your arm. You have two more.\" exactly as specified.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes both \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states \"She- Wake up, Sariah.\" and \"This is our life now.\" but splits them across separate bullet points rather than as a continuous line.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes \"There was no way I was gonna let that be my reality.\" as specified.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes both \"I can't attend to a client.\" and \"you're in a brothel, you work.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states all four opening lines: \"I have to do this.\" \"For her.\" \"He has to see her.\" \"He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes \"I've brought your child.\" \"She's our baby.\" and \"Let's raise her together.\" as specified.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states both \"I told you to abort that thing.\" and \"What sort of man abandons his own child?\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:02:11.302Z"
+}

@@ -1,0 +1,257 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0188|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0188",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 8866,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 34,
+        "supported": 34,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 7: \"Darius's Okay, dinner is ready they're waiting for you at the table\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"Have a seat\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"Isn't this the whore Darius brought home?\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"Why is she having dinner with us?\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"Emily, don't say things like that.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"She's Darius guest.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"She's not his guest aunt.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"She's his mate his mate.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"What his mate is a whore?\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"that's enough.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"you don't have to use the cutlery, you can just use the spoon.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"mmm.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"for a few blissful seconds i forgot where i was.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"just lost in how delicious the food tasted.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"what the hell was that?\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 7: \"all this drama for nothing.\"",
+            "reason": "Text appears in the cited 0-59.94s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"I have to do this.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"For her.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"He has to see her.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"He has to understand.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"Miranda, what are you doing here?\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"Cornelius, please.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"I've brought your child.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"She's our baby.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"Let's raise her together.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"I can't do it alone.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"What child?\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"I told you to abort that thing.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"Get out of here.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"You're a monster!\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"What sort of man abandons his own child?\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"Shut up.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"She calms his savage wolf..\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1: \"narto-drama.\"",
+            "reason": "Text appears in the cited 0-58.48s range",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Darius's Okay, dinner is ready they're waiting for you at the table' as the opening of Episode 7's first segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'Isn't this the whore Darius brought home?' and 'Emily, don't say things like that' in Episode 7's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'She's Darius guest' and 'She's his mate his mate' and 'She's not his guest aunt' in Episode 7's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'you don't have to use the cutlery, you can just use the spoon' in Episode 7's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'for a few blissful seconds i forgot where i was' and 'just lost in how delicious the food tasted' in Episode 7's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand.' as the opening of Episode 1's first segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Miranda, what are you doing here?', 'I've brought your child', 'She's our baby', and 'Let's raise her together' in Episode 1's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'I told you to abort that thing' and 'Get out of here' in Episode 1's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'You're a monster!' and 'What sort of man abandons his own child?' in Episode 1's segment.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:11:04.690Z"
+}

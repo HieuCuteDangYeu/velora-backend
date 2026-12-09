@@ -1,0 +1,142 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7434,
+    "score": 0.7571428571428571,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7571428571428571,
+        "faithfulness": 0.7142857142857143,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 14,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "Transcript states 'Under Imperial law, only the Emperor may produce offspring' - supported with minor wording variation.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "Transcript explicitly states 'Lord Jade, you are under arrest.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a mention of 'Planet overheating level 46%.'",
+            "reason": "Transcript contains the exact phrase 'Planet overheating level 46%'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't.'",
+            "reason": "Transcript shows this sequence of words, though the final 'We don't' is incomplete in the cited range ending at 54.82s; the text shows 'We don't' at 54.68s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'He's already started.'",
+            "reason": "Transcript contains 'He's already started' at 2.62s-57.92s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'Who?'",
+            "reason": "Transcript contains 'Who?' at 3.02s-58.66s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'My father.'",
+            "reason": "Transcript contains 'My father' at 4.62s-59.66s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'Lord Jade.'",
+            "reason": "Transcript contains 'Lord Jade' at 6.86s-60.94s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'Your father?'",
+            "reason": "Transcript contains 'Your father?' at 7.82s-64.66s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'Only you can help me.'",
+            "reason": "Transcript contains 'Only you can help me' at 22.24s-66.64s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, 'This is what you need.'",
+            "reason": "The transcript provided does not contain the phrase 'This is what you need' within the cited range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Someone says, 'What is this?'",
+            "reason": "The transcript provided does not contain the phrase 'What is this?' within the cited range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Someone says, 'Press the button.'",
+            "reason": "The transcript provided does not contain the phrase 'Press the button' within the cited range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Someone says, 'The Broken Hero's Return.'",
+            "reason": "The transcript provided does not contain the phrase 'The Broken Hero's Return' as dialogue within the cited range.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law states that only the Emperor may produce offspring' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Lord Jade is under arrest' which matches the nugget's meaning of being told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'There is a mention of \"Planet overheating level 46%\"' which preserves the exact quantity.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes both quoted phrases: 'Mom, I'm sorry' and 'It's not your fault' from the same speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both 'My son' and 'My boy' spoken by the same speaker in sequence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not acknowledge the mid-sentence cutoff at 'We don't' or note that the rest of the statement is unstated; it presents the segment as complete.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:14:44.680Z"
+}

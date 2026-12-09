@@ -1,0 +1,331 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0009|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0009",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 22205,
+    "score": 0.7833333333333333,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7833333333333333,
+        "faithfulness": 1,
+        "recall": 0.5666666666666667,
+        "vitalRecall": 0.7,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "Breachwaith poison is punishable by eternal banishment.",
+            "reason": "Transcript states: 'breachwaith poison, forged in the sanded lands, punishable by eternal banishment.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The listener attempted to murder the speaker's bondmate inside the speaker's home.",
+            "reason": "Transcript states: 'You just tried to murder my bondmate, under my own roof.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls the bondmate a lowborn weed that threatens the legacy of House Silverthorn.",
+            "reason": "Transcript states: 'She is nothing! A lowborn weed choking the legacy of House Silverthorn!' (choking = threatens)",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker declares they would repeat the act a thousand times.",
+            "reason": "Transcript states: 'I would do it again, a thousand times!'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker, acting as Lord of House Silverthorn, strips the listener of their seat on the Silver Council.",
+            "reason": "Transcript states: 'By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker revokes the listener's access to the family wards.",
+            "reason": "Transcript states: 'revoke your access to the family wards'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker places the listener under house arrest pending trial for attempted murder of a bondmate.",
+            "reason": "Transcript states: 'place you under house arrest pending trial for attempted murder of a bondmate'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER does not mention Leyen being seized or the speaker asking 'what is the meaning of this'—it begins with the poison accusation.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not state that the listener brought a peace offering.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states breachwaith poison is punishable by eternal banishment but omits the comparison to shadow essence in moonbrath and the detail about forging in sanded lands.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly states 'breachwaith poison is punishable by eternal banishment,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states the listener 'attempted to murder the speaker's bondmate inside the speaker's home,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER paraphrases the bondmate as 'a lowborn weed that threatens the legacy of House Silverthorn' but changes 'choking' to 'threatens' and omits calling the bondmate 'nothing.'",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states the speaker 'would repeat the act a thousand times,' which matches the nugget's 'would do it again a thousand times.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER explicitly states all three actions: strips seat on Silver Council, revokes family wards access, and places under house arrest pending trial for attempted murder of a bondmate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER does not mention the bondmate planning to pour poison into the speaker's mouth or watch them die.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER does not state the speaker's oath on mother's soul, undying stars, and blood that binds them, nor the promise that the bondmate will never touch Leyen again.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7833333333333333,
+        "faithfulness": 1,
+        "recall": 0.5666666666666667,
+        "vitalRecall": 0.7,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "Breachwaith poison is punishable by eternal banishment.",
+            "reason": "Transcript states: 'breachwaith poison, forged in the sanded lands, punishable by eternal banishment.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The listener attempted to murder the speaker's bondmate inside the speaker's home.",
+            "reason": "Transcript states: 'You just tried to murder my bondmate, under my own roof.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls the bondmate a lowborn weed that threatens the legacy of House Silverthorn.",
+            "reason": "Transcript states: 'She is nothing! A lowborn weed choking the legacy of House Silverthorn!' (choking = threatening)",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker declares they would repeat the act a thousand times.",
+            "reason": "Transcript states: 'I would do it again, a thousand times!'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker, acting as Lord of House Silverthorn, strips the listener of their seat on the Silver Council.",
+            "reason": "Transcript states: 'By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker revokes the listener's access to the family wards.",
+            "reason": "Transcript states: 'revoke your access to the family wards'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker places the listener under house arrest pending trial for attempted murder of a bondmate.",
+            "reason": "Transcript states: 'place you under house arrest pending trial for attempted murder of a bondmate'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER does not mention Leyen being seized or the speaker asking 'what is the meaning of this'—it begins with the poison accusation.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not state that the listener brought a peace offering.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states breachwaith poison is punishable by eternal banishment but omits the comparison to shadow essence in moonbrath and the detail about forging in sanded lands.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly states 'breachwaith poison is punishable by eternal banishment,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states the listener 'attempted to murder the speaker's bondmate inside the speaker's home,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER paraphrases the bondmate as 'a lowborn weed that threatens the legacy of House Silverthorn' but changes 'choking' to 'threatens' and omits calling the bondmate 'nothing.'",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states the speaker 'would repeat the act a thousand times,' which matches the nugget's 'would do it again a thousand times.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER explicitly states all three actions: strips the listener of their seat on the Silver Council, revokes access to family wards, and places them under house arrest pending trial for attempted murder of a bondmate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER does not state that the bondmate was going to pour poison into the speaker's mouth; it only mentions the accusation of attempted murder.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER does not mention the speaker swearing on their mother's soul, the undying stars, or the blood that binds them.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7833333333333333,
+        "faithfulness": 1,
+        "recall": 0.5666666666666667,
+        "vitalRecall": 0.7,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "Breachwaith poison is punishable by eternal banishment.",
+            "reason": "Transcript states: 'breachwaith poison, forged in the sanded lands, punishable by eternal banishment.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The listener attempted to murder the speaker's bondmate inside the speaker's home.",
+            "reason": "Transcript states: 'You just tried to murder my bondmate, under my own roof.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls the bondmate a lowborn weed that threatens the legacy of House Silverthorn.",
+            "reason": "Transcript states: 'She is nothing! A lowborn weed choking the legacy of House Silverthorn!' (choking = threatening)",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker declares they would repeat the act a thousand times.",
+            "reason": "Transcript states: 'I would do it again, a thousand times!'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker, acting as Lord of House Silverthorn, strips the listener of their seat on the Silver Council.",
+            "reason": "Transcript states: 'By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker revokes the listener's access to the family wards.",
+            "reason": "Transcript states: 'revoke your access to the family wards'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker places the listener under house arrest pending trial for attempted murder of a bondmate.",
+            "reason": "Transcript states: 'place you under house arrest pending trial for attempted murder of a bondmate'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER does not mention Leyen being seized or the speaker asking 'what is the meaning of this'—it begins with the poison accusation.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not state that the listener brought a peace offering.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states breachwaith poison is punishable by eternal banishment but omits the comparison to shadow essence in moonbrath and the detail about forging in sanded lands.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly states 'breachwaith poison is punishable by eternal banishment,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states the listener 'attempted to murder the speaker's bondmate inside the speaker's home,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER paraphrases the bondmate as 'a lowborn weed that threatens the legacy of House Silverthorn' but changes 'choking' to 'threatens' and omits calling the bondmate 'nothing.'",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states the speaker 'would repeat the act a thousand times,' which matches the nugget's 'would do it again a thousand times.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER explicitly states all three actions: strips seat on Silver Council, revokes family wards access, and places under house arrest pending trial for attempted murder of a bondmate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER does not mention the bondmate planning to pour poison into the speaker's mouth or watch them die.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n10",
+            "reason": "The ANSWER does not state the speaker's oath on mother's soul, undying stars, and blood that binds them, nor the promise that the bondmate will never touch Leyen again.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:28:33.087Z"
+}

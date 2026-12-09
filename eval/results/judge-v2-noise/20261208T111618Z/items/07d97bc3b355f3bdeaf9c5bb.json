@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0077|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4864,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is standing outside, shielding her eyes from the sun.",
+            "reason": "The cited text at 43.491s states exactly this: 'A woman with long blonde hair standing outside, shielding her eyes from the sun.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible objects include a sun, a tree, and grass.",
+            "reason": "The cited text lists 'woman blonde hair sun tree grass', which includes sun, tree, and grass as visible elements.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'A woman with long blonde hair' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'standing outside' which directly matches the nugget about standing outdoors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'shielding her eyes from the sun' which describes the arm raised to forehead action.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly lists 'a tree' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly lists 'grass' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer separates 'readable text from objects' as instructed but does not mention any readable text, implying none is legible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:23:20.636Z"
+}

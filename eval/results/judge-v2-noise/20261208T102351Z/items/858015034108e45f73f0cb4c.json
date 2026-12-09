@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0175|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0175",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6454,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 13's opening segment mentions the Patriarch",
+            "reason": "The cited text contains multiple references to 'The Patriarch' in the first segment.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 13's opening segment mentions Darius",
+            "reason": "The cited text mentions 'Darius' multiple times throughout the first segment.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 13's opening segment mentions his uncontrollable wolf",
+            "reason": "The cited text states 'Darius has a problem with his wolf' and 'He cannot control his wolf', directly supporting this characterization.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a child",
+            "reason": "The cited text repeatedly references 'your child' and 'She's our baby', making the child central to the segment.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1's opening segment centers on accusations of abandonment",
+            "reason": "The cited text contains 'What sort of man abandons his own child?' and references to abortion, supporting abandonment as a central theme.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon.' - all elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The Patriarch killed my husband, Darius's father' - exact match to nugget content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy' - all details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf' - all key elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything' - both parts present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone' - all elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'Get out of here. You're a monster! What sort of man abandons his own child?' - all elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I told you to abort that thing' - exact match to nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:04:50.098Z"
+}

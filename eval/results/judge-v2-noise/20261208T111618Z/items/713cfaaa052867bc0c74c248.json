@@ -1,0 +1,127 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0187|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 18873,
+    "score": 0.9318181818181819,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9318181818181819,
+        "faithfulness": 1,
+        "recall": 0.8636363636363636,
+        "vitalRecall": 0.875,
+        "claims": 10,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 6 contains: \"Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care.\"",
+            "reason": "All text appears in Episode 6 citation (0.56-65.5s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.\"",
+            "reason": "All text appears in Episode 6 citation (0.56-65.5s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"She calms his savage wolf-drama. Don't touch me. We just want to remove the blanket and do as the alpha instructed.\"",
+            "reason": "All text appears in Episode 6 citation (0.56-65.5s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"You're wearables! Don't I come close to me! hear you're giving the maids a hard time. Would you like me to do what they're supposed to do instead?\"",
+            "reason": "All text appears in Episode 6 citation (0.56-65.5s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"What? Should I bathe you? No! How dare you say that to me! Why can't I? Aren't you the one who works at a brothel?\"",
+            "reason": "All text appears in Episode 6 citation (0.56-65.5s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"She calms his ass. Owned by the Alpha? They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?\"",
+            "reason": "All text appears in Episode 6 citation (0.56-65.5s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please.\"",
+            "reason": "All text appears in Episode 1 citation (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child?\"",
+            "reason": "All text appears in Episode 1 citation (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up.\"",
+            "reason": "All text appears in Episode 1 citation (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Text appears in Episode 1 citation (0-58.48s).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states all three instructions: remove blanket, shower properly, bring downstairs for dinner.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes both instructions: get clean clothes and handle with care.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states Bessie knew werewolves existed, never been closest to one, and been kidnapped by one.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Don't touch me' and 'Don't I come close to me' but does not state she says staff are giving maids a hard time; the ANSWER has the maids saying this to her instead.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Miranda brought the child, they should raise together, and she cannot do it alone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states Cornelius says 'What child?' and 'I told you to abort that thing' and 'Get out of here' and 'You're a monster!' but does not state he never knew of a child—he asks what child, which is different.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states Miranda asks 'What sort of man abandons his own child?' and Cornelius replies 'Shut up.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:02:30.175Z"
+}

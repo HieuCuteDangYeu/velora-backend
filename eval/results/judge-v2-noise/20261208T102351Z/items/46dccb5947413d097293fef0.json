@@ -1,0 +1,167 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0184|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0184",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7810,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 16,
+        "supported": 16,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 3 opens with \"She-Human Temptation Please. Don't make me do this.\"",
+            "reason": "Exact phrase appears at start of Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 states \"this particular client is one of the richest we've ever had\"",
+            "reason": "Exact phrase in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 states \"he's powerful and I will not keep him waiting\"",
+            "reason": "Exact phrase in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains \"She calms his savage wolf\"",
+            "reason": "Exact phrase appears in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains \"That trick's not gonna work today\"",
+            "reason": "Exact phrase in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains \"A single tear slipped down my cheek as swallowed me whole\"",
+            "reason": "Exact phrase in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains \"I was gonna spread my legs for a stranger\"",
+            "reason": "Exact phrase in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 contains \"If I open this door and you're not on the bed, I'll kill you\"",
+            "reason": "Exact phrase in Episode 3 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with \"I have to do this. For her.\"",
+            "reason": "Exact phrase at start of Episode 1 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"Miranda, what are you doing here? Cornelius, please. I've brought your child\"",
+            "reason": "Exact phrase in Episode 1 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"She's our baby. Let's raise her together\"",
+            "reason": "Exact phrase in Episode 1 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"I told you to abort that thing\"",
+            "reason": "Exact phrase in Episode 1 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"You're a monster! What sort of man abandons his own child?\"",
+            "reason": "Exact phrase in Episode 1 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"She calms his savage wolf\"",
+            "reason": "Exact phrase in Episode 1 cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 3 opens with a tense, threatening monologue about a wealthy client and violent commands",
+            "reason": "Cited text supports this characterization of Episode 3's opening content",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with an emotional plea about a child and accusations of abandonment",
+            "reason": "Cited text supports this characterization of Episode 1's opening content",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer includes the exact phrase \"Please. Don't make me do this\" in Episode 3's opening segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states \"this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes \"Now get up. My ch-chest\" and \"That trick's not gonna work today\" in Episode 3's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states \"A single tear slipped down my cheek\" and \"I was gonna spread my legs for a stranger\" matching the nugget's content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes the exact threat \"If I open this door and you're not on the bed, I'll kill you\" and orders \"Make sure to stay on the bed. Sit on the bed quickly.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes Episode 1's opening with \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer states \"Miranda, what are you doing here? Cornelius, please\" matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes \"I've brought your child. She's our baby. Let's raise her together. I can't do it alone.\" in Episode 1's segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer states \"I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child?\" matching all elements of the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:07:47.384Z"
+}

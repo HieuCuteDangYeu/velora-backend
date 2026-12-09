@@ -1,0 +1,72 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0091|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0091",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4190,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Man with dark hair wearing a black outfit; visible face, eyes, coat, and shirt.",
+            "reason": "The cited visual text explicitly describes a man with dark hair and black outfit, and lists face, eyes, hair, coat, and shirt as visible elements.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Man with dark hair wearing a black outfit' which describes a man, though does not explicitly use the word 'close-up' to characterize the shot.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'Man with dark hair' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states 'wearing a black outfit' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly states 'visible face, eyes' which matches the nugget requirement that visible face and eyes are named.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'coat, and shirt' which matches both clothing items named in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T16:09:37.664Z"
+}

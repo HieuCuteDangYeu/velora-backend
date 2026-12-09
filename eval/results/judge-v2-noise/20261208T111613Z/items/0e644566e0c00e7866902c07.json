@@ -1,0 +1,92 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0131|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0131",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 8547,
+    "score": 0.9423076923076923,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9423076923076923,
+        "faithfulness": 1,
+        "recall": 0.8846153846153846,
+        "vitalRecall": 0.9,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 41.88 seconds shows a man and woman standing in a luxurious bedroom with bed, nightstand, lamp, dress, and high heels",
+            "reason": "The VISUAL citation textInRange matches this description exactly",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment from 40.74 to 87.08 seconds includes dialogue about Sam's idea, gifts, Soria's room, a brothel visit, and returning gifts",
+            "reason": "The TRANSCRIPT citation textInRange reproduces the dialogue for the specified time range",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states \"A man and woman standing in a luxurious bedroom\" but omits the specific colors (black suit, pink dress) and does not describe the bedroom as ornate.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists all required items: bed, nightstands (implied by \"nightstand\"), lamps, and high heels.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes the exact statements: \"You're right\", \"Sam suggested the idea\", and \"But I bought them\".",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains both parts: \"You were coming out of Soria's room. What happened? I kissed Soria.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states \"You were coming out of Soria's room\" which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes: \"If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate\" (with transcription artifact \"I\").",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains: \"I happened to hear that you got gifts for that girl. I've told you to respect her name.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes the commands \"Come out! Right now! Return all the gifts and get your horned self out of this house!\" but does not explicitly state the speaker is addressed as Tarius and Darius.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:15:16.605Z"
+}

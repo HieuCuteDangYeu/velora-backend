@@ -1,0 +1,147 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0012|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9828,
+    "score": 0.6558441558441559,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.6558441558441559,
+        "faithfulness": 0.35714285714285715,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 14,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "me. You'll be alright. I got you.",
+            "reason": "Present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Comm power 33% Combat power 32%",
+            "reason": "Present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "32? You seriously think you're gonna replace Outrider with numbers like that?",
+            "reason": "Present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "You shouldn't try to replace Outrider.",
+            "reason": "Present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "For all his power, he still couldn't protect the people who mattered most.",
+            "reason": "Present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "What did you say?",
+            "reason": "The cited text ends at 'What' and does not include 'did you say?' within the range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Don't talk about Outrider like you knew him.",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "He And saved the world.",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "who are you? The cook? The janitor? Don't you have toilets to swab?",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Pick it up. We're training.",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "You'll never reach 40%.",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Your footwork's wrong. You're gonna plant your foot at the wrong angle. You'll lose your balance.",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Shut up.",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "How the hell did you know that was gonna happen?",
+            "reason": "Not present in the cited transcript segment [46.26s-115.96669s].",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states \"Comm power 33%\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states \"Combat power 32%\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains \"You seriously think you're gonna replace Outrider with numbers like that?\" which directly matches the nugget's paraphrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"You shouldn't try to replace Outrider\" which matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact reassurance \"You'll be alright. I got you.\" at the beginning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes \"32?\" as a standalone question line, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states \"For all his power, he\" but continues with \"And saved the world\" rather than ending mid-sentence as the nugget claims.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:22:48.887Z"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep3|rag-coverage-v6-enriched-20261014-01-0122",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0122",
+    "condition": "t0.7",
+    "answer": "The sampled frame at 40 seconds is a close-up of a man's face with dark hair and a black shirt.\n\nThe indexed speech segment at 0–44.8 seconds includes the following text: \"She-human Temptation She-human Temptation Miss! Darius is back! Darius! You've been away for so long! She-human Temptation Mom, it was just one week. It's I needed to clear my head. Your your wolf again. mate hasn't come out of her room once, Darius. There's You a way you look at her. don't look at her like she's your mate. You look at her indifferently. Nothing. Why is that? She's That's human. not\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "2d1521c4-631c-499f-8784-bf5580ea5041",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 10",
+        "startTime": 40,
+        "endTime": 40,
+        "quote": "A close-up of a man's face with dark hair and a black shirt face hair shirt"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "2d1521c4-631c-499f-8784-bf5580ea5041",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 10",
+        "startTime": 0,
+        "endTime": 44.8,
+        "quote": "Temptation She-human Temptation Miss! Darius is back! Darius! You've been away for so long! She-human Temptation Mom, it was just one week. It's I needed to clear my head. Your your wolf again. mate hasn't come out of her room once, Darius."
+      }
+    ],
+    "evidenceItems": 3
+  },
+  "savedAt": "2026-12-08T10:44:08.991Z"
+}

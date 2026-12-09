@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0036|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6965,
+    "score": 0.475,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.475,
+        "faithfulness": 0,
+        "recall": 0.95,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript says: \"Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into the Royal Guard Training Program as a prison guard. That place is gonna eat you alive. Especially with our new prisoner. Our former former commander. commander, Lord Jade.\"",
+            "reason": "The cited text supports the first part through \"prison guard\" but cuts off before \"That place is gonna eat you alive...Lord Jade\" which is not in the provided textInRange.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Then prove it!\" verbatim at the beginning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"What the fuck?\" verbatim in the second sentence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states \"You've got guts\" which directly conveys the speaker saying the listener has guts.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"And you've got talent\" which directly conveys the speaker saying the listener has talent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states \"You're accepted into the Royal Guard Training Program as a prison guard\" which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states \"That place is gonna eat you alive\" which conveys the speaker saying the place will eat the listener alive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER mentions \"Especially with our new prisoner\" but does not explicitly state this will make the place especially hard; the connection is implied but not stated.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:20:17.718Z"
+}

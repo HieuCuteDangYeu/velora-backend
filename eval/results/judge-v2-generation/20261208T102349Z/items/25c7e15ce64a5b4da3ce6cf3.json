@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0071",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0071",
+    "condition": "t0",
+    "answer": "A man with gray hair and a black outfit, wearing a silver cross necklace. Visible details include a silver cross necklace, a black coat, and a black shirt.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "08a0b60c-8bdb-47ae-800b-ee5f6bbc1ae5",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 6",
+        "startTime": 0.2,
+        "endTime": 0.2,
+        "quote": "A man with gray hair and a black outfit, wearing a silver cross necklace. silver cross necklace black coat black shirt gray hair"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:38:35.467Z"
+}

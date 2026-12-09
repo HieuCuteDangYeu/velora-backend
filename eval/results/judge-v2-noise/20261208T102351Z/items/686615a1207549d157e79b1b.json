@@ -1,0 +1,92 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0122|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0122",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6365,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "At 40 seconds, there is a close-up of a man's face with dark hair, wearing a black shirt.",
+            "reason": "Cited visual evidence directly states this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says the quoted dialogue from 0–44.8 seconds.",
+            "reason": "Cited transcript text matches the quoted speech in the answer.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A close‑up of a man's face with dark hair, wearing a black shirt' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER describes the visual but does not explicitly state that the frame's tags include 'face', 'hair', and 'shirt'; it only describes what is visible.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Miss! Darius is back! Darius! You've been away for so long!' which matches the nugget's content about greeting Darius and saying he is back after being away.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'it was just one week' and 'It's I needed to clear my head' which matches both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'Your your wolf again. mate hasn't come out of her room once, Darius' which conveys that the mate has not come out of her room once.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'You look at her indifferently' and 'don't look at her like she's your mate' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'Why is that?' which is the speaker asking why, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER ends with 'She's That's human. not' which shows garbled text containing 'human' and 'not', matching the nugget's description of unclear final words.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T19:08:40.361Z"
+}

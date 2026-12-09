@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0091",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0091",
+    "condition": "t0",
+    "answer": "A close-up of a man with dark hair and a black outfit. Visible details include face, eyes, hair, coat, shirt.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b4b89ad9-9feb-41c7-abdf-40af0e327d0f",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 11",
+        "startTime": 3.76,
+        "endTime": 3.76,
+        "quote": "A close-up of a man with dark hair and a black outfit. face eyes hair coat shirt"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:41:29.068Z"
+}

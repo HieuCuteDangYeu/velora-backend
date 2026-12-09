@@ -1,0 +1,196 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0098|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0098",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 15028,
+    "score": 0.8333333333333334,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 1,
+        "recall": 0.6666666666666666,
+        "vitalRecall": 0.625,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit stands behind bars",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Another person in a blue and red costume holds a gun that has blue lights",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The readable text is 'bars gun jumpsuit collar with red lights'",
+            "reason": "This exact phrase appears in the cited text as readable text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a man in a white jumpsuit stands behind bars' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'another person in a blue and red costume' but does not explicitly state that the man 'faces' this person; the facing relationship is not mentioned.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'another person in a blue and red costume holds a gun that has blue lights' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists readable text as 'bars gun jumpsuit collar with red lights' but does not include the text 'Then they lied to you' which is in the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'collar with red lights' in the readable text section, confirming visibility of this element.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 1,
+        "recall": 0.6666666666666666,
+        "vitalRecall": 0.625,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit stands behind bars",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Another person in a blue and red costume holds a gun that has blue lights",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The readable text is 'bars gun jumpsuit collar with red lights'",
+            "reason": "This exact phrase appears in the cited text as readable text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a man in a white jumpsuit stands behind bars' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'another person in a blue and red costume' but does not explicitly state that the man 'faces' this person; the facing relationship is not mentioned.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'another person in a blue and red costume holds a gun that has blue lights' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists readable text as 'bars gun jumpsuit collar with red lights' but does not include the text 'Then they lied to you' which is in the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'collar with red lights' in the readable text section, confirming visibility of this element.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 1,
+        "recall": 0.6666666666666666,
+        "vitalRecall": 0.625,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit stands behind bars",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Another person in a blue and red costume holds a gun that has blue lights",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The readable text is 'bars gun jumpsuit collar with red lights'",
+            "reason": "This exact phrase appears in the cited text as readable text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a man in a white jumpsuit stands behind bars' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'another person in a blue and red costume' but does not explicitly state that the man 'faces' this person; the facing relationship is not mentioned.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'another person in a blue and red costume holds a gun that has blue lights' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists readable text as 'bars gun jumpsuit collar with red lights' but does not include the text 'Then they lied to you' which is in the gold window.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'collar with red lights' in the readable text section, confirming visibility of this element.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T19:06:53.319Z"
+}

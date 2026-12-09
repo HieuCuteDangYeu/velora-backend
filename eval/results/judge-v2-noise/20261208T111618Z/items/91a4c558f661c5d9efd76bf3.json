@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0095|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4871,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white outfit stands beside a desk",
+            "reason": "The cited visual text explicitly states this: 'A man in a white outfit stands beside a desk'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He is looking at a holographic projection of another man's head",
+            "reason": "The cited visual text explicitly states: 'looking at a holographic projection of another man's head'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Readable text includes 'My lord,'",
+            "reason": "The cited text contains 'My lord,' as a readable line in the frame",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The words 'desk lamp phone tablet chair bookshelf curtains hologram' are visible",
+            "reason": "The cited text lists these exact words: 'desk lamp phone tablet chair bookshelf curtains hologram'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man in a white outfit stands beside a desk' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'looking at a holographic projection of another man's head' verbatim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Readable text includes: \"My lord,\"' which matches the nugget requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'desk lamp phone tablet chair bookshelf curtains' but omits 'hologram' from the objects; nugget requires all six items.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:27:30.616Z"
+}

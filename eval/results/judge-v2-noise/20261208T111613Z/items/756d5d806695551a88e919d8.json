@@ -1,0 +1,72 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0076|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0076",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4142,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 1,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A man in a black suit stands behind a woman in a red dress.",
+            "reason": "Directly stated in the cited text at 56.92s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include red dress and black suit.",
+            "reason": "The cited text explicitly lists 'red dress black suit' as visible details.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'A man in a black suit stands behind a woman in a red dress' and 'black suit', confirming the man in black suit is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER explicitly states 'A man in a black suit stands behind a woman in a red dress' and 'red dress', confirming the woman in red dress is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER explicitly states 'A man in a black suit stands behind a woman in a red dress', directly confirming the spatial relationship.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER mentions 'red dress and black suit' but does not mention window curtains, which are listed in the GOLD_WINDOW but absent from the ANSWER.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:16:51.995Z"
+}

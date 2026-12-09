@@ -1,0 +1,52 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0004|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0004",
+    "answerType": "QUOTE",
+    "ms": 6855,
+    "score": 0.25,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.25,
+        "faithfulness": 0,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 9.52–62.28 seconds is \"grew up here. Get away from me.\"",
+            "reason": "The phrase appears in the cited text but is not a complete sentence starting at 9.52s; it is a continuation of earlier dialogue (\"he grew up here\").",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer includes 'Get away from me.' but also includes 'grew up here.' first, contradicting the nugget's claim that 'Get away from me.' is the first complete sentence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:27:36.923Z"
+}

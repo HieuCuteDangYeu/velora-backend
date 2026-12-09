@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0126|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0126",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6508,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "At 71.88 seconds, a humanoid figure with a wolf's head and body covered in black fur stands in a hospital room.",
+            "reason": "Exact match in cited visual evidence at 71.88s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "At 71.88 seconds, the figure is surrounded by four black dogs.",
+            "reason": "Exact match in cited visual evidence at 71.88s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment contains the dialogue \"I'll take you to the hospital. Just hold on. Don't shift. Don't lose it here. I'm taking Darius to the hospital. He's bleeding out, man. One of the Patriarch's men attacked him. Sam, how is Darius? Nothra's Daria. I-I don't know what is wrong with Mr. Darius. He's-he's-he's acting like a lunatic. Seuss? that's the name of his wolf!\"",
+            "reason": "All quoted dialogue appears verbatim in the cited transcript at 42.88–88.28s.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A humanoid figure with a wolf's head and body covered in black fur stands in a hospital room surrounded by four black dogs.' This matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER does not describe fur on shoulders/arms or exposed chest/abdomen; it only mentions 'body covered in black fur' without anatomical detail.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention any wound on the humanoid's arms or body.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER mentions 'hospital room' and 'four black dogs' but does not explicitly mention a hospital bed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'I'm taking Darius to the hospital. He's bleeding out, man. One of the Patriarch's men attacked him.' This matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Just hold on. Don't shift' and 'I-I don't know what is wrong with Mr. Darius.' This matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'He's-he's-he's acting like a lunatic.' This matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states: 'Seuss? that's the name of his wolf!' This matches the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:26:35.366Z"
+}

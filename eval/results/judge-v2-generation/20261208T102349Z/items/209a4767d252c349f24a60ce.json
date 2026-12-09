@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0078",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0078",
+    "condition": "t0",
+    "answer": "A woman with blonde hair and bangs wearing a black shirt and white apron is visible, along with a cup, tray, curtains, and a window.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "3fcecbb4-5042-4438-a6aa-d6fcd2fe204b",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 12",
+        "startTime": 28,
+        "endTime": 28,
+        "quote": "A woman with blonde hair and bangs wearing a black shirt and white apron cup tray curtains window"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:39:39.195Z"
+}

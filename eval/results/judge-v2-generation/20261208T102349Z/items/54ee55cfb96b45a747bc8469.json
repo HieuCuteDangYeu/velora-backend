@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep2|rag-coverage-v6-enriched-20261014-01-0041",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "condition": "t0.7",
+    "answer": "Imperial law states that only the Emperor may produce offspring. Lord Jade is under arrest. The planet is at overheating level 46%. A speaker says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't\". Later, someone says, \"not your fault. My son. My boy. Mom, listen to me. We don't have time. He's already started. Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return\".",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "e81967f4-0938-433f-99b6-39afcd9c415b",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 40",
+        "startTime": 0.54,
+        "endTime": 54.82,
+        "quote": "Imperial law, only the Emperor may produce offspring. Lord Jade, you are under arrest. Really? Planet overheating level 46% Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-08T10:38:11.639Z"
+}

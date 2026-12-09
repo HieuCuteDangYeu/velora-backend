@@ -1,0 +1,132 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0129|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0129",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5086,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 10,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 84.92 seconds shows three women sweeping leaves on a grassy area.",
+            "reason": "The cited visual text at 84.92s states exactly this: 'Three women sweeping leaves on a grassy area'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The frame shows a broom apron dress building trees leaves.",
+            "reason": "The cited visual text includes 'broom apron dress building trees leaves' as part of the frame description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment includes 'Oh, Kifana. You know we were like....'",
+            "reason": "The cited transcript at 62.88–114.9s begins with these exact words.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'I'm here for something from the present and the future.'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'Kifana what's happened?'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'at the orphanage, we worked everyday.'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'when I turned 19, the woman who ran it loaded some of us into a van and we were at the brothel.'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'it wasn't by choice.'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'hey, you're not gonna say anything.'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment includes 'I feel much better now, I'm heading to work.'",
+            "reason": "This phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Three women sweeping leaves on a grassy area' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'broom apron dress building trees leaves' which includes all objects mentioned in the nugget (broom, apron, dress, trees, leaves).",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'at the orphanage, we worked everyday' which states the speaker worked every day at an orphanage.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'when I turned 19, the woman who ran it loaded some of us into a van and we were at the brothel' matching all key details of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'it wasn't by choice' which directly matches the nugget's statement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Kifana what's happened?' which shows the speaker addressing Kifana and asking what has happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'hey, you're not gonna say anything' which matches the nugget's statement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'I feel much better now, I'm heading to work' which matches the nugget's description of what the speaker says.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:27:21.168Z"
+}

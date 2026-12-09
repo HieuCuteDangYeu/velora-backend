@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0135|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5660,
+    "score": 0.9772727272727273,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9772727272727273,
+        "faithfulness": 1,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 48 seconds, the frame shows a man and woman in a dimly lit room.",
+            "reason": "The VISUAL citation at [48s-48s] directly states this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "At 48 seconds, the frame shows a man, woman, red dress, cross necklace, window, and bed.",
+            "reason": "The VISUAL citation textInRange includes these visual details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment at 0.38–59.98 seconds includes the quoted dialogue from 'Was this really happening?' through 'Wait, why are you?'",
+            "reason": "The TRANSCRIPT citation [0.38s-59.98s] contains the exact quoted text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man and woman in a dimly lit room' which directly matches the nugget's visible description.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists all six tags: man, woman, red dress, cross necklace, window, bed, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact speech: 'Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly?' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains all four commands: 'Get your clothes off', 'Turn around', 'I want you on your hands and knees', 'Face me with your ass' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'was he.. British? but his accent wasn't British. what did he mean?' which covers the British accent question and 'what did he mean' but lacks explicit connection to the man.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'was this man a maniac?' which directly matches the nugget's question about whether the man was a maniac.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes all three lines: 'come with me right now', 'In the lead!', and 'Why are you? Wait, why are you?' as specified in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact line 'She calms his savage wolf mate.' as stated in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:23:38.411Z"
+}

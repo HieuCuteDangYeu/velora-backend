@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0015|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0015",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5404,
+    "score": 0.96875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.96875,
+        "faithfulness": 1,
+        "recall": 0.9375,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The transcript segment 27.18–84.76 seconds contains the words: \"with this. Well, What are you planning? Now we'll have some fun. Move. What if we try this? Hey, stop! Is that supposed to happen? I can't breathe! You did this. You're gonna regret this. Then\"",
+            "reason": "The exact quoted sequence appears verbatim in the [27.18s-84.76s] textInRange entry.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer contains the exact phrase \"What are you planning?\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer contains the exact phrase \"Now we'll have some fun.\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer contains the word \"Move.\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains the exact phrase \"What if we try this?\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer contains \"Hey, stop!\" but the nugget specifies the speaker \"shouts\" this; the answer does not indicate the manner of delivery.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer contains the exact phrase \"Is that supposed to happen?\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains the exact phrase \"I can't breathe!\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer contains the exact phrase \"You did this.\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer contains the exact phrase \"You're gonna regret this.\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "Answer ends with \"Then\" which matches the nugget's statement that the segment ends on the unfinished word \"Then\".",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:27:36.702Z"
+}

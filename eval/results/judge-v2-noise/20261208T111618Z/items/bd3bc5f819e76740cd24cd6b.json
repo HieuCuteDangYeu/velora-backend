@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0173|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0173",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6264,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 11 first indexed segment contains the dialogue from \"Mr. Darius, it's high time you left my room\" through \"the moment she touched me, it stopped.\"",
+            "reason": "The quoted text matches the textInRange provided for the Episode 11 citation (1.12s-44.18s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 first indexed segment contains the dialogue from \"I have to do this. For her\" through \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "The quoted text matches the textInRange provided for the Episode 1 citation (0s-58.48s).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Mr. Darius, it's high time you left my room. I'm not leaving.' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'You know how I always feel restless, like my wolf is always hungry for blood' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'But the moment she touched me, it stopped' referring to the restlessness stopping upon touch.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Get off of me, you pervert! Just because you brought me home doesn't mean you can touch me without my permission' matching all elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood' but says 'My wolf doesn't feel so restless' earlier, partially matching the nugget's phrasing.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'What child? I told you to abort that thing. Get out of here' matching the nugget's core elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'You're a monster! What sort of man abandons his own child? Shut up' matching all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'She calms his savage wolf' matching the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:28:38.968Z"
+}

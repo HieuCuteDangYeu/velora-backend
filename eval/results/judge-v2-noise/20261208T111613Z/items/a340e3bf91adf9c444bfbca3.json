@@ -1,0 +1,92 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0098|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0098",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 3865,
+    "score": 0.9722222222222222,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9722222222222222,
+        "faithfulness": 1,
+        "recall": 0.9444444444444444,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit stands behind bars.",
+            "reason": "Cited text explicitly states this visual detail.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man is facing another person in a blue and red costume.",
+            "reason": "Cited text explicitly describes this spatial relationship and the other person's appearance.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The other person is holding a gun with blue lights.",
+            "reason": "Cited text explicitly states the gun and blue lights.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text visible is \"Then they lied to you.\"",
+            "reason": "This exact phrase appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text visible includes \"bars gun jumpsuit collar with red lights\".",
+            "reason": "This phrase appears in the cited text as readable text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man in a white jumpsuit stands behind bars' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'facing another person in a blue and red costume' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'holding a gun with blue lights' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists readable text including '\"Then they lied to you.\"' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER mentions 'collar with red lights' in the text list but does not explicitly state it is visible as an object in the scene description.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:20:16.534Z"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0134|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0134",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6544,
+    "score": 0.8571428571428572,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8571428571428572,
+        "faithfulness": 1,
+        "recall": 0.7142857142857143,
+        "vitalRecall": 0.875,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress is looking down",
+            "reason": "Cited visual text states 'A woman in a red dress looking down'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She wears a gold necklace",
+            "reason": "Cited visual text includes 'gold necklace'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She stands before a window with red curtains",
+            "reason": "Cited visual text states 'window red curtains'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker describes the client as one of the richest they have ever had",
+            "reason": "Cited transcript states 'this particular client is one of the richest we've ever had'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says they will not keep him waiting",
+            "reason": "Cited transcript states 'I will not keep him waiting'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They note a single tear slipping down their cheek",
+            "reason": "Cited transcript states 'A single tear slipped down my cheek'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They feel compelled to spread their legs for a stranger",
+            "reason": "Cited transcript states 'I was gonna spread my legs for a stranger'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They urge the other person to stay on the bed",
+            "reason": "Cited transcript states 'Make sure to stay on the bed' and 'Sit on the bed quickly'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They warn that if the door is opened while the other is not on the bed, they will kill them",
+            "reason": "Cited transcript states 'If I open this door and you're not on the bed, I'll kill you'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A woman in a red dress is looking down' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER mentions 'gold necklace and stands before a window with red curtains' covering all three elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not include the plea 'Please. Don't make me do this.' from the speech.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'the speaker describes the client as one of the richest and most powerful they have ever had and says they will not keep him waiting' matching all key details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention 'get up', the trick that 'won't work today', or 'calms his savage wolf'.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'a single tear slipping down their cheek' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'feeling compelled to spread their legs for a stranger' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'urge the other person to stay on the bed' but omits 'sit on the bed quickly'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'they will kill them' if 'the door is opened while the other is not on the bed' matching the threat.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER does not indicate the speech is cut off mid-sentence; it presents a complete final threat.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T19:14:47.557Z"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0077|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0077",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4902,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible",
+            "reason": "Directly stated in cited text: 'A woman with long blonde hair'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She is standing outside",
+            "reason": "Directly stated in cited text: 'standing outside'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She is shielding her eyes from the sun",
+            "reason": "Directly stated in cited text: 'shielding her eyes from the sun'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A sun is visible",
+            "reason": "Listed in cited text: 'sun' appears in the object list",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A tree is visible",
+            "reason": "Listed in cited text: 'tree' appears in the object list",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Grass is visible",
+            "reason": "Listed in cited text: 'grass' appears in the object list",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'A woman with long blonde hair' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'standing outside' which directly matches the nugget about standing outdoors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'shielding her eyes from the sun' which describes raising an arm to the forehead/eyes area.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly lists 'a tree' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly lists 'grass' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer separates 'readable text from objects' as instructed but lists no readable text, implying none is legible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:16:57.643Z"
+}

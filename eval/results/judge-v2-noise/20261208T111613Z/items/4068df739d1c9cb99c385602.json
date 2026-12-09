@@ -1,0 +1,112 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0135|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5893,
+    "score": 0.8333333333333333,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8333333333333333,
+        "faithfulness": 0.6666666666666666,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 48 seconds, there is a man and woman in a dimly lit room.",
+            "reason": "The cited visual text at 48s states 'A man and woman in a dimly lit room.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man is wearing a red dress.",
+            "reason": "The cited visual text lists 'red dress' but does not specify who is wearing it; the text does not confirm the man wears the red dress.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The man is wearing a cross necklace.",
+            "reason": "The cited visual text lists 'cross necklace' but does not specify who is wearing it; attribution to the man is not stated.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "There is a window visible.",
+            "reason": "The cited visual text at 48s includes 'window' as a visible element.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a bed visible.",
+            "reason": "The cited visual text at 48s includes 'bed' as a visible element.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes the quoted lines provided in the answer.",
+            "reason": "The cited transcript text (0.38–59.98s) contains all the quoted lines verbatim as presented in the answer.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man and woman in a dimly lit room' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists all six tags: man, woman, red dress, cross necklace, window, and bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact lines about whether this was really happening, losing virginity to a stranger in a cold room not walked into willingly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes all four commands: 'Get your clothes off', 'Turn around', 'I want you on your hands and knees', 'Face me with your ass'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'was he.. British? but his accent wasn't British. what did he mean?' matching the nugget's content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes the exact line 'was this man a maniac?' from the speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes all three lines: 'come with me right now', 'In the lead!', and 'Why are you? Wait, why are you?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact line 'She calms his savage wolf mate' in the speech summary.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:22:04.466Z"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0093|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0093",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 3985,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "There are a woman and a man sitting at a dinner table.",
+            "reason": "The cited text explicitly states 'A woman and a man sitting at a dinner table.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible objects include a wine glass, a plate, a suit jacket, and a pearl necklace.",
+            "reason": "The cited text lists all four objects: 'wine glass plate suit jacket pearl necklace'.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a woman and a man sitting at a dinner table' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer explicitly lists 'a wine glass' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer explicitly lists 'a plate' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly lists 'a suit jacket' among visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly lists 'a pearl necklace' among visible objects.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:28:03.171Z"
+}

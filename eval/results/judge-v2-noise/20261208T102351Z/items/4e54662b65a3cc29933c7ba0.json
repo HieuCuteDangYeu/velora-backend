@@ -1,0 +1,92 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0187|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 5490,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Episode 6 opening begins with instructions about Bessie, blankets, and explicit werewolf references.",
+            "reason": "Cited text contains 'Hors Bessie. Get her out of that blanket' and 'Alpha? As in werewolf, Alpha?' confirming these elements.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening begins with a plea about a child and moral condemnation.",
+            "reason": "Cited text contains 'I've brought your child. She's our baby' (plea about child) and 'You're a monster! What sort of man abandons his own child?' (moral condemnation).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 and Episode 1 show different narrative focuses.",
+            "reason": "The two cited transcripts demonstrate distinct narrative directions: Episode 6 focuses on household instructions and werewolf discovery, while Episode 1 focuses on a child custody conflict and abandonment.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states the Alpha tells men to take Bessie out of blanket, make sure she showers, and bring her downstairs to dinner—all three elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'Get her clean clothes. And handle her with care' as direct quotes from Episode 6 opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes Bessie: 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one'—all elements match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not mention Bessie telling staff not to touch her, not to come close, or giving maids a hard time; these statements are absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Miranda tells Cornelius she brought his child, they should raise together, and she cannot do it alone—all three elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes Cornelius: 'I told you to abort that thing. Get out of here. You're a monster!'—all three responses present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes Miranda's question 'What sort of man abandons his own child?' and Cornelius's reply 'Shut up'—both present.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:09:06.458Z"
+}

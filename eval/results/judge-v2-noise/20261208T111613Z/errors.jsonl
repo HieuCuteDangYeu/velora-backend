@@ -1,0 +1,8 @@
+{"id":"old|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0188|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 11pm (Asia/Ho_Chi_Minh)","at":"2026-12-08T11:16:17.844Z"}
+{"id":"old|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0038|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:00.502Z"}
+{"id":"old|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0013|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:09.720Z"}
+{"id":"old|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0093|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:17.698Z"}
+{"id":"v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0093|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:26.514Z"}
+{"id":"old|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0013|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:37.000Z"}
+{"id":"v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0093|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:45.438Z"}
+{"id":"v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0038|1","error":"claude judge failed (exit 1): You've hit your 5-hour limit · resets 9am (Asia/Ho_Chi_Minh)","at":"2026-12-08T21:12:53.008Z"}

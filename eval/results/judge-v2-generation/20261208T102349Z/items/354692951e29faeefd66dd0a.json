@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0034",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0034",
+    "condition": "t0",
+    "answer": "\"good! Now, let's deal with the rest.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b8db0346-ee33-4dfe-9b9a-869f741f13ec",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 8",
+        "startTime": 94.12534,
+        "endTime": 154.98535,
+        "quote": "good!"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-08T10:36:35.276Z"
+}

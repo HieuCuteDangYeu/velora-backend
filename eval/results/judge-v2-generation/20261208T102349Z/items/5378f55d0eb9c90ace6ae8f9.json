@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0074",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0074",
+    "condition": "t0",
+    "answer": "A hospital room scene with a man lying in bed, an older woman and a younger woman standing beside him. Visible objects include a hospital bed monitor, power outlets, and a chair.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "12cbdd68-1747-46c6-b49f-563706240058",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 15",
+        "startTime": 64,
+        "endTime": 64,
+        "quote": "A hospital room scene with a man lying in bed, an older woman and a younger woman standing beside him. hospital bed monitor power outlets chair"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:39:09.239Z"
+}

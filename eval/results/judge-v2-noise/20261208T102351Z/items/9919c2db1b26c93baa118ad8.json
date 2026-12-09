@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0041|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7286,
+    "score": 0.975,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.975,
+        "faithfulness": 1,
+        "recall": 0.95,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with a statement about Imperial law that only the Emperor may produce offspring.",
+            "reason": "The cited text opens with 'Under Imperial law, only the Emperor may produce offspring.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "An arrest declaration is made to Lord Jade.",
+            "reason": "The text states 'Lord Jade, you are under arrest.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character reacts with 'Really?'",
+            "reason": "The word 'Really?' appears in the transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A planet overheating level of 46% is mentioned.",
+            "reason": "The text states 'Planet overheating level 46%'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A mother apologizes, saying it is not her fault.",
+            "reason": "The text contains 'Mom, I'm sorry. It's not your fault.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The mother refers to her child as 'my son' and 'my boy'.",
+            "reason": "The text includes both 'My son' and 'My boy' in sequence.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The mother urges him to listen.",
+            "reason": "The text states 'Mom, listen to me.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment ends with an unfinished statement 'We don't'.",
+            "reason": "The final range [0.54s-54.82s] ends with 'We don't', matching the cited range endpoint.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law that only the Emperor may produce offspring' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'arrest declaration to Lord Jade' which matches the nugget that Lord Jade is told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'planet overheating level of 46%' matching the nugget's quantity exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'A mother apologizes, saying it is not her fault' but attributes these statements to the mother, while the nugget specifies a speaker says both phrases; the ANSWER does not clearly state both phrases are from the same speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'refers to her child as \"my son\" and \"my boy\"' matching the nugget's quoted phrases.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'ending with an unfinished statement \"We don't\"' which correctly captures that the segment ends mid-sentence with this phrase.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:14:04.511Z"
+}

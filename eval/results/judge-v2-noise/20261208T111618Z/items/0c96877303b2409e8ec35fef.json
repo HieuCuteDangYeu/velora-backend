@@ -1,0 +1,72 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0100|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0100",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4499,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a red dress standing in a doorway is visible at 44 seconds",
+            "reason": "The cited visual text explicitly describes this scene",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The visible text is 'doorway woman red dress high heels'",
+            "reason": "The cited text range includes this exact phrase as the text in range",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'A woman in a red dress standing in a doorway', confirming a woman is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'A woman in a red dress', confirming the woman wears a red dress.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states 'standing in a doorway', confirming the woman is in a doorway.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER mentions 'high heels' in the visible text section, confirming the woman wears high heels.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:23:27.976Z"
+}

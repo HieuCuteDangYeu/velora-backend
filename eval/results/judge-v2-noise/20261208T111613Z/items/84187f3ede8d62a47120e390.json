@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0123|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5882,
+    "score": 0.9833333333333334,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9833333333333334,
+        "faithfulness": 1,
+        "recall": 0.9666666666666667,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 61.4 seconds shows a bed with a dark blue comforter and pillows, and a gray upholstered headboard.",
+            "reason": "The cited VISUAL evidence at [61.4s-61.4s] explicitly states this exact description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The frame shows bed headboard comforter pillows curtains window.",
+            "reason": "The cited VISUAL evidence lists these visual elements in the frame.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment from 21.9 to 81.48 seconds includes the dialogue from 'my permission' through 'He killed my father.'",
+            "reason": "The cited TRANSCRIPT evidence for [21.9s-81.48s] contains this exact quoted dialogue.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes: 'you mean to tell me that just by touching your mate, Serenia, your wolf, felt calm? Yes, and that's something I don't understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'We've tried everything, Dante. Spells, shamas, potions, chains. None of it works.' (note: 'shamas' appears to be a transcription variant of 'shamans')",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes: 'Patriarch strikes again. Here on Adeba Street, four werewolves were killed.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'Their hearts ripped out and their heads nowhere to...be found.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes: 'The patriarch didn't just hate werewolves, he loathed them.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states: 'He killed my father.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:19:21.362Z"
+}

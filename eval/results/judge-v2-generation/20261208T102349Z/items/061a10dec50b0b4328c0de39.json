@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0031",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0031",
+    "condition": "t0",
+    "answer": "\"House Dawn Weaver. the insult is unforgivable.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "aa24b2f0-6487-4edc-87ac-64cdc4468304",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Silver Bind Episode 8",
+        "startTime": 30.6,
+        "endTime": 81.38,
+        "quote": "the insult is unforgivable."
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-08T10:36:03.564Z"
+}

@@ -1,0 +1,157 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0003|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0003",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 14921,
+    "score": 0.9861111111111112,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9861111111111112,
+        "faithfulness": 1,
+        "recall": 0.9722222222222222,
+        "vitalRecall": 1,
+        "claims": 13,
+        "supported": 13,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment says 'illegal transfer of a First Age sacred artifact'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says '3. Conspiracy to defraud the bloodline verification'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'The penalty for these crimes individually is eternal bannement'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'Collectively, soul-shedding'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'How do you plead? I don't plead. I confess'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'Everything Lord Arestok said is true'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'I gave the Dawnstar gem to the Shadow Wraith'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'I tried to destroy Lutharia Greenmon's standing'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'Not because she was unworthy, but because I was'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'I was so consumed by envy that I became the very thing I claimed to disguise'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'Someone who uses darkness to destroy her. to get what she wants'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'Serethine Dawnweaver, your confession is noted but the law demands consequence'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says 'Before I pronounce sentence, is there anyone who wishes to speak on your behalf? I do'",
+            "reason": "Exact phrase appears in the cited 20.58-84.26s text",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'illegal transfer of a First Age sacred artifact' as a charge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Conspiracy to defraud the bloodline verification' as another charge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'The penalty for these crimes individually is eternal bannement' (spelled 'bannement' not 'banishment').",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Collectively, soul-shedding' as the collective penalty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact quote 'I don't plead. I confess.' in response to the plea question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'Everything Lord Arestok said is true' as part of the confession.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I gave the Dawnstar gem to the Shadow Wraith' as a confession.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was.' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I was so consumed by envy that I became the very thing I claimed to disguise.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER attributes the confession-noted statement and consequence demand to 'Serethine Dawnweaver' but the gold window shows this is spoken by a judge/authority figure, not Serethine; the nugget incorrectly attributes the statement.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:01:18.479Z"
+}

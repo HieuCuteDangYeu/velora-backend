@@ -1,0 +1,92 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0124|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0124",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 12571,
+    "score": 0.9772727272727273,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9772727272727273,
+        "faithfulness": 1,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 21.48 seconds, a woman in a pink dress and a maid with a tray of pastries and a teapot are visible.",
+            "reason": "The visual citation explicitly describes this exact scene with supporting visual tags.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment (0.56–84.02 seconds) includes the dialogue quoted in the answer.",
+            "reason": "The transcript citation contains the exact dialogue reproduced in the answer's summary.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a pink dress and a maid with a tray of pastries and a teapot' — exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the core claim: 'He didn't touch me like the others would have. He just stayed there, his eyes locked' on the speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states mates are 'something sacred to them, like a soulmate' and questions why chosen as mate.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes Soria's exact statement: 'Alpha Darius is my master, and since you're his mate, you're also my master.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER confirms 'eight days already' and urging to 'explore the gardens' but doesn't explicitly state confinement to room.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states both: 'Did you see the way that Emily girl made trash out of me?' and 'I never want to step out again.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes: 'Mrs. Opeon has asked to see you' and 'why would Darius's mom want to see me?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states: 'I know you haven't wanted to leave your room since dinner' and 'Emily, she was a bit rude to you. and for that I'm truly sorry.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:02:15.167Z"
+}

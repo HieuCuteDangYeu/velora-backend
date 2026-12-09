@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0039|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 4827,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The indexed transcript segment spanning 12.42–69.58 seconds says: \"system. Yes, my lord. planet overheating level 14% Stop this! There are billions of people down Neil! there! Children, families, don't do this! all of this just to kill him. You're willing to destroy an entire\"",
+            "reason": "The cited text at [12.42s-69.58s] contains exactly this quoted passage.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'planet overheating level 14%' which matches the nugget's claim about the planet overheating level being at 14%.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'Stop this!' which matches the nugget's statement that someone says this phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'There are billions of people down' which matches the nugget's claim about billions of people being down there.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Children, families, don't do this!' which matches the nugget's statement about addressing children and families and telling them not to do this.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'all of this just to kill him' which exactly matches the nugget's quoted phrase.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Yes, my lord.' at the beginning, matching the nugget's statement about this reply to a system prompt.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER ends with 'You're willing to destroy an entire' which matches the nugget's statement about this line being cut off mid-sentence.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:03:27.112Z"
+}

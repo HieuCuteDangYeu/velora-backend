@@ -1,0 +1,272 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0175|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0175",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 9077,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 37,
+        "supported": 37,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"The Patriarch again.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript at start.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I'm sorry, Mrs. Opaline.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I'm sure the police will find him soon.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"It's been years, Soraya.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"The Patriarch killed my husband, Darius's father.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Werewolves are supposed to take the throne of Alpha at 20.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"But Darius, he had to take it at 16.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He was still a boy, and suddenly the weight of everything was shoved\"",
+            "reason": "Phrase appears in Episode 13 transcript but is incomplete/cut off.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his wulf onto on his his shoulders.\"",
+            "reason": "Phrase appears in Episode 13 transcript with apparent transcription errors (\"wulf\", \"onto on his his\").",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I hate the patriarch so much.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"And I am glad Darius has taken that path too.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He hates the patriarch more than anything.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Darius has a problem with his wolf.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"From the first time he shifted, his wolf didn't seem normal.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"It's a grustless, untamed, restless.\"",
+            "reason": "Phrase appears in Episode 13 transcript (likely transcription error for \"graceless\" or similar).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He cannot control his wolf.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I remembered accusing him of going to a brothel.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his wife.\"",
+            "reason": "Phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I'm just letting you know.\"",
+            "reason": "Exact phrase appears in Episode 13 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Please, stick by\"",
+            "reason": "Phrase appears in Episode 13 transcript but is incomplete/cut off.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I have to do this.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"For her.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his savage wolf..\"",
+            "reason": "Phrase appears in Episode 1 transcript (with trailing punctuation).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'The Patriarch again,' 'I'm sorry, Mrs. Opaline,' and 'I'm sure the police will find him soon' for Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'The Patriarch killed my husband, Darius's father' for Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'Werewolves are supposed to take the throne of Alpha at 20' and 'But Darius, he had to take it at 16' and 'He was still a boy' for Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'From the first time he shifted, his wolf didn't seem normal,' 'It's a grustless, untamed, restless,' and 'He cannot control his wolf' for Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I hate the patriarch so much' and 'He hates the patriarch more than anything' for Episode 13.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'I've brought your child,' 'She's our baby,' and 'I can't do it alone' for Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I have to do this,' 'For her,' 'He has to see her,' and 'He has to understand' for Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'Get out of here,' 'You're a monster!' and 'What sort of man abandons his own child?' for Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I told you to abort that thing' for Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:27:44.912Z"
+}

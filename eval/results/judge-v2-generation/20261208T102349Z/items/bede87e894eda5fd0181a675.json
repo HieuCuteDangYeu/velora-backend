@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0079",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0079",
+    "condition": "t0",
+    "answer": "A man and woman face each other in an ornate hallway. The frame shows a chandelier, door, windows, and a black and white floor.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "4bfdf52f-a23c-41ac-af8d-0dda188ab272",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 8",
+        "startTime": 36,
+        "endTime": 36,
+        "quote": "A man and woman face each other in an ornate hallway. chandelier door windows black and white floor"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:39:44.364Z"
+}

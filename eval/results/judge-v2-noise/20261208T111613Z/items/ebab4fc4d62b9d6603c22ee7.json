@@ -1,0 +1,52 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0019|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0019",
+    "answerType": "QUOTE",
+    "ms": 6212,
+    "score": 0.25,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.25,
+        "faithfulness": 0,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 12.38–57.34 seconds is \"go of? No.\"",
+            "reason": "The first complete sentence is \"No.\" alone; \"go of?\" is a fragment from the prior question, not part of the first complete sentence.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER quotes 'go of? No.' but the nugget claims the answer is just 'No.' - the ANSWER includes additional text before 'No.' that is not part of the nugget's stated answer.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:22:22.277Z"
+}

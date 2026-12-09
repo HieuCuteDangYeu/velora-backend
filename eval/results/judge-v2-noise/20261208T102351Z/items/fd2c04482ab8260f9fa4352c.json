@@ -1,0 +1,82 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0073|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5515,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.75,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible",
+            "reason": "Directly stated in the cited text at 34.033s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The woman is wearing a gold armor outfit",
+            "reason": "Directly stated in the cited text at 34.033s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A group of people in the background is visible",
+            "reason": "Directly stated in the cited text at 34.033s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "No readable text is visible",
+            "reason": "The cited text includes 'She's going to give him his offspring' and 'gold armor woman people in background' which are readable text, contradicting the claim",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'a woman with long blonde hair' in the Objects section.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER explicitly states the woman is 'wearing a gold armor outfit' in the Objects section.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER explicitly states 'a group of people in the background' in the Objects section.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER correctly indicates '(none)' for readable text, confirming the line is not visible on screen, matching the nugget's assertion.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T11:16:15.826Z"
+}

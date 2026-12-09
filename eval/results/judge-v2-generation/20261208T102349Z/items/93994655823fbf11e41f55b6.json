@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0042",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0042",
+    "condition": "t0",
+    "answer": "\"me? Because I've waited for this day for a very long time. Why are you so gentle with me? Because it's you. Count this marriage is only a matter of convenience. You don't owe me anything. I'll be an obedient wife who stays out of trouble. Never overstepping, never coveting What your heart. I want from you is never your obedience. It's your heart. But we've only known each other a day. I want you. From night on, you belong only to me.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "e90fca1b-1d4e-47af-8848-b9012edc8f41",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The abandoned human girl Episode 3",
+        "startTime": 19.38,
+        "endTime": 72.84,
+        "quote": "me? Because I've waited for this day for a very long time. Why are you so gentle with me? Because it's you. Count this marriage is only a matter of convenience. You don't owe me anything. I'll be an obedient wife who stays out of trouble."
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-08T10:38:18.582Z"
+}

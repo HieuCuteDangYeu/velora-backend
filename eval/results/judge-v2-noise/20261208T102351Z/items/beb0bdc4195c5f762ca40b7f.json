@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0036|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0036",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5966,
+    "score": 0.8571428571428572,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8571428571428572,
+        "faithfulness": 0.7142857142857143,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment says \"Then prove it!\"",
+            "reason": "This exact phrase appears multiple times in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says \"What the fuck?\"",
+            "reason": "This exact phrase appears in the cited transcript text (e.g., '[14.6s-65.08s]').",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says \"You've got guts.\"",
+            "reason": "This exact phrase appears in the cited transcript text (e.g., '[20.64s-74.08s]').",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says \"And you've got talent.\"",
+            "reason": "This exact phrase appears in the cited transcript text (e.g., '[22.46s-76.18s]').",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says \"You're accepted into the Royal Guard Training Program as a prison guard.\"",
+            "reason": "This exact phrase appears in the cited transcript text (e.g., '[29.04s-81.1s]').",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The segment says \"That place is gonna eat you alive.\"",
+            "reason": "The cited transcript text is truncated at '[31.68s-82.24s]' and does not contain the complete phrase 'That place is gonna eat you alive.' The text shows 'That place' but cuts off before the rest.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The segment says \"Especially with our new prisoner.\"",
+            "reason": "This phrase does not appear in the provided cited transcript text, which ends mid-sentence.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER directly quotes \"Then prove it!\" matching the nugget's stated dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER directly quotes \"What the fuck?\" matching the nugget's stated exclamation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER quotes \"You've got guts.\" which directly states the listener has guts.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes \"And you've got talent.\" which directly states the listener has talent.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER quotes \"You're accepted into the Royal Guard Training Program as a prison guard.\" matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes \"That place is gonna eat you alive.\" which matches the speaker saying the place will eat the listener alive.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER quotes \"Especially with our new prisoner.\" which states the place will be especially hard because of a new prisoner.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:11:35.305Z"
+}

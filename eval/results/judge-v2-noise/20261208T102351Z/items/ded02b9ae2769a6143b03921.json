@@ -1,0 +1,117 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0172|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0172",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6745,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 10 opens with chaotic exclamations about Darius returning",
+            "reason": "Transcript contains 'Darius is back! Darius! You've been away for so long!' which supports this characterization.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 10 references a week",
+            "reason": "Transcript explicitly states 'Mom, it was just one week.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 10 references a wolf",
+            "reason": "Transcript contains 'Your your wolf again. mate' and 'don't look at her like she's your mate' and 'She's That's human. not' which reference wolf/mate concepts.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with a solemn declaration to act for a child",
+            "reason": "Transcript begins with 'I have to do this. For her. He has to see her. He has to understand' followed by 'I've brought your child.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 mentions a baby",
+            "reason": "Transcript explicitly states 'She's our baby.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 mentions moral conflict",
+            "reason": "Transcript contains 'You're a monster! What sort of man abandons his own child?' and 'I told you to abort that thing' which express moral conflict.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Darius is back, was away for one week, and needed to clear his head—all details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Your mate hasn't come out of her room once, Darius' directly from Episode 10.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'You don't look at her like she's your mate. You look at her indifferently' and 'Nothing'—all key details present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Why is that?' which is Darius's question in response to the criticism.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Miranda says 'I've brought your child' and 'She's our baby. Let's raise her together'—all elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes both 'I can't do it alone' and 'She's our baby'—both parts of the nugget are stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I told you to abort that thing. Get out of here'—both the abortion reference and order to leave are present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'You're a monster! What sort of man abandons his own child?'—both Miranda's statements are present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes Cornelius's response 'Shut up' directly from Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:03:26.207Z"
+}

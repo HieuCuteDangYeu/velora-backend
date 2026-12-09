@@ -1,0 +1,132 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0123|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6627,
+    "score": 0.9833333333333334,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9833333333333334,
+        "faithfulness": 1,
+        "recall": 0.9666666666666667,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 61.4 seconds, there is a bed with a dark blue comforter and pillows, and a gray upholstered headboard.",
+            "reason": "The visual citation at 61.4s explicitly states this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker expresses confusion about a situation where touching his mate, Serenia, caused his wolf to calm.",
+            "reason": "The transcript states 'just by touching your mate, Serenia, your wolf, felt calm?' and 'I'm just... confused.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He does not understand why this happens.",
+            "reason": "The transcript says 'Yes, and that's something I don't understand.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He usually feels restless and his wolf is always hungry for blood.",
+            "reason": "The transcript states 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He mentions that despite trying everything—spells, shamas, potions, chains—nothing works.",
+            "reason": "The transcript says 'We've tried everything, Dante. Spells, shamas, potions, chains. None of it works.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He brings up the Patriarch striking again.",
+            "reason": "The transcript contains 'Patriarch strikes again.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The Patriarch killed four werewolves on Adeba Street with their hearts ripped out and heads nowhere to be found.",
+            "reason": "The transcript states 'Here on Adeba Street, four werewolves were killed. Their hearts ripped out and their heads nowhere to be sure to be found.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The patriarch didn't just hate werewolves, he loathed them.",
+            "reason": "The transcript explicitly states 'The patriarch didn't just hate werewolves, he loathed them.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He killed the speaker's father.",
+            "reason": "The transcript states 'He killed my father.'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'he usually feels restless and his wolf is always hungry for blood' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'the moment she touched me, it stopped' referring to the restlessness, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states he was asked about touching Serenia calming his wolf, he says yes, and 'he does not understand' why.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'spells, shamas, potions, chains—nothing works' but says 'shamas' instead of 'shamans'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states: 'Patriarch strikes again...four werewolves were killed' on 'Adeba Street' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'Their hearts ripped out and their heads nowhere to be found' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states: 'The patriarch didn't just hate werewolves, he loathed them' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states: 'He killed my father' matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:23:59.339Z"
+}

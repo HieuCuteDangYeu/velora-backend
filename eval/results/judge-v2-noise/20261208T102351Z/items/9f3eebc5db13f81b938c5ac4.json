@@ -1,0 +1,331 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0135|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 23241,
+    "score": 0.7272727272727272,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7272727272727273,
+        "faithfulness": 1,
+        "recall": 0.45454545454545453,
+        "vitalRecall": 0.5,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "A man and woman are in a dimly lit room",
+            "reason": "Directly stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A man is visible",
+            "reason": "Stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A woman is visible",
+            "reason": "Stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A red dress is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A cross necklace is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A window is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A bed is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken text includes 'I said get your clothes off'",
+            "reason": "Exact phrase appears in the TRANSCRIPT citation at 0.38-59.98s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken text includes 'She calms his savage wolf mate'",
+            "reason": "Exact phrase appears in the TRANSCRIPT citation at 0.38-59.98s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man and woman in a dimly lit room' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists all six tags: man, woman, red dress, cross necklace, window, bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not include the speaker's questions about losing virginity, the stranger, or the cold room; only states 'I said get your clothes off.'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'I said get your clothes off' but omits the commands to turn around, get on hands and knees, and face the speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention questions about whether the man was British or accent details.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not include the question about whether the man was a maniac.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include any of the three lines: 'come with me right now', 'In the lead!', or 'Why are you? Wait, why are you?'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'She calms his savage wolf mate' which matches the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.7272727272727273,
+        "faithfulness": 1,
+        "recall": 0.45454545454545453,
+        "vitalRecall": 0.5,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "A man and woman are in a dimly lit room",
+            "reason": "Directly stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A man is visible",
+            "reason": "Stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A woman is visible",
+            "reason": "Stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A red dress is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A cross necklace is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A window is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A bed is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken text includes 'I said get your clothes off'",
+            "reason": "Exact phrase appears in the TRANSCRIPT citation at 0.38-59.98s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken text includes 'She calms his savage wolf mate'",
+            "reason": "Exact phrase appears in the TRANSCRIPT citation at 0.38-59.98s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man and woman in a dimly lit room' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists all six tags: man, woman, red dress, cross necklace, window, bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not include the speaker's questions about losing virginity, the stranger, or the cold room; only states 'I said get your clothes off.'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'I said get your clothes off' but omits the commands to turn around, get on hands and knees, and face the speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention questions about whether the man was British or accent details.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not include the question about whether the man was a maniac.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include any of the three lines: 'come with me right now', 'In the lead!', or 'Why are you? Wait, why are you?'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'She calms his savage wolf mate' which matches the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "score": 0.7272727272727273,
+        "faithfulness": 1,
+        "recall": 0.45454545454545453,
+        "vitalRecall": 0.5,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "A man and woman are in a dimly lit room",
+            "reason": "Directly stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A man is visible",
+            "reason": "Stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A woman is visible",
+            "reason": "Stated in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A red dress is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A cross necklace is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A window is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A bed is visible",
+            "reason": "Listed in the VISUAL citation at 48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken text includes 'I said get your clothes off'",
+            "reason": "Exact phrase appears in the TRANSCRIPT citation at 0.38-59.98s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken text includes 'She calms his savage wolf mate'",
+            "reason": "Exact phrase appears in the TRANSCRIPT citation at 0.38-59.98s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man and woman in a dimly lit room' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists all six tags: man, woman, red dress, cross necklace, window, bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not include the speaker's questions about losing virginity, the stranger, or the cold room; only states 'I said get your clothes off.'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'I said get your clothes off' but omits the commands to turn around, get on hands and knees, and face the speaker.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention questions about whether the man was British or accent details.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not include the question about whether the man was a maniac.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not include any of the three lines: 'come with me right now', 'In the lead!', or 'Why are you? Wait, why are you?'",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'She calms his savage wolf mate' which matches the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:02:01.120Z"
+}

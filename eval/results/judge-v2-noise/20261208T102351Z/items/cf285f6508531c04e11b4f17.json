@@ -1,0 +1,306 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0123|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0123",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 18859,
+    "score": 0.7666666666666666,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7666666666666666,
+        "faithfulness": 1,
+        "recall": 0.5333333333333333,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "A bed with a dark blue comforter and pillows is visible at 61.4 seconds",
+            "reason": "The cited visual evidence explicitly describes a bed with dark blue comforter and pillows at this timestamp",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A gray upholstered headboard is visible at 61.4 seconds",
+            "reason": "The cited visual evidence explicitly describes a gray upholstered headboard at this timestamp",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment contains the phrase 'my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped.'",
+            "reason": "This exact sequence appears in the cited transcript range 21.9–81.48 seconds",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the question and affirmative response but omits the explicit 'I don't understand why' statement; only 'I'm just... confused' is present.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'We've tried everything, Dante. Spells, shamas, potions, chains. None of it works.' (note: 'shamas' appears to be a transcription error for 'shamans').",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not include the news report about the Patriarch striking again and killing four werewolves on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the victims' hearts being ripped out or heads not being found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not state that the patriarch loathed werewolves or the distinction between hating and loathing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7666666666666666,
+        "faithfulness": 1,
+        "recall": 0.5333333333333333,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "There is a bed with a dark blue comforter and pillows",
+            "reason": "Exact match in VISUAL citation at 61.4s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a gray upholstered headboard",
+            "reason": "Exact match in VISUAL citation at 61.4s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'my permission'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'She-I-I didn't get She-You it'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'look displeased'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'I'm just... confused'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'You know how I always feel restless, like my wolf is always hungry for blood'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'But the moment she touched me, it stopped'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the question and affirmative response but omits the explicit 'I don't understand why' statement; only 'I'm just... confused' is present.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'We've tried everything, Dante. Spells, shamas, potions, chains. None of it works.' (note: 'shamas' appears to be a transcription error for 'shamans').",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not include the news report about the Patriarch striking again and killing four werewolves on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the victims' hearts being ripped out or heads not being found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not state that the patriarch loathed werewolves or the distinction between hating and loathing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7666666666666666,
+        "faithfulness": 1,
+        "recall": 0.5333333333333333,
+        "vitalRecall": 0.5833333333333334,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 4
+        },
+        "claimList": [
+          {
+            "claim": "There is a bed with a dark blue comforter and pillows",
+            "reason": "Exact match in VISUAL citation at 61.4s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a gray upholstered headboard",
+            "reason": "Exact match in VISUAL citation at 61.4s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'my permission'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'She-I-I didn't get She-You it'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'look displeased'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'I'm just... confused'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'You know how I always feel restless, like my wolf is always hungry for blood'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech includes 'But the moment she touched me, it stopped'",
+            "reason": "Exact phrase appears in TRANSCRIPT citation at 21.9–81.48s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states exactly: 'A bed with a dark blue comforter and pillows, and a gray upholstered headboard.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'You know how I always feel restless, like my wolf is always hungry for blood.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states: 'But the moment she touched me, it stopped.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the question and affirmative response but omits the explicit 'I don't understand why' statement; only 'I'm just... confused' is present.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states: 'We've tried everything, Dante. Spells, shamas, potions, chains. None of it works.' (note: 'shamas' appears to be a transcription error for 'shamans').",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not include the news report about the Patriarch striking again and killing four werewolves on Adeba Street.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention the victims' hearts being ripped out or heads not being found.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not state that the patriarch loathed werewolves or the distinction between hating and loathing.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention that the patriarch killed the speaker's father.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T19:08:58.997Z"
+}

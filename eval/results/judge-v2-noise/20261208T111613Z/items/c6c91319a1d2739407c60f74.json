@@ -1,0 +1,107 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0178|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 13437,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 16 (0-41.98s) opens with: \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "This exact text appears at the start of the cited transcript range [0s-41.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 (0-58.48s) opens with: \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child.\"",
+            "reason": "This text appears at the start of the cited transcript range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 continues: \"She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster!\"",
+            "reason": "This text appears in the cited transcript range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 ends with: \"What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+            "reason": "This text appears at the end of the cited transcript range [0s-58.48s].",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Darius? On a wheelchair? How did this happen?' which directly matches the nugget's description of opening with a question about Darius being in a wheelchair and how it happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the line 'It's a long story' which matches the nugget's requirement that Episode 16 has a line saying it is a long story.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains 'Sariah, please take him upstairs' which directly matches the nugget's requirement about asking Sariah to take him upstairs.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Sam, a sister' which matches the nugget's requirement that Episode 16 has a line referring to Sam as a sister.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' which directly matches all three components of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Miranda, what are you doing here?' which directly matches the nugget's requirement of confronting Miranda with this question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I've brought your child. She's our baby. Let's raise her together' which matches all three required elements: bringing his child, that the baby is theirs, and raising her together.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes both 'I can't do it alone' and 'What child?' but these are spoken by different characters in the transcript, not by the same character as the nugget implies.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER contains 'I told you to abort that thing' and 'You're a monster! What sort of man abandons his own child?' which matches both required statements about aborting the child and calling someone a monster for abandoning his child.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:11:30.332Z"
+}

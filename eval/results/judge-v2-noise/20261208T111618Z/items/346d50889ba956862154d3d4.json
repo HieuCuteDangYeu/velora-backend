@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0071|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0071",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 3808,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man with gray hair and a black outfit, wearing a silver cross necklace is visible at 0.2 seconds.",
+            "reason": "The cited text at [0.2s-0.2s] directly states: 'A man with gray hair and a black outfit, wearing a silver cross necklace.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A silver cross necklace is visible.",
+            "reason": "The cited text explicitly lists 'silver cross necklace' in the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A black coat is visible.",
+            "reason": "The cited text explicitly lists 'black coat' in the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A black shirt is visible.",
+            "reason": "The cited text explicitly lists 'black shirt' in the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Gray hair is visible.",
+            "reason": "The cited text explicitly lists 'gray hair' in the visible details.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'A man with gray hair and a black outfit' at the beginning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER directly states 'gray hair' both in the opening phrase and in the visible details list.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER lists both 'black coat' and 'black shirt' in the visible details section.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER explicitly mentions 'silver cross necklace' twice: in the opening description and in the visible details list.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T07:04:40.626Z"
+}

@@ -1,0 +1,702 @@
+[
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0002",
+  "expectedOutput": {
+   "referenceAnswer": "the title and are there even more twists waiting for us tonight? Let the real game begin. The Broken Hero's Return Are you sure he'll come? Absolutely, he won't be able to resist. He's addicted to"
+  },
+  "goldText": "[reel:029ae2f5-d0c4-4cb6-993d-6bfb365ebe27:chunk:15 8s-63.9s] the title and are there even more twists waiting for us tonight? Let the real game begin. The Broken Hero's Return Are you sure he'll come? Absolutely, he won't be able to resist. He's addicted to"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0003",
+  "expectedOutput": {
+   "referenceAnswer": "illegal transfer of a First Age sacred artifact. 3. Conspiracy to defraud the bloodline verification. The penalty for these crimes individually is eternal bannement. Collectively, soul-shedding. How do you plead? I don't plead. I confess. Everything Lord Arestok said is true. I gave the Dawnstar gem to the Shadow Wraith. I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was. I was so consumed by envy that I became the very thing I claimed to disguise. Someone who uses darkness to destroy her. to get what she wants. Serethine Dawnweaver, your confession is noted but the law demands consequence. Before I pronounce sentence, is there anyone who wishes to speak on your behalf? I do."
+  },
+  "goldText": "[reel:05054714-22c7-4995-9bd0-16a200fdf978:chunk:1 20.58s-84.26s] illegal transfer of a First Age sacred artifact. 3. Conspiracy to defraud the bloodline verification. The penalty for these crimes individually is eternal bannement. Collectively, soul-shedding. How do you plead? I don't plead. I confess. Everything Lord Arestok said is true. I gave the Dawnstar gem to the Shadow Wraith. I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was. I was so consumed by envy that I became the very thing I claimed to disguise. Someone who uses darkness to destroy her. to get what she wants. Serethine Dawnweaver, your confession is noted but the law demands consequence. Before I pronounce sentence, is there anyone who wishes to speak on your behalf? I do."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0004",
+  "expectedOutput": {
+   "referenceAnswer": "Get away from me."
+  },
+  "goldText": "[reel:1a94295c-387d-4610-983e-072e5a08e41d:chunk:3 9.52s-62.28s] grew up here. Get away from me. No one is coming to save you, EVE. So right now, you're mine. Man, this is so weird. Why would you eat that? I know, right? Don't The Broken"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0005",
+  "expectedOutput": {
+   "referenceAnswer": "Man, this is so weird. Why would you eat that? I know, right? Don't The Broken Hero's Return kill them! We need them alive! That was tough. I told you it's gonna be easy. Riturn Come"
+  },
+  "goldText": "[reel:1a94295c-387d-4610-983e-072e5a08e41d:chunk:23 32.8s-122.87734s] Man, this is so weird. Why would you eat that? I know, right? Don't The Broken Hero's Return kill them! We need them alive! That was tough. I told you it's gonna be easy. Riturn Come"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0006",
+  "expectedOutput": {
+   "referenceAnswer": "powerful? What the fuck? Rerr! Honestly, I've wanted to renovate at this dump for years. So, thank you. I don't care who you are. With power like yours, I could conquer any nation I wanted. Crush"
+  },
+  "goldText": "[reel:1e618437-eb30-408a-bed6-b1d8178f8610:chunk:31 10.02s-77.82s] powerful? What the fuck? Rerr! Honestly, I've wanted to renovate at this dump for years. So, thank you. I don't care who you are. With power like yours, I could conquer any nation I wanted. Crush"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0007",
+  "expectedOutput": {
+   "referenceAnswer": "you're Outrider?"
+  },
+  "goldText": "[reel:2bb70b22-1d43-4eda-882a-0572392a1f00:chunk:1 10.3s-48.6s] Hero's Return Wait... you're Outrider? All this time? It was you? Then why hide it? every time I interfere, every time I use his powers, someone I love gets hurt. Don't tell Eve. I promise. Me too. Thank you."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0008",
+  "expectedOutput": {
+   "referenceAnswer": "bitch. What do you say? Should I cut her neck now, or after you refuse? When Eve pul... When Eve pul-drama. Wake the commander. Now. Qtar! Give Lord Jade. We it to me. found the crystal."
+  },
+  "goldText": "[reel:2bdd89f6-3c62-4364-836d-3d43228b66c1:chunk:18 13.84s-81.96s] bitch. What do you say? Should I cut her neck now, or after you refuse? When Eve pul... When Eve pul-drama. Wake the commander. Now. Qtar! Give Lord Jade. We it to me. found the crystal."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0009",
+  "expectedOutput": {
+   "referenceAnswer": "Leyen, seize her. What is the meaning of this? I brought a peace offering! Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment. You just tried to murder my bondmate, under my own roof. She is nothing! A lowborn weed choking the legacy of House Silverthorn! I would do it again, a thousand times! By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council, revoke your access to the family wards, and place you under house arrest pending trial for attempted murder of a bondmate to this No! house. She was going to kill me. She was gonna pour that into my mouth and watch me die. She will never touch you again. I swear this on my mother's soul, on the undying stars, on the blood that binds us."
+  },
+  "goldText": "[reel:2c902c34-f2c3-48fe-89b3-c3b35640ef28:chunk:1 41.66s-96.48s] Leyen, seize her. What is the meaning of this? I brought a peace offering! Shadow essence in the moonbrath was one thing, but this, is breachwaith poison, forged in the sanded lands, punishable by eternal banishment. You just tried to murder my bondmate, under my own roof. She is nothing! A lowborn weed choking the legacy of House Silverthorn! I would do it again, a thousand times! By the authority vested in me as Lord of House Silverthorn, I hereby strip you of your seat on the Silver Council, revoke your access to the family wards, and place you under house arrest pending trial for attempted murder of a bondmate to this No! house. She was going to kill me. She was gonna pour that into my mouth and watch me die. She will never touch you again. I swear this on my mother's soul, on the undying stars, on the blood that binds us."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0010",
+  "expectedOutput": {
+   "referenceAnswer": "It's been a long time, my old friend."
+  },
+  "goldText": "[reel:30c6c8af-856b-44c9-86fa-9806d93eadb4:chunk:14 0.82s-51.6s] him with everything you've got! It's been a long time, my old friend. The Broken Hero's Return Impossible. He's alive. He's on Earth. My lord, everything all right? Shall we begin draining the crystal? No. Don't"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0011",
+  "expectedOutput": {
+   "referenceAnswer": "you wanna do, sweetheart? Are you okay? You're dead, bitch! The Broken Hero's Return Fucking freak. Hey, stay with me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think"
+  },
+  "goldText": "[reel:330056f4-4b23-4311-8ade-bb09574c540f:chunk:20 9.62s-74.56s] you wanna do, sweetheart? Are you okay? You're dead, bitch! The Broken Hero's Return Fucking freak. Hey, stay with me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0012",
+  "expectedOutput": {
+   "referenceAnswer": "me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he"
+  },
+  "goldText": "[reel:330056f4-4b23-4311-8ade-bb09574c540f:chunk:39 46.26s-115.96669s] me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0013",
+  "expectedOutput": {
+   "referenceAnswer": "Outrider with numbers like that?"
+  },
+  "goldText": "[reel:330056f4-4b23-4311-8ade-bb09574c540f:chunk:59 75.22s-123.16669s] Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he still couldn't protect the people who mattered most. What did you say? Don't talk about Outrider like you knew him."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0014",
+  "expectedOutput": {
+   "referenceAnswer": "Hero's Return It's... Outrider Oh, finally that's not a good idea. Shiroffs Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Impressive. Yee-ah! I see the powers really are hereditary. Unfortunately, I'm going to have to end"
+  },
+  "goldText": "[reel:416ddf44-4960-4680-982b-dd7d711122a4:chunk:25 2.42s-94.5s] Hero's Return It's... Outrider Oh, finally that's not a good idea. Shiroffs Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Yee-ah! Impressive. Yee-ah! I see the powers really are hereditary. Unfortunately, I'm going to have to end"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0015",
+  "expectedOutput": {
+   "referenceAnswer": "with this. Well, What are you planning? Now we'll have some fun. Move. What if we try this? Hey, stop! Is that supposed to happen? I can't breathe! You did this. You're gonna regret this. Then"
+  },
+  "goldText": "[reel:5246a2d5-05f3-4a17-a68d-ea8b900a1ea4:chunk:14 27.18s-84.76s] with this. Well, What are you planning? Now we'll have some fun. Move. What if we try this? Hey, stop! Is that supposed to happen? I can't breathe! You did this. You're gonna regret this. Then"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0016",
+  "expectedOutput": {
+   "referenceAnswer": "please, help her."
+  },
+  "goldText": "[reel:5350713d-ddd7-4c23-a613-1b0bc05774cd:chunk:20 11.54s-69.22s] please, help her. He... you're alive. Bienvenida a Guadalajara. It's a long story. Sir, the crystal is still here. It's intact. Good. Move it. Now. The What Broken the hell? Hero's Return Not so fast. The"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0017",
+  "expectedOutput": {
+   "referenceAnswer": "Shhhhhh. Why have you brought me beyond the wards? I thought we were to discuss the contract terms. This is my sanctuary since I was an elfling of 30 summers. You are the first soul I have ever led here. Why-why would you show me this? I am only your contracted bondmate. For a thousand years I have navigated the venomous politics of the Silver Council. Every smile hides a blade. Every alliance conceals treachery. I"
+  },
+  "goldText": "[reel:57abb69e-1ff1-465f-8686-ff6c869e4660:chunk:0 0.02s-44.9s] Shhhhhh. Why have you brought me beyond the wards? I thought we were to discuss the contract terms. This is my sanctuary since I was an elfling of 30 summers. You are the first soul I have ever led here. Why-why would you show me this? I am only your contracted bondmate. For a thousand years I have navigated the venomous politics of the Silver Council. Every smile hides a blade. Every alliance conceals treachery. I"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0018",
+  "expectedOutput": {
+   "referenceAnswer": "You're back. in no condition to fight. I'm fine. They're my soldiers. I can't leave them behind. They're my responsibility. Outrider, where are you? is for you. What is this? Amazing. This crystal can make me"
+  },
+  "goldText": "[reel:5e225f14-28e6-4775-aba9-597711572dc9:chunk:12 3.5s-80.68s] You're back. in no condition to fight. I'm fine. They're my soldiers. I can't leave them behind. They're my responsibility. Outrider, where are you? is for you. What is this? Amazing. This crystal can make me"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0019",
+  "expectedOutput": {
+   "referenceAnswer": "No."
+  },
+  "goldText": "[reel:5f8d715f-3726-4c8a-9f0f-7df2238e487e:chunk:4 12.38s-57.34s] go of? No. But Vivian said there's always been someone in your heart. She's talking nonsense. Why does everyone make me wait for a someday? Hold on! I'll help you! aren't afraid of me? Lily? Of"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0020",
+  "expectedOutput": {
+   "referenceAnswer": "Broken Hero's Return They control us through the media. Believe only your own eyes. I'm here to see one of your patients. Follow me. Mom? I have been waiting for you. He was right in my"
+  },
+  "goldText": "[reel:5fca76ab-4737-47a0-8b6a-367880f0abbf:chunk:5 1.5s-49.06s] Broken Hero's Return They control us through the media. Believe only your own eyes. I'm here to see one of your patients. Follow me. Mom? I have been waiting for you. He was right in my"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0021",
+  "expectedOutput": {
+   "referenceAnswer": "You have a son. You violated the Empire's most sacred law. Only the Emperor may produce offspring. Throw him in prison. Fascinating. Take her... to purification. Spanx-Blo-sat. Vogar Planet, Quantum Jump Distance Three Stellar Spans displaying"
+  },
+  "goldText": "[reel:62b50ede-37d7-454a-8657-ac0deed94265:chunk:10 32.08s-77.76s] You have a son. You violated the Empire's most sacred law. Only the Emperor may produce offspring. Throw him in prison. Fascinating. Take her... to purification. Spanx-Blo-sat. Vogar Planet, Quantum Jump Distance Three Stellar Spans displaying"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0022",
+  "expectedOutput": {
+   "referenceAnswer": "As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos."
+  },
+  "goldText": "[reel:7120b05a-b035-4584-b694-ec3c18c21953:chunk:5 35.28s-81.14s] this realm. As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos. So, was that bondmate behavior or still bond servant? If you ever do something that reckless again, I will bind you to the bedpost for a hundred years. E-signal."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0023",
+  "expectedOutput": {
+   "referenceAnswer": "I had the chance to kill you back then. I was certain you wouldn't survive. That was my mistake. No! I have a father. He raised me. He's my father! Unfortunately, so am I. the-broken-hero-s-return. When"
+  },
+  "goldText": "[reel:7b9c97f4-e3e6-474b-b866-3b4551a1bfcc:chunk:2 30.96s-91.38s] I had the chance to kill you back then. I was certain you wouldn't survive. That was my mistake. No! I have a father. He raised me. He's my father! Unfortunately, so am I. the-broken-hero-s-return. When"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0024",
+  "expectedOutput": {
+   "referenceAnswer": "a hundred thousand people in the stadium and millions more watching live. Que padre! Que padre? Miren! Gringos! You're all alive. What happened? How did you escape? Harold, he saved us. So he's dead? Hey. I"
+  },
+  "goldText": "[reel:7c411d29-45a5-460a-b726-c173fb2a72f7:chunk:17 28.52s-88.30269s] a hundred thousand people in the stadium and millions more watching live. Que padre! Que padre? Miren! Gringos! You're all alive. What happened? How did you escape? Harold, he saved us. So he's dead? Hey. I"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0025",
+  "expectedOutput": {
+   "referenceAnswer": "What happened?"
+  },
+  "goldText": "[reel:7c411d29-45a5-460a-b726-c173fb2a72f7:chunk:37 64.86s-111.12269s] What happened? How did you escape? Harold, he saved us. So he's dead? Hey. I was worried about you. What about you? Me too. But I promised you, I always come back. What the hell? I"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0026",
+  "expectedOutput": {
+   "referenceAnswer": "heart. You will live. Episode 23 of The Silver Bind Oh, come on. Stay alive. That's enough! You spent everything you have! Healer! You need a healer! You reckless, impossible, infuriating woman. I gave you one"
+  },
+  "goldText": "[reel:7e0f9249-94ea-444a-a7b6-903744eed3f8:chunk:19 38.5s-85.26s] heart. You will live. Episode 23 of The Silver Bind Oh, come on. Stay alive. That's enough! You spent everything you have! Healer! You need a healer! You reckless, impossible, infuriating woman. I gave you one"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0027",
+  "expectedOutput": {
+   "referenceAnswer": "your little friend! Leave Leave him alone! Outrider alone, you son of a bitch! What the fuck? We are the people of God! Where is he? Come on. Where is she? I can't believe this is"
+  },
+  "goldText": "[reel:8a553411-0fdb-4514-aa3f-328ff1ef21de:chunk:10 7.1s-63.68s] your little friend! Leave Leave him alone! Outrider alone, you son of a bitch! What the fuck? We are the people of God! Where is he? Come on. Where is she? I can't believe this is"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0028",
+  "expectedOutput": {
+   "referenceAnswer": "Where is he?"
+  },
+  "goldText": "[reel:8a553411-0fdb-4514-aa3f-328ff1ef21de:chunk:29 31.34s-76.3s] the people of God! Where is he? Come on. Where is she? I can't believe this is happening again. Get your hands off of me! Enough. You're coming with me. But sir, we are not allowed- Not"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0030",
+  "expectedOutput": {
+   "referenceAnswer": "Now. It's beautiful. I want you. I want you, bad girl. Don't stop. It feels so good. Now it's your turn. me like the summer never learned to fade. Even if tomorrow was just all the"
+  },
+  "goldText": "[reel:9c1c61f1-4896-437b-866c-7b61ef5a6b65:chunk:25 3.38s-85.54s] Now. It's beautiful. I want you. I want you, bad girl. Don't stop. It feels so good. Now it's your turn. me like the summer never learned to fade. Even if tomorrow was just all the"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0031",
+  "expectedOutput": {
+   "referenceAnswer": "the insult is unforgivable."
+  },
+  "goldText": "[reel:aa24b2f0-6487-4edc-87ac-64cdc4468304:chunk:1 30.6s-81.38s] House Dawn Weaver. the insult is unforgivable. i do not need you to stoke my anger, Lady Vanure. i summoned you to propose an alliance. you want your nephew's seat. i want his bondmate gone. our goals align. What do you propose? The Autumn Equinox, the Silver Moon Gala. Every noble house will be present. I will publicly challenge her standing. If she falls, Aelindor will need a new bondmate. One with an untinted bloodline and a family worthy of alliance. And you, Lady Vanure, will ensure the council does not interfere. To the Autumn Quinox. E-Solver Bind"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0032",
+  "expectedOutput": {
+   "referenceAnswer": "Compassion 90% Compassion? The crystal hasn't measured compassion since Outrider. A girl defeated you. Embarrassing. I have to do everything myself. Robin, Robin, a death-drama. a death-drama. Robin, a death-drama. Robin, Now you'll a have death-drama."
+  },
+  "goldText": "[reel:b8db0346-ee33-4dfe-9b9a-869f741f13ec:chunk:25 8.46s-58.94s] Compassion 90% Compassion? The crystal hasn't measured compassion since Outrider. A girl defeated you. Embarrassing. I have to do everything myself. Robin, Robin, a death-drama. a death-drama. Robin, a death-drama. Robin, Now you'll a have death-drama."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0033",
+  "expectedOutput": {
+   "referenceAnswer": "beautiful body a death-drama. and firm ass are wearing too much. You can't do it. You can't expose yourself. Looking good! Now, let's deal with the rest. EVE pul... EVE pul... How ironic. Humanity's great savior,"
+  },
+  "goldText": "[reel:b8db0346-ee33-4dfe-9b9a-869f741f13ec:chunk:44 72.52s-134.16534s] beautiful body a death-drama. and firm ass are wearing too much. You can't do it. You can't expose yourself. Looking good! Now, let's deal with the rest. EVE pul... EVE pul... How ironic. Humanity's great savior,"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0034",
+  "expectedOutput": {
+   "referenceAnswer": "good!"
+  },
+  "goldText": "[reel:b8db0346-ee33-4dfe-9b9a-869f741f13ec:chunk:64 94.12534s-154.98535s] good! Now, let's deal with the rest. EVE pul... EVE pul... How ironic. Humanity's great savior, Outrider, can't save anyone anymore. And certainly, not you. Save me a seat next to you in hell. Stop! I'll"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0035",
+  "expectedOutput": {
+   "referenceAnswer": "Uh, yes, Commander. Then what's a servant doing here? I..thought maybe..I could join the Kingsguard. You? The Kingsguard? Yes, Commander. Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into"
+  },
+  "goldText": "[reel:bd77543f-a86c-4d56-9148-48dff3c6bf08:chunk:13 24.56s-77.48s] Uh, yes, Commander. Then what's a servant doing here? I..thought maybe..I could join the Kingsguard. You? The Kingsguard? Yes, Commander. Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0036",
+  "expectedOutput": {
+   "referenceAnswer": "Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into the Royal Guard Training Program as a prison guard. That place is gonna eat you alive. Especially with our new prisoner."
+  },
+  "goldText": "[reel:bd77543f-a86c-4d56-9148-48dff3c6bf08:chunk:33 41.68s-86.28s] Then prove it! What the fuck? You've got guts. And you've got talent. You're accepted into the Royal Guard Training Program as a prison guard. That place is gonna eat you alive. Especially with our new prisoner."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0037",
+  "expectedOutput": {
+   "referenceAnswer": "you're protecting this place."
+  },
+  "goldText": "[reel:c3744657-b581-480a-b356-1e5dd43f1281:chunk:14 14.54s-60.76s] you're protecting this place. Please, there's no need. Get out of my sight. You're making a big mistake. Fuckhead. Wait. You look familiar. Weren't you the one who threw me in here ten years ago? I've"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0038",
+  "expectedOutput": {
+   "referenceAnswer": "Hero's Return These kids... Ragees Are gonna take Now that his sweetheart is here, I'm sure he'll be here any second. Te salvaron para que algún día tú salvarás a otros. Igual que tu madre decidió"
+  },
+  "goldText": "[reel:cc536b87-68ab-40e8-9b6e-35d759327971:chunk:28 1s-70.94s] Hero's Return These kids... Ragees Are gonna take Now that his sweetheart is here, I'm sure he'll be here any second. Te salvaron para que algún día tú salvarás a otros. Igual que tu madre decidió"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0039",
+  "expectedOutput": {
+   "referenceAnswer": "system. Yes, my lord. planet overheating level 14% Stop this! There are billions of people down Neil! there! Children, families, don't do this! all of this just to kill him. You're willing to destroy an entire"
+  },
+  "goldText": "[reel:cd4d81fb-1a63-4d48-b84b-4908328c94e5:chunk:14 12.42s-69.58s] system. Yes, my lord. planet overheating level 14% Stop this! There are billions of people down Neil! there! Children, families, don't do this! all of this just to kill him. You're willing to destroy an entire"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0040",
+  "expectedOutput": {
+   "referenceAnswer": "Miss me?"
+  },
+  "goldText": "[reel:daeec547-9f2c-4441-b888-935c9b0f148e:chunk:1 23.86s-68.76s] going to cry. Miss me? When are you finally gonna get rid of that little chihuahua that follows you everywhere? Finally! Ron. Perfect timing! Tomorrow's the fight against Shade Industries. That's exactly why I'm here. Combat power. 45%. That's the highest score we've Ron ever seen! on our side, Shade Industries doesn't stand a chance. They're putting their future and EVE's life in the hands of a man with only 45% combat power and not a single percent of compassion. Shade Industries spent years"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0041",
+  "expectedOutput": {
+   "referenceAnswer": "Imperial law, only the Emperor may produce offspring. Lord Jade, you are under arrest. Really? Planet overheating level 46% Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't"
+  },
+  "goldText": "[reel:e81967f4-0938-433f-99b6-39afcd9c415b:chunk:10 0.54s-54.82s] Imperial law, only the Emperor may produce offspring. Lord Jade, you are under arrest. Really? Planet overheating level 46% Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0042",
+  "expectedOutput": {
+   "referenceAnswer": "me? Because I've waited for this day for a very long time. Why are you so gentle with me? Because it's you. Count this marriage is only a matter of convenience. You don't owe me anything. I'll be an obedient wife who stays out of trouble. Never overstepping, never coveting What your heart. I want from you is never your obedience. It's your heart. But we've only known each other a day. I want you. From night on, you belong only to me."
+  },
+  "goldText": "[reel:e90fca1b-1d4e-47af-8848-b9012edc8f41:chunk:1 19.38s-72.84s] me? Because I've waited for this day for a very long time. Why are you so gentle with me? Because it's you. Count this marriage is only a matter of convenience. You don't owe me anything. I'll be an obedient wife who stays out of trouble. Never overstepping, never coveting What your heart. I want from you is never your obedience. It's your heart. But we've only known each other a day. I want you. From night on, you belong only to me."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0071",
+  "expectedOutput": {
+   "referenceAnswer": "A man with gray hair and a black outfit, wearing a silver cross necklace.\nsilver cross necklace black coat black shirt gray hair"
+  },
+  "goldText": "[reel:08a0b60c-8bdb-47ae-800b-ee5f6bbc1ae5:visual:0 0.2s-0.2s] A man with gray hair and a black outfit, wearing a silver cross necklace.\nsilver cross necklace black coat black shirt gray hair"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0072",
+  "expectedOutput": {
+   "referenceAnswer": "An older woman with red hair and gray roots, wearing a purple dress with black lace trim, gold hoop earrings, and multiple gold necklaces.\npearl headband gold hoop earrings multiple gold necklaces black lace trim purple dress"
+  },
+  "goldText": "[reel:0df99daa-ccd5-4a28-939e-7538032dbad7:visual:4 13.32s-13.32s] An older woman with red hair and gray roots, wearing a purple dress with black lace trim, gold hoop earrings, and multiple gold necklaces.\npearl headband gold hoop earrings multiple gold necklaces black lace trim purple dress"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0073",
+  "expectedOutput": {
+   "referenceAnswer": "A woman with long blonde hair wearing a gold armor outfit with a group of people in the background.\nShe's going to give him his offspring\ngold armor woman people in background"
+  },
+  "goldText": "[reel:1133292d-d4fc-49de-804e-568fd80150f8:visual:10 34.033s-34.033s] A woman with long blonde hair wearing a gold armor outfit with a group of people in the background.\nShe's going to give him his offspring\ngold armor woman people in background"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0074",
+  "expectedOutput": {
+   "referenceAnswer": "A hospital room scene with a man lying in bed, an older woman and a younger woman standing beside him.\nhospital bed monitor power outlets chair"
+  },
+  "goldText": "[reel:12cbdd68-1747-46c6-b49f-563706240058:visual:15 64s-64s] A hospital room scene with a man lying in bed, an older woman and a younger woman standing beside him.\nhospital bed monitor power outlets chair"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0075",
+  "expectedOutput": {
+   "referenceAnswer": "A group of costumed humanoid figures in an arched stone interior.\nReadable text: “This pathetic creature”."
+  },
+  "goldText": "[reel:1745498e-baa2-49fb-a515-a407d7a26bc4:visual:19 80s-80s] A group of fantasy characters in a stone room with arches.\nThis pathetic creature\narchways costumes characters"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0076",
+  "expectedOutput": {
+   "referenceAnswer": "A man in a black suit stands behind a woman in a red dress.\nred dress black suit window curtains"
+  },
+  "goldText": "[reel:2591eb78-ca40-4362-9f43-327be01dd1df:visual:22 56.92s-56.92s] A man in a black suit stands behind a woman in a red dress.\nred dress black suit window curtains"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0077",
+  "expectedOutput": {
+   "referenceAnswer": "A long-haired blonde person stands outdoors with one arm raised to the forehead; trees and grass are visible.\nReadable text: none clearly legible."
+  },
+  "goldText": "[reel:38d5e43a-4ce8-44e1-b641-da023bd6b732:visual:4 43.491s-43.491s] A woman with long blonde hair standing outside, shielding her eyes from the sun.\nwoman blonde hair sun tree grass"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0078",
+  "expectedOutput": {
+   "referenceAnswer": "A blonde person with bangs wears a black shirt and white apron in front of a window and curtains; a cup and part of a serving tray are visible at the lower edge.\nReadable text: none."
+  },
+  "goldText": "[reel:3fcecbb4-5042-4438-a6aa-d6fcd2fe204b:visual:8 28s-28s] A woman with blonde hair and bangs wearing a black shirt and white apron\ncup tray curtains window"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0079",
+  "expectedOutput": {
+   "referenceAnswer": "A man and woman face each other in an ornate hallway.\nchandelier door windows black and white floor"
+  },
+  "goldText": "[reel:4bfdf52f-a23c-41ac-af8d-0dda188ab272:visual:11 36s-36s] A man and woman face each other in an ornate hallway.\nchandelier door windows black and white floor"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0080",
+  "expectedOutput": {
+   "referenceAnswer": "A green-skinned humanoid figure stands at center, flanked by pale humanoid figures in an ornate room; gold-colored accessories are visible.\nReadable text: none clearly legible."
+  },
+  "goldText": "[reel:5246a2d5-05f3-4a17-a68d-ea8b900a1ea4:visual:20 86.033s-86.033s] Three humanoid alien figures, one green female in the center with two others on either side.\naliens green female figure golden jewelry"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0081",
+  "expectedOutput": {
+   "referenceAnswer": "A fantasy scene with two characters walking on a stone path in a forest.\nstone path trees characters mushrooms rocks blue flowers"
+  },
+  "goldText": "[reel:57abb69e-1ff1-465f-8686-ff6c869e4660:visual:0 0.2s-0.2s] A fantasy scene with two characters walking on a stone path in a forest.\nstone path trees characters mushrooms rocks blue flowers"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0082",
+  "expectedOutput": {
+   "referenceAnswer": "A mustached man in a white spacesuit with a dark collar and red accents faces the camera.\nReadable text: “I hope you understand now”."
+  },
+  "goldText": "[reel:58e8004b-c030-4243-9fce-eb8f69ff1fa8:visual:5 28s-28s] A man in a white spacesuit with a black and red collar looks directly at the camera with a serious expression.\nI hope you understand now\nspacesuit collar man"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0083",
+  "expectedOutput": {
+   "referenceAnswer": "An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.\nwooden beads woman scarf"
+  },
+  "goldText": "[reel:5e225f14-28e6-4775-aba9-597711572dc9:visual:9 45.533s-45.533s] An elderly woman stands behind a curtain of wooden beads, smiling and holding her hands together.\nwooden beads woman scarf"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0084",
+  "expectedOutput": {
+   "referenceAnswer": "Two men in a jewelry store, one showing the other a necklace\njewelry display case necklace shoes on shelves black coat gray jacket watch"
+  },
+  "goldText": "[reel:60cdb995-1208-4760-a7db-28afae5e2d27:visual:13 65.68s-65.68s] Two men in a jewelry store, one showing the other a necklace\njewelry display case necklace shoes on shelves black coat gray jacket watch"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0085",
+  "expectedOutput": {
+   "referenceAnswer": "A young man with short brown hair and a beige striped shirt looks to the left.\nface shirt hair"
+  },
+  "goldText": "[reel:716eb3eb-d019-4011-831d-54b75a96d247:visual:18 62.95s-62.95s] A young man with short brown hair and a beige striped shirt looks to the left.\nface shirt hair"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0086",
+  "expectedOutput": {
+   "referenceAnswer": "A young girl in a yellow dress stands between three men in suits in a hallway with ornate decorations.\nchandelier portraits door window black and white floor"
+  },
+  "goldText": "[reel:7698c6cd-e4a1-4dca-8799-d9abbb7e614a:visual:22 80.4s-80.4s] A young girl in a yellow dress stands between three men in suits in a hallway with ornate decorations.\nchandelier portraits door window black and white floor"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0087",
+  "expectedOutput": {
+   "referenceAnswer": "A man in dark clothing bends near a lit stone fireplace. Animal pelts lie on the wooden floor; ropes hang overhead and wolf imagery appears on wall banners.\nReadable text: none clearly legible."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:visual:3 8s-8s] A man in a dark room with a fireplace, surrounded by wolf skins and holding a knife.\nfireplace knife wolf skins nooses stone wall wooden floor"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0088",
+  "expectedOutput": {
+   "referenceAnswer": "An older gray-haired woman in a purple lace dress and pearl jewelry faces a younger woman in pink; a TV screen and fireplace area are partly visible.\nReadable text: none clearly legible."
+  },
+  "goldText": "[reel:99b3b96b-6fe4-4b5b-a998-c694934c0d6d:visual:12 41.6s-41.6s] An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.\nTV fireplace pearl necklace pearl bracelet lace collar gold ring"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0089",
+  "expectedOutput": {
+   "referenceAnswer": "Two men in a bedroom, one lying in bed and the other standing beside him.\nbed window curtains pillow blanket"
+  },
+  "goldText": "[reel:a58afa2e-0958-4a41-b6d9-4b65667b1c90:visual:16 77.44s-77.44s] Two men in a bedroom, one lying in bed and the other standing beside him.\nbed window curtains pillow blanket"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0090",
+  "expectedOutput": {
+   "referenceAnswer": "A man in a white jumpsuit stands with one foot forward in a gray locker room under fluorescent lights.\nReadable text: none clearly legible."
+  },
+  "goldText": "[reel:ac55158e-c146-4a84-8f87-4acd826e678f:visual:20 72s-72s] A man in a white jumpsuit walking in a room with gray lockers and fluorescent lights.\nlockers fluorescent lights jumpsuit boots"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0091",
+  "expectedOutput": {
+   "referenceAnswer": "A close-up of a man with dark hair and a black outfit.\nface eyes hair coat shirt"
+  },
+  "goldText": "[reel:b4b89ad9-9feb-41c7-abdf-40af0e327d0f:visual:1 3.76s-3.76s] A close-up of a man with dark hair and a black outfit.\nface eyes hair coat shirt"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0092",
+  "expectedOutput": {
+   "referenceAnswer": "A person in black trousers and shoes stands beside a curved scythe on glossy dark ground with dark red stains and a yellow marker.\nReadable text: none clearly legible."
+  },
+  "goldText": "[reel:b4f75840-b0b8-4031-b843-95f434b5b069:visual:5 28s-28s] A person wearing black pants and shoes stands next to a scythe on a wet, blood-stained ground with a yellow evidence marker.\nscythe black shoes black pants yellow evidence marker blood stains"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0093",
+  "expectedOutput": {
+   "referenceAnswer": "A woman and a man sitting at a dinner table.\nwoman man dinner table wine glass plate suit jacket pearl necklace"
+  },
+  "goldText": "[reel:b7b8ee3a-7b57-4c16-bd7b-6c2a5af91e7d:visual:10 24s-24s] A woman and a man sitting at a dinner table.\nwoman man dinner table wine glass plate suit jacket pearl necklace"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0094",
+  "expectedOutput": {
+   "referenceAnswer": "A man in a black outfit standing in a sandy area with large stone structures.\nstone structure sand man black outfit"
+  },
+  "goldText": "[reel:bd77543f-a86c-4d56-9148-48dff3c6bf08:visual:14 59.491s-59.491s] A man in a black outfit standing in a sandy area with large stone structures.\nstone structure sand man black outfit"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0095",
+  "expectedOutput": {
+   "referenceAnswer": "A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.\nMy lord,\ndesk lamp phone tablet chair bookshelf curtains hologram"
+  },
+  "goldText": "[reel:bfc6adfe-8319-410d-a935-9367893bfdf1:visual:18 69.575s-69.575s] A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.\nMy lord,\ndesk lamp phone tablet chair bookshelf curtains hologram"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0096",
+  "expectedOutput": {
+   "referenceAnswer": "A close-up of a young man with brown hair and a beige collared shirt.\nface shirt collar button"
+  },
+  "goldText": "[reel:cb1408a2-cd91-4353-947f-9ab5caa6f2bd:visual:23 78.366s-78.366s] A close-up of a young man with brown hair and a beige collared shirt.\nface shirt collar button"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0097",
+  "expectedOutput": {
+   "referenceAnswer": "A reptilian-looking humanoid in a light robe stands beside a copper-colored device beneath a stone arch; a green-skinned figure reclines in the foreground.\nReadable text: “Stay still”."
+  },
+  "goldText": "[reel:e9b3c201-7969-4299-8ab7-7e1bb1a69390:visual:3 8.033s-8.033s] A scene with a humanoid lizard standing next to a copper device, a green humanoid woman lying down, and a stone archway in the background.\nStay still.\nstone archway copper device humanoid lizard green humanoid woman"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0098",
+  "expectedOutput": {
+   "referenceAnswer": "A man in a white jumpsuit stands behind bars, facing another person in a blue and red costume who is holding a gun with blue lights.\nThen they lied to you.\nbars gun jumpsuit collar with red lights"
+  },
+  "goldText": "[reel:f6aa21bd-1703-4184-918d-646e61dde506:visual:7 24s-24s] A man in a white jumpsuit stands behind bars, facing another person in a blue and red costume who is holding a gun with blue lights.\nThen they lied to you.\nbars gun jumpsuit collar with red lights"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0099",
+  "expectedOutput": {
+   "referenceAnswer": "A group of people in a room with a staircase, including a man in a wheelchair, a woman in a pink dress, a woman in a purple dress, and a man in a gray jacket.\nstaircase wheelchair window curtains"
+  },
+  "goldText": "[reel:faf44f4a-dc21-4903-bb5a-431be5bdcea1:visual:12 36s-36s] A group of people in a room with a staircase, including a man in a wheelchair, a woman in a pink dress, a woman in a purple dress, and a man in a gray jacket.\nstaircase wheelchair window curtains"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0100",
+  "expectedOutput": {
+   "referenceAnswer": "A woman in a red dress standing in a doorway.\ndoorway woman red dress high heels"
+  },
+  "goldText": "[reel:fc912c35-3b4c-4fee-952e-0e16d9638293:visual:16 44s-44s] A woman in a red dress standing in a doorway.\ndoorway woman red dress high heels"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0121",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A woman holding a baby in her arms.\nwoman baby gray shirt\nSaid: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:visual:5 16s-16s] A woman holding a baby in her arms.\nwoman baby gray shirt"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0122",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A close-up of a man's face with dark hair and a black shirt\nface hair shirt\nSaid: She-human Temptation She-human Temptation Miss! Darius is back! Darius! You've been away for so long! She-human Temptation Mom, it was just one week. It's I needed to clear my head. Your your wolf again. mate hasn't come out of her room once, Darius. There's You a way you look at her. don't look at her like she's your mate. You look at her indifferently. Nothing. Why is that? She's That's human. not"
+  },
+  "goldText": "[reel:2d1521c4-631c-499f-8784-bf5580ea5041:chunk:0 0s-44.8s] She-human Temptation She-human Temptation Miss! Darius is back! Darius! You've been away for so long! She-human Temptation Mom, it was just one week. It's I needed to clear my head. Your your wolf again. mate hasn't come out of her room once, Darius. There's You a way you look at her. don't look at her like she's your mate. You look at her indifferently. Nothing. Why is that? She's That's human. not\n[reel:2d1521c4-631c-499f-8784-bf5580ea5041:visual:12 40s-40s] A close-up of a man's face with dark hair and a black shirt\nface hair shirt"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0123",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A bed with a dark blue comforter and pillows, and a gray upholstered headboard.\nbed headboard comforter pillows curtains window\nSaid: my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped. She-Wait, you mean to tell me that just by touching your mate, Serenia, your wolf, felt calm? Yes, and that's something I don't understand. We've tried everything, Dante. Spells, shamas, potions, chains. None of it works. Developing this morning, the The Patriarch has struck again. Patriarch strikes again. Here on Adeba Street, four werewolves were killed. Their hearts ripped out and their heads nowhere to She calms his asses and he is not be sure to be found. found. The patriarch didn't just hate werewolves, he loathed them. He killed my father."
+  },
+  "goldText": "[reel:b4b89ad9-9feb-41c7-abdf-40af0e327d0f:chunk:1 21.9s-81.48s] my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped. She-Wait, you mean to tell me that just by touching your mate, Serenia, your wolf, felt calm? Yes, and that's something I don't understand. We've tried everything, Dante. Spells, shamas, potions, chains. None of it works. Developing this morning, the The Patriarch has struck again. Patriarch strikes again. Here on Adeba Street, four werewolves were killed. Their hearts ripped out and their heads nowhere to She calms his asses and he is not be sure to be found. found. The patriarch didn't just hate werewolves, he loathed them. He killed my father.\n[reel:b4b89ad9-9feb-41c7-abdf-40af0e327d0f:visual:18 61.4s-61.4s] A bed with a dark blue comforter and pillows, and a gray upholstered headboard.\nbed headboard comforter pillows curtains window"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0124",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A woman in a pink dress and a maid with a tray of pastries and a teapot.\ntray teapot pastries apron dress\nSaid: He didn't touch me like the others would have. He just stayed there, his eyes locked Why on me. hadn't he done what men usually came to the brothel for? Was it because I was All his mate? I knew were the stories, but a mate? It was something sacred to them, like a soulmate. Miss, good morning. Thank you so much, truly. Call me Soria, I've told you that like a hundred times now. I can't miss. Alpha Darius is my master, and since you're his mate, you're also my master. You should try stepping out, you know. It's been eight days already. We should go out, explore the gardens. I don't have a place here. Did you see the way that Emily girl made trash out of me? I never want to step out again. Miss Soraya, Mrs. Opeon has asked to see you. me? why would Darius's mom want to see me? oh, sariah dear please come have a seat I know you haven't wanted to leave your room since dinner the other night. Emily, she was a bit rude to you. and for that I'm truly sorry. the patriarch strikes again."
+  },
+  "goldText": "[reel:3fcecbb4-5042-4438-a6aa-d6fcd2fe204b:chunk:0 0.56s-84.02s] He didn't touch me like the others would have. He just stayed there, his eyes locked Why on me. hadn't he done what men usually came to the brothel for? Was it because I was All his mate? I knew were the stories, but a mate? It was something sacred to them, like a soulmate. Miss, good morning. Thank you so much, truly. Call me Soria, I've told you that like a hundred times now. I can't miss. Alpha Darius is my master, and since you're his mate, you're also my master. You should try stepping out, you know. It's been eight days already. We should go out, explore the gardens. I don't have a place here. Did you see the way that Emily girl made trash out of me? I never want to step out again. Miss Soraya, Mrs. Opeon has asked to see you. me? why would Darius's mom want to see me? oh, sariah dear please come have a seat I know you haven't wanted to leave your room since dinner the other night. Emily, she was a bit rude to you. and for that I'm truly sorry. the patriarch strikes again.\n[reel:3fcecbb4-5042-4438-a6aa-d6fcd2fe204b:visual:6 21.48s-21.48s] A woman in a pink dress and a maid with a tray of pastries and a teapot.\ntray teapot pastries apron dress"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0125",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: An older gray-haired woman in a purple lace dress and pearl jewelry faces a younger woman in pink; a TV/fireplace area is partly visible.\nObjects: pearl necklace, pearl bracelet, lace collar, gold ring.\nSaid: The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon. It's been years, Soraya. The Patriarch killed my husband, Darius's father. Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders. shoulders. I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything. Darius has a problem with his wolf. From the first time he shifted, his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf. I remembered accusing him of going to a brothel. She calms his wife. I'm just letting you know. Please, stick by"
+  },
+  "goldText": "[reel:99b3b96b-6fe4-4b5b-a998-c694934c0d6d:chunk:0 0.02s-44.78s] The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon. It's been years, Soraya. The Patriarch killed my husband, Darius's father. Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders. shoulders. I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything. Darius has a problem with his wolf. From the first time he shifted, his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf. I remembered accusing him of going to a brothel. She calms his wife. I'm just letting you know. Please, stick by\n[reel:99b3b96b-6fe4-4b5b-a998-c694934c0d6d:visual:12 41.6s-41.6s] An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.\nTV fireplace pearl necklace pearl bracelet lace collar gold ring"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0126",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A wolf-headed, dark-furred humanoid stands in a hospital room with four dark dogs behind it. Fur is visible around the shoulders and arms, while the chest and abdomen are exposed; a wound is visible on one arm.\nObjects: hospital bed, dark dogs, medical room.\nSaid: I'll take you to the hospital. Just hold on. Don't shift. Don't lose it here. I'm taking Darius to the hospital. He's bleeding out, man. One of the Patriarch's men attacked him. Sam, how is Darius? Nothra's Daria. I-I don't know what is wrong with Mr. Darius. He's-he's-he's acting like a lunatic. Seuss? that's the name of his wolf!"
+  },
+  "goldText": "[reel:b4f75840-b0b8-4031-b843-95f434b5b069:chunk:2 42.88s-88.28s] I'll take you to the hospital. Just hold on. Don't shift. Don't lose it here. I'm taking Darius to the hospital. He's bleeding out, man. One of the Patriarch's men attacked him. Sam, how is Darius? Nothra's Daria. I-I don't know what is wrong with Mr. Darius. He's-he's-he's acting like a lunatic. Seuss? that's the name of his wolf!\n[reel:b4f75840-b0b8-4031-b843-95f434b5b069:visual:18 71.88s-71.88s] A humanoid figure with a wolf's head and body covered in black fur stands in a hospital room surrounded by four black dogs.\nhospital bed wolf-like creature black dogs"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0127",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A medical professional in blue scrubs tends to a patient's heavily bandaged and bloodied leg in a hospital setting.\nhospital bed medical scrubs bandaged leg bloodstains medical equipment\nSaid: Ssorea Don't let go of his hands, Sariah He Ssorea won't do anything. Please, treat his wound. He's losing too much blood. Look at him. He's calm now. Some of the tissues and muscles are badly damaged. He might need to undergo surgery. I feel dived, Stan. I got information about Mr. Devonia's behavior. He strangled a nurse. He strangled a nurse, he destroyed things. He was extremely aggressive. I'm sorry, doctor."
+  },
+  "goldText": "[reel:12cbdd68-1747-46c6-b49f-563706240058:chunk:0 0s-44.66s] Ssorea Don't let go of his hands, Sariah He Ssorea won't do anything. Please, treat his wound. He's losing too much blood. Look at him. He's calm now. Some of the tissues and muscles are badly damaged. He might need to undergo surgery. I feel dived, Stan. I got information about Mr. Devonia's behavior. He strangled a nurse. He strangled a nurse, he destroyed things. He was extremely aggressive. I'm sorry, doctor.\n[reel:12cbdd68-1747-46c6-b49f-563706240058:visual:6 26.64s-26.64s] A medical professional in blue scrubs tends to a patient's heavily bandaged and bloodied leg in a hospital setting.\nhospital bed medical scrubs bandaged leg bloodstains medical equipment"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0128",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A group of people in a room with a staircase, including a man in a wheelchair, a woman in a pink dress, a woman in a purple dress, and a man in a gray jacket.\nstaircase wheelchair window curtains\nSaid: Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister."
+  },
+  "goldText": "[reel:faf44f4a-dc21-4903-bb5a-431be5bdcea1:chunk:0 0s-41.98s] Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\n[reel:faf44f4a-dc21-4903-bb5a-431be5bdcea1:visual:12 36s-36s] A group of people in a room with a staircase, including a man in a wheelchair, a woman in a pink dress, a woman in a purple dress, and a man in a gray jacket.\nstaircase wheelchair window curtains"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0129",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: Three women sweeping leaves on a grassy area\nbroom apron dress building trees leaves\nSaid: Oh, Kifana. You know we were like.... I'm here for something from the present and the future. Kifana what's happened? Kifana is what's Hidulee a jerk. happening. at the orphanage, we worked everyday. when I turned 19, the woman who ran it loaded some of us into a van and we were at the brothel. it wasn't by choice. hey, you're not gonna say anything. I feel much better now, I'm heading to work. Ss."
+  },
+  "goldText": "[reel:a58afa2e-0958-4a41-b6d9-4b65667b1c90:chunk:2 62.88s-114.9s] Oh, Kifana. You know we were like.... I'm here for something from the present and the future. Kifana what's happened? Kifana is what's Hidulee a jerk. happening. at the orphanage, we worked everyday. when I turned 19, the woman who ran it loaded some of us into a van and we were at the brothel. it wasn't by choice. hey, you're not gonna say anything. I feel much better now, I'm heading to work. Ss.\n[reel:a58afa2e-0958-4a41-b6d9-4b65667b1c90:visual:18 84.92s-84.92s] Three women sweeping leaves on a grassy area\nbroom apron dress building trees leaves"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0130",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: Two men sitting in the backseat of a car with a box of chocolates and roses\nbox of chocolates roses car seat watch\nSaid: He's just... judgmental. and always says mean things. Oh? I didn't see you there. Listen, brothel girl. You cannot be mated to my brother. You're low-class. You're human. And you're from a brothel. Your sister Kimberly has a mate, a responsible one. And you? don't seem like you're mated to I anyone. can't believe she ignored me like that. You were mean to her. You should get her something nice. A bouquet of roses, some chocolate, an apology letter. That would be nice. Sounds like a"
+  },
+  "goldText": "[reel:60cdb995-1208-4760-a7db-28afae5e2d27:chunk:0 0.02s-44.94s] He's just... judgmental. and always says mean things. Oh? I didn't see you there. Listen, brothel girl. You cannot be mated to my brother. You're low-class. You're human. And you're from a brothel. Your sister Kimberly has a mate, a responsible one. And you? don't seem like you're mated to I anyone. can't believe she ignored me like that. You were mean to her. You should get her something nice. A bouquet of roses, some chocolate, an apology letter. That would be nice. Sounds like a\n[reel:60cdb995-1208-4760-a7db-28afae5e2d27:visual:6 30.84s-30.84s] Two men sitting in the backseat of a car with a box of chocolates and roses\nbox of chocolates roses car seat watch"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0131",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A man in a black suit and a woman in a pink dress stand in an ornate bedroom with a bed, nightstands, lamps and high heels.\nSaid: You're right. Sam suggested the idea. But I bought them. Tarius, Darius, what are you? what are you? You were coming out of Soria's room. What happened? I kissed Soria. You did? You should really be thanking me, bro. If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate. happened to hear that you got gifts for that girl. I've told you to respect her name. Come out! Right now! Return all the gifts and get your horned self out of this house!"
+  },
+  "goldText": "[reel:7698c6cd-e4a1-4dca-8799-d9abbb7e614a:chunk:1 40.74s-87.08s] You're right. Sam suggested the idea. But I bought them. Tarius, Darius, what are you? what are you? You were coming out of Soria's room. What happened? I kissed Soria. You did? You should really be thanking me, bro. If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate. happened to hear that you got gifts for that girl. I've told you to respect her name. Come out! Right now! Return all the gifts and get your horned self out of this house!\n[reel:7698c6cd-e4a1-4dca-8799-d9abbb7e614a:visual:12 41.88s-41.88s] A man and woman standing in a luxurious bedroom.\nbed nightstand lamp dress high heels"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0133",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A woman in a pink dress and a man in a black suit stand in a hallway with a black-and-white tiled floor and chandelier.\nSaid: She-human Temptation Return all the gifts my brother gave you right now and then get your horse self out of this house What is the commotion here? She attacked me! She tried to hit Emily me! bumped into me. After that she even tried to hit me. Mom, your niece is throwing another tantrum. I think she's tired of her little vacation. Darius, you can't just send her away like she's some criminal. She's your cousin. We as Nala Tenali dead! Which is no-ho like That's a reigning! it. You're going back. I'm calling Aunt Ronnie. You are going back right now."
+  },
+  "goldText": "[reel:b070c1e8-e36b-4ab5-8ce3-88dd2e244894:chunk:0 0s-44.74s] She-human Temptation Return all the gifts my brother gave you right now and then get your horse self out of this house What is the commotion here? She attacked me! She tried to hit Emily me! bumped into me. After that she even tried to hit me. Mom, your niece is throwing another tantrum. I think she's tired of her little vacation. Darius, you can't just send her away like she's some criminal. She's your cousin. We as Nala Tenali dead! Which is no-ho like That's a reigning! it. You're going back. I'm calling Aunt Ronnie. You are going back right now.\n[reel:b070c1e8-e36b-4ab5-8ce3-88dd2e244894:visual:6 16.28s-16.28s] A woman in a pink dress and a man in a black suit standing in a hallway with a black and white checkered floor.\npink dress black suit black and white checkered floor chandelier paintings"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0134",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A woman in a red dress looking down\nred dress gold necklace window red curtains\nSaid: She-Human Temptation Please. Don't make me do this. this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting Now get up. My ch-chest. She calms his savage wolf That trick's not gonna work today A single tear slipped down my cheek as swallowed me whole. I was gonna spread my legs for a stranger. Make sure to stay on the bed. Sit on the bed quickly. If I open this door and you're not on the bed, I'll kill you. She calms his"
+  },
+  "goldText": "[reel:fc912c35-3b4c-4fee-952e-0e16d9638293:chunk:0 0s-60.352s] She-Human Temptation Please. Don't make me do this. this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting Now get up. My ch-chest. She calms his savage wolf That trick's not gonna work today A single tear slipped down my cheek as swallowed me whole. I was gonna spread my legs for a stranger. Make sure to stay on the bed. Sit on the bed quickly. If I open this door and you're not on the bed, I'll kill you. She calms his\n[reel:fc912c35-3b4c-4fee-952e-0e16d9638293:visual:10 26.08s-26.08s] A woman in a red dress looking down\nred dress gold necklace window red curtains"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0135",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A man and woman in a dimly lit room.\nman woman red dress cross necklace window bed\nSaid: Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly? Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass. What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac? come with me right now In the lead! Why are you? Wait, why are you?"
+  },
+  "goldText": "[reel:2591eb78-ca40-4362-9f43-327be01dd1df:chunk:0 0.38s-59.98s] Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly? Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass. What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac? come with me right now In the lead! Why are you? Wait, why are you?\n[reel:2591eb78-ca40-4362-9f43-327be01dd1df:visual:18 48s-48s] A man and woman in a dimly lit room.\nman woman red dress cross necklace window bed"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0136",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A close-up shot of a man with gray hair and a black shirt.\nman face shirt hair\nSaid: Darius Darius is there a problem? you didn't like our service? we can get you another girl, someone more... compliant? i want this one. pardon? i said i want this one. i'm taking why? her with me. what the hell was going you... on? you can't i'll just... depot at two million dollars. i'm taking her with me. Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?"
+  },
+  "goldText": "[reel:0df99daa-ccd5-4a28-939e-7538032dbad7:chunk:0 0s-59.38s] Darius Darius is there a problem? you didn't like our service? we can get you another girl, someone more... compliant? i want this one. pardon? i said i want this one. i'm taking why? her with me. what the hell was going you... on? you can't i'll just... depot at two million dollars. i'm taking her with me. Of course, Mr. Darius. Absolutely. She's yours. Take her. What is wrong with you? Who are you?\n[reel:0df99daa-ccd5-4a28-939e-7538032dbad7:visual:5 16s-16s] A close-up shot of a man with gray hair and a black shirt.\nman face shirt hair"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0137",
+  "expectedOutput": {
+   "referenceAnswer": "Visible: A woman in a black and white uniform is gesturing with her hands.\nbow tie apron\nSaid: Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care. Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one. She calms his savage wolf-drama. Don't touch me. We just want to remove the blanket and do as the alpha instructed. You're wearables! Don't I come close to me! hear you're giving the maids a hard time. Would you like me to do what they're supposed to do instead? What? Should I bathe you? No! How dare you say that to me! Why can't I? Aren't you the one who works at a brothel? She calms his ass. Owned by the Alpha? They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?"
+  },
+  "goldText": "[reel:08a0b60c-8bdb-47ae-800b-ee5f6bbc1ae5:chunk:0 0.56s-65.5s] Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care. Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one. She calms his savage wolf-drama. Don't touch me. We just want to remove the blanket and do as the alpha instructed. You're wearables! Don't I come close to me! hear you're giving the maids a hard time. Would you like me to do what they're supposed to do instead? What? Should I bathe you? No! How dare you say that to me! Why can't I? Aren't you the one who works at a brothel? She calms his ass. Owned by the Alpha? They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?\n[reel:08a0b60c-8bdb-47ae-800b-ee5f6bbc1ae5:visual:12 33.6s-33.6s] A woman in a black and white uniform is gesturing with her hands.\nbow tie apron"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0172",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 10: She-human Temptation She-human Temptation Miss! Darius is back! Darius! You've been away for so long! She-human Temptation Mom, it was just one week. It's I needed to clear my head. Your your wolf again. mate hasn't come out of her room once, Darius. There's You a way you look at her. don't look at her like she's your mate. You look at her indifferently. Nothing. Why is that? She's That's human. not\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:2d1521c4-631c-499f-8784-bf5580ea5041:chunk:0 0s-44.8s] She-human Temptation She-human Temptation Miss! Darius is back! Darius! You've been away for so long! She-human Temptation Mom, it was just one week. It's I needed to clear my head. Your your wolf again. mate hasn't come out of her room once, Darius. There's You a way you look at her. don't look at her like she's your mate. You look at her indifferently. Nothing. Why is that? She's That's human. not\n[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0173",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 11: Mr. Darius, it's high time you left my room. I'm not leaving. You talk way too much. What is this feeling? My wolf doesn't feel so restless. Get off of me, you pervert! Just because you brought me home doesn't mean you can touch me without my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped.\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:b4b89ad9-9feb-41c7-abdf-40af0e327d0f:chunk:0 1.12s-44.18s] Mr. Darius, it's high time you left my room. I'm not leaving. You talk way too much. What is this feeling? My wolf doesn't feel so restless. Get off of me, you pervert! Just because you brought me home doesn't mean you can touch me without my permission. She-I-I didn't get She-You it. look displeased. I'm just... confused. You know how I always feel restless, like my wolf is always hungry for blood. But the moment she touched me, it stopped."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0175",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 13: The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon. It's been years, Soraya. The Patriarch killed my husband, Darius's father. Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders. shoulders. I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything. Darius has a problem with his wolf. From the first time he shifted, his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf. I remembered accusing him of going to a brothel. She calms his wife. I'm just letting you know. Please, stick by\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:99b3b96b-6fe4-4b5b-a998-c694934c0d6d:chunk:0 0.02s-44.78s] The Patriarch again. I'm sorry, Mrs. Opaline. I'm sure the police will find him soon. It's been years, Soraya. The Patriarch killed my husband, Darius's father. Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16. He was still a boy, and suddenly the weight of everything was shoved She calms his wulf onto on his his shoulders. shoulders. I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything. Darius has a problem with his wolf. From the first time he shifted, his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf. I remembered accusing him of going to a brothel. She calms his wife. I'm just letting you know. Please, stick by"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0176",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 14: She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon. Dammit, Darius. I'll take you to the hospital. Just hold on.\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:b4f75840-b0b8-4031-b843-95f434b5b069:chunk:0 0s-44.88s] She calms his asses Mr. Ken, you know how important this is to me Any scrap of information could put me one step closer to the Patriarch. I need to pass Darius, look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon. Dammit, Darius. I'll take you to the hospital. Just hold on."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0178",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 16: Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:faf44f4a-dc21-4903-bb5a-431be5bdcea1:chunk:0 0s-41.98s] Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0179",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 17: Darius D'Avina Wait...you're serious? do i look like a witch to you? Then explain to me why Zeus listens to you. Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing. The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else. Ssorea-Dude, I just saw Ssorea storming out. She looked really upset. Her eyes were watery. Ssorea-Dame-It's nothing. We just had a little talk. Ssorea-Dame-That girl is your mate, Darius. And from what I've seen, she's a good girl. More than that,\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:a58afa2e-0958-4a41-b6d9-4b65667b1c90:chunk:0 0s-44.92s] Darius D'Avina Wait...you're serious? do i look like a witch to you? Then explain to me why Zeus listens to you. Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing. The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else. Ssorea-Dude, I just saw Ssorea storming out. She looked really upset. Her eyes were watery. Ssorea-Dame-It's nothing. We just had a little talk. Ssorea-Dame-That girl is your mate, Darius. And from what I've seen, she's a good girl. More than that,"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0181",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 19: Sareia- Oh, thank you, Prince Charming, for saving me from your arrogant little cousin. Sareia- Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry. If you don't accept them, it means you don't forgive Sareia- me. My heart was pounding so fast. Sareia- To Soraya, I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better. Net. Darius. Why are you blushing, Soria? Did Stop it. you like the gifts? It wasn't your idea to get the gifts, was it?\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:7698c6cd-e4a1-4dca-8799-d9abbb7e614a:chunk:0 0s-38.12s] Sareia- Oh, thank you, Prince Charming, for saving me from your arrogant little cousin. Sareia- Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry. If you don't accept them, it means you don't forgive Sareia- me. My heart was pounding so fast. Sareia- To Soraya, I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better. Net. Darius. Why are you blushing, Soria? Did Stop it. you like the gifts? It wasn't your idea to get the gifts, was it?\n[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0182",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 2: She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three. She- Look at your arm. You have two more. She- Was the man a monster? She- Well, I guess he couldn't get enough of me. She- You seem to really love this. Are you really going to let them use your body this way? She- Wake up, Sariah. This is our life now. She- No. She- There was no way I was gonna let that be my reality. spread my legs for a stranger? let just any man shove him side me like I was some toy? no way. Sariah, step up. please. I can't attend to a client. what do you mean? you're in a brothel, you work. She calms his savage wolf-race-human-temptation. She calms his savage wolf-race-human-temptation.\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:ce19b737-458f-44df-bc70-6a893b26169c:chunk:0 0s-60.92s] She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three. She- Look at your arm. You have two more. She- Was the man a monster? She- Well, I guess he couldn't get enough of me. She- You seem to really love this. Are you really going to let them use your body this way? She- Wake up, Sariah. This is our life now. She- No. She- There was no way I was gonna let that be my reality. spread my legs for a stranger? let just any man shove him side me like I was some toy? no way. Sariah, step up. please. I can't attend to a client. what do you mean? you're in a brothel, you work. She calms his savage wolf-race-human-temptation. She calms his savage wolf-race-human-temptation."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0184",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 3: She-Human Temptation Please. Don't make me do this. this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting Now get up. My ch-chest. She calms his savage wolf That trick's not gonna work today A single tear slipped down my cheek as swallowed me whole. I was gonna spread my legs for a stranger. Make sure to stay on the bed. Sit on the bed quickly. If I open this door and you're not on the bed, I'll kill you. She calms his\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:fc912c35-3b4c-4fee-952e-0e16d9638293:chunk:0 0s-60.352s] She-Human Temptation Please. Don't make me do this. this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting Now get up. My ch-chest. She calms his savage wolf That trick's not gonna work today A single tear slipped down my cheek as swallowed me whole. I was gonna spread my legs for a stranger. Make sure to stay on the bed. Sit on the bed quickly. If I open this door and you're not on the bed, I'll kill you. She calms his"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0185",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 4: Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly? Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass. What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac? come with me right now In the lead! Why are you? Wait, why are you?\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:2591eb78-ca40-4362-9f43-327be01dd1df:chunk:0 0.38s-59.98s] Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly? Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass. What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac? come with me right now In the lead! Why are you? Wait, why are you?\n[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0187",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 6: Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care. Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one. She calms his savage wolf-drama. Don't touch me. We just want to remove the blanket and do as the alpha instructed. You're wearables! Don't I come close to me! hear you're giving the maids a hard time. Would you like me to do what they're supposed to do instead? What? Should I bathe you? No! How dare you say that to me! Why can't I? Aren't you the one who works at a brothel? She calms his ass. Owned by the Alpha? They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:08a0b60c-8bdb-47ae-800b-ee5f6bbc1ae5:chunk:0 0.56s-65.5s] Hors Bessie. Get her out of that blanket. Make sure she showers properly. Then bring her downstairs to have dinner with me. Get her clean clothes. And handle her with care. Yes, Alpha. Alpha? As in werewolf, Alpha? I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one. She calms his savage wolf-drama. Don't touch me. We just want to remove the blanket and do as the alpha instructed. You're wearables! Don't I come close to me! hear you're giving the maids a hard time. Would you like me to do what they're supposed to do instead? What? Should I bathe you? No! How dare you say that to me! Why can't I? Aren't you the one who works at a brothel? She calms his ass. Owned by the Alpha? They were wereables, every last one of them. Creatures with fangs and claws. Could I really feel safe, Tear?\n[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0188",
+  "expectedOutput": {
+   "referenceAnswer": "Owned by the Alpha: His Human Temptation Episode 7: Darius's Okay, dinner is ready they're waiting for you at the table Have a seat Isn't this the whore Darius brought home? Why is she having dinner with us? Emily, don't say things like that. She's Darius guest. She's not his guest aunt. She's his mate his mate. What his mate is a whore? that's enough. you don't have to use the cutlery, you can just use the spoon. mmm. for a few blissful seconds i forgot where i was. just lost in how delicious the food tasted. what the hell was that? all this drama for nothing.\nOwned by the Alpha: His Human Temptation Episode 1: I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama."
+  },
+  "goldText": "[reel:9041ef51-e47c-4394-827e-c50e0b2598a3:chunk:0 0s-58.48s] I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\n[reel:b7b8ee3a-7b57-4c16-bd7b-6c2a5af91e7d:chunk:0 0s-59.94s] Darius's Okay, dinner is ready they're waiting for you at the table Have a seat Isn't this the whore Darius brought home? Why is she having dinner with us? Emily, don't say things like that. She's Darius guest. She's not his guest aunt. She's his mate his mate. What his mate is a whore? that's enough. you don't have to use the cutlery, you can just use the spoon. mmm. for a few blissful seconds i forgot where i was. just lost in how delicious the food tasted. what the hell was that? all this drama for nothing."
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0292",
+  "expectedOutput": {
+   "referenceAnswer": "Black."
+  },
+  "goldText": "[reel:8f3b67ca-dc5b-4011-a038-fc1dc7892670:visual:5 15.24s-15.24s] Caption: A young man with dark hair and a black suit stands in a dimly lit room with tall windows.\nVisible objects and scoped attributes: tall windows black coat black shirt black vest"
+ },
+ {
+  "id": "rag-coverage-v6-enriched-20261014-01-0300",
+  "expectedOutput": {
+   "referenceAnswer": "Black."
+  },
+  "goldText": "[reel:2c54202e-261e-4fd7-bf87-6586612d1e43:visual:7 24s-24s] Caption: Two men standing in front of an arched doorway.\nVisible objects and scoped attributes: subject 1: black robe with silver embroidery subject 1: red shirt underneath subject 1: black cape subject 1: arms crossed subject 2: black tuxedo subject 2: white shirt subject 2: black bowtie archway stone floor"
+ }
+]

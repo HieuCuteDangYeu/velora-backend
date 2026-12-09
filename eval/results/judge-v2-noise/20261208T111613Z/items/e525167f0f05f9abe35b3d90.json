@@ -1,0 +1,197 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0179|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7222,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 23,
+        "supported": 23,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Darius D'Avina Wait...you're serious? do i look like a witch to you?\"",
+            "reason": "Exact phrase appears in Episode 17 transcript (0-44.92s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Then explain to me why Zeus listens to you.\"",
+            "reason": "Exact phrase appears in Episode 17 transcript (0-44.92s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing.\"",
+            "reason": "Phrase appears in Episode 17 transcript as \"Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else.\"",
+            "reason": "Exact phrase appears in Episode 17 transcript (0-44.92s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Ssorea-Dude, I just saw Ssorea storming out. She looked really upset. Her eyes were watery.\"",
+            "reason": "Exact phrase appears in Episode 17 transcript (0-44.92s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Ssorea-Dame-It's nothing. We just had a little talk.\"",
+            "reason": "Exact phrase appears in Episode 17 transcript (0-44.92s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Ssorea-Dame-That girl is your mate, Darius. And from what I've seen, she's a good girl. More than that,\"",
+            "reason": "Exact phrase appears in Episode 17 transcript (0-44.92s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I have to do this. For her.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Exact phrase appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER includes all key elements: 'do i look like a witch to you?', 'why Zeus listens to you', and Darius D'Avina named in the exchange from Episode 17.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'you're some girl from a brothel and that's what you are to me and to everybody else' and 'although you are my mate, that's nothing', matching the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Ssorea storming out. She looked really upset. Her eyes were watery' from Episode 17.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'That girl is your mate, Darius. And from what I've seen, she's a good girl' from Episode 17.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact opening lines for Episode 1: 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'I've brought your child', 'She's our baby', 'Let's raise her together', and 'I can't do it alone' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes both 'I told you to abort that thing' and 'Get out of here' directed at Cornelius in Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'You're a monster!' and 'What sort of man abandons his own child?' from Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:15:45.271Z"
+}

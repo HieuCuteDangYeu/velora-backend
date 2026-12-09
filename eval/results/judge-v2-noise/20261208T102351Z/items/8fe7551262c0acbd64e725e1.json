@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0095|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5246,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 1,
+        "recall": 0.8571428571428571,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 10,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Readable text: \"My lord\"",
+            "reason": "The cited text explicitly includes \"My lord,\" confirming this phrase appears in the frame.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A man in a white outfit standing beside a desk",
+            "reason": "The cited text states \"A man in a white outfit stands beside a desk\", directly supporting this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A holographic projection of another man's head",
+            "reason": "The cited text describes \"a holographic projection of another man's head\", directly supporting this object.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A desk lamp",
+            "reason": "The cited text lists \"desk lamp\" among the visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A phone",
+            "reason": "The cited text lists \"phone\" among the visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A tablet",
+            "reason": "The cited text lists \"tablet\" among the visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A chair",
+            "reason": "The cited text lists \"chair\" among the visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A bookshelf",
+            "reason": "The cited text lists \"bookshelf\" among the visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Curtains",
+            "reason": "The cited text lists \"curtains\" among the visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A hologram",
+            "reason": "The cited text lists \"hologram\" among the visible objects.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a man in a white outfit standing beside a desk' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'a holographic projection of another man's head' but does not explicitly state he is 'looking at' it; the action/gaze is not mentioned.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states 'Readable text: \"My lord\"' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'a desk lamp, a phone, a tablet, a chair, a bookshelf, curtains' which matches all objects in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T19:05:32.755Z"
+}

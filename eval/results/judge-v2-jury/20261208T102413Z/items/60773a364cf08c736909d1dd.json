@@ -1,0 +1,16 @@
+{
+  "id": "claude:claude-haiku-4-5-20251001|rag-coverage-v6-enriched-20261014-01-0035",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "juror": "claude:claude-haiku-4-5-20251001",
+    "family": "anthropic",
+    "score": 0.8465909090909092,
+    "pass": true,
+    "rejudged": true,
+    "faithfulness": 0.875,
+    "recall": 0.8181818181818182,
+    "goldOverlapShare": 1,
+    "bestGoldIou": 1
+  },
+  "savedAt": "2026-12-08T10:28:00.647Z"
+}

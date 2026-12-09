@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep3|rag-coverage-v6-enriched-20261014-01-0090",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0090",
+    "condition": "t0.7",
+    "answer": "A man in a white jumpsuit is walking in a room with gray lockers and fluorescent lights. Visible objects include lockers, fluorescent lights, and boots.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "ac55158e-c146-4a84-8f87-4acd826e678f",
+        "evidenceType": "VISUAL",
+        "title": "The Broken Hero's Return Episode 21",
+        "startTime": 72,
+        "endTime": 72,
+        "quote": "A man in a white jumpsuit walking in a room with gray lockers and fluorescent lights. lockers fluorescent lights jumpsuit boots"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:41:25.806Z"
+}

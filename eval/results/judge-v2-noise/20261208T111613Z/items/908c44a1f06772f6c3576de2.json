@@ -1,0 +1,147 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0176|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6835,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 12,
+        "supported": 12,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 14 opens with \"She calms his asses Mr. Ken, you know how important this is to me\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"Any scrap of information could put me one step closer to the Patriarch\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"I need to pass Darius, look at your claws dude\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"You can barely hold them in a sickle\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"The Patriarch's signature weapon\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"Miranda, what are you doing here? Cornelius, please. I've brought your child.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"She's our baby. Let's raise her together. I can't do it alone.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"What child? I told you to abort that thing. Get out of here.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"You're a monster! What sort of man abandons his own child? Shut up.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states the opening line from Episode 14: 'She calms his asses Mr. Ken' with the caption garbled note matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes both elements: 'any scrap of information could put me one step closer to the Patriarch' and 'I need to pass Darius'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon' matching all details in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Dammit, Darius. I'll take you to the hospital. Just hold on' with the exact sequence and content specified.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes all three elements: 'I've brought your child', 'She's our baby', and 'Let's raise her together'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER explicitly states 'I can't do it alone' as spoken by Miranda.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes all elements: 'What child?', 'I told you to abort that thing', and 'Get out of here'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states both 'You're a monster!' and 'What sort of man abandons his own child?' matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:17:40.611Z"
+}

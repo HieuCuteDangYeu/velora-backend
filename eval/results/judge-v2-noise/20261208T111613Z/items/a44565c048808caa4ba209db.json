@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0011|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5417,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"you wanna do, sweetheart? Are you okay? You're dead, bitch! The Broken Hero's Return Fucking freak. Hey, stay with me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think\" occurs in the transcript",
+            "reason": "The exact quoted text appears verbatim in the cited range [9.62s-74.56s]",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'Comm power 33%', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER explicitly states 'Combat power 32%', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes '32?' with a question mark, showing the speaker questions the figure, making it doubtful as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly states 'You're dead, bitch!', matching the nugget's core claim that a speaker tells someone they are dead.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER explicitly states 'you wanna do, sweetheart?', matching the nugget's description of asking what they want to do while addressing them as sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER explicitly states 'Are you okay?', matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER explicitly states 'Hey, stay with me. You'll be alright. I got you.', matching the nugget's reassurance exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "The ANSWER ends with 'You seriously think' cut off mid-sentence, confirming the nugget's claim that this sentence is incomplete and what the speaker thinks is not stated.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:20:50.395Z"
+}

@@ -1,0 +1,152 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0135|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 7624,
+    "score": 0.9285714285714286,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9285714285714286,
+        "faithfulness": 0.8571428571428571,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 14,
+        "supported": 12,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 48 seconds, there is a man and woman in a dimly lit room.",
+            "reason": "Directly stated in the visual evidence at 48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man is wearing a red dress.",
+            "reason": "Evidence lists 'red dress' but does not specify which person wears it; attribution to the man is not supported.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The man is wearing a cross necklace.",
+            "reason": "Evidence lists 'cross necklace' but does not specify which person wears it; attribution to the man is not supported.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "There is a window visible.",
+            "reason": "Directly stated in the visual evidence at 48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a bed visible.",
+            "reason": "Directly stated in the visual evidence at 48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Was this really happening?'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Was this really how I was gonna lose my virginity?'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'To a stranger in a cold room I didn't walk into willingly?'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Get your clothes off. I said get your clothes off.'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Turn around. I want you on your hands and knees. Face me with your ass.'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'What? She calms his savage wolf mate.'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'what? was he.. British? but his accent wasn't British.'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'what did he mean? was this man a maniac?'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'come with me right now In the lead! Why are you? Wait, why are you?'",
+            "reason": "Exact phrase appears in the transcript at 0.38–59.98s.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man and woman in a dimly lit room' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists all six tags: man, woman, red dress, cross necklace, window, and bed.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact questions about whether this was really happening and losing virginity to a stranger in a cold room they didn't walk into willingly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes all four commands: 'Get your clothes off', 'Turn around', 'I want you on your hands and knees', and 'Face me with your ass'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the questions about whether the man was British, that his accent wasn't British, and what he meant.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes the question 'was this man a maniac?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes all three lines: 'come with me right now', 'In the lead!', and 'Why are you? Wait, why are you?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact line 'She calms his savage wolf mate.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:17:03.293Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep1|rag-coverage-v6-enriched-20261014-01-0300",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0300",
+    "condition": "t0.7",
+    "answer": "Subject 1 is wearing a black robe with silver embroidery and a black cape.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "2c54202e-261e-4fd7-bf87-6586612d1e43",
+        "evidenceType": "VISUAL",
+        "title": "The abandoned human girl Episode 18",
+        "startTime": 24,
+        "endTime": 24,
+        "quote": "Caption: Two men standing in front of an arched doorway. Visible objects and scoped attributes: subject 1: black robe with silver embroidery subject 1: red shirt underneath subject 1: black cape subject 1: arms crossed subject 2: black"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T11:16:07.061Z"
+}

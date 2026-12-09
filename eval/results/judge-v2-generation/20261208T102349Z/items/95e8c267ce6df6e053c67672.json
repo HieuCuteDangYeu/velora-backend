@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep3|rag-coverage-v6-enriched-20261014-01-0188",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0188",
+    "condition": "t0.7",
+    "answer": "**Owned by the Alpha: His Human Temptation Episode 7:**\n* \"Darius's Okay, dinner is ready they're waiting for you at the table Have a seat Isn't this the whore Darius brought home? Why is she having dinner with us? Emily, don't say things like that. She's Darius guest. She's not his guest aunt. She's his mate his mate. What his mate is a whore? that's enough. you don't have to use the cutlery, you can just use the spoon. mmm. for a few blissful seconds i forgot where i was. just lost in how delicious the food tasted. what the hell was that? all this drama for nothing.\"\n\n**Owned by the Alpha: His Human Temptation Episode 1:**\n* \"I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to abort that thing. Get out of here. You're a monster! What sort of man abandons his own child? Shut up. She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "b7b8ee3a-7b57-4c16-bd7b-6c2a5af91e7d",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 7",
+        "startTime": 0,
+        "endTime": 59.94,
+        "quote": "Darius's Okay, dinner is ready they're waiting for you at the table Have a seat Isn't this the whore Darius brought home? Why is she having dinner with us? Emily, don't say things like that. She's Darius guest. She's not his guest aunt."
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-08T11:15:56.526Z"
+}

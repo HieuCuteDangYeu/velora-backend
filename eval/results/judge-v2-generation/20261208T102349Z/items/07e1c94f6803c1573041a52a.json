@@ -1,0 +1,30 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0179",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "condition": "t0",
+    "answer": "**\"Owned by the Alpha: His Human Temptation Episode 17\" (startSec:0, endSec:44.92):**\n*   \"Darius D'Avina Wait...you're serious? do i look like a witch to you?\"\n*   \"Then explain to me why Zeus listens to you.\"\n*   \"Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing.\"\n*   \"The fact remains that you're some girl from a brothel and that's what you are to me and to everybody else.\"\n*   \"Ssorea-Dude, I just saw Ssorea storming out. She looked really upset. Her eyes were watery.\"\n*   \"Ssorea-Dame-It's nothing. We just had a little talk.\"\n*   \"Ssorea-Dame-That girl is your mate, Darius. And from what I've seen, she's a good girl. More than that,\"\n\n**\"Owned by the Alpha: His Human Temptation Episode 1\" (startSec:0, endSec:58.48):**\n*   \"I have to do this. For her.\"\n*   \"He has to see her.\"\n*   \"He has to understand.\"\n*   \"Miranda, what are you doing here?\"\n*   \"Cornelius, please.\"\n*   \"I've brought your child.\"\n*   \"She's our baby.\"\n*   \"Let's raise her together.\"\n*   \"I can't do it alone.\"\n*   \"What child?\"\n*   \"I told you to abort that thing.\"\n*   \"Get out of here.\"\n*   \"You're a monster!\"\n*   \"What sort of man abandons his own child?\"\n*   \"Shut up.\"\n*   \"She calms his savage wolf.. narto-drama.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "a58afa2e-0958-4a41-b6d9-4b65667b1c90",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 17",
+        "startTime": 0,
+        "endTime": 44.92,
+        "quote": "Darius D'Avina Wait...you're serious? do i look like a witch to you? Then explain to me why Zeus listens to you. Darius D'Avina, I'm just as confused as Listen you are- Soryea, although you are my mate, that's nothing. The fact remains that"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-08T11:02:25.045Z"
+}

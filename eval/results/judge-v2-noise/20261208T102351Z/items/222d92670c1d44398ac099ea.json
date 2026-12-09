@@ -1,0 +1,147 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0181|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 8163,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 13,
+        "supported": 13,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 19 opening features Sareia saying 'Oh, thank you, Prince Charming, for saving me from your arrogant little cousin'",
+            "reason": "This exact quote appears in the Episode 19 transcript at 0-38.12s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 opening features Sareia saying 'Won't you hear me out? I got them for you. To apologize for what I said two days ago'",
+            "reason": "This exact quote appears in the Episode 19 transcript at 0-38.12s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 opening features Sareia saying 'I'm sorry. If you don't accept them, it means you don't forgive me'",
+            "reason": "This quote appears in the Episode 19 transcript at 0-38.12s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 opening features 'My heart was pounding so fast'",
+            "reason": "This exact phrase appears in the Episode 19 transcript at 0-38.12s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 opening features Sareia saying 'To Soraya, I'm really sorry for the things I said to you. I know I can't unsay it, but I can at least make things better'",
+            "reason": "This quote appears in the Episode 19 transcript at 0-38.12s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 opening features dialogue about gifts and blushing between Darius and Soria",
+            "reason": "The transcript contains 'Why are you blushing, Soria? Did you like the gifts? It wasn't your idea to get the gifts, was it?' at 0-38.12s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 opening is a lengthy apology and gift-related dialogue by Sareia",
+            "reason": "The cited transcript shows multiple apologies and gift references from Sareia",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening features 'I have to do this. For her. He has to see her. He has to understand'",
+            "reason": "This exact quote appears in the Episode 1 transcript at 0-58.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening features 'Miranda, what are you doing here? Cornelius, please. I've brought your child'",
+            "reason": "This quote appears in the Episode 1 transcript at 0-58.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening features 'She's our baby. Let's raise her together. I can't do it alone'",
+            "reason": "This quote appears in the Episode 1 transcript at 0-58.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening features 'What child? I told you to abort that thing'",
+            "reason": "This quote appears in the Episode 1 transcript at 0-58.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening features 'You're a monster! What sort of man abandons his own child?'",
+            "reason": "This quote appears in the Episode 1 transcript at 0-58.48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opening centers on a dramatic confrontation about a child and accusations of abandonment",
+            "reason": "The cited transcript contains dialogue about a child, abandonment accusations, and confrontational exchanges",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states Sareia thanks Prince Charming for saving her from his arrogant little cousin in Episode 19's opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states Sareia says she got gifts to apologize for what she said two days ago and asks to be heard out.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER includes Sareia's apology to Soraya, stating she can't unsay what she said but can make things better.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states Miranda brought Cornelius's child and asks him to raise her together because she can't do it alone.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER includes the lines 'I told you to abort that thing,' 'You're a monster!' and 'What sort of man abandons his own child?' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER includes Darius asking Soria why she is blushing, whether she liked the gifts, and if the gifts were her idea.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER does not state that Episode 1 has no speaker labels; it presents the Episode 1 transcript with speaker labels absent but does not explicitly note this fact.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER includes the exact lines 'I have to do this. For her. He has to see her. He has to understand.' from Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:06:56.850Z"
+}

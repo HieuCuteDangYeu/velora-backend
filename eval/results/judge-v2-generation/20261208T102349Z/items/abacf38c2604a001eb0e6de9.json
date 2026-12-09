@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep3|rag-coverage-v6-enriched-20261014-01-0003",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0003",
+    "condition": "t0.7",
+    "answer": "The indexed transcript segment from 20.58 to 84.26 seconds says: \"illegal transfer of a First Age sacred artifact. 3. Conspiracy to defraud the bloodline verification. The penalty for these crimes individually is eternal bannement. Collectively, soul-shedding. How do you plead? I don't plead. I confess. Everything Lord Arestok said is true. I gave the Dawnstar gem to the Shadow Wraith. I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was. I was so consumed by envy that I became the very thing I claimed to disguise. Someone who uses darkness to destroy her. to get what she wants. Serethine Dawnweaver, your confession is noted but the law demands consequence. Before I pronounce sentence, is there anyone who wishes to speak on your behalf? I do.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "05054714-22c7-4995-9bd0-16a200fdf978",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Silver Bind Episode 34",
+        "startTime": 20.58,
+        "endTime": 84.26,
+        "quote": "said is true. I gave the Dawnstar gem to the Shadow Wraith. I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was. I was so consumed by envy that I became the very thing I claimed to disguise."
+      }
+    ],
+    "evidenceItems": 2
+  },
+  "savedAt": "2026-12-08T10:26:00.846Z"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0031|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0031",
+    "answerType": "QUOTE",
+    "ms": 5988,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "the insult is unforgivable.",
+            "reason": "The phrase appears in the cited text, but it is the second sentence, not the first. 'House Dawn Weaver.' is the first complete sentence.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer states the exact nugget text with only minor capitalization difference; the sentence is correctly identified as the first complete sentence in the transcript segment.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:09:30.401Z"
+}

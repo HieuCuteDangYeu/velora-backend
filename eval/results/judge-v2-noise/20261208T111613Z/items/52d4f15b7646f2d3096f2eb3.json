@@ -1,0 +1,212 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7793,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 26,
+        "supported": 26,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Sareia says 'Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says 'Won't you hear me out? I got them for you. To apologize for what I said two days ago.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says 'I'm sorry.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says 'If you don't accept them, it means you don't forgive Sareia- me.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says 'My heart was pounding so fast.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says 'To Soraya, I'm really sorry for the things I said to you.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Sareia says 'I know I can't unsay it, but I can at least make things better.'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Net. Darius. Why are you blushing, Soria?'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Did Stop it. you like the gifts?'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s), though the phrasing is garbled in the transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'It wasn't your idea to get the gifts, was it?'",
+            "reason": "Exact quote appears in Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'I have to do this. For her.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'He has to see her.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'He has to understand.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Miranda, what are you doing here?'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Cornelius, please.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'I've brought your child.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'She's our baby.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Let's raise her together.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'I can't do it alone.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'What child?'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'I told you to abort that thing.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Get out of here.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'You're a monster!'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'What sort of man abandons his own child?'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'Shut up.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says 'She calms his savage wolf.. narto-drama.'",
+            "reason": "Exact quote appears in Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Sareia thanks Prince Charming for saving her from his arrogant little cousin, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states Sareia got gifts to apologize for what she said two days ago and asks to be heard out, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states Sareia apologizes to Soraya for things she said, admits she can't unsay it but can make things better, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states Miranda brought Cornelius's child and asks to raise her together because she can't do it alone, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes someone telling Miranda to abort, plus the lines \"You're a monster!\" and \"What sort of man abandons his own child?\", matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states Darius asks Soria why she is blushing, if she liked the gifts, and if the gifts were her idea, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER provides Episode 1 transcript with speaker labels (e.g., 'Miranda', 'Cornelius'), contradicting the nugget's claim of no speaker labels.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states the exact lines \"I have to do this. For her. He has to see her. He has to understand.\" in Episode 1, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:20:22.101Z"
+}

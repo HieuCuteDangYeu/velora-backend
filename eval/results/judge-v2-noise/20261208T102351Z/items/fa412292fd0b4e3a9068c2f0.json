@@ -1,0 +1,107 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0178|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 10877,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 16 opens with \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "The exact quoted text appears in the cited range [0s-41.98s] for Episode 16.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with dialogue about a child, including \"I have to do this. For her...She calms his savage wolf.. narto-drama.\"",
+            "reason": "The cited range [0s-58.48s] contains this dialogue about a child and moral conflict.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 16 opens with a brief dialogue about a character named Darius and a wheelchair",
+            "reason": "The cited text contains dialogue mentioning Darius and a wheelchair at the opening.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with urgent statements about a child and moral conflict",
+            "reason": "The cited text contains urgent dialogue about a child and moral conflict (abortion, abandonment, calling someone a monster).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Episode 16 opens with dialogue about Darius on a wheelchair and how it happened.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes the line 'It's a long story' from Episode 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the line 'Sariah, please take him upstairs' from Episode 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the line 'Sam, a sister' from Episode 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Episode 1 opens with 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes the line 'Miranda, what are you doing here?' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'I've brought your child. She's our baby. Let's raise her together' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes both 'I can't do it alone' and 'What child?' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'I told you to abort that thing' and 'What sort of man abandons his own child?' from Episode 1.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:05:31.116Z"
+}

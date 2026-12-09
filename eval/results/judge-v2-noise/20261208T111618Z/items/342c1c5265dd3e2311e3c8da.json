@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0178|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0178",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 12822,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 16 (0-41.98s) contains: \"Sveocitmode Fair enough. Darius? On a wheelchair? How did this happen? It's a long story. Sariah, please take him upstairs. Sam, a sister.\"",
+            "reason": "The cited textInRange at [0s-41.98s] contains exactly this text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 (0-58.48s) contains: \"I have to do this. For her...She calms his savage wolf.. narto-drama.\"",
+            "reason": "The cited textInRange at [0s-58.48s] contains the full quoted text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states Episode 16 opens with 'Darius? On a wheelchair? How did this happen?' which directly matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes the exact line 'It's a long story' from Episode 16's first segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer contains the exact phrase 'Sariah, please take him upstairs' from Episode 16.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes 'Sam, a sister' from Episode 16's first segment, matching the nugget's reference.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states Episode 1 opens with 'I have to do this. For her. He has to see her. He has to understand.' which matches all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes the exact line 'Miranda, what are you doing here?' from Episode 1's first segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains all three elements: 'I've brought your child,' 'She's our baby,' and 'Let's raise her together' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes both 'I can't do it alone' and 'What child?' from Episode 1, though they are not presented as a single character's statement.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer contains 'I told you to abort that thing' and 'You're a monster! What sort of man abandons his own child?' matching both parts of the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:00:54.855Z"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0034|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0034",
+    "answerType": "QUOTE",
+    "ms": 5319,
+    "score": 0,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0,
+        "faithfulness": null,
+        "recall": 0,
+        "vitalRecall": 0,
+        "claims": 0,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "'good!' is an interjection, not a complete sentence; the first complete sentence in the segment is 'Now, let's deal with the rest.'",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:10:51.652Z"
+}

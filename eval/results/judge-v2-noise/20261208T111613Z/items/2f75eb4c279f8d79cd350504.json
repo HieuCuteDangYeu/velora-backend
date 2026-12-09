@@ -1,0 +1,257 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0185|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0185",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 8843,
+    "score": 0.9807692307692308,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9807692307692308,
+        "faithfulness": 1,
+        "recall": 0.9615384615384616,
+        "vitalRecall": 1,
+        "claims": 35,
+        "supported": 35,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "\"Was this really happening?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Was this really how I was gonna lose my virginity?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"To a stranger in a cold room I didn't walk into willingly?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Get your clothes off.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I said get your clothes off.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Turn around.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I want you on your hands and knees.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Face me with your ass.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his savage wolf mate.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"what?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"was he.. British?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"but his accent wasn't British.\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"what did he mean?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"was this man a maniac?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"come with me right now In the lead!\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Why are you?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Wait, why are you?\"",
+            "reason": "Text appears in Episode 4 cited range [0.38s-59.98s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I have to do this.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"For her.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to see her.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"He has to understand.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Miranda, what are you doing here?\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Cornelius, please.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I've brought your child.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She's our baby.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Let's raise her together.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I can't do it alone.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What child?\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"I told you to abort that thing.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Get out of here.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"You're a monster!\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"What sort of man abandons his own child?\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"Shut up.\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          },
+          {
+            "claim": "\"She calms his savage wolf..\"",
+            "reason": "Text appears in Episode 1 cited range [0s-58.48s].",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER includes both questions: 'Was this really happening?' and 'Was this really how I was gonna lose my virginity?' from Episode 4's opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'To a stranger in a cold room I didn't walk into willingly?' matching the nugget's description of Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Get your clothes off,' 'Turn around,' 'I want you on your hands and knees,' and 'Face me with your ass' from Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'was he.. British?', 'but his accent wasn't British,' 'what did he mean?', and 'was this man a maniac?' from Episode 4.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'I have to do this,' 'For her,' 'He has to see her,' and 'He has to understand' from Episode 1's opening.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Miranda, what are you doing here?', 'I've brought your child,' 'She's our baby,' 'Let's raise her together,' and 'I can't do it alone' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'I told you to abort that thing,' 'Get out of here,' 'You're a monster!' and 'What sort of man abandons his own child?' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER shows Episode 4 ending with 'She calms his savage wolf mate' and Episode 1 with 'She calms his savage wolf..' (truncated, missing 'narto-drama' attribution).",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:15:48.541Z"
+}

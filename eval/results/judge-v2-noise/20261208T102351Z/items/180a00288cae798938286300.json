@@ -1,0 +1,52 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0037|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0037",
+    "answerType": "QUOTE",
+    "ms": 6748,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 14.54–60.76 seconds is \"you're protecting this place.\"",
+            "reason": "The first complete sentence at 14.54s is \"Please, there's no need.\" The phrase \"you're protecting this place\" appears in the text but is not the first complete sentence in the cited range.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The answer quotes 'you're protecting this place.' which is confirmed as the first complete sentence in the gold window segment.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:12:10.582Z"
+}

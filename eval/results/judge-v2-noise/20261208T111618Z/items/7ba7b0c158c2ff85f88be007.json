@@ -1,0 +1,137 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0124|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0124",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6860,
+    "score": 0.8863636363636365,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8863636363636365,
+        "faithfulness": 0.8181818181818182,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress and a maid with a tray of pastries and a teapot are visible at 21.48 seconds.",
+            "reason": "The visual evidence at [21.48s-21.48s] directly states: 'A woman in a pink dress and a maid with a tray of pastries and a teapot.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character reflects on how 'he' did not touch them like others would have.",
+            "reason": "The transcript at [0.56s-84.02s] contains: 'He didn't touch me like the others would have.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The character questions if it was because they were 'All his mate.'",
+            "reason": "The transcript states: 'Was it because I was All his mate?' which matches the claim's quoted phrase.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The term 'mate' is considered sacred like a soulmate.",
+            "reason": "The transcript states: 'It was something sacred to them, like a soulmate.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The character interacts with someone named Soria.",
+            "reason": "The transcript contains: 'Call me Soria, I've told you that like a hundred times now.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Soria identifies herself as 'Alpha Darius's master.'",
+            "reason": "The transcript states: 'Alpha Darius is my master' but does not say Soria is Alpha Darius's master; rather, Soria says Alpha Darius is Soria's master.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Because Soria is his mate, she is also their master.",
+            "reason": "The transcript states: 'since you're his mate, you're also my master' — Soria is saying the listener (not Soria) is the mate and therefore Soria's master, not that Soria is the master.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "There is a suggestion to go out and explore the gardens.",
+            "reason": "The transcript contains: 'We should go out, explore the gardens.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker does not have a place there.",
+            "reason": "The transcript states: 'I don't have a place here.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A past event where 'Emily girl' made trash out of the speaker is mentioned.",
+            "reason": "The transcript contains: 'Did you see the way that Emily girl made trash out of me?'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Mrs. Opeon has asked to see the speaker.",
+            "reason": "The transcript states: 'Mrs. Opeon has asked to see you.' The speaker is the one being asked to be seen.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states all elements: woman in pink dress, maid, tray, pastries, and teapot at 21.48 seconds.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER paraphrases: 'did not touch them like others would have' and 'his eyes locked on them' match the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states the speaker questions if chosen as mate and that mates are sacred like a soulmate, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states Soria identifies as 'Alpha Darius's master' and that since the listener is his mate, they are also her master.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER mentions eight days and suggestion to explore gardens, but does not explicitly state the listener has been in their room for eight days.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states Emily made trash of the speaker and they never want to step out again, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states Mrs. Opeon asked to see the speaker (Miss Soraya) and the speaker wonders why Darius's mom wants to see them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states Mrs. Opeon knows the listener hasn't left their room since dinner and apologizes for Emily being rude, matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:01:52.234Z"
+}

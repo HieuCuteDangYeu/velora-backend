@@ -1,0 +1,286 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0124|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0124",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 20540,
+    "score": 0.7272727272727272,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.7272727272727273,
+        "faithfulness": 1,
+        "recall": 0.45454545454545453,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'A woman in a pink dress' at [21.48s-21.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A maid is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a maid' at [21.48s-21.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A tray of pastries is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a tray of pastries' at [21.48s-21.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A teapot is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a teapot' at [21.48s-21.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken segment includes 'He just stayed there, his eyes locked Why on me'",
+            "reason": "This exact phrase appears in the transcript citation for 0.56–84.02 seconds",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken segment includes 'Alpha Darius is my master, and since you're his mate, you're also my master'",
+            "reason": "This exact phrase appears in the transcript citation for 0.56–84.02 seconds",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a pink dress and a maid with a tray of pastries and a teapot' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'He just stayed there, his eyes locked Why on me' — contains the core claim but has a transcription error ('Why' appears misplaced); the essential meaning is present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the speaker wondering why they were chosen as a mate, or that mates are sacred like a soulmate; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states: 'Alpha Darius is my master, and since you're his mate, you're also my master' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention the listener being in their room for eight days or being urged to explore the gardens; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention Emily, the speaker asking about how Emily treated them, or the speaker saying they never want to step out again; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention Mrs. Opeon asking to see Miss Soraya or the speaker wondering why Darius's mom wants to see them; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not mention Mrs. Opeon saying she knows the listener has not left their room since dinner or apologizing for Emily being rude; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7272727272727273,
+        "faithfulness": 1,
+        "recall": 0.45454545454545453,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'A woman in a pink dress' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A maid is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a maid' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A tray of pastries is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a tray of pastries' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A teapot is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a teapot' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken segment includes 'He just stayed there, his eyes locked Why on me'",
+            "reason": "This exact phrase appears in the transcript citation for 0.56–84.02s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken segment includes 'Alpha Darius is my master, and since you're his mate, you're also my master'",
+            "reason": "This exact phrase appears in the transcript citation for 0.56–84.02s.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a pink dress and a maid with a tray of pastries and a teapot' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'He just stayed there, his eyes locked Why on me' — contains the core claim but has a transcription error ('Why' appears misplaced); the essential meaning is present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the speaker wondering why they were chosen as a mate, or that mates are sacred like a soulmate; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states: 'Alpha Darius is my master, and since you're his mate, you're also my master' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention the listener being in their room for eight days or being urged to explore the gardens; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention Emily, the speaker asking about how Emily treated them, or the speaker saying they never want to step out again; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention Mrs. Opeon asking to see Miss Soraya or the speaker wondering why Darius's mom wants to see them; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not mention Mrs. Opeon saying she knows the listener has not left their room since dinner or apologizing for Emily being rude; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.7272727272727273,
+        "faithfulness": 1,
+        "recall": 0.45454545454545453,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'A woman in a pink dress' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A maid is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a maid' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A tray of pastries is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a tray of pastries' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A teapot is visible at 21.48 seconds",
+            "reason": "The visual citation explicitly states 'a teapot' at 21.48s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken segment includes 'He just stayed there, his eyes locked Why on me'",
+            "reason": "This exact phrase appears in the transcript citation for 0.56–84.02s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The spoken segment includes 'Alpha Darius is my master, and since you're his mate, you're also my master'",
+            "reason": "This exact phrase appears in the transcript citation for 0.56–84.02s.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a pink dress and a maid with a tray of pastries and a teapot' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states: 'He just stayed there, his eyes locked Why on me' — contains the core claim but has a transcription error ('Why' appears misplaced); the essential meaning is present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the speaker wondering why they were chosen as a mate, or that mates are sacred like a soulmate; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states: 'Alpha Darius is my master, and since you're his mate, you're also my master' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention the listener being in their room for eight days or being urged to explore the gardens; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention Emily, the speaker asking about how Emily treated them, or the speaker saying they never want to step out again; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER does not mention Mrs. Opeon asking to see Miss Soraya or the speaker wondering why Darius's mom wants to see them; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not mention Mrs. Opeon saying she knows the listener has not left their room since dinner or apologizing for Emily being rude; this nugget is absent from the ANSWER.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T19:09:51.868Z"
+}

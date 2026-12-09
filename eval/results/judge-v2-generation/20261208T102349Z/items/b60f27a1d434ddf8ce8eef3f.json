@@ -1,0 +1,30 @@
+{
+  "id": "t0.7|rep3|rag-coverage-v6-enriched-20261014-01-0181",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "condition": "t0.7",
+    "answer": "**Owned by the Alpha: His Human Temptation Episode 19** (startSec:0, endSec:38.12):\n* Sareia says, \"Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.\"\n* Sareia says, \"Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry.\"\n* Sareia says, \"If you don't accept them, it means you don't forgive Sareia- me.\"\n* Sareia says, \"My heart was pounding so fast.\"\n* Sareia says, \"To Soraya, I'm really sorry for the things I said to you.\"\n* Sareia says, \"I know I can't unsay it, but I can at least make things better.\"\n* Sareia says, \"Net. Darius. Why are you blushing, Soria? Did Stop it. you like the gifts? It wasn't your idea to get the gifts, was it?\"\n\n**Owned by the Alpha: His Human Temptation Episode 1** (startSec:0, endSec:58.48):\n* A character says, \"I have to do this. For her.\"\n* A character says, \"He has to see her.\"\n* A character says, \"He has to understand.\"\n* A character says, \"Miranda, what are you doing here?\"\n* A character says, \"Cornelius, please.\"\n* A character says, \"I've brought your child.\"\n* A character says, \"She's our baby.\"\n* A character says, \"Let's raise her together.\"\n* A character says, \"I can't do it alone.\"\n* A character says, \"What child?\"\n* A character says, \"I told you to abort that thing.\"\n* A character says, \"Get out of here.\"\n* A character says, \"You're a monster!\"\n* A character says, \"What sort of man abandons his own child?\"\n* A character says, \"Shut up.\"\n* A character says, \"She calms his savage wolf..\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "7698c6cd-e4a1-4dca-8799-d9abbb7e614a",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 19",
+        "startTime": 0,
+        "endTime": 38.12,
+        "quote": "Sareia- Oh, thank you, Prince Charming, for saving me from your arrogant little cousin. Sareia- Won't you hear me out? I got them for you. To apologize for what I said two days ago. I'm sorry. If you don't accept them, it means you don't"
+      },
+      {
+        "sourceType": "REEL",
+        "reelId": "9041ef51-e47c-4394-827e-c50e0b2598a3",
+        "evidenceType": "TRANSCRIPT",
+        "title": "Owned by the Alpha: His Human Temptation Episode 1",
+        "startTime": 0,
+        "endTime": 58.48,
+        "quote": "I have to do this. For her. He has to see her. He has to understand. Miranda, what are you doing here? Cornelius, please. I've brought your child. She's our baby. Let's raise her together. I can't do it alone. What child? I told you to"
+      }
+    ],
+    "evidenceItems": 3
+  },
+  "savedAt": "2026-12-08T11:06:24.081Z"
+}

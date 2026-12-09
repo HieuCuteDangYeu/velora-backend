@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0083|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0083",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4729,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.75,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An elderly woman stands behind a curtain of wooden beads",
+            "reason": "Directly stated in the cited text at 45.533s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She is smiling",
+            "reason": "Directly stated in the cited text: 'smiling'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She is holding her hands together",
+            "reason": "Directly stated in the cited text: 'holding her hands together'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Objects visible are a wooden beads woman scarf",
+            "reason": "The cited text lists 'wooden beads woman scarf' but this phrase is grammatically unclear and does not form a coherent object description; the text does not clearly support what specific object this refers to",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'An elderly woman stands' - the nugget is directly present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'stands behind a curtain of wooden beads' - matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'smiling' - the nugget is directly present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'holding her hands together' - matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER mentions 'wooden beads woman scarf' but the phrasing is unclear; however, 'scarf' is mentioned in the object list, so the scarf is stated as visible.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:18:27.076Z"
+}

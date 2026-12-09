@@ -1,0 +1,92 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0133|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0133",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5236,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman in a pink dress and a man in a black suit are standing in a hallway with a black and white checkered floor at 16.28 seconds.",
+            "reason": "No cited ranges provided; visual claim cannot be verified against video.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "There are chandelier paintings visible at 16.28 seconds.",
+            "reason": "No cited ranges provided; visual claim cannot be verified against video.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The speech segment 0–44.74 seconds includes the quoted dialogue about returning gifts, getting out of the house, and the commotion.",
+            "reason": "No cited ranges provided; speech claim cannot be verified against transcript.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'A woman in a pink dress and a man in a black suit are standing in a hallway' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'black and white checkered floor' and 'chandelier paintings visible' — both elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Return all the gifts my brother gave you right now and then get your horse self out of this house' — the core instruction is present, though 'horse self' appears to be a transcription artifact.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'What is the commotion here? She attacked me! She tried to hit Emily me! bumped into me' — all three claims (attacked, tried to hit Emily, bumped into) are stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'Mom, your niece is throwing another tantrum. I think she's tired of her little vacation' — both statements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Darius, you can't just send her away like she's some criminal. She's your cousin' — both the prohibition and the reason are stated.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'You're going back. I'm calling Aunt Ronnie. You are going back right now' — both the order to go back and the call to Aunt Ronnie are present.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 0,
+      "timedCitations": 0,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": null,
+      "bestGoldIou": 0
+    }
+  },
+  "savedAt": "2026-12-09T02:27:10.337Z"
+}

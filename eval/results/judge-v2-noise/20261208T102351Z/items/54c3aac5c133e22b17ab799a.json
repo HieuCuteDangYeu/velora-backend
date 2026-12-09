@@ -1,0 +1,132 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0011|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0011",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7839,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 10,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speaker asks \"you wanna do, sweetheart?\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker checks \"Are you okay?\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker declares \"You're dead, bitch!\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They mention \"The Broken Hero's Return Fucking freak\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They urge \"Hey, stay with me\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They reassure \"You'll be alright\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They add \"I got you\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They report \"Comm power 33%\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They report \"Combat power 32%\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They ask \"32? You seriously think\"",
+            "reason": "Exact phrase appears in cited transcript text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Comm power 33%' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Combat power 32%' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes '32? You seriously think' showing the speaker questions the figure 32, establishing doubt as the nugget requires.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'You're dead, bitch!' which matches the core claim that a speaker tells someone they are dead.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'you wanna do, sweetheart?' which matches the nugget's requirement that a speaker asks what the listener wants to do while addressing them as sweetheart.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'Are you okay?' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Hey, stay with me. You'll be alright. I got you.' which matches all three reassurances in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'You seriously think' but does not indicate the sentence is cut off or incomplete; the nugget's key point about incompleteness is not conveyed.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:29:21.625Z"
+}

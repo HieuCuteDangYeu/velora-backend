@@ -1,0 +1,286 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 20516,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker tells the listener they will live",
+            "reason": "Text states 'You will live' directly in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker urges them to stay alive",
+            "reason": "Text states 'Stay alive' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says they have spent everything they have",
+            "reason": "Text states 'You spent everything you have' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker demands a healer",
+            "reason": "Text states 'Healer! You need a healer!' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls the listener a reckless, impossible, infuriating woman",
+            "reason": "Text states 'You reckless, impossible, infuriating woman' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker notes that they gave her one",
+            "reason": "Text states 'I gave you one' in the cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The speaker tells the listener they will live' which directly conveys the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the phrase 'Oh, come on' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'urges them to stay alive' which conveys the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention the phrase 'That's enough!' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'says they have spent everything they have' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'demands a healer' which conveys the nugget's meaning of calling for a healer.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'calls the listener a reckless, impossible, infuriating woman' which exactly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'notes that they gave her one' which conveys the line 'I gave you one' but does not capture the nugget's point about the meaning being unclear.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker tells the listener they will live",
+            "reason": "Text states 'You will live' directly in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker urges them to stay alive",
+            "reason": "Text states 'Stay alive' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says they have spent everything they have",
+            "reason": "Text states 'You spent everything you have' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker demands a healer",
+            "reason": "Text states 'Healer! You need a healer!' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls the listener a reckless, impossible, infuriating woman",
+            "reason": "Text states 'You reckless, impossible, infuriating woman' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker notes that they gave her one",
+            "reason": "Text states 'I gave you one' in the cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The speaker tells the listener they will live' which directly conveys the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the phrase 'Oh, come on' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'urges them to stay alive' which conveys the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention the phrase 'That's enough!' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'says they have spent everything they have' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'demands a healer' which conveys the nugget's meaning of calling for a healer.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'calls the listener a reckless, impossible, infuriating woman' which exactly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'notes that they gave her one' which conveys the line 'I gave you one' but does not acknowledge the nugget's point about unclear meaning.",
+            "verdict": "partial"
+          }
+        ]
+      },
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 2,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The speaker tells the listener they will live",
+            "reason": "Text states 'You will live' directly in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker urges them to stay alive",
+            "reason": "Text states 'Stay alive' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says they have spent everything they have",
+            "reason": "Text states 'You spent everything you have' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker demands a healer",
+            "reason": "Text states 'Healer! You need a healer!' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls the listener a reckless, impossible, infuriating woman",
+            "reason": "Text states 'You reckless, impossible, infuriating woman' in the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker notes that they gave her one",
+            "reason": "Text states 'I gave you one' in the cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'The speaker tells the listener they will live' which directly conveys the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention the phrase 'Oh, come on' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'urges them to stay alive' which conveys the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention the phrase 'That's enough!' at all.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'says they have spent everything they have' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'demands a healer' which conveys the nugget's meaning of calling for a healer.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'calls the listener a reckless, impossible, infuriating woman' which exactly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'notes that they gave her one' which conveys the line 'I gave you one' but does not capture the nugget's point about the meaning being unclear.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:07:33.025Z"
+}

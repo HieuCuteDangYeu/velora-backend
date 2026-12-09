@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0127|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0127",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5641,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 26.64 seconds, the frame shows a medical professional in blue scrubs attending to a patient's heavily bandaged and bloodied leg in a hospital setting.",
+            "reason": "The cited visual evidence explicitly describes this exact scene at 26.64s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include a hospital bed, medical scrubs, a bandaged leg, bloodstains, and medical equipment.",
+            "reason": "The cited visual evidence lists these exact visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The sampled speech segment at 0–44.66 seconds includes the quoted dialogue about Ssorea, Sariah, the patient's wound, tissues and muscles damage, surgery, Mr. Devonia's behavior, and the nurse strangulation.",
+            "reason": "The cited transcript contains the complete quoted dialogue verbatim.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'a medical professional in blue scrubs attending to a patient's heavily bandaged and bloodied leg' at 26.64 seconds, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'in a hospital setting' when describing the frame at 26.64 seconds.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists all five frame tags: 'hospital bed, medical scrubs, a bandaged leg, bloodstains, and medical equipment.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes the speech: 'Don't let go of his hands' and 'Please, treat his wound. He's losing too much blood,' matching the nugget's core content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact phrase: 'He's calm now' from the speech segment.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states: 'Some of the tissues and muscles are badly damaged. He might need to undergo surgery,' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes: 'Mr. Devonia's behavior. He strangled a nurse. He strangled a nurse, he destroyed things. He was extremely aggressive,' covering all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact phrase: 'I'm sorry, doctor' at the end of the speech segment.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:28:09.712Z"
+}

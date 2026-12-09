@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0131|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0131",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5574,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 0.9,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 41.88 seconds shows a man and woman standing in a luxurious bedroom",
+            "reason": "The VISUAL citation explicitly states this description at 41.88s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The frame contains details of bed, nightstand, lamp, dress, and high heels",
+            "reason": "The VISUAL citation lists these items as visible in the frame at 41.88s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment from 40.74–87.08 seconds contains the dialogue quoted in the answer",
+            "reason": "The TRANSCRIPT citation for this range contains the exact quoted dialogue word-for-word.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'a man and woman standing in a luxurious bedroom' but omits specific details: no mention of black suit, pink dress, or 'ornate' bedroom.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer explicitly lists 'bed nightstand lamp dress high heels' matching the nugget's bedroom contents.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes the exact quote 'You're right. Sam suggested the idea. But I bought them' matching all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer contains both 'What happened?' and 'I kissed Soria' in the correct exchange sequence.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer states 'You were coming out of Soria's room' matching the nugget's claim about the other man.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes 'If I hadn't forced you to go to the brothel that night, you wouldn't have found your I beloved mate' with all key elements present despite the transcription error 'I beloved'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer contains 'I've told you to respect her name' and references gifts for 'that girl' matching the nugget's content.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes 'Tarius, Darius' names, 'Come out! Right now!' and 'Return all the gifts and get your horned self out of this house' matching all nugget elements.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:26:29.150Z"
+}

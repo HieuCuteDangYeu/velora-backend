@@ -1,0 +1,92 @@
+{
+  "id": "v2|gen:t0:rep3|rag-coverage-v6-enriched-20261014-01-0073|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0073",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5033,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A woman with long blonde hair is visible",
+            "reason": "The cited text explicitly states 'A woman with long blonde hair'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The woman is wearing a gold armor outfit",
+            "reason": "The cited text explicitly states 'wearing a gold armor outfit'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A group of people are visible in the background",
+            "reason": "The cited text explicitly states 'with a group of people in the background'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text 'A woman with long blonde hair wearing a gold armor outfit with a group of people in the background' is visible",
+            "reason": "This exact text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text 'She's going to give him his offspring' is visible",
+            "reason": "This exact text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The text 'gold armor woman people in background' is visible",
+            "reason": "This exact text appears in the cited range",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'A woman with long blonde hair wearing a gold armor outfit is visible', directly confirming the woman with long blonde hair is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states 'A woman with long blonde hair wearing a gold armor outfit is visible', which includes the detail that the woman is wearing a gold armor outfit.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states 'with a group of people in the background', confirming that a group of people is in the background.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes the line 'She's going to give him his offspring' in the text section, but presents it as visible text rather than clarifying it is not visible on screen as the nugget requires.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:19:33.422Z"
+}

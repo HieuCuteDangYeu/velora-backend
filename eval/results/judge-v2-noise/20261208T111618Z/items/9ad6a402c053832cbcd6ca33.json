@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0097|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0097",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4672,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A humanoid lizard is standing next to a copper device",
+            "reason": "Cited text explicitly states 'humanoid lizard standing next to a copper device'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A green humanoid woman is lying down",
+            "reason": "Cited text explicitly states 'green humanoid woman lying down'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A stone archway is in the background",
+            "reason": "Cited text explicitly states 'stone archway in the background'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The readable text is 'Stay still.'",
+            "reason": "Cited text includes the exact phrase 'Stay still.'",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'humanoid lizard standing next to a copper device' which matches the nugget's description of a reptilian humanoid beside a copper device.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions 'stone archway in the background' but does not explicitly state the humanoid stands beneath it; the spatial relationship is not clearly established.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer states 'green humanoid woman lying down' which matches the nugget's description of a green-skinned figure reclining.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer explicitly states 'The readable text is: \"Stay still.\"' which matches the nugget exactly.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:25:18.721Z"
+}

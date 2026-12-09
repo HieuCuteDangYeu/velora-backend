@@ -1,0 +1,167 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0003|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0003",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6325,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 15,
+        "supported": 15,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The indexed transcript segment contains \"illegal transfer of a First Age sacred artifact.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"Conspiracy to defraud the bloodline verification.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment states the penalty for these crimes individually is eternal bannement.",
+            "reason": "The cited text states \"The penalty for these crimes individually is eternal bannement.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment states the penalty for these crimes collectively is soul-shedding.",
+            "reason": "The cited text states \"Collectively, soul-shedding.\"",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains the question \"How do you plead?\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains the response \"I don't plead. I confess.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"Everything Lord Arestok said is true.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"I gave the Dawnstar gem to the Shadow Wraith.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"I tried to destroy Lutharia Greenmon's standing.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"Not because she was unworthy, but because I was.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"I was so consumed by envy that I became the very thing I claimed to disguise.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"Someone who uses darkness to destroy her. to get what she wants.\"",
+            "reason": "This phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"Serethine Dawnweaver, your confession is noted but the law demands consequence.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains \"Before I pronounce sentence, is there anyone who wishes to speak on your behalf?\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed transcript segment contains the response \"I do.\"",
+            "reason": "This exact phrase appears in the cited text at 20.58–84.26 seconds.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'illegal transfer of a First Age sacred artifact' as a charge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Conspiracy to defraud the bloodline verification' as another charge.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'The penalty for these crimes individually is eternal bannement' (spelled 'bannement' not 'banishment').",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'Collectively, soul-shedding' as the collective penalty.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the exact quote 'I don't plead. I confess.' in response to the plea question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'Everything Lord Arestok said is true' as part of the confession.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I gave the Dawnstar gem to the Shadow Wraith' as a confession.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'I tried to destroy Lutharia Greenmon's standing. Not because she was unworthy, but because I was.' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I was so consumed by envy that I became the very thing I claimed to disguise' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER attributes the statement to 'Serethine Dawnweaver' and includes the full exchange about speaking on behalf, ending with 'I do.'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:26:02.097Z"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0095|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0095",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 6731,
+    "score": 0.9642857142857143,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9642857142857143,
+        "faithfulness": 1,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white outfit stands beside a desk, looking at a holographic projection of another man's head.",
+            "reason": "Exact match to the cited visual text at 69.575s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Readable text includes: \"My lord, desk lamp phone tablet chair bookshelf curtains hologram\".",
+            "reason": "The cited text shows \"My lord,\" followed by \"desk lamp phone tablet chair bookshelf curtains hologram\", confirming these are the readable text elements visible.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Objects visible are a desk, a holographic projection of another man's head, and text elements like \"desk lamp phone tablet chair bookshelf curtains hologram\".",
+            "reason": "The cited text confirms a desk and holographic projection of another man's head are visible; the text elements are also confirmed in the cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A man in a white outfit stands beside a desk' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'looking at a holographic projection of another man's head' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'My lord,' in the readable text section, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists the objects but concatenates them as a string rather than separating them as distinct items as the nugget requires.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:27:25.309Z"
+}

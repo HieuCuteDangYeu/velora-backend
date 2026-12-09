@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep1|rag-coverage-v6-enriched-20261014-01-0006",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0006",
+    "condition": "t0",
+    "answer": "\"powerful? What the fuck? Rerr! Honestly, I've wanted to renovate at this dump for years. So, thank you. I don't care who you are. With power like yours, I could conquer any nation I wanted. Crush\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "1e618437-eb30-408a-bed6-b1d8178f8610",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 11",
+        "startTime": 10.02,
+        "endTime": 77.82,
+        "quote": "powerful? What the fuck? Rerr! Honestly, I've wanted to renovate at this dump for years. So, thank you. I don't care who you are. With power like yours, I could conquer any nation I wanted. Crush"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-08T10:27:02.040Z"
+}

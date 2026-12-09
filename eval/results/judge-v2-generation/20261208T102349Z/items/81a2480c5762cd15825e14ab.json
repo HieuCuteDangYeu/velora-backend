@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep3|rag-coverage-v6-enriched-20261014-01-0089",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0089",
+    "condition": "t0",
+    "answer": "Two men in a bedroom, one lying in bed and the other standing beside him. Visible objects include a bed, window curtains, a pillow, and a blanket.",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "a58afa2e-0958-4a41-b6d9-4b65667b1c90",
+        "evidenceType": "VISUAL",
+        "title": "Owned by the Alpha: His Human Temptation Episode 17",
+        "startTime": 77.44,
+        "endTime": 77.44,
+        "quote": "Two men in a bedroom, one lying in bed and the other standing beside him. bed window curtains pillow blanket"
+      }
+    ],
+    "evidenceItems": 1
+  },
+  "savedAt": "2026-12-08T10:41:15.493Z"
+}

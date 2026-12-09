@@ -1,0 +1,127 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0135|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0135",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6304,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 48 seconds, there is a man and woman in a dimly lit room",
+            "reason": "Exact match in visual evidence at 48s-48s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "At 48 seconds, a man is visible",
+            "reason": "Stated in visual evidence: 'man woman red dress cross necklace window bed'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "At 48 seconds, a woman in a red dress is visible",
+            "reason": "Stated in visual evidence: 'woman red dress'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "At 48 seconds, a cross necklace is visible",
+            "reason": "Stated in visual evidence: 'cross necklace'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "At 48 seconds, a window bed is visible",
+            "reason": "Stated in visual evidence: 'window bed'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Was this really happening? Was this really how I was gonna lose my virginity? To a stranger in a cold room I didn't walk into willingly?'",
+            "reason": "Exact match in transcript at 0.38s-59.98s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Get your clothes off. I said get your clothes off. Turn around. I want you on your hands and knees. Face me with your ass.'",
+            "reason": "Exact match in transcript at 0.38s-59.98s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'What? She calms his savage wolf mate. what? was he.. British? but his accent wasn't British. what did he mean? was this man a maniac?'",
+            "reason": "Exact match in transcript at 0.38s-59.98s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'come with me right now In the lead! Why are you? Wait, why are you?'",
+            "reason": "Exact match in transcript at 0.38s-59.98s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'A man and woman in a dimly lit room' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'a man, a woman in a red dress, a cross necklace, and a window bed' covering all tags mentioned in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact quoted lines about whether this was really happening, losing virginity to a stranger in a cold room not walked into willingly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER quotes all the commands: 'Get your clothes off', 'Turn around', 'I want you on your hands and knees', 'Face me with your ass'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'was he.. British? but his accent wasn't British. what did he mean?' matching the nugget's content about questioning if British and noting accent was not British.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER quotes 'was this man a maniac?' directly matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes all three lines: 'come with me right now', 'In the lead!', and 'Why are you? Wait, why are you?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER quotes 'She calms his savage wolf mate.' exactly as stated in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:25:40.326Z"
+}

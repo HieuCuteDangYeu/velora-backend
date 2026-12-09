@@ -1,0 +1,346 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0125|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 19970,
+    "score": 0.6923076923076922,
+    "pass": false,
+    "rejudged": true,
+    "samples": [
+      {
+        "score": 0.6923076923076923,
+        "faithfulness": 1,
+        "recall": 0.38461538461538464,
+        "vitalRecall": 0.25,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top",
+            "reason": "Exact match in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a TV fireplace visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a pearl necklace visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a pearl bracelet visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a lace collar visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a gold ring visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He was still a boy, and suddenly the weight of everything was shoved",
+            "reason": "Exact phrase appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She calms his wulf onto on his his shoulders",
+            "reason": "Exact phrase (with transcription errors) appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "From the first time he shifted, his wolf didn't seem normal",
+            "reason": "Exact phrase appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: older woman with gray hair, purple dress, pearl necklace, pearl bracelet, lace collar; younger woman with brown hair, pink top. All key details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'TV fireplace' among visible objects, confirming TV or fireplace area is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists: pearl necklace, pearl bracelet, lace collar, gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not include the apology to Mrs. Opaline or the statement about police finding him soon; these are absent from the spoken section.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not state that the Patriarch killed the speaker's husband or that he was Darius's father; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention werewolves taking the Alpha throne at 20 or Darius taking it at 16; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'From the first time he shifted, his wolf didn't seem normal' and 'He cannot control his wolf,' matching the nugget's core claim about untamed, restless wolf.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not include the speaker's hatred of the Patriarch, gladness about Darius's path, or Darius hating the Patriarch more than anything; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention the speaker recalling an accusation of Darius going to a brothel; this is absent.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.6923076923076923,
+        "faithfulness": 1,
+        "recall": 0.38461538461538464,
+        "vitalRecall": 0.25,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top",
+            "reason": "Exact match in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a TV fireplace visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a pearl necklace visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a pearl bracelet visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a lace collar visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a gold ring visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He was still a boy, and suddenly the weight of everything was shoved",
+            "reason": "Exact phrase appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She calms his wulf onto on his his shoulders",
+            "reason": "Exact phrase (with transcription errors) appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "From the first time he shifted, his wolf didn't seem normal",
+            "reason": "Exact phrase appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: older woman with gray hair, purple dress, pearl necklace, pearl bracelet, lace collar; younger woman with brown hair, pink top. All key details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'TV fireplace' among visible objects, confirming TV or fireplace area is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists: pearl necklace, pearl bracelet, lace collar, gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not include the apology to Mrs. Opaline or the statement about police finding him soon; these are absent from the spoken section.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not state that the Patriarch killed the speaker's husband or that he was Darius's father; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention werewolves taking the Alpha throne at 20 or Darius taking it at 16; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'From the first time he shifted, his wolf didn't seem normal' and 'He cannot control his wolf,' matching the nugget's core claim about untamed, restless wolf.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not include the speaker's hatred of the Patriarch, gladness about Darius's path, or Darius hating the Patriarch more than anything; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention the speaker recalling an accusation of Darius going to a brothel; this is absent.",
+            "verdict": "absent"
+          }
+        ]
+      },
+      {
+        "score": 0.6923076923076923,
+        "faithfulness": 1,
+        "recall": 0.38461538461538464,
+        "vitalRecall": 0.25,
+        "claims": 9,
+        "supported": 9,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 5
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top",
+            "reason": "Exact match in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a TV fireplace visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a pearl necklace visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a pearl bracelet visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a lace collar visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a gold ring visible",
+            "reason": "Listed in VISUAL citation at 41.6s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He was still a boy, and suddenly the weight of everything was shoved",
+            "reason": "Exact phrase appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "She calms his wulf onto on his his shoulders",
+            "reason": "Exact phrase (with transcription errors) appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "From the first time he shifted, his wolf didn't seem normal",
+            "reason": "Exact phrase appears in TRANSCRIPT citation 0.02–44.78s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: older woman with gray hair, purple dress, pearl necklace, pearl bracelet, lace collar; younger woman with brown hair, pink top. All key details match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'TV fireplace' among visible objects, confirming TV or fireplace area is visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists: pearl necklace, pearl bracelet, lace collar, gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not include the apology to Mrs. Opaline or the statement about police finding him soon; these are absent from the spoken section.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not state that the Patriarch killed the speaker's husband or that he was Darius's father; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention werewolves taking the Alpha throne at 20 or Darius taking it at 16; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states: 'From the first time he shifted, his wolf didn't seem normal' and 'He cannot control his wolf,' matching the nugget's core claim about untamed, restless wolf.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER does not include the speaker's hatred of the Patriarch, gladness about Darius's path, or Darius hating the Patriarch more than anything; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER does not mention the speaker recalling an accusation of Darius going to a brothel; this is absent.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T19:10:38.708Z"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0126|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0126",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6282,
+    "score": 0.8409090909090908,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8409090909090908,
+        "faithfulness": 1,
+        "recall": 0.6818181818181818,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 71.88 seconds shows a humanoid figure with a wolf's head and body covered in black fur.",
+            "reason": "Visual evidence explicitly describes this exact composition at the cited timestamp.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The figure stands in a hospital room.",
+            "reason": "Visual evidence states the figure 'stands in a hospital room' at the cited timestamp.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The figure is surrounded by four black dogs.",
+            "reason": "Visual evidence explicitly states the figure is 'surrounded by four black dogs'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment from 42.88 to 88.28 seconds includes the quoted dialogue about taking Darius to the hospital, his condition, and the wolf's name.",
+            "reason": "Transcript evidence provides the complete dialogue matching the quoted text for the entire cited time range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states: 'humanoid figure with a wolf's head and body covered in black fur standing in a hospital room surrounded by four black dogs' — matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER describes the figure but does not mention exposed chest/abdomen or fur distribution on shoulders/arms specifically.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention any wound on the humanoid's arms or body.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER mentions 'hospital room' and 'four black dogs' but does not explicitly mention a hospital bed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes: 'I'm taking Darius to the hospital. He's bleeding out, man. One of the Patriarch's men attacked him' — matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Just hold on. Don't shift' and 'I-I don't know what is wrong with Mr. Darius' — matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes: 'He's-he's-he's acting like a lunatic' — matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes: 'Seuss? that's the name of his wolf!' — matches the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:11:57.653Z"
+}

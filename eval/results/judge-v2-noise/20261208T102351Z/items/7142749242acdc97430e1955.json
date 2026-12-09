@@ -1,0 +1,107 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0088|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0088",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5307,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "recall": 0.75,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 3,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair wearing a purple dress is visible",
+            "reason": "Cited text explicitly states 'An older woman with gray hair and a purple dress'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A younger woman with brown hair wearing a pink top is visible",
+            "reason": "Cited text explicitly states 'a younger woman with brown hair and a pink top'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A TV fireplace is visible",
+            "reason": "Cited text lists 'TV fireplace' among visible objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A pearl necklace is visible",
+            "reason": "Cited text lists 'pearl necklace' among visible objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A pearl bracelet is visible",
+            "reason": "Cited text lists 'pearl bracelet' among visible objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A lace collar is visible",
+            "reason": "Cited text lists 'lace collar' among visible objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A gold ring is visible",
+            "reason": "Cited text lists 'gold ring' among visible objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "No readable text is visible",
+            "reason": "Cited text contains only object descriptions with no mention of readable text",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states older woman with gray hair wearing purple dress and pearl necklace/bracelet, matching all nugget elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer lists both women (older in pink top, younger in brown hair in pink top) but doesn't explicitly state they face each other or their interaction.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer mentions 'TV fireplace' as a single object but doesn't clarify that a TV screen is partly visible as distinct from the fireplace.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions 'TV fireplace' but doesn't explicitly state a fireplace area is partly visible as a separate element.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer explicitly states 'No readable text is visible,' directly matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T16:08:44.997Z"
+}

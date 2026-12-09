@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0012|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9281,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker reassures someone with \"You'll be alright\"",
+            "reason": "The exact phrase \"You'll be alright\" appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker says \"I got you\"",
+            "reason": "The exact phrase \"I got you\" appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Reports \"Comm power 33%\"",
+            "reason": "The exact phrase \"Comm power 33%\" appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Reports \"Combat power 32%\"",
+            "reason": "The exact phrase \"Combat power 32%\" appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Questions the idea of replacing Outrider with numbers",
+            "reason": "The text states \"You seriously think you're gonna replace Outrider with numbers like that?\" which questions this idea.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Advises against trying to replace Outrider",
+            "reason": "The text states \"You shouldn't try to replace Outrider\" which directly advises against this.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Notes \"For all his power, he\"",
+            "reason": "The exact phrase \"For all his power, he\" appears at the end of the cited text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"reports 'Comm power 33%'\" which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"reports... 'Combat power 32%'\" which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states \"questions the idea of replacing Outrider with numbers\" which paraphrases the nugget's meaning accurately.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"advises against trying to replace Outrider\" which directly matches the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states the speaker includes \"You'll be alright\" and \"I got you,\" matching the exact reassurance quoted in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the \"32?\" as a separate question line; it only reports the power values.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states \"notes 'For all his power, he'\" which matches the nugget's description of the incomplete sentence.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:29:33.921Z"
+}

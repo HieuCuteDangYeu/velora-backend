@@ -1,0 +1,132 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0015|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0015",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8135,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 0.875,
+        "recall": 0.875,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 8,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speakers discuss their plans",
+            "reason": "Text contains 'What are you planning?' which is a question about plans, not a discussion of plans between speakers.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "They anticipate having fun",
+            "reason": "Text states 'Now we'll have some fun' which directly supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They suggest moving and trying something",
+            "reason": "Text contains 'Move' and 'What if we try this?' which directly supports both suggestions.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One speaker tells the other to stop",
+            "reason": "Text contains 'Hey, stop!' which is a direct command to stop.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One speaker questions if something is supposed to happen",
+            "reason": "Text contains 'Is that supposed to happen?' which is exactly this question.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Another speaker says they can't breathe",
+            "reason": "Text contains 'I can't breathe!' which directly supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "That speaker accuses the other of causing it",
+            "reason": "Text contains 'You did this.' which is an accusation that the other caused the breathing problem.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "That speaker warns that the other will regret it",
+            "reason": "Text contains 'You're gonna regret this.' which is a warning of regret.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'discuss their plans' which paraphrases the question 'What are you planning?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER directly states 'anticipate having fun' which matches 'Now we'll have some fun.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER mentions 'suggest moving' which paraphrases the single word 'Move.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'suggest moving and trying something' which covers 'What if we try this?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'One speaker tells the other to stop' which matches 'Hey, stop!' but omits the 'Hey' interjection.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'questions if something is supposed to happen' which directly matches 'Is that supposed to happen?'",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER directly states 'Another speaker says they can't breathe' which matches 'I can't breathe!'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'accuses the other of causing it' which paraphrases 'You did this.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER directly states 'warns that the other will regret it' which matches 'You're gonna regret this.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER does not mention the segment ending on 'Then' or acknowledge the unfinished word.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:30:56.205Z"
+}

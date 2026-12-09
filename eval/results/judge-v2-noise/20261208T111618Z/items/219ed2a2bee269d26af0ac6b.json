@@ -1,0 +1,87 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0133|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0133",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5404,
+    "score": 0.475,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.475,
+        "faithfulness": 0,
+        "recall": 0.95,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 16.28 seconds shows a woman in a pink dress and a man in a black suit standing in a hallway with a black and white checkered floor, chandelier, and paintings.",
+            "reason": "No cited ranges provided; cannot verify visual frame description against video text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The indexed speech segment from 0–44.74 seconds includes dialogue about returning gifts, someone being attacked, a character named Emily, a character named Darius, a character named Nala, and a character named Aunt Ronnie.",
+            "reason": "No cited ranges provided; cannot verify speech content against the actual video transcript.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states a woman in a pink dress and a man in a black suit standing in a hallway, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER mentions black and white checkered floor and chandelier, but does not explicitly state they are in the hallway or describe the floor as tiled.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Return all the gifts my brother gave you right now and then get your horse self out of this house' which matches the core instruction to return gifts and get out, though 'horse self' appears to be a transcription error.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'She attacked me! She tried to hit Emily me! bumped into me' and 'What is the commotion here?' matching the nugget's claims about attacking, hitting Emily, bumping, and asking about commotion.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'Mom, your niece is throwing another tantrum. I think she's tired of her little vacation' matching the nugget's content about the tantrum and vacation.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Darius, you can't just send her away like she's some criminal. She's your cousin' matching the nugget's statement about not sending her away like a criminal because she is his cousin.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes 'You are going back right now' and 'I'm calling Aunt Ronnie' matching the nugget's order to go back and mention of calling Aunt Ronnie.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 0,
+      "timedCitations": 0,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": null,
+      "bestGoldIou": 0
+    }
+  },
+  "savedAt": "2026-12-09T02:24:31.518Z"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8882,
+    "score": 0.7662337662337663,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.7662337662337663,
+        "faithfulness": 0.7142857142857143,
+        "recall": 0.8181818181818182,
+        "vitalRecall": 0.75,
+        "claims": 14,
+        "supported": 10,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Uh, yes, Commander.",
+            "reason": "Present in cited text at 24.56s-77.48s range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Then what's a servant doing here?",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "I..thought maybe..I could join the Kingsguard.",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "You? The Kingsguard?",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Yes, Commander.",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Then prove it!",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "What the fuck?",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "You've got guts.",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "And you've got talent.",
+            "reason": "Present in cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "You're accepted into it!",
+            "reason": "Cited text shows 'You're accepted into the Royal Guard Training Program as a prison guard' not 'into it'.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "You're accepted into the Royal Guard Training Program as a prison guard.",
+            "reason": "Present in cited text at 29.04s-81.1s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "That place is gonna eat you alive.",
+            "reason": "Cited text ends at 'You're accepte' and does not include this statement.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Especially with our new prisoner.",
+            "reason": "Not present in the provided cited text range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Our former former commander. commander, Lord Jade.",
+            "reason": "Not present in the provided cited text range.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'I..thought maybe..I could join the Kingsguard' with the exact hedging preserved, and the speaker says 'Yes, Commander' earlier.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains 'Then what's a servant doing here?' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'You? The Kingsguard?' which matches the nugget's quoted surprise question.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains 'Then prove it!' which matches the Commander's reply in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'What the fuck?' exclamation, appearing twice in the text.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'You've got guts. And you've got talent.' which matches the Commander's words in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER continues past the gold window cutoff and states 'You're accepted into the Royal Guard Training Program as a prison guard', completing the sentence the nugget says ends mid-sentence.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:01:36.273Z"
+}

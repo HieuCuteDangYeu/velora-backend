@@ -1,0 +1,97 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0005|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0005",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7811,
+    "score": 0.8928571428571428,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8928571428571428,
+        "faithfulness": 1,
+        "recall": 0.7857142857142857,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker finds the situation strange",
+            "reason": "Text states 'Man, this is so weird' which directly expresses finding the situation strange.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker questions why someone would eat something",
+            "reason": "Text contains 'Why would you eat that?' which is a direct question about eating.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker urges not to kill the characters",
+            "reason": "Text says 'Don't kill them!' which is a direct urge not to kill them.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker notes they need to stay alive",
+            "reason": "Text states 'We need them alive!' which expresses the need for them to stay alive.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker notes that it was tough",
+            "reason": "Text contains 'That was tough.' which directly states this.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker claims it will be easy",
+            "reason": "Text states 'I told you it's gonna be easy.' which expresses this claim.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'urges not to kill the characters because they need to stay alive' which directly matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'finds the situation strange, questions why someone would eat something' which matches both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER does not mention another speaker or the phrase 'I know, right?' - this dialogue element is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'notes that it was tough' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'claims it will be easy' but does not mention telling the other person beforehand; the past-tense 'had told' element is missing.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:25:49.843Z"
+}

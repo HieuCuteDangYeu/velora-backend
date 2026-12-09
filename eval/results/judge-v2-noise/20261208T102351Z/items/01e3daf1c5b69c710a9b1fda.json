@@ -1,0 +1,97 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0023|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0023",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 5829,
+    "score": 0.9166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 1,
+        "recall": 0.8333333333333334,
+        "vitalRecall": 1,
+        "claims": 5,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "The speaker once had the chance to kill the other person",
+            "reason": "Text states 'I had the chance to kill you back then'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker was certain the other would not survive",
+            "reason": "Text states 'I was certain you wouldn't survive'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker calls that a mistake",
+            "reason": "Text states 'That was my mistake'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker has a father who raised them",
+            "reason": "Text states 'I have a father. He raised me'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speaker themselves are also a father",
+            "reason": "Text states 'Unfortunately, so am I' in response to having a father, meaning the speaker is also a father",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'they once had the chance to kill the other person' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'were certain the other would not survive' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER does not mention anyone responding with 'No!' or any response/exclamation from another party.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'they have a father' which matches the nugget's 'I have a father.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'who raised them' which matches the nugget's claim that the father raised them.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER mentions 'He's my father' and 'they themselves are also a father' but does not state the exact phrase 'Unfortunately, so am I' or the specific sequence.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:05:58.432Z"
+}

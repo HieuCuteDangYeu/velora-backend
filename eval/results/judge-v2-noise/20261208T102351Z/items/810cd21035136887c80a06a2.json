@@ -1,0 +1,122 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0033|2",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 2,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0033",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7091,
+    "score": 0.9791666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9791666666666667,
+        "faithfulness": 1,
+        "recall": 0.9583333333333334,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "There is a beautiful body in a death-drama",
+            "reason": "The cited text contains 'Your beautiful body a death-drama' which supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Mentions a firm ass wearing too much",
+            "reason": "The cited text states 'firm ass are wearing too much' which directly supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Tells someone they cannot do it or expose themselves",
+            "reason": "The cited text contains 'You can't do it. You can't expose yourself' which supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Comments that something looks good",
+            "reason": "The cited text states 'Looking good!' which supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Says to deal with the rest",
+            "reason": "The cited text contains 'Now, let's deal with the rest' which supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Repeats 'EVE pul…'",
+            "reason": "The cited text shows 'EVE pul... EVE pul...' which supports this claim of repetition.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Remarks that it is ironic",
+            "reason": "The cited text contains 'How ironic' which supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Refers to humanity's great savior",
+            "reason": "The cited text states 'Humanity's great savior' which supports this claim.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states 'tells someone they cannot do it' which matches the nugget's line \"You can't do it.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER states 'tells someone they cannot do it or expose themselves' which includes the line \"You can't expose yourself.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states 'comments that something looks good' which matches the line \"Looking good!\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER states 'says to deal with the rest' which matches the line \"Now, let's deal with the rest.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states 'repeats \"EVE pul…\"' which matches the nugget's fragment and its repetition.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER states 'remarks that it is ironic' which matches the line \"How ironic.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER states 'refers to a humanity's great savior' which matches the phrase \"Humanity's great savior,\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "The ANSWER mentions 'beautiful body in a death‑drama' and 'firm ass wearing too much' but does not characterize them as garbled or unclear as the nugget requires.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:10:11.245Z"
+}

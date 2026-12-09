@@ -1,0 +1,117 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0035|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0035",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 7134,
+    "score": 0.9545454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9545454545454546,
+        "faithfulness": 1,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 0.875,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "One speaker replies \"Uh, yes, Commander\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One speaker asks \"Then what's a servant doing here?\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One speaker expresses uncertainty with \"I..thought maybe..I could join the Kingsguard\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The other speaker asks \"You? The Kingsguard?\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The other speaker answers \"Yes, Commander\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The first speaker demands \"Then prove it!\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The first speaker exclaims \"What the fuck?\"",
+            "reason": "This exact phrase appears in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The first speaker compliments \"You've got guts. And you've got talent. You're accepted into.\"",
+            "reason": "These exact phrases appear in the cited transcript text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'I..thought maybe..I could join the Kingsguard' with the exact hedging preserved.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'Then what's a servant doing here?' as a question asked by one speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'You? The Kingsguard?' as a question asked by the other speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Then prove it!' but attributes it to 'the first' speaker, not explicitly to the Commander.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exclamation 'What the fuck?' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'You've got guts. And you've got talent.' as part of the Commander's speech.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER ends with 'You're accepted into.' without completing the phrase, matching the gold window's mid-sentence cutoff.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:10:58.786Z"
+}

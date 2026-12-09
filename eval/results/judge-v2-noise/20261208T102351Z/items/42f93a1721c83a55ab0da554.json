@@ -1,0 +1,107 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0014|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0014",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 9411,
+    "score": 0.875,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.875,
+        "faithfulness": 1,
+        "recall": 0.75,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The segment begins with the phrase 'Hero's Return'",
+            "reason": "The cited text at 2.42s-94.5s starts with 'Hero's Return'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "followed by the word 'Outrider'",
+            "reason": "'Outrider' appears immediately after 'Hero's Return' in the cited text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "and a remark 'Oh, finally that's not a good idea.'",
+            "reason": "This exact phrase appears in the cited transcript",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A character named Shiroffs is mentioned",
+            "reason": "The name 'Shiroffs' appears in the cited text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "the chant 'Yee‑ah!' is repeated many times",
+            "reason": "The cited text shows 'Yee-ah!' repeated 8 times consecutively",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One speaker then says 'Impressive,'",
+            "reason": "The word 'Impressive.' appears in the cited transcript",
+            "verdict": "supported"
+          },
+          {
+            "claim": "observes that 'the powers really are hereditary,'",
+            "reason": "The phrase 'the powers really are hereditary.' appears in the cited text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "and concludes with 'Unfortunately, I'm going to have to end.'",
+            "reason": "The phrase 'Unfortunately, I'm going to have to end' appears in the cited range 2.42s-94.5s",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states \"Oh, finally that's not a good idea\" appears after \"Outrider\", matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"Yee‑ah!\" is repeated many times after Shiroffs is mentioned, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the word \"Impressive\" as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"the powers really are hereditary\" but omits \"I see\" at the start; the nugget requires the full quote including \"I see\".",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states \"Unfortunately, I'm going to have to end\" but does not indicate the sentence is cut off or incomplete as the nugget specifies.",
+            "verdict": "partial"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:30:49.088Z"
+}

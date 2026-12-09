@@ -1,0 +1,112 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0006|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0006",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6917,
+    "score": 0.17142857142857143,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.17142857142857143,
+        "faithfulness": 0.14285714285714285,
+        "recall": 0.2,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 7,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 1,
+          "partial": 0,
+          "absent": 6
+        },
+        "claimList": [
+          {
+            "claim": "With power like yours, I could conquer any nation I wanted.",
+            "reason": "Exact phrase appears in the cited text at 10.02s-77.82s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Crush anyone who stood against an empire.",
+            "reason": "Text shows 'Crush' but cuts off; 'anyone who stood against an empire' does not appear in the cited range.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Become the richest man on earth.",
+            "reason": "This phrase does not appear anywhere in the cited transcript text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Be my You're second in command.",
+            "reason": "This garbled phrase does not appear in the cited transcript text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "corrupt.",
+            "reason": "The word 'corrupt' does not appear in the cited transcript text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Outrider is corrupt.",
+            "reason": "Neither 'Outrider' nor this statement appears in the cited transcript text.",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "Robin.",
+            "reason": "Robin is a character name in the question/dialogue, not a standalone statement made in the transcript segment.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER does not mention wanting to renovate 'this dump' for years; this fact is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER does not include the phrase 'I don't care who you are'; this statement is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states 'With power like yours, I could conquer any nation I wanted,' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER does not include the phrase 'So, thank you'; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER does not include the question 'powerful?'; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n6",
+            "reason": "The ANSWER does not include the exclamation 'What the fuck?'; this is absent.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "The ANSWER does not include the sound 'Rerr!'; this is absent.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:27:20.401Z"
+}

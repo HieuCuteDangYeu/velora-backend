@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0087|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0087",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 5744,
+    "score": 0.625,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.625,
+        "faithfulness": 1,
+        "recall": 0.25,
+        "vitalRecall": 0.3333333333333333,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 0,
+          "partial": 2,
+          "absent": 3
+        },
+        "claimList": [
+          {
+            "claim": "A man is visible in the frame",
+            "reason": "Cited text explicitly states 'A man in a dark room'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The room is dark",
+            "reason": "Cited text explicitly states 'a dark room'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "There is a fireplace",
+            "reason": "Cited text explicitly states 'with a fireplace' and lists 'fireplace' in objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Wolf skins are visible and surrounding the man",
+            "reason": "Cited text explicitly states 'surrounded by wolf skins' and lists 'wolf skins' in objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man is holding a knife",
+            "reason": "Cited text explicitly states 'holding a knife' and lists 'knife' in objects",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A stone wall is visible",
+            "reason": "Cited text lists 'stone wall' in the objects visible",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A wooden floor is visible",
+            "reason": "Cited text lists 'wooden floor' in the objects visible",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'A man in a dark room with a fireplace' but does not specify he is bending or that the fireplace is lit.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer mentions 'wolf skins' and 'wooden floor' but does not explicitly state they lie on the floor together.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Gold window lists 'nooses' but answer does not mention ropes or nooses hanging overhead.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer mentions 'wolf skins' as objects but does not describe wolf imagery on wall banners specifically.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not address whether readable text is legible or not; this claim is not stated.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:24:52.228Z"
+}

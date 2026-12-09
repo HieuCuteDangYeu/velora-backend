@@ -1,0 +1,117 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0182|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6156,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 6,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 2 opens with dialogue about hickeys",
+            "reason": "The cited text begins with 'why are there so many hickeys on your neck?' directly supporting this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 2 includes dialogue about bodily control",
+            "reason": "The cited text contains 'Are you really going to let them use your body this way?' and 'spread my legs for a stranger? let just any man shove him side me like I was some toy?' which discuss bodily autonomy and control.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 2 has a brothel setting",
+            "reason": "The cited text explicitly states 'you're in a brothel, you work' confirming the brothel setting.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with a confrontation about a child",
+            "reason": "The cited text begins with dialogue about a child: 'I've brought your child. She's our baby. Let's raise her together' and 'What child?' confirming a confrontation centered on a child.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 includes accusations of monstrosity",
+            "reason": "The cited text contains 'You're a monster!' and 'Was the man a monster?' directly supporting accusations of monstrosity.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 includes a plea to raise the child together",
+            "reason": "The cited text explicitly states 'Let's raise her together. I can't do it alone.' which is a direct plea to raise the child together.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER contains the exact exchange: question about hickeys on neck, answered with \"It's not that many. Just about three.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER contains the exact line \"Look at your arm. You have two more.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains both lines: \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains the exact line \"Wake up, Sariah. This is our life now.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains the refusal statement \"There was no way I was gonna let that be my reality.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER contains both phrases: \"I can't attend to a client\" and \"you're in a brothel, you work.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER contains the exact opening lines for Episode 1: \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER contains Miranda's statement: \"I've brought your child. She's our baby. Let's raise her together.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER contains both lines: \"I told you to abort that thing\" and \"What sort of man abandons his own child?\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:07:03.006Z"
+}

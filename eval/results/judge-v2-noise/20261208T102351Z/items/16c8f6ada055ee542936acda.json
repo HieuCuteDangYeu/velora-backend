@@ -1,0 +1,92 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0002|3",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 3,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0002",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8869,
+    "score": 0.9166666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9166666666666667,
+        "faithfulness": 0.8333333333333334,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 6,
+        "supported": 5,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The speakers wonder whether more twists await tonight",
+            "reason": "Text states 'are there even more twists waiting for us tonight?' which directly expresses this wondering.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They declare 'Let the real game begin'",
+            "reason": "This exact phrase appears verbatim in the cited transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "They mention the title 'The Broken Hero's Return'",
+            "reason": "The title appears explicitly in the cited transcript text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One asks 'Are you sure he'll come?'",
+            "reason": "This exact question appears verbatim in the cited transcript.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The other answers confidently 'Absolutely, he won't be able to resist'",
+            "reason": "The response 'Absolutely, he won't be able to resist' appears in the cited text; the answer's attribution of confidence is reasonable given the affirmative tone.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "He's addicted to",
+            "reason": "The answer cuts off mid-sentence; the full text continues 'He's addicted to their admiration' but the answer provides only an incomplete fragment.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER states 'wonder whether more twists await tonight', which matches the nugget's claim about asking whether there are even more twists waiting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER directly quotes 'Let the real game begin' as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER includes 'One asks, \"Are you sure he'll come?\"' which directly matches the nugget's statement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER states 'The other answers confidently, \"Absolutely, he won't be able to resist\"' which matches the nugget's claim about the answer being 'absolutely: he won't be able to resist'.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T10:24:10.616Z"
+}

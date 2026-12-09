@@ -1,0 +1,102 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0130|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0130",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 5672,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 10,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The sampled frame at 30.84 seconds shows \"Two men sitting in the backseat of a car with a box of chocolates and roses car seat watch\"",
+            "reason": "Cited text says \"Two men sitting in the backseat of a car with a box of chocolates and roses\" but does not include \"car seat watch\"",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The indexed speech segment from 0.02 to 44.94 seconds contains the quoted text starting with \"He's just... judgmental...\" and ending with \"Sounds like a\"",
+            "reason": "Cited transcript text matches the quoted passage exactly",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Two men sitting in the backseat of a car' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'a box of chocolates and roses' which matches the nugget's requirement.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'Listen, brothel girl. You cannot be mated to my brother' which contains all required elements.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'You're low-class. You're human. And you're from a brothel' matching all three descriptors.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'Your sister Kimberly has a mate, a responsible one' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'And you? don't seem like you're mated to I anyone' which conveys the nugget's meaning despite minor transcription issues.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'He's just... judgmental. and always says mean things' which matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states 'You were mean to her' and 'can't believe she ignored me like that' which covers both parts of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'A bouquet of roses, some chocolate, an apology letter. That would be nice' which matches all three suggested items.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER ends with 'Sounds like a' which matches the nugget's statement that speech cuts off mid-sentence.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:03:16.080Z"
+}

@@ -1,0 +1,247 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0182|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0182",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 8156,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 32,
+        "supported": 32,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "In Episode 2, \"She-human Vivian, Temptation why are there so She- many hickeys on your neck? It's not that many. Just about three.\"",
+            "reason": "Text appears in cited range with minor transcription variations (\"She-human\" vs speaker labels).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- Look at your arm. You have two more.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- Was the man a monster?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- Well, I guess he couldn't get enough of me.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- You seem to really love this.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- Are you really going to let them use your body this way?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- Wake up, Sariah. This is our life now.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- No.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- There was no way I was gonna let that be my reality.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- spread my legs for a stranger?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She- let just any man shove him side me like I was some toy?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"no way.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"Sariah, step up. please.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"I can't attend to a client. what do you mean?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"you're in a brothel, you work.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 2, \"She calms his savage wolf-race-human-temptation.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"I have to do this. For her.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"He has to see her.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"He has to understand.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"Miranda, what are you doing here?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"Cornelius, please.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"I've brought your child.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"She's our baby.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"Let's raise her together.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"I can't do it alone.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"What child?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"I told you to abort that thing.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"Get out of here.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"You're a monster!\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"What sort of man abandons his own child?\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"Shut up.\"",
+            "reason": "Text appears in cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "In Episode 1, \"She calms his savage wolf..\"",
+            "reason": "Text appears in cited range (shown as \"She calms his savage wolf..\").",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer includes the exact exchange: \"why are there so many hickeys on your neck? It's not that many. Just about three.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer includes the exact line: \"Look at your arm. You have two more.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer includes both lines: \"Was the man a monster?\" and \"Well, I guess he couldn't get enough of me.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer includes the exact line: \"Wake up, Sariah. This is our life now.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer includes the exact refusal: \"There was no way I was gonna let that be my reality.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "Answer includes both statements: \"I can't attend to a client\" and \"you're in a brothel, you work.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "Answer includes the exact opening: \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "Answer includes the exact lines: \"I've brought your child. She's our baby. Let's raise her together.\"",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "Answer includes both statements: \"I told you to abort that thing\" and \"What sort of man abandons his own child?\"",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:23:34.822Z"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "v2|gen:t0:rep2|rag-coverage-v6-enriched-20261014-01-0176|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0176",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 7099,
+    "score": 0.9666666666666667,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9666666666666667,
+        "faithfulness": 1,
+        "recall": 0.9333333333333333,
+        "vitalRecall": 0.9166666666666666,
+        "claims": 12,
+        "supported": 12,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 14 opens with \"She calms his asses Mr. Ken, you know how important this is to me\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"Any scrap of information could put me one step closer to the Patriarch\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"I need to pass Darius, look at your claws dude\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"You can barely hold them in a sickle\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"The Patriarch's signature weapon\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 14 contains \"Dammit, Darius. I'll take you to the hospital. Just hold on.\"",
+            "reason": "Exact text appears in the cited Episode 14 range [0s-44.88s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 opens with \"I have to do this. For her. He has to see her. He has to understand.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"Miranda, what are you doing here? Cornelius, please. I've brought your child.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"She's our baby. Let's raise her together. I can't do it alone.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"What child? I told you to abort that thing. Get out of here.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"You're a monster! What sort of man abandons his own child? Shut up.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "Exact text appears in the cited Episode 1 range [0s-58.48s]",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Episode 14 opens with 'She calms his asses Mr. Ken' with the caption garbled note matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes both 'any scrap of information could put me one step closer to the Patriarch' and 'I need to pass Darius' from Episode 14.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'look at your claws dude. You can barely hold them in a sickle. The Patriarch's signature weapon' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Dammit, Darius. I'll take you to the hospital. Just hold on' matching the sequence described in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I have to do this. For her. He has to see her. He has to understand' from Episode 1.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'I've brought your child. She's our baby. Let's raise her together' but does not explicitly state 'that the baby is their daughter' as a separate statement.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I can't do it alone' from Episode 1 matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'What child? I told you to abort that thing. Get out of here' matching all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'You're a monster! What sort of man abandons his own child?' matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:18:23.547Z"
+}

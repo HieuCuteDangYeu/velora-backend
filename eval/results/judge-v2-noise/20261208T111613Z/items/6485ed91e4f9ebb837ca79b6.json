@@ -1,0 +1,132 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0187|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0187",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 18819,
+    "score": 0.9772727272727273,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9772727272727273,
+        "faithfulness": 1,
+        "recall": 0.9545454545454546,
+        "vitalRecall": 1,
+        "claims": 11,
+        "supported": 11,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 6 contains: \"Hors Bessie,\" \"Get her out of that blanket,\" \"Make sure she showers properly,\" \"Then bring her downstairs to have dinner with me,\" \"Get her clean clothes,\" and \"And handle her with care.\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"Yes, Alpha,\" \"Alpha? As in werewolf, Alpha?\" \"I knew werewolves existed, but I've never been this closest to one,\" and \"Let alone be kidnapped by one.\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"She calms his savage wolf-drama,\" \"Don't touch me,\" and \"We just want to remove the blanket and do as the alpha instructed.\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"You're wearables!\" \"Don't I come close to me!\" and \"hear you're giving the maids a hard time.\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"Would you like me to do what they're supposed to do instead?\" \"What?\" \"Should I bathe you?\" \"No!\" and \"How dare you say that to me!\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"Why can't I?\" \"Aren't you the one who works at a brothel?\" \"She calms his ass,\" and \"Owned by the Alpha?\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 6 contains: \"They were wereables, every last one of them,\" \"Creatures with fangs and claws,\" and \"Could I really feel safe, Tear?\"",
+            "reason": "All these lines appear in Episode 6 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I have to do this,\" \"For her,\" \"He has to see her,\" \"He has to understand,\" \"Miranda, what are you doing here?\" and \"Cornelius, please.\"",
+            "reason": "All these lines appear in Episode 1 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"I've brought your child,\" \"She's our baby,\" \"Let's raise her together,\" and \"I can't do it alone.\"",
+            "reason": "All these lines appear in Episode 1 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"What child?\" \"I told you to abort that thing,\" \"Get out of here,\" and \"You're a monster!\"",
+            "reason": "All these lines appear in Episode 1 transcript within the cited range.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 contains: \"What sort of man abandons his own child?\" \"Shut up,\" and \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "All these lines appear in Episode 1 transcript within the cited range.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states the Alpha tells men to take Bessie out of blanket, make sure she showers properly, and bring her downstairs to have dinner with him—all three elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes both 'Get her clean clothes' and 'And handle her with care' as direct quotes from the Alpha.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states Bessie's exact reaction: 'I knew werewolves existed, but I've never been this closest to one. Let alone be kidnapped by one.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'Don't touch me' and 'Don't I come close to me' but the second quote appears garbled; nugget says she tells staff not to come close, which is partially present but the phrasing is corrupted in the transcript.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states Miranda says 'I've brought your child,' 'She's our baby,' 'Let's raise her together,' and 'I can't do it alone'—all elements of the nugget present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes Cornelius saying 'What child?' (not knowing of child), 'I told you to abort that thing' (abort it), 'Get out of here' (get out), and 'You're a monster!' (calls her monster)—all elements present.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes Miranda's question 'What sort of man abandons his own child?' and Cornelius's reply 'Shut up.'—both present.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:11:54.292Z"
+}

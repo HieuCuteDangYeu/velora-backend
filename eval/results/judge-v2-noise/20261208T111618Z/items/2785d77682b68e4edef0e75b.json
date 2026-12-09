@@ -1,0 +1,122 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0125|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0125",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6061,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 7,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The frame at 41.6s shows an older woman with gray hair and a purple dress sitting and speaking to a younger woman with brown hair and a pink top.",
+            "reason": "The cited visual text at [41.6s-41.6s] states exactly this description.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include a TV fireplace.",
+            "reason": "The cited visual text lists 'TV fireplace' among the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include a pearl necklace.",
+            "reason": "The cited visual text lists 'pearl necklace' among the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include a pearl bracelet.",
+            "reason": "The cited visual text lists 'pearl bracelet' among the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include a lace collar.",
+            "reason": "The cited visual text lists 'lace collar' among the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible details include a gold ring.",
+            "reason": "The cited visual text lists 'gold ring' among the visible details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The indexed speech segment from 0.02–44.78 seconds includes the quoted text from 'The Patriarch again' through 'Please, stick by'.",
+            "reason": "The cited transcript text [0.02s-44.78s] contains this exact passage.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER describes an older gray-haired woman in purple dress with pearl jewelry facing a younger woman in pink; matches nugget fully.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'a TV fireplace' is visible; matches the nugget's reference to TV or fireplace area.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists all four objects: pearl necklace, pearl bracelet, lace collar, and gold ring.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes 'I'm sorry, Mrs. Opaline. I'm sure the police will find him soon' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'The Patriarch killed my husband, Darius's father' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'Werewolves are supposed to take the throne of Alpha at 20. But Darius, he had to take it at 16' matching all details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'Darius has a problem with his wolf. From the first time he shifted, his wolf didn't seem normal. It's a grustless, untamed, restless. He cannot control his wolf' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'I hate the patriarch so much. And I am glad Darius has taken that path too. He hates the patriarch more than anything' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'I remembered accusing him of going to a brothel' matching the nugget's reference to the speaker recalling this accusation.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:24:05.400Z"
+}

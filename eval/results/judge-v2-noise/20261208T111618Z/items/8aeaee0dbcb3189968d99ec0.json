@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0041|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0041",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6547,
+    "score": 0.8,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8,
+        "faithfulness": 0.8,
+        "recall": 0.8,
+        "vitalRecall": 0.75,
+        "claims": 5,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Imperial law states that only the Emperor may produce offspring.",
+            "reason": "Text states 'Under Imperial law, only the Emperor may produce offspring'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Lord Jade is under arrest.",
+            "reason": "Text states 'Lord Jade, you are under arrest'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The planet is at overheating level 46%.",
+            "reason": "Text states 'Planet overheating level 46%'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A speaker says, \"Mom, I'm sorry. It's not your fault. My son. My boy. Mom, listen to me. We don't\"",
+            "reason": "Exact phrase appears in cited transcript text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Someone says, \"not your fault. My son. My boy. Mom, listen to me. We don't have time. He's already started. Who? My father. Lord Jade. Your father? Only you can help me. This is what you need. What is this? Press the button. The Broken Hero's Return\"",
+            "reason": "Phrases 'This is what you need. What is this? Press the button. The Broken Hero's Return' do not appear in the cited transcript ranges",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'Imperial law states that only the Emperor may produce offspring' - exact match.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'Lord Jade is under arrest' which matches the nugget's meaning of being told he is under arrest.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'The planet is at overheating level 46%' - matches the nugget's quantity and fact.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER includes both quoted phrases: 'Mom, I'm sorry' and 'It's not your fault' attributed to a speaker.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes both phrases 'My son' and 'My boy' spoken by a speaker in the dialogue.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER continues the sentence beyond 'We don't' with additional dialogue, contradicting the nugget's statement that the segment ends mid-sentence there.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:26:43.815Z"
+}

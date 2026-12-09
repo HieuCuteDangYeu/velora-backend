@@ -1,0 +1,77 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0090|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0090",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4566,
+    "score": 0.8125,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8125,
+        "faithfulness": 1,
+        "recall": 0.625,
+        "vitalRecall": 0.6666666666666666,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "A man in a white jumpsuit is walking in a room with gray lockers and fluorescent lights.",
+            "reason": "Cited text directly states this exact description at 72 seconds.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible objects include lockers, fluorescent lights, and boots.",
+            "reason": "Cited text lists 'lockers fluorescent lights jumpsuit boots' as visible elements; all three objects mentioned in the claim appear in the citation.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "The ANSWER explicitly states 'A man in a white jumpsuit is walking', directly matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "The ANSWER says the man is 'walking' but does not describe his stance or foot position; the nugget's specific detail about one foot forward is not stated.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n3",
+            "reason": "The ANSWER states 'a room with gray lockers', which matches the nugget's description of a gray locker room setting.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "The ANSWER explicitly mentions 'fluorescent lights', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "The ANSWER does not mention readable text at all; it lists visible objects but makes no claim about text legibility, so the nugget's assertion cannot be verified from the ANSWER.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T07:01:04.390Z"
+}

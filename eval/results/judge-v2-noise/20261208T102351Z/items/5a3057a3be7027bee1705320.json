@@ -1,0 +1,112 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0079|4",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 4,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0079",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4386,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.75,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 5,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man is visible in the frame at 36 seconds.",
+            "reason": "The cited text states 'A man and woman face each other in an ornate hallway.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A woman is visible in the frame at 36 seconds.",
+            "reason": "The cited text states 'A man and woman face each other in an ornate hallway.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "An ornate hallway is visible in the frame at 36 seconds.",
+            "reason": "The cited text states 'A man and woman face each other in an ornate hallway.'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A chandelier is visible in the frame at 36 seconds.",
+            "reason": "The cited text lists 'chandelier' among visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A door is visible in the frame at 36 seconds.",
+            "reason": "The cited text lists 'door' among visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Windows are visible in the frame at 36 seconds.",
+            "reason": "The cited text lists 'windows' among visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A black-and-white floor is visible in the frame at 36 seconds.",
+            "reason": "The cited text lists 'black and white floor' among visible objects.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "No readable text is visible in the frame at 36 seconds.",
+            "reason": "The cited text does not mention any readable text, only objects and a floor pattern.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'a man, a woman' but does not specify they 'face each other' as the nugget requires.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'an ornate hallway' matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly lists 'a chandelier' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly lists 'a door' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER explicitly lists 'windows' among the visible objects.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER explicitly states 'a black‑and‑white floor' matching the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-08T16:04:44.671Z"
+}

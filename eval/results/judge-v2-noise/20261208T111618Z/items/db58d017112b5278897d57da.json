@@ -1,0 +1,82 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0080|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0080",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4469,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 1,
+        "recall": 0.5,
+        "vitalRecall": 0.5,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 2,
+          "partial": 1,
+          "absent": 2
+        },
+        "claimList": [
+          {
+            "claim": "Three humanoid alien figures are visible",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "One green female figure is in the center with two others on either side",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The alien green female figure has golden jewelry",
+            "reason": "Directly stated in the cited visual text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "Answer states 'one green female figure in the center', directly confirming a green-skinned humanoid at center.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "Answer states 'two others on either side' of the center figure, confirming flanking humanoids; 'pale' is not specified but presence is confirmed.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "Answer describes only the figures and jewelry; no mention of an ornate room or any room setting.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n4",
+            "reason": "Answer states 'golden jewelry', directly confirming gold-colored accessories are visible.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "Answer does not address readable text; the question asks to separate readable text from objects, but answer provides no statement about text legibility.",
+            "verdict": "absent"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:27:49.381Z"
+}

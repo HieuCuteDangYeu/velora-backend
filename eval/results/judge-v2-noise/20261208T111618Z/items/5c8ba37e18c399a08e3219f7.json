@@ -1,0 +1,77 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0088|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0088",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4733,
+    "score": 0.9375,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9375,
+        "faithfulness": 1,
+        "recall": 0.875,
+        "vitalRecall": 0.8333333333333334,
+        "claims": 2,
+        "supported": 2,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 1,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top.",
+            "reason": "Exact match to the cited visual text at 41.6s.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Visible objects include a TV, a fireplace, a pearl necklace, a pearl bracelet, a lace collar, and a gold ring.",
+            "reason": "All six objects (TV, fireplace, pearl necklace, pearl bracelet, lace collar, gold ring) are listed in the cited visual text.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'older woman with gray hair and a purple dress' and mentions 'pearl necklace' and 'pearl bracelet', but does not mention the lace dress detail—only 'purple dress'.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER directly states 'An older woman with gray hair and a purple dress sits and speaks to a younger woman with brown hair and a pink top', matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER lists 'a TV' among visible objects, confirming partial visibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER lists 'a fireplace' among visible objects, confirming partial visibility.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER does not mention readable text at all, neither stating it is present nor absent; the GOLD_WINDOW also lists no readable text, and ANSWER focuses only on objects and people.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:25:23.808Z"
+}

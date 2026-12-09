@@ -1,0 +1,21 @@
+{
+  "id": "t0|rep2|rag-coverage-v6-enriched-20261014-01-0026",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "condition": "t0",
+    "answer": "\"heart. You will live. Episode 23 of The Silver Bind Oh, come on. Stay alive. That's enough! You spent everything you have! Healer! You need a healer! You reckless, impossible, infuriating woman. I gave you one order, one order, and you disobeyed it. Again. Saving your life counts as disobeying.\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "7e0f9249-94ea-444a-a7b6-903744eed3f8",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Silver Bind Episode 23",
+        "startTime": 38.5,
+        "endTime": 85.26,
+        "quote": "heart. You will live. Episode 23 of The Silver Bind Oh, come on. Stay alive. That's enough! You spent everything you have! Healer! You need a healer! You reckless, impossible, infuriating woman. I gave you one"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-08T10:35:11.427Z"
+}

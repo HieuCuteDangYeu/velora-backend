@@ -1,0 +1,117 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0039|5",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 5,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0039",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 8175,
+    "score": 0.8920454545454546,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.8920454545454546,
+        "faithfulness": 0.875,
+        "recall": 0.9090909090909091,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 7,
+        "nuggetCounts": {
+          "present": 6,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "A system addresses a lord",
+            "reason": "Text contains 'Yes, my lord' showing the system speaking to a lord.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Reports the planet's overheating level as 14%",
+            "reason": "Exact phrase 'planet overheating level 14%' appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Urges 'Stop this!'",
+            "reason": "Exact phrase 'Stop this!' appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Says there are billions of people down",
+            "reason": "Text states 'There are billions of people down'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Mentions Neil",
+            "reason": "The name 'Neil!' appears in the cited text.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Calls on children and families not to act",
+            "reason": "Text contains 'Children, families, don't do this!'",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Claims the actions are solely to kill him",
+            "reason": "Text states 'all of this just to kill him'.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Accuses the listener of being willing to destroy an entire (unspecified) entity",
+            "reason": "At 69.58s the text ends with 'You're willing to destroy an entire' without completing the object; the entity is not specified within the cited range.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'reports the planet's overheating level as 14%' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'urges \"Stop this!\"' which directly matches the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'says there are billions of people down' which matches the nugget's core claim.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'calls on children and families not to act' which paraphrases the nugget's meaning of addressing them and telling them not to do this.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'claims the actions are solely to kill him' which conveys the same meaning as 'all of this just to kill him.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER does not mention the 'Yes, my lord' reply or that it was given to a system prompt.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'accuses the listener of being willing to destroy an entire (unspecified) entity' which captures the cut-off line and its incomplete nature.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T11:13:19.424Z"
+}

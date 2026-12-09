@@ -1,0 +1,102 @@
+{
+  "id": "v2|fixed|rag-coverage-v6-enriched-20261014-01-0179|1",
+  "result": {
+    "kind": "v2",
+    "label": "fixed",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0179",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 5184,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 4,
+        "supported": 4,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Episode 17's opening segment features a confrontational dialogue about a brothel girl",
+            "reason": "The cited text includes 'you're some girl from a brothel and that's what you are to me and to everybody else,' which directly supports this claim.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 17's opening segment features emotional upset",
+            "reason": "The cited text states 'I just saw Ssorea storming out. She looked really upset. Her eyes were watery,' which directly supports emotional upset.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1's opening segment centers on a plea to protect a child",
+            "reason": "The cited text includes 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone,' which shows a plea about a child.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1's opening segment centers on moral condemnation",
+            "reason": "The cited text includes 'You're a monster! What sort of man abandons his own child?' which expresses moral condemnation.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER includes the exact exchange with 'do i look like a witch to you?' and 'why Zeus listens to you' with Darius D'Avina named.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states 'you're some girl from a brothel and that's what you are to me and to everybody else' right after 'you are my mate, that's nothing'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes 'I just saw Ssorea storming out. She looked really upset. Her eyes were watery.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains 'That girl is your mate, Darius' and 'she's a good girl'.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes the exact opening 'I have to do this. For her. He has to see her. He has to understand.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone.' to Cornelius.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER includes both 'I told you to abort that thing' and 'Get out of here.'",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER contains 'You're a monster!' and 'What sort of man abandons his own child?'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-08T21:05:54.418Z"
+}

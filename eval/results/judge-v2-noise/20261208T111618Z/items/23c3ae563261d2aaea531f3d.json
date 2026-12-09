@@ -1,0 +1,182 @@
+{
+  "id": "v2|gen:t0.7:rep1|rag-coverage-v6-enriched-20261014-01-0134|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0134",
+    "answerType": "MULTIMODAL_FACTS",
+    "ms": 6983,
+    "score": 0.9087301587301587,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9087301587301587,
+        "faithfulness": 0.8888888888888888,
+        "recall": 0.9285714285714286,
+        "vitalRecall": 1,
+        "claims": 18,
+        "supported": 16,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 2,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "At 26.08 seconds, a woman in a red dress is looking down",
+            "reason": "Exact match in visual citation text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A red dress is visible at 26.08 seconds",
+            "reason": "Stated in visual citation text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "A gold necklace is visible at 26.08 seconds",
+            "reason": "Stated in visual citation text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Red curtains are visible at 26.08 seconds",
+            "reason": "Stated in visual citation text",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'She-Human Temptation Please'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Don't make me do this'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'this particular client is one of the richest we've ever had'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'he's powerful and I will not keep him waiting'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Now get up'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'My ch-chest'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'She calms his savage wolf'",
+            "reason": "Citation text contains 'She calms his savage wolf' but answer omits 'savage wolf'",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The speech segment includes 'That trick's not gonna work today'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'A single tear slipped down my cheek as swallowed me whole'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'I was gonna spread my legs for a stranger'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Make sure to stay on the bed'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'Sit on the bed quickly'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment includes 'If I open this door and you're not on the bed, I'll kill you'",
+            "reason": "Exact phrase in transcript citation",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The speech segment ends with 'She calms his'",
+            "reason": "Citation text ends with 'She calms his' but answer presents this as part of the continuous speech without indicating truncation",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'A woman in a red dress looking down' which matches the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER lists 'gold necklace, and red curtains' but omits 'window' from the visible details.",
+            "verdict": "partial"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER includes the exact quote 'Please. Don't make me do this' in the speech summary.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states 'this particular client is one of the richest we've ever had. he's powerful and I will not keep him waiting' matching all details.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes 'Now get up' and 'That trick's not gonna work today' but omits 'calms a savage wolf' (says only 'She calms his').",
+            "verdict": "partial"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'A single tear slipped down my cheek' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I was gonna spread my legs for a stranger' matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes both 'Sit on the bed quickly' and 'Make sure to stay on the bed' covering the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes 'If I open this door and you're not on the bed, I'll kill you' matching the threat exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n10",
+            "reason": "ANSWER ends with 'She calms his' which is cut off mid-sentence as stated in the nugget.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:01:04.408Z"
+}

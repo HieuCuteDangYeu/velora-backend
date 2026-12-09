@@ -1,0 +1,97 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0173|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0173",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 6784,
+    "score": 0.75,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.75,
+        "faithfulness": 0.5,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 2,
+        "supported": 1,
+        "nuggetCounts": {
+          "present": 9,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The quoted text from Episode 11 represents the first indexed transcript segment from startSec:1.12 to endSec:44.18",
+            "reason": "The answer's quote includes text from [21.9s-81.48s] (e.g., 'She-Wait, you mean to tell me...', 'Developing this morning') which extends beyond the stated endSec:44.18",
+            "verdict": "not_supported"
+          },
+          {
+            "claim": "The quoted text from Episode 1 represents the first indexed transcript segment from startSec:0 to endSec:58.48",
+            "reason": "The cited textInRange matches the quoted passage and covers the stated time range continuously",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states 'it's high time you left my room' and 'I'm not leaving' directly from Episode 11 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER includes 'like my wolf is always hungry for blood' from Episode 11 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states 'But the moment she touched me, it stopped' from Episode 11 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER contains all elements: 'Get off of me, you pervert!' and 'Just because you brought me home doesn't mean you can touch me without my permission' from Episode 11 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER states 'I'm just... confused' and 'My wolf doesn't feel so restless' from Episode 11 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER includes 'I've brought your child. She's our baby. Let's raise her together. I can't do it alone' from Episode 1 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER states 'I told you to abort that thing. Get out of here' from Episode 1 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes 'You're a monster! What sort of man abandons his own child? Shut up' from Episode 1 clip.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER states 'She calms his savage wolf' from Episode 1 clip.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:19:54.482Z"
+}

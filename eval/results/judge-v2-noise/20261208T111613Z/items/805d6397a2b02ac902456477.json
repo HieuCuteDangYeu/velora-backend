@@ -1,0 +1,62 @@
+{
+  "id": "v2|gen:t0:rep1|rag-coverage-v6-enriched-20261014-01-0022|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0:rep1",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0022",
+    "answerType": "QUOTE",
+    "ms": 7909,
+    "score": 0.5,
+    "pass": false,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.5,
+        "faithfulness": 0,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 1,
+        "supported": 0,
+        "nuggetCounts": {
+          "present": 3,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "The first complete sentence in the indexed transcript segment spanning 35.28–81.14 seconds is \"this realm. As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos.\"",
+            "reason": "The segment begins with the fragment 'this realm.' The first complete sentence is 'As for her immortal essence...' The answer incorrectly includes the preceding fragment.",
+            "verdict": "not_supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER contains the complete sentence \"As for her immortal essence, it shall be scattered to the winds, never to reform in the halls of Mandos.\" exactly as stated in the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"it shall be scattered to the winds\" where \"it\" refers to \"her immortal essence\", matching the nugget's meaning.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states \"never to reform in the halls of Mandos\" referring to her immortal essence, matching the nugget's claim with equivalent phrasing.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:21:20.009Z"
+}

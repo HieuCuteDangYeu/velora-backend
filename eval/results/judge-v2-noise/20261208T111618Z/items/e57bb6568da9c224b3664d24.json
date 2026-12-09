@@ -1,0 +1,212 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0181|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0181",
+    "answerType": "MULTI_SOURCE_FACTS",
+    "ms": 8366,
+    "score": 0.9615384615384616,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 0.9615384615384616,
+        "faithfulness": 1,
+        "recall": 0.9230769230769231,
+        "vitalRecall": 1,
+        "claims": 26,
+        "supported": 26,
+        "nuggetCounts": {
+          "present": 7,
+          "partial": 0,
+          "absent": 1
+        },
+        "claimList": [
+          {
+            "claim": "Episode 19 segment contains: \"Sareia- Oh, thank you, Prince Charming, for saving me from your arrogant little cousin.\"",
+            "reason": "This exact quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"Sareia- Won't you hear me out? I got them for you. To apologize for what I said two days ago.\"",
+            "reason": "This quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"I'm sorry.\"",
+            "reason": "This phrase appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"If you don't accept them, it means you don't forgive Sareia- me.\"",
+            "reason": "This quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"My heart was pounding so fast.\"",
+            "reason": "This quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"Sareia- To Soraya, I'm really sorry for the things I said to you.\"",
+            "reason": "This quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"I know I can't unsay it, but I can at least make things better.\"",
+            "reason": "This quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"Net.\"",
+            "reason": "This word appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 19 segment contains: \"Darius. Why are you blushing, Soria? Did Stop it. you like the gifts? It wasn't your idea to get the gifts, was it?\"",
+            "reason": "This quote appears in the cited Episode 19 transcript (0-38.12s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"I have to do this.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"For her.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"He has to see her.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"He has to understand.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"Miranda, what are you doing here?\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"Cornelius, please.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"I've brought your child.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"She's our baby.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"Let's raise her together.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"I can't do it alone.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"What child?\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"I told you to abort that thing.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"Get out of here.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"You're a monster!\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"What sort of man abandons his own child?\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"Shut up.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 1 segment contains: \"She calms his savage wolf.. narto-drama.\"",
+            "reason": "This quote appears in the cited Episode 1 transcript (0-58.48s).",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER states Sareia thanks Prince Charming for saving her from his arrogant little cousin, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER states Sareia says she got gifts to apologize for what she said two days ago and asks to be heard out, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER states Sareia apologizes to Soraya for things she said, admitting she can't unsay it but can make things better, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states Miranda brought Cornelius's child and asks to raise her together because she can't do it alone, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER includes \"I told you to abort that thing\", \"You're a monster!\", and \"What sort of man abandons his own child?\", matching all elements of the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states Darius asks Soria why she is blushing, whether she liked the gifts, and if the gifts were her idea, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER provides speaker labels for Episode 1 lines (e.g., \"Miranda\", \"Cornelius\"), contradicting the nugget's claim that no speaker labels exist.",
+            "verdict": "absent"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER includes the exact sequence \"I have to do this. For her. He has to see her. He has to understand.\" in Episode 1's segment.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 2,
+      "timedCitations": 2,
+      "goldIntervals": 2,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T07:03:07.372Z"
+}

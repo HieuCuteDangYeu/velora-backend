@@ -1,0 +1,77 @@
+{
+  "id": "v2|gen:t0.7:rep3|rag-coverage-v6-enriched-20261014-01-0094|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep3",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0094",
+    "answerType": "SCENE_DESCRIPTION",
+    "ms": 4090,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 3,
+        "supported": 3,
+        "nuggetCounts": {
+          "present": 4,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "A man in a black outfit is visible in the frame.",
+            "reason": "The cited visual evidence at 59.491s explicitly states 'A man in a black outfit' and lists 'man black outfit' in the visual details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "The man is standing in a sandy area.",
+            "reason": "The cited visual evidence at 59.491s explicitly states 'standing in a sandy area' and lists 'sand' in the visual details.",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Large stone structures are visible in the frame.",
+            "reason": "The cited visual evidence at 59.491s explicitly states 'large stone structures' and lists 'stone structure' in the visual details.",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n1",
+            "reason": "ANSWER explicitly states 'A man...standing'",
+            "verdict": "present"
+          },
+          {
+            "id": "n2",
+            "reason": "ANSWER explicitly states 'a man in a black outfit'",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER explicitly states 'standing in a sandy area'",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER explicitly states 'large stone structures'",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 1,
+      "goldOverlapShare": 1,
+      "bestGoldIou": null
+    }
+  },
+  "savedAt": "2026-12-09T02:24:22.019Z"
+}

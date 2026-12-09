@@ -1,0 +1,21 @@
+{
+  "id": "t0.7|rep1|rag-coverage-v6-enriched-20261014-01-0012",
+  "result": {
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0012",
+    "condition": "t0.7",
+    "answer": "\"me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he still couldn't protect the people who mattered most. What did you say? Don't talk about Outrider like you knew him. He And saved the world. who are you? The cook? The janitor? Don't you have toilets to swab? Pick it up. We're training. You'll never reach 40%. What did you say? Your footwork's wrong. You're gonna plant your foot at the wrong angle. You'll lose your balance. Shut up. How the hell did you know that was gonna happen?\"",
+    "citations": [
+      {
+        "sourceType": "REEL",
+        "reelId": "330056f4-4b23-4311-8ade-bb09574c540f",
+        "evidenceType": "TRANSCRIPT",
+        "title": "The Broken Hero's Return Episode 2",
+        "startTime": 46.26,
+        "endTime": 115.96669,
+        "quote": "me. You'll be alright. I got you. Comm power 33% Combat power 32% 32? You seriously think you're gonna replace Outrider with numbers like that? You shouldn't try to replace Outrider. For all his power, he"
+      }
+    ],
+    "evidenceItems": 4
+  },
+  "savedAt": "2026-12-08T10:30:27.843Z"
+}

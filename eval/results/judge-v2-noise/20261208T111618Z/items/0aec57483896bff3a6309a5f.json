@@ -1,0 +1,122 @@
+{
+  "id": "v2|gen:t0.7:rep2|rag-coverage-v6-enriched-20261014-01-0026|1",
+  "result": {
+    "kind": "v2",
+    "label": "gen:t0.7:rep2",
+    "rep": 1,
+    "caseId": "rag-coverage-v6-enriched-20261014-01-0026",
+    "answerType": "SEMANTIC_FACTS",
+    "ms": 6224,
+    "score": 1,
+    "pass": true,
+    "rejudged": false,
+    "samples": [
+      {
+        "score": 1,
+        "faithfulness": 1,
+        "recall": 1,
+        "vitalRecall": 1,
+        "claims": 8,
+        "supported": 8,
+        "nuggetCounts": {
+          "present": 8,
+          "partial": 0,
+          "absent": 0
+        },
+        "claimList": [
+          {
+            "claim": "Heart. You will live.",
+            "reason": "Text appears in the cited range 38.5–85.26s",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Episode 23 of The Silver Bind",
+            "reason": "Text appears multiple times in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Oh, come on. Stay alive.",
+            "reason": "Text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "That's enough! You spent everything you have!",
+            "reason": "Text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Healer! You need a healer!",
+            "reason": "Text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "You reckless, impossible, infuriating woman.",
+            "reason": "Text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "I gave you one order, one order, and you disobeyed it. Again.",
+            "reason": "Text appears in the cited range",
+            "verdict": "supported"
+          },
+          {
+            "claim": "Saving your life counts as disobeying.",
+            "reason": "Text appears in the cited range",
+            "verdict": "supported"
+          }
+        ],
+        "nuggetList": [
+          {
+            "id": "n2",
+            "reason": "ANSWER states \"You will live\" verbatim, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n3",
+            "reason": "ANSWER contains \"Oh, come on\" verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n4",
+            "reason": "ANSWER states \"Stay alive\" verbatim, matching the nugget exactly.",
+            "verdict": "present"
+          },
+          {
+            "id": "n5",
+            "reason": "ANSWER contains \"That's enough!\" verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n6",
+            "reason": "ANSWER states \"You spent everything you have!\" verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n7",
+            "reason": "ANSWER contains both \"Healer!\" and \"You need a healer!\" verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n8",
+            "reason": "ANSWER states \"You reckless, impossible, infuriating woman\" verbatim, matching the nugget.",
+            "verdict": "present"
+          },
+          {
+            "id": "n9",
+            "reason": "ANSWER includes \"I gave you one order, one order, and you disobeyed it\" which completes the cut-off line from the gold window, showing the full meaning is available.",
+            "verdict": "present"
+          }
+        ]
+      }
+    ],
+    "citationMetrics": {
+      "citations": 1,
+      "timedCitations": 1,
+      "goldIntervals": 1,
+      "pointGoldIntervals": 0,
+      "goldOverlapShare": 1,
+      "bestGoldIou": 1
+    }
+  },
+  "savedAt": "2026-12-09T02:29:09.715Z"
+}

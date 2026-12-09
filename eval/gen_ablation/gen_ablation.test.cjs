@@ -18,7 +18,9 @@ test('configs: run order, section summaries are not run, flags are the documente
 
 test('a flag that did not take effect is caught, not scored under the wrong label', () => {
   const nv = CONFIGS.find((c) => c.name === 'no_verifier');
-  assert.match(expectationProblem(nv, { skippedNodes: [] }), /did not skip verifierNode/);
+  assert.match(expectationProblem(nv, { skippedNodes: [], nodeTimings: { verifierNode: 5 } }), /did not skip verifierNode/);
+  // the turn ended before the verifier (a refusal): nothing to skip, not a failed flag
+  assert.equal(expectationProblem(nv, { skippedNodes: [], nodeTimings: { queryRouterNode: 5 } }), null);
   assert.equal(expectationProblem(nv, { skippedNodes: ['verifierNode'] }), null);
   assert.match(expectationProblem(CONFIGS[0], { skippedNodes: ['verifierNode'] }), /full skipped/);
 });

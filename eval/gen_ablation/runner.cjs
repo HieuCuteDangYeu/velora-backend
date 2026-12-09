@@ -42,7 +42,10 @@ function expectationProblem(cfg, picked) {
   if (cfg.name === 'full') return picked.skippedNodes?.length ? `full skipped ${picked.skippedNodes.join(',')}` : null;
   const skipped = picked.skippedNodes ?? [];
   if (cfg.expectSkipped === null) return null; // checked by the report from the flags actually recorded
-  const missing = cfg.expectSkipped.filter((n) => !skipped.includes(n));
+  // A step the turn never reached (a refusal or a no-retrieval route ends before it) has nothing to skip: `full` does not run it
+  // either, so the answer is the same by construction. That is recorded as `flagReached: false`, not treated as a failed flag.
+  const reached = (n) => Object.prototype.hasOwnProperty.call(picked.nodeTimings ?? {}, n);
+  const missing = cfg.expectSkipped.filter((n) => !skipped.includes(n) && reached(n));
   return missing.length ? `${cfg.name}: the workflow did not skip ${missing.join(',')} (skipped: ${skipped.join(',') || 'none'})` : null;
 }
 
@@ -107,7 +110,8 @@ async function generate(args) {
         const picked = tracePick(r.res.trace, r.res.output);
         const problem = expectationProblem(cfg, picked);
         if (problem) return { config: cfg.name, caseId: c.id, status: 'failed', reason: `flag not applied: ${problem}`, attempts, answerType: c.answerType, bucket: c.bucket };
-        return { config: cfg.name, caseId: c.id, status: 'ok', answer: String(r.res.output?.answer ?? ''), citations: r.res.output?.citations ?? [], trace: picked,
+        const flagReached = cfg.expectSkipped === null || cfg.expectSkipped.length === 0 ? null : cfg.expectSkipped.some((n) => (picked.skippedNodes ?? []).includes(n));
+        return { config: cfg.name, caseId: c.id, status: 'ok', flagReached, answer: String(r.res.output?.answer ?? ''), citations: r.res.output?.citations ?? [], trace: picked,
           attempts, wallMs: r.wallMs, answerType: c.answerType, bucket: c.bucket };
       }
       if (r.kind !== 'timeout' && r.kind !== 'crash' && n >= 2) break; // a workflow error is retried once; timeouts and crashes twice

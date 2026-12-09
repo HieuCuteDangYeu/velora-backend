@@ -10,8 +10,11 @@
  *
  * Output: { generatedAt, stats, queries: { caseId: { queries, mode, conversationId, traceId, runFile, redacted } } } plus a
  * `queries.collect.json` next to it ({caseId: first query}) that `collect.cjs --query-source` reads.
- * Only questions whose plan is REEL_HYBRID and whose query text is present go into the collect file: REEL_VECTOR plans never send
- * query text to the keyword branch, and a redacted string is not a query.
+ * WHERE THE STRINGS COME FROM: the `rag.workflow` snapshot keeps the plan but not its query text (`queries` is empty), so the
+ * query strings are read from the `rag.hierarchy-shadow` observations (field `query`), which production emits for every search
+ * (RAG_HIERARCHICAL_RETRIEVAL_SHADOW_ENABLED=true). Questions answered from a timestamp read have no such observation.
+ * Only questions whose shadow retrievalMode is REEL_HYBRID go into the collect file: REEL_VECTOR plans never send query text to the
+ * keyword branch, and a redacted string is not a query.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,7 +32,7 @@ function conversationsByCase(files, devIds) {
   return byCase;
 }
 
-/** What one `rag.workflow` snapshot says about retrieval: the last trace of the conversation that planned a search. */
+/** What the `rag.workflow` snapshots say about the search: mode and trace of the last trace that planned one (no query text). */
 function planFromTraces(traces) {
   const planned = traces
     .map((t) => ({ t, plan: t?.workflowMetrics?.diagnostics?.retrievalPlanActual }))
@@ -37,17 +40,27 @@ function planFromTraces(traces) {
     .sort((a, b) => new Date(a.t.createdAt) - new Date(b.t.createdAt));
   if (!planned.length) return null;
   const { t, plan } = planned[planned.length - 1];
-  const raw = Array.isArray(plan.queries) && plan.queries.length ? plan.queries : plan.query ? [plan.query] : [];
-  const redacted = raw.some((q) => typeof q !== 'string' || q.trim() === '' || q === '[REDACTED]');
-  return { queries: redacted ? [] : raw.map((q) => q.trim()), mode: plan.mode, traceId: t.id, redacted, searchLimit: plan.searchLimit ?? null };
+  return { mode: plan.mode, traceId: t.id, searchLimit: plan.searchLimit ?? null };
 }
 
-async function extract({ casesFile, runFiles, loadSessionTraces }) {
+/** Query strings of the shadow observations, in time order, without repeats. A missing or redacted string is not a query. */
+function queriesFromShadow(observations) {
+  const seen = [];
+  let redacted = 0;
+  for (const o of [...observations].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))) {
+    const q = typeof o.queryText === 'string' ? o.queryText.trim() : '';
+    if (!q) { redacted += 1; continue; }
+    if (!seen.includes(q)) seen.push(q);
+  }
+  return { queries: seen, redacted, mode: observations.length ? observations[observations.length - 1].retrievalMode ?? null : null };
+}
+
+async function extract({ casesFile, runFiles, loadSessionTraces, loadShadow }) {
   const all = sem.parseJsonl(fs.readFileSync(casesFile, 'utf8'));
   const dev = selectSplit(all, 'dev').filter((r) => r.status === 'REVIEWED' && r.review?.verdict === 'answered');
   const convs = conversationsByCase(runFiles, new Set(dev.map((r) => r.id)));
   const queries = {};
-  const stats = { devQuestions: dev.length, withConversation: convs.size, withTrace: 0, withRetrievalPlan: 0, hybrid: 0, vector: 0, redacted: 0, noTrace: 0 };
+  const stats = { devQuestions: dev.length, withConversation: convs.size, withTrace: 0, withRetrievalPlan: 0, planHybrid: 0, planVector: 0, withQueryText: 0, shadowHybrid: 0, shadowVector: 0, redacted: 0, noTrace: 0 };
   for (const row of dev) {
     const c = convs.get(row.id);
     if (!c) continue;
@@ -57,11 +70,16 @@ async function extract({ casesFile, runFiles, loadSessionTraces }) {
     const p = planFromTraces(traces);
     if (!p) continue;
     stats.withRetrievalPlan += 1;
-    if (p.redacted) stats.redacted += 1;
-    if (p.mode === 'REEL_HYBRID') stats.hybrid += 1; else if (p.mode === 'REEL_VECTOR') stats.vector += 1;
-    queries[row.id] = { ...p, conversationId: c.conversationId, runFile: c.runFile };
+    if (p.mode === 'REEL_HYBRID') stats.planHybrid += 1; else if (p.mode === 'REEL_VECTOR') stats.planVector += 1;
+    const sh = queriesFromShadow(await loadShadow(c.conversationId));
+    stats.redacted += sh.redacted;
+    if (sh.queries.length) {
+      stats.withQueryText += 1;
+      if (sh.mode === 'REEL_HYBRID') stats.shadowHybrid += 1; else if (sh.mode === 'REEL_VECTOR') stats.shadowVector += 1;
+    }
+    queries[row.id] = { ...p, queries: sh.queries, queryMode: sh.mode, conversationId: c.conversationId, runFile: c.runFile };
   }
-  const collect = Object.fromEntries(Object.entries(queries).filter(([, q]) => q.mode === 'REEL_HYBRID' && q.queries.length).map(([id, q]) => [id, { queries: q.queries }]));
+  const collect = Object.fromEntries(Object.entries(queries).filter(([, q]) => q.queryMode === 'REEL_HYBRID' && q.queries.length).map(([id, q]) => [id, { queries: q.queries }]));
   stats.collectable = Object.keys(collect).length;
   return { stats, queries, collect };
 }
@@ -73,13 +91,17 @@ async function main(argv) {
   const repo = path.resolve(__dirname, '..', '..');
   const casesFile = a.cases ?? path.join(repo, 'eval/rag/datasets/rag-diverse-v1.jsonl');
   const runFiles = a.runs ? a.runs.split(',') : fs.readdirSync(path.join(repo, '.benchmarks')).filter((f) => /^diverse-e2e-.*\.json$/.test(f)).map((f) => path.join(repo, '.benchmarks', f));
-  const { createLangfuseClient, loadSessionTraces } = require('../../scripts/ops/langfuse-rag-traces.cjs');
-  const client = createLangfuseClient();
-  const res = await extract({ casesFile, runFiles, loadSessionTraces: (ids) => loadSessionTraces(client, ids) });
+  const L = require('../../scripts/ops/langfuse-rag-traces.cjs');
+  const client = L.createLangfuseClient();
+  const toStartTime = () => new Date().toISOString();
+  const res = await extract({
+    casesFile, runFiles, loadSessionTraces: (ids) => L.loadSessionTraces(client, ids),
+    loadShadow: (sessionId) => L.loadLangfuseHierarchyShadowObservations(client, { sessionId, toStartTime: toStartTime() }),
+  });
   fs.writeFileSync(a.out, `${JSON.stringify({ generatedAt: new Date().toISOString(), stats: res.stats, queries: res.queries }, null, 2)}\n`);
   fs.writeFileSync(a.out.replace(/\.json$/, '') + '.collect.json', `${JSON.stringify(res.collect, null, 2)}\n`);
   console.log(JSON.stringify(res.stats, null, 2));
 }
 
-module.exports = { extract, planFromTraces, conversationsByCase };
+module.exports = { extract, planFromTraces, queriesFromShadow, conversationsByCase };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

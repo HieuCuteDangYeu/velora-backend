@@ -16,12 +16,18 @@
   (`.benchmarks/diverse-e2e-*.json`, newest run 2026-12-07) from Langfuse `rag.workflow` traces by session id, writes
   `queries.json` and `queries.collect.json`. Untested against a real Langfuse.
 
+## Step 1 query extraction (2026-12-09, Langfuse node-2 through an SSH tunnel via the homelab, read-only)
+The `rag.workflow` snapshot keeps the plan but **not the query text** (`queries: []`). The strings are in the `rag.hierarchy-shadow`
+observations (field `query`), which production emits for each search. Of the 242 dev questions: 206 have a recorded e2e conversation,
+203 a trace, 198 a retrieval plan (153 hybrid, 45 vector). **Only 80 have a query string** (35 hybrid, 45 vector); the rest were
+answered from timestamp/opening reads that log none. The 35 hybrid strings are 5-25 words (mean 14), one query each, genuinely
+rewritten ("how to credit authors when compiling other creators' works"). `queries.json` is kept in the scratchpad (not committed).
+
 ## Blocked
-1. **Langfuse**: no `LANGFUSE_*` keys on this machine and the API (node-2, `100.86.68.16:13000`) is not reachable from it directly.
-   Needs the keys and the documented SSH tunnel, or the script run where they already are.
-2. **Side indexer on the homelab**: the collector needs an indexer built from this branch (it must know `fusion.keywordQueryMode`).
-   `ssh velora-homelab` works, but `docker` there does not answer from a non-interactive session (`docker ps` on the OrbStack socket
-   timed out after 15 s), so nothing was started.
+**Homelab docker.** The Docker engine on `velora-homelab` (OrbStack) does not answer: `docker ps` hangs and a direct `_ping` on
+`/Users/quan/.orbstack/run/docker.sock` times out (curl rc 28), though the forwarded TCP ports (5432, 5672, ...) accept connections
+and `http://127.0.0.1:80` there returns nothing in 5 s. The side indexer cannot be built or started, so no live run was made.
+I killed the five `docker ps` processes my own attempts left behind and changed nothing else.
 
 ## Step 1, proxy only (not the answer to the question)
 The planner queries recorded in the saved v8 development replay traces (both cohorts, 240 dev cases, 299 queries; local, no Langfuse

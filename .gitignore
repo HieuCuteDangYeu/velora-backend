@@ -107,3 +107,8 @@ infra/qdrant/private/
 /eval/retrieval_ablation/__pycache__/
 # Candidate texts kept only until the rerank step has run
 /eval/results/**/texts/
+
+# held-out nuggets and answers: never committed (only their sha256 is recorded in the run manifest)
+eval/nuggets/heldout-68.json
+eval/nuggets/heldout-68.review.csv
+eval/nuggets/heldout-68.references.json

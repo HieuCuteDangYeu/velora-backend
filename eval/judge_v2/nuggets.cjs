@@ -3,6 +3,7 @@
 /**
  * Nuggets, run once and then frozen.
  *   extract  one Haiku call per reference answer -> eval/nuggets/dev-100.json (status "draft") + dev-100.review.csv
+ *   --set heldout-68 does the same for the 68 judged held-out cases (files git-ignored; see .gitignore)
  *   import   reads the CSV the owner edited back into the JSON (status "reviewed"); rows with action=delete are dropped
  *   freeze   marks the JSON "frozen" with a content hash; later runs refuse a file whose hash does not match
  * A run (noise.cjs) uses nuggets only when status is "frozen" unless --allow-draft is given, and says so in its manifest.
@@ -15,8 +16,18 @@ const L = require('./lib/llm.cjs');
 const D = require('./lib/data.cjs');
 
 const DIR = path.join(REPO_ROOT, 'eval', 'nuggets');
-const FILE = path.join(DIR, 'dev-100.json');
-const CSV = path.join(DIR, 'dev-100.review.csv');
+// `heldout-68` holds held-out answers: its three files are git-ignored and are never committed (only their sha256 is).
+const SETS = {
+  'dev-100': { file: 'dev-100.json', csv: 'dev-100.review.csv' },
+  'heldout-68': { file: 'heldout-68.json', csv: 'heldout-68.review.csv', references: 'heldout-68.references.json' },
+};
+const where = (set = 'dev-100') => {
+  if (!SETS[set]) throw new Error(`unknown nugget set "${set}" (${Object.keys(SETS).join(', ')})`);
+  const o = SETS[set];
+  return { set, file: path.join(DIR, o.file), csv: path.join(DIR, o.csv), references: o.references ? path.join(DIR, o.references) : null };
+};
+const FILE = where().file;
+const CSV = where().csv;
 const HEADER = ['case_id', 'answer_type', 'question', 'nugget_id', 'importance', 'nugget', 'action', 'comment'];
 
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
@@ -37,18 +48,27 @@ function parseCsv(text) {
 
 const contentHash = (cases) => sha256(JSON.stringify(cases)).slice(0, 32);
 
-function writeCsv(doc) {
+function writeCsv(doc, csv = CSV) {
   const lines = [HEADER.join(',')];
   for (const [id, c] of Object.entries(doc.cases)) {
     for (const n of c.nuggets) lines.push([id, c.answerType, c.question, n.id, n.importance, n.text, 'keep', ''].map(csvCell).join(','));
   }
-  fs.writeFileSync(CSV, `${lines.join('\n')}\n`);
+  fs.writeFileSync(csv, `${lines.join('\n')}\n`);
 }
 
-async function extract({ concurrency = 6, count = 100, model = J.SETTINGS.judge.model } = {}) {
+/** The held-out content cases that have a reference answer (the cases the generation ablation judges). */
+function heldOutCases() {
+  const G = require('../gen_ablation/lib.cjs');
+  const { JUDGED_TYPES } = require('../gen_ablation/score.cjs');
+  return G.loadHeldOut().filter((c) => JUDGED_TYPES.includes(c.answerType) && c.referenceAnswer && c.fixture);
+}
+
+async function extract({ concurrency = 6, count = 100, model = J.SETTINGS.judge.model, set = 'dev-100' } = {}) {
+  const { file: FILE, csv: CSV, references } = where(set);
   if (fs.existsSync(FILE) && JSON.parse(fs.readFileSync(FILE, 'utf8')).status !== 'draft') throw new Error('nuggets are already reviewed or frozen; refusing to overwrite');
   const judge = L.makeClaudeJudge({ model });
-  const { selected } = D.selectCases(D.loadDevCases(), { count });
+  const heldOut = set === 'heldout-68';
+  const selected = heldOut ? heldOutCases() : D.selectCases(D.loadDevCases(), { count }).selected;
   const prior = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')).cases : {};
   const cases = { ...prior };
   let failed = 0;
@@ -62,14 +82,19 @@ async function extract({ concurrency = 6, count = 100, model = J.SETTINGS.judge.
   });
   process.stderr.write('\n');
   const ordered = Object.fromEntries(Object.entries(cases).sort(([a], [b]) => a.localeCompare(b)));
-  const doc = { status: 'draft', model, prompt: J.promptHashes()[J.SETTINGS.prompts.nuggetsExtract], dataset: D.datasetFingerprint(), createdAt: new Date().toISOString(), cases: ordered };
+  const dataset = heldOut ? { heldOut: sha256(JSON.stringify(selected.map((c) => [c.id, c.question, c.referenceAnswer]))) } : D.datasetFingerprint();
+  const doc = { status: 'draft', set, model, prompt: J.promptHashes()[J.SETTINGS.prompts.nuggetsExtract], dataset, createdAt: new Date().toISOString(), cases: ordered };
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(FILE, `${JSON.stringify(doc, null, 2)}\n`);
-  writeCsv(doc);
+  writeCsv(doc, CSV);
+  // what the review page shows next to the nuggets: the reference answer and the source text it was written from
+  if (references) fs.writeFileSync(references, `${JSON.stringify(selected.map((c) => ({ id: c.id, expectedOutput: { referenceAnswer: c.referenceAnswer }, goldText: D.goldWindow(c.fixture, c.relevantEvidenceIds) })), null, 2)}\n`);
   return { cases: Object.keys(ordered).length, failed, nuggets: Object.values(ordered).reduce((s, c) => s + c.nuggets.length, 0), file: FILE, csv: CSV };
 }
 
-function importCsv(csvFile = CSV) {
+function importCsv(csvFile, set = 'dev-100') {
+  const { file: FILE, csv } = where(set);
+  csvFile ??= csv;
   const doc = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   if (doc.status === 'frozen') throw new Error('nuggets are frozen; refusing to import');
   const rows = parseCsv(fs.readFileSync(csvFile, 'utf8'));
@@ -99,7 +124,8 @@ function importCsv(csvFile = CSV) {
   return { cases: Object.keys(doc.cases).length, nuggets: Object.values(doc.cases).reduce((s, c) => s + c.nuggets.length, 0) };
 }
 
-function freeze() {
+function freeze(set = 'dev-100') {
+  const { file: FILE } = where(set);
   const doc = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   if (doc.status !== 'reviewed') throw new Error('freeze needs status "reviewed" (run import after the CSV review)');
   doc.status = 'frozen';
@@ -110,18 +136,21 @@ function freeze() {
 }
 
 /** Loads nuggets for a run. Frozen files are hash-checked; a draft needs allowDraft and is reported as such. */
-function loadNuggets({ allowDraft = false } = {}) {
-  const doc = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+function loadNuggets({ allowDraft = false, set = 'dev-100' } = {}) {
+  const doc = JSON.parse(fs.readFileSync(where(set).file, 'utf8'));
   if (doc.status === 'frozen' && contentHash(doc.cases) !== doc.contentHash) throw new Error('frozen nuggets were edited after the freeze');
   if (doc.status !== 'frozen' && !allowDraft) throw new Error(`nuggets are ${doc.status}, not frozen; review them or pass --allow-draft`);
   return doc;
 }
 
 if (require.main === module) {
-  const cmd = process.argv[2];
-  const run = { extract: () => extract(), import: () => importCsv(process.argv[3]), freeze: async () => freeze() }[cmd];
-  if (!run) { console.error('usage: nuggets.cjs extract|import [csv]|freeze'); process.exit(2); }
+  const argv = process.argv.slice(2);
+  const at = argv.indexOf('--set');
+  const set = at >= 0 ? argv.splice(at, 2)[1] : 'dev-100';
+  const cmd = argv[0];
+  const run = { extract: () => extract({ set }), import: () => importCsv(argv[1], set), freeze: async () => freeze(set) }[cmd];
+  if (!run) { console.error('usage: nuggets.cjs [--set dev-100|heldout-68] extract|import [csv]|freeze'); process.exit(2); }
   Promise.resolve(run()).then((r) => console.log(JSON.stringify(r, null, 2))).catch((e) => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { extract, importCsv, freeze, loadNuggets, parseCsv, FILE, CSV, HEADER };
+module.exports = { extract, importCsv, freeze, loadNuggets, parseCsv, where, heldOutCases, FILE, CSV, HEADER };

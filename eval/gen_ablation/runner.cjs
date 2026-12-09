@@ -67,7 +67,7 @@ async function generate(args) {
     flags: { judge: 'judge-v2.4 (scored separately)', configs: Object.fromEntries(configs.map((c) => [c.name, c.overrides])), defaults: DEFAULTS, retries: RETRIES, timeoutMs, path: 'fixture replay, real workflow and models',
       cases: cases.length, notRun: NOT_RUN, freezeTag: 'paper-freeze-20261209', langfuse: Boolean(langfuse) },
     models: { ...description.roleModels, hostedAnswer: description.hostedAnswerModel, ollamaHost: description.ollamaHost },
-    prompts: { aiServiceBuild: build.fingerprint, builtFromCommit: build.commit, compiledFiles: String(build.files), productionSettingsSha256: harness.sha256(JSON.stringify(description.settings)).slice(0, 16) },
+    prompts: { aiServiceBuild: build.fingerprint, productionSettingsSha256: harness.sha256(JSON.stringify(description.settings)).slice(0, 16) },
     dataset: { ...harness.describeDataset(dsFile, { version: 'v8-held-out' }), sha256: harness.sha256(fs.readFileSync(dsFile) + fs.readFileSync(path.join(L.DATASET_DIR, 'held_out-fixtures.json'))) },
   });
   fs.writeFileSync(path.join(run.dir, 'production-settings.json'), `${JSON.stringify(description, null, 2)}\n`, { mode: 0o600 });

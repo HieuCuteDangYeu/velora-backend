@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "expected": 20,
+  "done": 20,
+  "missing": 0,
+  "errorLogLines": 14,
+  "missingIds": [],
+  "judged": 20,
+  "plantedClaimFound": 20,
+  "caught": 20
+}

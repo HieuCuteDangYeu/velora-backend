@@ -1,0 +1,700 @@
+{
+  "rows": [
+    {
+      "row": "judge noise (5 repeats, fixed answers) | old: overall (mean of 3 dimensions)",
+      "items": 100,
+      "mean_score": 0.8312533333333333,
+      "mean_sd": 0.028977360590881646,
+      "sd_lo": 0.024447187044805904,
+      "sd_hi": 0.03401730142482473,
+      "mean_mad": 0.033226666666666675,
+      "mad_lo": 0.028226666666666667,
+      "mad_hi": 0.038693333333333337,
+      "rms_sd": 0.037919358878780875,
+      "median_sd": 0.02422120283277992,
+      "items_with_any_change": 0.98,
+      "pass_flip_rate": 0.16
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | old: factualCorrectness",
+      "items": 100,
+      "mean_score": 0.87302,
+      "mean_sd": 0.022162180390701634,
+      "sd_lo": 0.01694248399231319,
+      "sd_hi": 0.02808276078358363,
+      "mean_mad": 0.025860000000000008,
+      "mad_lo": 0.01966000000000001,
+      "mad_hi": 0.032820000000000016,
+      "rms_sd": 0.0359722114972099,
+      "median_sd": 0.008944271909999168,
+      "items_with_any_change": 0.81,
+      "pass_flip_rate": 0.08
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | old: responseRelevancy",
+      "items": 100,
+      "mean_score": 0.8122400000000003,
+      "mean_sd": 0.060345184451926236,
+      "sd_lo": 0.04609962208276674,
+      "sd_hi": 0.07572052686307842,
+      "mean_mad": 0.06575999999999997,
+      "mad_lo": 0.05097999999999996,
+      "mad_hi": 0.08237999999999995,
+      "rms_sd": 0.09711745466186805,
+      "median_sd": 0.028809720581775847,
+      "items_with_any_change": 0.96,
+      "pass_flip_rate": 0.25
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | old: faithfulness",
+      "items": 100,
+      "mean_score": 0.8085000000000002,
+      "mean_sd": 0.029328751476882287,
+      "sd_lo": 0.021339724007275716,
+      "sd_hi": 0.038386326788901436,
+      "mean_mad": 0.03269999999999999,
+      "mad_lo": 0.023500000000000007,
+      "mad_hi": 0.0427,
+      "rms_sd": 0.052440442408507586,
+      "median_sd": 0,
+      "items_with_any_change": 0.41,
+      "pass_flip_rate": 0.02
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | control (old prompts on the v2 model): overall",
+      "items": 100,
+      "mean_score": 0.8153133333333333,
+      "mean_sd": 0.033302149108145065,
+      "sd_lo": 0.02885446107680117,
+      "sd_hi": 0.038227183150479155,
+      "mean_mad": 0.03956666666666666,
+      "mad_lo": 0.03444666666666666,
+      "mad_hi": 0.04523333333333333,
+      "rms_sd": 0.04086332232101436,
+      "median_sd": 0.027243755655603406,
+      "items_with_any_change": 0.98,
+      "pass_flip_rate": 0.08
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | v2 single judgement: combined",
+      "items": 100,
+      "mean_score": 0.8809835144022642,
+      "mean_sd": 0.0015401219876619646,
+      "sd_lo": 0.000606039420813468,
+      "sd_hi": 0.002673319570569644,
+      "mean_mad": 0.0014983932733932737,
+      "mad_lo": 0.0006196053946053943,
+      "mad_hi": 0.0026123737373737366,
+      "rms_sd": 0.005542184647093472,
+      "median_sd": 0,
+      "items_with_any_change": 0.09,
+      "pass_flip_rate": 0
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | v2 single judgement: claim faithfulness",
+      "items": 97,
+      "mean_score": 0.9248891715386561,
+      "mean_sd": 0.0016648845193297417,
+      "sd_lo": 1.2796567800243676e-18,
+      "sd_hi": 0.003906075218427468,
+      "mean_mad": 0.0014891179839633451,
+      "mad_lo": 0,
+      "mad_hi": 0.0034364261168384883,
+      "rms_sd": 0.009480928117204527,
+      "median_sd": 0,
+      "items_with_any_change": 0.030927835051546393,
+      "pass_flip_rate": 0
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | v2 single judgement: nugget recall",
+      "items": 100,
+      "mean_score": 0.8648245324120323,
+      "mean_sd": 0.0016826210380725423,
+      "sd_lo": 0.0006098367211363101,
+      "sd_hi": 0.0030153979333344383,
+      "mean_mad": 0.0016432511932511933,
+      "mad_lo": 0.0005858585858585857,
+      "mad_hi": 0.0029471417471417464,
+      "rms_sd": 0.006430684474225208,
+      "median_sd": 0,
+      "items_with_any_change": 0.07,
+      "pass_flip_rate": 0
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | v2 with borderline re-judging: combined",
+      "items": 100,
+      "mean_score": 0.8809358953546451,
+      "mean_sd": 0.0014994504654595982,
+      "sd_lo": 0.000586680462762884,
+      "sd_hi": 0.0026092070116305673,
+      "mean_mad": 0.001498393273393273,
+      "mad_lo": 0.0006196053946053939,
+      "mad_hi": 0.0026123737373737366,
+      "rms_sd": 0.005438935908282614,
+      "median_sd": 0,
+      "items_with_any_change": 0.09,
+      "pass_flip_rate": 0
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | v2 with borderline re-judging: claim faithfulness",
+      "items": 97,
+      "mean_score": 0.9248891715386561,
+      "mean_sd": 0.0016648845193297417,
+      "sd_lo": 1.2796567800243676e-18,
+      "sd_hi": 0.003906075218427468,
+      "mean_mad": 0.0014891179839633451,
+      "mad_lo": 0,
+      "mad_hi": 0.0034364261168384883,
+      "rms_sd": 0.009480928117204527,
+      "median_sd": 0,
+      "items_with_any_change": 0.030927835051546393,
+      "pass_flip_rate": 0
+    },
+    {
+      "row": "judge noise (5 repeats, fixed answers) | v2 with borderline re-judging: nugget recall",
+      "items": 100,
+      "mean_score": 0.8647292943167941,
+      "mean_sd": 0.0016012779936678107,
+      "sd_lo": 0.0004979295977319731,
+      "sd_hi": 0.002832569034283932,
+      "mean_mad": 0.0016432511932511938,
+      "mad_lo": 0.0005858585858585857,
+      "mad_hi": 0.002947141747141748,
+      "rms_sd": 0.006067829547272312,
+      "median_sd": 0,
+      "items_with_any_change": 0.07,
+      "pass_flip_rate": 0
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0, each judged once) | old: overall",
+      "items": 100,
+      "mean_score": 0.7522000000000003,
+      "mean_sd": 0.03017300394975854,
+      "sd_lo": 0.024613608359326255,
+      "sd_hi": 0.036877929644901254,
+      "mean_mad": 0.037622222222222224,
+      "mad_lo": 0.030888888888888875,
+      "mad_hi": 0.04562222222222224,
+      "rms_sd": 0.043439613257946944,
+      "median_sd": 0.024113927126900758,
+      "items_with_any_change": 0.97,
+      "pass_flip_rate": 0.17
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0, each judged once) | v2 single judgement: combined",
+      "items": 100,
+      "mean_score": 0.8667079193954191,
+      "mean_sd": 0.01131889224018644,
+      "sd_lo": 0.00369675839790417,
+      "sd_hi": 0.021120918251155803,
+      "mean_mad": 0.013083148333148333,
+      "mad_lo": 0.0044525012025012035,
+      "mad_hi": 0.02480372405372406,
+      "rms_sd": 0.04688747307097499,
+      "median_sd": 0,
+      "items_with_any_change": 0.14,
+      "pass_flip_rate": 0.03
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0, each judged once) | v2 single judgement: claim faithfulness",
+      "items": 100,
+      "mean_score": 0.8549747474747476,
+      "mean_sd": 0.015130451048080942,
+      "sd_lo": 0.002149442560619386,
+      "sd_hi": 0.0331320324932683,
+      "mean_mad": 0.017471139971139974,
+      "mad_lo": 0.002272727272727273,
+      "mad_hi": 0.039069264069264066,
+      "rms_sd": 0.08378721082391152,
+      "median_sd": 0,
+      "items_with_any_change": 0.06,
+      "pass_flip_rate": 0.04
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0, each judged once) | v2 single judgement: nugget recall",
+      "items": 100,
+      "mean_score": 0.8784410913160913,
+      "mean_sd": 0.008572664573928872,
+      "sd_lo": 0.0028102647718247207,
+      "sd_hi": 0.01628177105291599,
+      "mean_mad": 0.0098988603988604,
+      "mad_lo": 0.0032792022792022795,
+      "mad_hi": 0.01903846153846154,
+      "rms_sd": 0.03651046269009861,
+      "median_sd": 0,
+      "items_with_any_change": 0.11,
+      "pass_flip_rate": 0.02
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0.7, each judged once) | old: overall",
+      "items": 100,
+      "mean_score": 0.7487333333333333,
+      "mean_sd": 0.06279487023132896,
+      "sd_lo": 0.05059212269008114,
+      "sd_hi": 0.07612293649589569,
+      "mean_mad": 0.07795555555555551,
+      "mad_lo": 0.06299999999999996,
+      "mad_hi": 0.09504444444444447,
+      "rms_sd": 0.09110840104370585,
+      "median_sd": 0.0467063323488527,
+      "items_with_any_change": 0.99,
+      "pass_flip_rate": 0.25
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0.7, each judged once) | v2 single judgement: combined",
+      "items": 100,
+      "mean_score": 0.8629014087764088,
+      "mean_sd": 0.04484486881067253,
+      "sd_lo": 0.02776651799223126,
+      "sd_hi": 0.0642037861267743,
+      "mean_mad": 0.05385738335738334,
+      "mad_lo": 0.034233682983682984,
+      "mad_hi": 0.07731743256743254,
+      "rms_sd": 0.10167289541387063,
+      "median_sd": 0,
+      "items_with_any_change": 0.46,
+      "pass_flip_rate": 0.08
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0.7, each judged once) | v2 single judgement: claim faithfulness",
+      "items": 100,
+      "mean_score": 0.8484881877381878,
+      "mean_sd": 0.060837995587385334,
+      "sd_lo": 0.033202527136751106,
+      "sd_hi": 0.09304761522041194,
+      "mean_mad": 0.07095713545713546,
+      "mad_lo": 0.04026088726088726,
+      "mad_hi": 0.10649104599104599,
+      "rms_sd": 0.15978267339089985,
+      "median_sd": 0,
+      "items_with_any_change": 0.2,
+      "pass_flip_rate": 0.1
+    },
+    {
+      "row": "answer regeneration (3 regenerations, t0.7, each judged once) | v2 single judgement: nugget recall",
+      "items": 100,
+      "mean_score": 0.8773146298146297,
+      "mean_sd": 0.034124180491739604,
+      "sd_lo": 0.021187990886002588,
+      "sd_hi": 0.04873292122725714,
+      "mean_mad": 0.04009096459096458,
+      "mad_lo": 0.025532652532652536,
+      "mad_hi": 0.05907368557368554,
+      "rms_sd": 0.07994812980798158,
+      "median_sd": 0,
+      "items_with_any_change": 0.38,
+      "pass_flip_rate": 0.1
+    },
+    {
+      "row": "judge noise (3 judgements of identical t0 regenerations) | old: overall",
+      "items": 86,
+      "mean_score": 0.7551808785529718,
+      "mean_sd": 0.027842535521826237,
+      "sd_lo": 0.02329134773874751,
+      "sd_hi": 0.032831070511670675,
+      "mean_mad": 0.03485788113695089,
+      "mad_lo": 0.029560723514211892,
+      "mad_hi": 0.04116279069767442,
+      "rms_sd": 0.03603221355171914,
+      "median_sd": 0.024113927126900758,
+      "items_with_any_change": 0.9651162790697675,
+      "pass_flip_rate": 0.13953488372093023
+    },
+    {
+      "row": "judge noise (3 judgements of identical t0 regenerations) | v2 single judgement: combined",
+      "items": 86,
+      "mean_score": 0.8595156942540662,
+      "mean_sd": 0.00756176879528964,
+      "sd_lo": 0.001446572518318423,
+      "sd_hi": 0.0163063703679888,
+      "mean_mad": 0.00873157849902036,
+      "mad_lo": 0.00178393957463725,
+      "mad_hi": 0.01905684754521964,
+      "rms_sd": 0.0365407441281281,
+      "median_sd": 0,
+      "items_with_any_change": 0.10465116279069768,
+      "pass_flip_rate": 0.023255813953488372
+    },
+    {
+      "row": "judge noise (3 judgements of identical t0 regenerations) | v2 single judgement: claim faithfulness",
+      "items": 86,
+      "mean_score": 0.845514950166113,
+      "mean_sd": 0.008151955628092724,
+      "sd_lo": 0,
+      "sd_hi": 0.02301728647932063,
+      "mean_mad": 0.009413067552602437,
+      "mad_lo": 0,
+      "mad_hi": 0.028239202657807307,
+      "rms_sd": 0.06367061457422453,
+      "median_sd": 0,
+      "items_with_any_change": 0.023255813953488372,
+      "pass_flip_rate": 0.023255813953488372
+    },
+    {
+      "row": "judge noise (3 judgements of identical t0 regenerations) | v2 single judgement: nugget recall",
+      "items": 86,
+      "mean_score": 0.8735164383420199,
+      "mean_sd": 0.006971581962486545,
+      "sd_lo": 0.0012652130228216372,
+      "sd_hi": 0.015328873426158681,
+      "mean_mad": 0.008050089445438282,
+      "mad_lo": 0.0012919896640826863,
+      "mad_hi": 0.018475452196382428,
+      "rms_sd": 0.03587417964901582,
+      "median_sd": 0,
+      "items_with_any_change": 0.08139534883720931,
+      "pass_flip_rate": 0.011627906976744186
+    }
+  ],
+  "paired": {
+    "single judgement v2 vs old (MAD v2 - old)": {
+      "items": 100,
+      "mean": -0.0317282733932734,
+      "lo": -0.036893694638694643,
+      "hi": -0.02694473581973583
+    },
+    "v2 with borderline vs old (MAD v2 - old)": {
+      "items": 100,
+      "mean": -0.0317282733932734,
+      "lo": -0.036893694638694643,
+      "hi": -0.02694473581973583
+    }
+  },
+  "comparisons": {
+    "fixed answers: Judge v2 (with re-judging) minus old": {
+      "items": 100,
+      "mad": {
+        "a": 0.001498393273393273,
+        "b": 0.03322666666666667,
+        "diff": -0.031728273393273394,
+        "lo": -0.036893694638694643,
+        "hi": -0.026944735819735832
+      },
+      "rmsSd": {
+        "a": 0.005438935908282614,
+        "b": 0.03791935887878088,
+        "diff": -0.03248042297049827,
+        "lo": -0.03989602041645917,
+        "hi": -0.025388907557561007
+      },
+      "flipRate": {
+        "a": 0,
+        "b": 0.16,
+        "diff": -0.16,
+        "lo": -0.23,
+        "hi": -0.09
+      }
+    },
+    "fixed answers: Judge v2 (single judgement) minus old": {
+      "items": 100,
+      "mad": {
+        "a": 0.0014983932733932737,
+        "b": 0.03322666666666667,
+        "diff": -0.031728273393273394,
+        "lo": -0.036893694638694643,
+        "hi": -0.026944735819735832
+      },
+      "rmsSd": {
+        "a": 0.005542184647093472,
+        "b": 0.03791935887878088,
+        "diff": -0.03237717423168741,
+        "lo": -0.03976145795257403,
+        "hi": -0.025264733695779473
+      },
+      "flipRate": {
+        "a": 0,
+        "b": 0.16,
+        "diff": -0.16,
+        "lo": -0.23,
+        "hi": -0.09
+      }
+    },
+    "fixed answers: control minus old (model only)": {
+      "items": 100,
+      "mad": {
+        "a": 0.03956666666666666,
+        "b": 0.03322666666666668,
+        "diff": 0.006339999999999978,
+        "lo": -0.0008600000000000066,
+        "hi": 0.013386666666666665
+      },
+      "rmsSd": {
+        "a": 0.04086332232101436,
+        "b": 0.037919358878780875,
+        "diff": 0.0029439634422334868,
+        "lo": -0.006711283834397709,
+        "hi": 0.012647995695386709
+      },
+      "flipRate": {
+        "a": 0.08,
+        "b": 0.16,
+        "diff": -0.08,
+        "lo": -0.16,
+        "hi": 0
+      }
+    },
+    "fixed answers: Judge v2 (with re-judging) minus control (same model)": {
+      "items": 100,
+      "mad": {
+        "a": 0.001498393273393273,
+        "b": 0.03956666666666666,
+        "diff": -0.038068273393273386,
+        "lo": -0.04377765567765567,
+        "hi": -0.03276095016095017
+      },
+      "rmsSd": {
+        "a": 0.005438935908282614,
+        "b": 0.04086332232101437,
+        "diff": -0.035424386412731754,
+        "lo": -0.04207149366955721,
+        "hi": -0.02889974575605521
+      },
+      "flipRate": {
+        "a": 0,
+        "b": 0.08,
+        "diff": -0.08,
+        "lo": -0.14,
+        "hi": -0.03
+      }
+    },
+    "t0 regenerations (generation + judge noise): Judge v2 (single judgement) minus old": {
+      "items": 100,
+      "mad": {
+        "a": 0.013083148333148333,
+        "b": 0.03762222222222222,
+        "diff": -0.024539073889073885,
+        "lo": -0.03378485958485958,
+        "hi": -0.014226190476190462
+      },
+      "rmsSd": {
+        "a": 0.04688747307097499,
+        "b": 0.04343961325794695,
+        "diff": 0.0034478598130280383,
+        "lo": -0.022828411351209967,
+        "hi": 0.023142244607660782
+      },
+      "flipRate": {
+        "a": 0.03,
+        "b": 0.17,
+        "diff": -0.14,
+        "lo": -0.22,
+        "hi": -0.06
+      }
+    },
+    "t0.7 regenerations (generation + judge noise): Judge v2 (single judgement) minus old": {
+      "items": 100,
+      "mad": {
+        "a": 0.05385738335738334,
+        "b": 0.07795555555555556,
+        "diff": -0.024098172198172216,
+        "lo": -0.04335568505568507,
+        "hi": -0.00425560920560919
+      },
+      "rmsSd": {
+        "a": 0.10167289541387063,
+        "b": 0.09110840104370588,
+        "diff": 0.010564494370164754,
+        "lo": -0.018204459808775678,
+        "hi": 0.03769648135341047
+      },
+      "flipRate": {
+        "a": 0.08,
+        "b": 0.25,
+        "diff": -0.16999999999999998,
+        "lo": -0.27,
+        "hi": -0.07
+      }
+    },
+    "identical t0 regenerations (86 cases, judge noise): Judge v2 (single judgement) minus old": {
+      "items": 86,
+      "mad": {
+        "a": 0.00873157849902036,
+        "b": 0.03485788113695091,
+        "diff": -0.02612630263793055,
+        "lo": -0.03569668058040151,
+        "hi": -0.014976005906238474
+      },
+      "rmsSd": {
+        "a": 0.0365407441281281,
+        "b": 0.03603221355171914,
+        "diff": 0.0005085305764089554,
+        "lo": -0.029530632658585257,
+        "hi": 0.025928080428108555
+      },
+      "flipRate": {
+        "a": 0.023255813953488372,
+        "b": 0.13953488372093023,
+        "diff": -0.11627906976744186,
+        "lo": -0.19767441860465115,
+        "hi": -0.034883720930232565
+      }
+    }
+  },
+  "decomposition": {
+    "t0 | old: overall": {
+      "items": 100,
+      "judge_sd_rms": 0.03791935887878087,
+      "total_sd_rms": 0.043439613257946944,
+      "generation_sd_rms": 0.02119250391582416
+    },
+    "t0 | v2 single judgement: combined": {
+      "items": 100,
+      "judge_sd_rms": 0.005542184647093472,
+      "total_sd_rms": 0.04688747307097499,
+      "generation_sd_rms": 0.0465587727535738
+    },
+    "t0 | v2 single judgement: claim faithfulness": {
+      "items": 97,
+      "judge_sd_rms": 0.009480928117204527,
+      "total_sd_rms": 0.08507302319730062,
+      "generation_sd_rms": 0.08454307350673294
+    },
+    "t0 | v2 single judgement: nugget recall": {
+      "items": 100,
+      "judge_sd_rms": 0.006430684474225208,
+      "total_sd_rms": 0.03651046269009861,
+      "generation_sd_rms": 0.03593967421997647
+    },
+    "t0.7 | old: overall": {
+      "items": 100,
+      "judge_sd_rms": 0.03791935887878086,
+      "total_sd_rms": 0.09110840104370585,
+      "generation_sd_rms": 0.08284239834144691
+    },
+    "t0.7 | v2 single judgement: combined": {
+      "items": 100,
+      "judge_sd_rms": 0.005542184647093472,
+      "total_sd_rms": 0.10167289541387063,
+      "generation_sd_rms": 0.10152173093075884
+    },
+    "t0.7 | v2 single judgement: claim faithfulness": {
+      "items": 97,
+      "judge_sd_rms": 0.009480928117204527,
+      "total_sd_rms": 0.15127352635503089,
+      "generation_sd_rms": 0.15097612982826997
+    },
+    "t0.7 | v2 single judgement: nugget recall": {
+      "items": 100,
+      "judge_sd_rms": 0.006430684474225208,
+      "total_sd_rms": 0.07994812980798158,
+      "generation_sd_rms": 0.07968908179284558
+    }
+  },
+  "rejudged": {
+    "judgements": 500,
+    "rejudged": 70,
+    "cases": 100,
+    "casesEverRejudged": 14
+  },
+  "conditions": [
+    "t0",
+    "t0.7"
+  ],
+  "citations": {
+    "goldOverlapShare": {
+      "cases": 99,
+      "mean": 1
+    },
+    "bestGoldIou": {
+      "cases": 68,
+      "mean": 0.9852941176470589
+    }
+  },
+  "unseen": null,
+  "identical": {
+    "cases": 86,
+    "ofCases": 100,
+    "rows": [
+      {
+        "row": "judge noise (3 judgements of identical t0 regenerations) | old: overall",
+        "items": 86,
+        "mean_score": 0.7551808785529718,
+        "mean_sd": 0.027842535521826237,
+        "sd_lo": 0.02329134773874751,
+        "sd_hi": 0.032831070511670675,
+        "mean_mad": 0.03485788113695089,
+        "mad_lo": 0.029560723514211892,
+        "mad_hi": 0.04116279069767442,
+        "rms_sd": 0.03603221355171914,
+        "median_sd": 0.024113927126900758,
+        "items_with_any_change": 0.9651162790697675,
+        "pass_flip_rate": 0.13953488372093023
+      },
+      {
+        "row": "judge noise (3 judgements of identical t0 regenerations) | v2 single judgement: combined",
+        "items": 86,
+        "mean_score": 0.8595156942540662,
+        "mean_sd": 0.00756176879528964,
+        "sd_lo": 0.001446572518318423,
+        "sd_hi": 0.0163063703679888,
+        "mean_mad": 0.00873157849902036,
+        "mad_lo": 0.00178393957463725,
+        "mad_hi": 0.01905684754521964,
+        "rms_sd": 0.0365407441281281,
+        "median_sd": 0,
+        "items_with_any_change": 0.10465116279069768,
+        "pass_flip_rate": 0.023255813953488372
+      },
+      {
+        "row": "judge noise (3 judgements of identical t0 regenerations) | v2 single judgement: claim faithfulness",
+        "items": 86,
+        "mean_score": 0.845514950166113,
+        "mean_sd": 0.008151955628092724,
+        "sd_lo": 0,
+        "sd_hi": 0.02301728647932063,
+        "mean_mad": 0.009413067552602437,
+        "mad_lo": 0,
+        "mad_hi": 0.028239202657807307,
+        "rms_sd": 0.06367061457422453,
+        "median_sd": 0,
+        "items_with_any_change": 0.023255813953488372,
+        "pass_flip_rate": 0.023255813953488372
+      },
+      {
+        "row": "judge noise (3 judgements of identical t0 regenerations) | v2 single judgement: nugget recall",
+        "items": 86,
+        "mean_score": 0.8735164383420199,
+        "mean_sd": 0.006971581962486545,
+        "sd_lo": 0.0012652130228216372,
+        "sd_hi": 0.015328873426158681,
+        "mean_mad": 0.008050089445438282,
+        "mad_lo": 0.0012919896640826863,
+        "mad_hi": 0.018475452196382428,
+        "rms_sd": 0.03587417964901582,
+        "median_sd": 0,
+        "items_with_any_change": 0.08139534883720931,
+        "pass_flip_rate": 0.011627906976744186
+      }
+    ],
+    "paired": {
+      "items": 86,
+      "mean": -0.026126302637930553,
+      "lo": -0.03569668058040152,
+      "hi": -0.01497600590623848
+    },
+    "comparison": {
+      "items": 86,
+      "mad": {
+        "a": 0.00873157849902036,
+        "b": 0.03485788113695091,
+        "diff": -0.02612630263793055,
+        "lo": -0.03569668058040151,
+        "hi": -0.014976005906238474
+      },
+      "rmsSd": {
+        "a": 0.0365407441281281,
+        "b": 0.03603221355171914,
+        "diff": 0.0005085305764089554,
+        "lo": -0.029530632658585257,
+        "hi": 0.025928080428108555
+      },
+      "flipRate": {
+        "a": 0.023255813953488372,
+        "b": 0.13953488372093023,
+        "diff": -0.11627906976744186,
+        "lo": -0.19767441860465115,
+        "hi": -0.034883720930232565
+      }
+    }
+  }
+}

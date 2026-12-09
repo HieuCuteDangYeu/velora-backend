@@ -1,0 +1,119 @@
+{
+  "manifestVersion": 1,
+  "goal": "judge-v2-noise",
+  "status": "complete",
+  "git": {
+    "commit": "1cda243499b2317c1bad74cb0ad541f9194ade29",
+    "branch": "paper/judge-v2",
+    "dirty": true
+  },
+  "flags": {
+    "judgeReps": 0,
+    "cases": 100,
+    "genRun": "20261208T102349Z",
+    "genCondition": "t0",
+    "genAnswers": 300,
+    "reusedOldFrom": null,
+    "judgeVersion": "judge-v2.4",
+    "v2SystemPrompt": "You are a strict, consistent evaluator. Follow the instructions in the message and reply only with the requested JSON.",
+    "fixedAnswers": "saved replay answers cohort-v8-candidate",
+    "nuggets": {
+      "status": "frozen",
+      "hash": "92be746d127dcefd"
+    },
+    "borderline": {
+      "passThreshold": 0.7,
+      "band": 0.15,
+      "extra": 2
+    },
+    "temperature": {
+      "requested": 0,
+      "enforced": true,
+      "how": "MAX_THINKING_TOKENS=0 and CLAUDE_CODE_EXTRA_BODY={\"temperature\":0} on the claude CLI",
+      "verified": "2026-12-07: five identical replies to an open prompt at 0, differing replies at 1, and temperature 5 rejected by the API (400 range 0..1)",
+      "why_this_model": "the API rejects temperature for claude-haiku-5-5 (\"temperature is deprecated for this model\")"
+    }
+  },
+  "models": {
+    "judge": "claude-haiku-4-5-20251001",
+    "oldJudge": "claude-haiku-5-5",
+    "generator": "see the generation run manifest"
+  },
+  "prompts": {
+    "prompts/v3/claims.txt": "3dc687221a9128f6",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38",
+    "scripts/ops/rag-judge-prompts.cjs": "c9bf67056a94d31a"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/development.json",
+    "sha256": "d07d5ed23a9fa629fd99391dbf3c14a93b18af5361cdaed3a06e22ef0b44d0d8",
+    "rows": null,
+    "version": "v8-development"
+  },
+  "startedAt": "2026-12-08T11:16:13.872Z",
+  "endedAt": "2026-12-09T02:23:15.541Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-08T11:16:13.872Z",
+      "endedAt": "2026-12-08T11:16:17.847Z",
+      "commit": "1cda243499b2317c1bad74cb0ad541f9194ade29",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:10:55.812Z",
+      "endedAt": "2026-12-08T21:12:00.506Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:12:06.861Z",
+      "endedAt": "2026-12-08T21:12:09.722Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:12:14.879Z",
+      "endedAt": "2026-12-08T21:12:17.701Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:12:23.949Z",
+      "endedAt": "2026-12-08T21:12:26.516Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:12:34.177Z",
+      "endedAt": "2026-12-08T21:12:37.003Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:12:42.616Z",
+      "endedAt": "2026-12-08T21:12:45.440Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-08T21:12:50.305Z",
+      "endedAt": "2026-12-08T21:12:53.010Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    },
+    {
+      "startedAt": "2026-12-09T02:14:04.823Z",
+      "endedAt": "2026-12-09T02:23:15.541Z",
+      "commit": "630cb83f522ed84701c96c7a6569f79c5db8dd61",
+      "dirty": true
+    }
+  ],
+  "counts": {
+    "expected": 600,
+    "done": 600,
+    "missing": 0,
+    "errorLogLines": 8
+  }
+}

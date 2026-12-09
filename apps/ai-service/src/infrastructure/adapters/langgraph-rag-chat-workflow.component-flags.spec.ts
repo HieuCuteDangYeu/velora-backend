@@ -241,7 +241,7 @@ describe('component flags in the assistant workflow', () => {
       expect(out.route).toMatchObject({
         needsRetrieval: true,
         needsVerification: false,
-        requiredEvidence: ['TRANSCRIPT', 'VISUAL'],
+        requiredEvidence: [],
       });
       expect(context.skippedNodes).toEqual([
         'queryRouterNode',
@@ -255,17 +255,27 @@ describe('component flags in the assistant workflow', () => {
       );
     });
 
-    it('asks only for transcript evidence when frames are off', () => {
-      const { adapter, nodeTimings } = build(
-        flagsWith({ NAIVE_RAG: true, USE_FRAME_EVIDENCE: false }),
-      );
-      const out = (
-        call(adapter, 'createNaiveSetupNode', nodeTimings) as (s: unknown) => {
-          route: { requiredEvidence: string[] };
-        }
-      )({ userMessage: 'q' });
-      expect(out.route.requiredEvidence).toEqual(['TRANSCRIPT']);
-    });
+    it.each([true, false])(
+      'sets no router-derived answer contract, with frame evidence %s',
+      (frames) => {
+        const { adapter, nodeTimings } = build(
+          flagsWith({ NAIVE_RAG: true, USE_FRAME_EVIDENCE: frames }),
+        );
+        const out = (
+          call(adapter, 'createNaiveSetupNode', nodeTimings) as (s: unknown) => {
+            route: {
+              requiredEvidence: string[];
+              reelQuestionType: string;
+              intent: string;
+            };
+          }
+        )({ userMessage: 'q' });
+        // Requiring transcript and visual evidence of every answer rejected single-type questions (136/160 held-out fallbacks).
+        expect(out.route.requiredEvidence).toEqual([]);
+        expect(out.route.reelQuestionType).toBe('NONE');
+        expect(out.route.intent).toBe('REEL_VIDEO_QUESTION');
+      },
+    );
   });
 
   describe('execute', () => {

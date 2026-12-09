@@ -788,7 +788,9 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       ]) {
         this.noteSkipped(label, 'NAIVE_RAG=true', nodeTimings);
       }
-      const frames = flags.USE_FRAME_EVIDENCE;
+      // No router means no router-derived answer contract: the evidence-type requirement and the question type come from
+      // the router, and requiring transcript AND visual evidence of every answer rejected any question that needs only
+      // one of them (136 of 160 held-out turns ended in the no-context fallback). The question goes to the draft as is.
       const route: RagChatRouteDecision = {
         intent: 'REEL_VIDEO_QUESTION',
         referenceTarget: state.hasSharedReelContext ? 'SHARED_REEL' : 'NONE',
@@ -796,9 +798,9 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
         needsUserMemory: false,
         needsConversationSummary: false,
         needsVerification: false,
-        reelQuestionType: frames ? 'MULTIMODAL_CONTENT' : 'TRANSCRIPT_CONTENT',
+        reelQuestionType: 'NONE',
         transcriptRequestKind: 'NONE',
-        requiredEvidence: frames ? ['TRANSCRIPT', 'VISUAL'] : ['TRANSCRIPT'],
+        requiredEvidence: [],
         recommendationAction: { type: 'NONE', reason: 'NAIVE_RAG baseline.' },
         reason: 'NAIVE_RAG baseline: fixed route, no router.',
         diagnostics: {

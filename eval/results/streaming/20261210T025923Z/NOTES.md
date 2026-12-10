@@ -98,7 +98,9 @@ is the worst case: players that seek to the next keyframe would differ.
 `cleanup.json`: 30 of 30 reels matched the title prefix, tag and owner; API delete returned 200 for all, `index.delete_reel`
 was sent for each, all 30 source files in R2 were deleted by exact key, and nothing was left in PostgreSQL (rows,
 attempts, documents, live projections, open tasks). A read-only R2 listing of `reels/<reelId>/` found no objects for any of the
-30. Four HLS master URLs (long talks) still answered 200 on the CDN right after deletion although their origin
+30. A read-only exact count in production Qdrant (collection `velora_reel_bge_m3_1024_v1`, filter on the indexed `reelId` payload key, run inside the indexer container) found 0 points for all 30 reels. Four HLS master URLs (long talks) still answered 200 on the CDN right after deletion although their origin
 objects are gone; that is edge cache, so `allClean` in the file is false while `allCleanOrigin` is true. The isolated
 stack was removed (containers, volume, network, RabbitMQ image). The Qdrant image is shared with another local stack and was kept.
 The downloaded videos (2.0 GB, outside the repo) were kept so the run can be repeated; `videos.cjs` fetches them again.
+
+One leftover: my count script `/tmp/qcount.js` stays inside the production indexer container (removing it was not permitted; it is a few hundred bytes and is lost at the next container recreate). It was removed from the homelab host.

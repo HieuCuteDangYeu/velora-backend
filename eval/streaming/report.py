@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Freshness tables and figures from freshness.jsonl (written by freshness.cjs).
 
-    python3 eval/streaming/report.py <results dir> [--no-figures]
+    python3 eval/streaming/report.py <results dir> [--no-figures] [--rerun <results dir>]...
+
+--rerun adds later runs of some long talks (after a production fix) as their own series. The first run's tables are unchanged.
+For a talk run more than once, the latest run counts in the figures; every run is listed in table_rerun.csv.
 
 Time zero is Reel.createdAt (the database clock). Every stage boundary is a database timestamp; the client clock is not used here.
 "searchable" = the first 200 ms probe tick at which the reel is reader-visible (active documents plus a ready projection); when no tick
@@ -75,11 +78,28 @@ def shares(rows):
         out.append({"group": label, "reels": len(g), **{s_: round(100 * sum((r["stages"].get(s_) or 0) for r in g) / tot, 1) for s_ in STAGES}, "mean_total_s": round(tot / len(g), 1), "reels_with_clamped_stage": sum(r["clamped"] for r in g)})
     return out
 
+def load_reruns(dirs):
+    out = []
+    for d in dirs:
+        for line in open(os.path.join(d, "freshness.jsonl")):
+            if not line.strip(): continue
+            r = json.loads(line); st = row_stages(r)
+            if st: out.append({**st, "guid": r["guid"], "durationSeconds": r["durationSeconds"], "run": os.path.basename(os.path.normpath(d)), "probe": r.get("probe") or {}})
+    return out
+
+def rerun_table(rows):
+    return [{"run": r["run"], "video": r["guid"][:8], "minutes": round(r["durationSeconds"] / 60, 1), "indexed": "no" if r["indexFailed"] else "yes",
+             "playable_s": round(r["toPlayable"], 1), "searchable_s": "" if r["toSearchable"] is None else round(r["toSearchable"], 1),
+             "sql_probes": r["probe"].get("probes", ""), "sql_violations": r["probe"].get("violations", "")} for r in rows]
+
+def latest(rows):
+    return list({r["guid"]: r for r in sorted(rows, key=lambda r: r["run"])}.values())
+
 def write_csv(path, rows):
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 
-def figures(rows, d):
+def figures(rows, d, rerun=()):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6.6, 4.2))
     for name, color in (("short (<10 min)", "#1b6ca8"), ("long (10-45 min)", "#c2571a")):
@@ -88,6 +108,9 @@ def figures(rows, d):
         if v: ax.step(v, [(i + 1) / len(g) for i in range(len(v))], where="post", label=f"{name}: searchable, {len(v)} of {len(g)} reels", color=color, lw=2)
         pv = sorted(r["toPlayable"] for r in g)
         ax.step(pv, [(i + 1) / len(pv) for i in range(len(pv))], where="post", label=f"{name}: playable, {len(pv)} of {len(pv)} reels", color=color, lw=1.4, ls="--")
+    if rerun:
+        v = sorted(r["toSearchable"] for r in rerun if r["toSearchable"] is not None)
+        if v: ax.step(v, [(i + 1) / len(rerun) for i in range(len(v))], where="post", label=f"long, re-run after fix: searchable, {len(v)} of {len(rerun)} talks", color="#8a2f0b", lw=2.2, marker="o", ms=4)
     ax.set_xlabel("time from reel created (s)"); ax.set_ylabel("share of all reels in the group"); ax.set_ylim(0, 1.02); ax.grid(alpha=.3); ax.legend(frameon=False, fontsize=7, loc="lower right")
     ax.set_title("Time to playable (dashed) and searchable (solid), one reel at a time"); fig.tight_layout(); fig.savefig(os.path.join(d, "fig_cdf_time_to_searchable.png"), dpi=160); plt.close(fig)
     fig, ax = plt.subplots(figsize=(7.2, 4.2)); entries = []
@@ -97,6 +120,8 @@ def figures(rows, d):
         if ok: entries.append((f"{name}\nindexed: {len(ok)} of {len(g)}", ok))
         bad = [r for r in g if r["toSearchable"] is None]
         if bad: entries.append((f"{name}\nindexing failed: {len(bad)} (up to last stage)", bad))
+    ok = [r for r in rerun if r["toSearchable"] is not None]
+    if ok: entries.append((f"long, re-run after fix\nindexed: {len(ok)} of {len(rerun)}", ok))
     colors = ["#8ab6d6", "#1b6ca8", "#c9d6df", "#e0a458", "#b5651d", "#7a9e7e", "#4f7cac", "#444444"]
     bottoms = [0] * len(entries)
     for st, c in zip(STAGES, colors):
@@ -109,5 +134,7 @@ if __name__ == "__main__":
     d = sys.argv[1]; rows = load(d)
     if not rows: sys.exit("no completed reels")
     write_csv(os.path.join(d, "table_freshness.csv"), table(rows)); write_csv(os.path.join(d, "table_stage_shares.csv"), shares(rows))
-    if "--no-figures" not in sys.argv: figures(rows, d)
+    extra = load_reruns([sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == "--rerun"])
+    if extra: write_csv(os.path.join(d, "table_rerun.csv"), rerun_table(extra))
+    if "--no-figures" not in sys.argv: figures(rows, d, latest(extra))
     print(open(os.path.join(d, "table_freshness.csv")).read())

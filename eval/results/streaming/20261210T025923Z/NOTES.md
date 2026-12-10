@@ -60,6 +60,19 @@ stayed at 47-48 Gi free (about 19 % used).
 
 Tables: `table_rerun.csv` (every attempt), `table_rerun_summary.csv`.
 
+## Short vs long on the same pipeline (use this comparison)
+
+`fig_cdf_time_to_searchable_after_fix.png` and `table_after_fix.csv` (`eval/streaming/after_fix.py`). Both groups ran after
+the two fixes. Short is the 17 clips uploaded again plus the 3 that had failed; long is every re-run of a long talk.
+
+| Group | Indexed | Attempts (failed) | Playable p50 / p95 / max (s) | Searchable p50 / p95 / max (s) | Reels/hour |
+|---|---|---|---|---|---|
+| Short (<10 min) | 20 of 20 | 20 (0) | 59 / 200 / 280 | 175 / 383 / 502 | 15.7 |
+| Long (15-53 min) | 10 of 11 | 14 (4) | 231 / 1114 / 1281 | 1462 / 2611 / 3062 | 2.4 |
+
+The 39-minute talk was tried once more afterwards and failed; that fifth failure is not in the attempt count above.
+`fig_cdf_time_to_searchable.png` and the tables below keep the first run as measured, before the fixes.
+
 ## Freshness (production, one reel at a time, 30 CC BY test reels, title prefix `[paper-test]`)
 
 Time zero is `Reel.createdAt` (upload finished, reel record created). Searchable is the first probe tick that sees

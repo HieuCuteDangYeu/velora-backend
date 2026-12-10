@@ -6,13 +6,13 @@
 --rerun adds later runs of some long talks (after a production fix) as their own series. The first run's tables are unchanged.
 For a talk run more than once, the latest run counts in the figures; every run is listed in table_rerun.csv.
 
-Time zero is Reel.createdAt (the database clock). Every stage boundary is a database timestamp; the client clock is not used here.
+Time zero is Reel.createdAt (the database clock). "playable" is corrected by fix_playable.py when <dir>/playable.json exists. Every stage boundary is a database timestamp; the client clock is not used here.
 "searchable" = the first 200 ms probe tick at which the reel is reader-visible (active documents plus a ready projection); when no tick
 saw it, the ready projection time, then Reel.indexCompletedAt. Groups: "short (<10 min)" = shortLane + short clips, "long (10-45 min)" = whole talks.
 """
 import csv, json, sys, os, statistics
 
-STAGES = ["media_queue", "media_processing", "index_wait", "evidence_transcribe_and_frames", "embed", "persist_and_gate", "project_to_qdrant", "activate"]
+STAGES = ["media_queue", "media_processing", "media_evidence_and_index_wait", "evidence_transcribe_and_frames", "embed", "persist_and_gate", "project_to_qdrant", "activate"]
 
 def q(v, p):
     s = sorted(v)
@@ -27,7 +27,7 @@ def row_stages(r):
     searchable = None if failed else (p.get("firstActiveAtMs") or t.get("projected") or t.get("indexCompleted"))
     if t0 is None or t.get("playable") is None: return None
     ev = max(x for x in (t.get("transcribed"), t.get("framesDescribed")) if x is not None) if (t.get("transcribed") or t.get("framesDescribed")) else None
-    marks = [("media_queue", t.get("mediaStarted")), ("media_processing", t["playable"]), ("index_wait", t.get("indexStarted")), ("evidence_transcribe_and_frames", ev),
+    marks = [("media_queue", t.get("mediaStarted")), ("media_processing", t["playable"]), ("media_evidence_and_index_wait", t.get("indexStarted")), ("evidence_transcribe_and_frames", ev),
              ("embed", t.get("embedded")), ("persist_and_gate", t.get("persisted")), ("project_to_qdrant", t.get("projected")), ("activate", searchable)]
     marks = [(n, at) for n, at in marks if not (failed and n in ("embed", "persist_and_gate", "project_to_qdrant", "activate"))]
     out, prev, clamped = {}, t0, False
@@ -38,10 +38,21 @@ def row_stages(r):
         out[name] = d / 1000.0; prev = max(prev, at)
     return {"toPlayable": (t["playable"] - t0) / 1000.0, "toSearchable": None if searchable is None else (searchable - t0) / 1000.0, "stages": out, "clamped": clamped, "indexFailed": failed}
 
+def corrections(d):
+    path = os.path.join(d, "playable.json")
+    return json.load(open(path)) if os.path.exists(path) else {}
+
+def corrected(r, fix):
+    """Apply fix_playable.py's values. When mediaStarted is unknown, queue and processing are reported together as processing."""
+    c = fix.get(r["guid"])
+    if c:
+        r["timestamps"]["playable"] = c["playable"]; r["timestamps"]["mediaStarted"] = c["mediaStarted"]
+    return r
+
 def load(d):
-    rows = []
+    rows = []; fix = corrections(d)
     for l in open(os.path.join(d, "freshness.jsonl")):
-        r = json.loads(l)
+        r = corrected(json.loads(l), fix)
         s = row_stages(r)
         if s: rows.append({**r, **s})
     return rows
@@ -81,9 +92,10 @@ def shares(rows):
 def load_reruns(dirs):
     out = []
     for d in dirs:
+        fix = corrections(d)
         for line in open(os.path.join(d, "freshness.jsonl")):
             if not line.strip(): continue
-            r = json.loads(line); st = row_stages(r)
+            r = corrected(json.loads(line), fix); st = row_stages(r)
             if st: out.append({**st, "guid": r["guid"], "durationSeconds": r["durationSeconds"], "run": os.path.basename(os.path.normpath(d)), "probe": r.get("probe") or {}})
     return out
 

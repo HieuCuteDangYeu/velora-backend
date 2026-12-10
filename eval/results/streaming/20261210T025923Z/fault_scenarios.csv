@@ -1,0 +1,7 @@
+scenario,trials,recovered,faultLandedMidJob,probes,unstableProbes,probeViolations,divergenceAfterRecovery,timeKind,timeP50,timeMax,replacementWorkerRestarts,invalidTrials
+baseline,5,5,,143,0,0,0,publish_to_searchable_s,1.7,11.8,0,0
+kill,5,5,5,3125,0,0,0,fault_to_consistent_s,124.5,124.6,2,0
+kill_in_persist,5,5,,170,0,0,0,fault_to_consistent_s,7.6,7.8,0,0
+qdrant_restart,5,5,5,1451,1,0,0,fault_to_consistent_s,16.4,128.8,0,0
+control,1,1,,22,0,1,,fault_to_consistent_s,,,0,0
+duplicate,17,17,,5492,0,0,0,publish_to_searchable_s,11.4,262.4,0,0

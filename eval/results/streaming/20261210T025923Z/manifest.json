@@ -1,7 +1,6 @@
 {
-  "partial": true,
-  "phase": "4 HLS seek accuracy only; phases 1-3 (freshness, consistency probe, fault injection) not run",
-  "commit": "fac75eab5c06282f57d14c36a750d7a92a78358c",
+  "phase": "all (freshness + consistency probe, fault injection, HLS seek, cleanup)",
+  "commit": "1b95cf47b02b17106f7bd668c1eaa6161820c21d",
   "source": "Goal 4b full-config citations (local archive, ids and start times only); reel ids that are not UUIDs (fixture-only) excluded",
   "playlistsFrom": "public CDN, first variant of each master playlist; hlsMasterKey from one read-only SELECT on the content database",
   "sampled": 50,
@@ -22,5 +21,61 @@
     },
     "shareOffsetOverOneSecond": 0.4
   },
-  "sample": "sha256(reelId|start) ordering, first 50"
+  "sample": "sha256(reelId|start) ordering, first 50",
+  "dirtyTree": true,
+  "start": "2026-12-10T03:08:13.823Z",
+  "end": "2026-12-10T10:08:11.156Z",
+  "production": {
+    "host": "homelab (OrbStack on macOS); services as running during the freshness run",
+    "images": [
+      "microservices-boilerplate-ai-service-1 hieucutedangyeu/ai-service:4f451c40f90d9cb97bb1b08e554e48bda72b43c4",
+      "microservices-boilerplate-api-gateway-1 hieucutedangyeu/api-gateway:f8bb5ee2579e805e31942daec4648f91a64801a6",
+      "microservices-boilerplate-api-gateway-2 hieucutedangyeu/api-gateway:f8bb5ee2579e805e31942daec4648f91a64801a6",
+      "microservices-boilerplate-content-service-1 hieucutedangyeu/content-service:f8bb5ee2579e805e31942daec4648f91a64801a6",
+      "microservices-boilerplate-content-service-2 hieucutedangyeu/content-service:f8bb5ee2579e805e31942daec4648f91a64801a6",
+      "microservices-boilerplate-media-processing-long-service-1 hieucutedangyeu/media-processing-service:f8bb5ee2579e805e31942daec4648f91a64801a6",
+      "microservices-boilerplate-media-processing-service-1 hieucutedangyeu/media-processing-service:f8bb5ee2579e805e31942daec4648f91a64801a6",
+      "microservices-boilerplate-qdrant-1 qdrant/qdrant:v1.20.0",
+      "microservices-boilerplate-qdrant-h2-1 qdrant/qdrant:v1.20.0",
+      "microservices-boilerplate-reel-indexing-long-service-1 velora-reel-indexing-qdrant:9d01db23",
+      "microservices-boilerplate-reel-indexing-service-1 velora-reel-indexing-qdrant:9d01db23"
+    ],
+    "hardware": [
+      "Apple M1",
+      "8",
+      "17179869184"
+    ]
+  },
+  "laptop": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "cores": 16,
+    "memGiB": 15,
+    "note": "runs the isolated fault stack and the production laptop media workers; the fault trials used capped containers (see stack.compose.yml)"
+  },
+  "isolatedStack": {
+    "compose": "eval/streaming/stack.compose.yml",
+    "images": [
+      ""
+    ]
+  },
+  "videos": {
+    "count": 30,
+    "byGroup": {
+      "shortLane": 10,
+      "short": 10,
+      "long": 10
+    },
+    "file": "videos_used.json"
+  },
+  "faultPasses": {
+    "first": "/tmp/claude-1000/s/935314067435/scratchpad/fault-run",
+    "dupA": "/tmp/claude-1000/s/935314067435/scratchpad/fault-run-dup",
+    "dupB": "/tmp/claude-1000/s/935314067435/scratchpad/fault-run-dup2"
+  },
+  "archive": {
+    "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/streaming_20261210T025923Z_per_item.tar.gz",
+    "sha256": "5df6702e5270ffcd2f2f49878182b36c97436597d46cc1413602d49a130fd460",
+    "contents": "freshness probe streams + SQL rows per reel; every fault worker log"
+  },
+  "partial": false
 }

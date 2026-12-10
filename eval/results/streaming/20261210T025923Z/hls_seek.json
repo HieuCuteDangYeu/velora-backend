@@ -1,0 +1,523 @@
+{
+  "sampled": 50,
+  "measured": 50,
+  "skipped": [],
+  "summary": {
+    "n": 50,
+    "offsetSeconds": {
+      "min": 0,
+      "p50": 0.4800000000000004,
+      "p95": 1.9020000000000008,
+      "max": 1.9400000000000013,
+      "mean": 0.7375050199999998
+    },
+    "segmentSeconds": {
+      "min": 2,
+      "median": 2,
+      "max": 2
+    },
+    "shareOffsetOverOneSecond": 0.4
+  },
+  "rows": [
+    {
+      "reelId": "b0fa5fe5-b00a-439d-85a3-28d4564a2064",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0112",
+      "start": 111.16,
+      "index": 55,
+      "boundary": 110,
+      "segmentSeconds": 2,
+      "offset": 1.1599999999999966,
+      "playlistSeconds": 137.76
+    },
+    {
+      "reelId": "b6d445e0-38fe-4f13-8b02-11456b72d470",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0058",
+      "start": 27.92,
+      "index": 13,
+      "boundary": 26,
+      "segmentSeconds": 2,
+      "offset": 1.9200000000000017,
+      "playlistSeconds": 156.76
+    },
+    {
+      "reelId": "ae6f6ede-89c1-431c-bfc8-d7ff8b0d3b1d",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0056",
+      "start": 87.28322,
+      "index": 43,
+      "boundary": 86,
+      "segmentSeconds": 2,
+      "offset": 1.28322,
+      "playlistSeconds": 163.84
+    },
+    {
+      "reelId": "89ca45e1-755f-49e2-abb1-b34f5d489ad1",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0051",
+      "start": 57.46,
+      "index": 28,
+      "boundary": 56,
+      "segmentSeconds": 2,
+      "offset": 1.4600000000000009,
+      "playlistSeconds": 127.12
+    },
+    {
+      "reelId": "f8d50010-e6a6-4e19-8522-c0ac7a6acebe",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0196",
+      "start": 0,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 152.36
+    },
+    {
+      "reelId": "ad989463-021e-496d-8345-bc9e91f00a13",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0150",
+      "start": 92,
+      "index": 46,
+      "boundary": 92,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 120.08
+    },
+    {
+      "reelId": "b6d445e0-38fe-4f13-8b02-11456b72d470",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0059",
+      "start": 86.290565,
+      "index": 43,
+      "boundary": 86,
+      "segmentSeconds": 2,
+      "offset": 0.29056500000000085,
+      "playlistSeconds": 156.76
+    },
+    {
+      "reelId": "ad989463-021e-496d-8345-bc9e91f00a13",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0054",
+      "start": 31.94,
+      "index": 15,
+      "boundary": 30,
+      "segmentSeconds": 2,
+      "offset": 1.9400000000000013,
+      "playlistSeconds": 120.08
+    },
+    {
+      "reelId": "710849de-247e-4f81-baa0-716faf9f8a3e",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0107",
+      "start": 72.44,
+      "index": 36,
+      "boundary": 72,
+      "segmentSeconds": 2,
+      "offset": 0.4399999999999977,
+      "playlistSeconds": 95.04
+    },
+    {
+      "reelId": "f1f412de-1855-4e1b-a38d-ab3a93fab920",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0147",
+      "start": 83.16,
+      "index": 41,
+      "boundary": 82,
+      "segmentSeconds": 2,
+      "offset": 1.1599999999999966,
+      "playlistSeconds": 105.44
+    },
+    {
+      "reelId": "b0fa5fe5-b00a-439d-85a3-28d4564a2064",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0191",
+      "start": 0,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 137.76
+    },
+    {
+      "reelId": "82c541e0-3167-47a7-a526-08eb702db4aa",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0143",
+      "start": 31.58,
+      "index": 15,
+      "boundary": 30,
+      "segmentSeconds": 2,
+      "offset": 1.5799999999999983,
+      "playlistSeconds": 93.28
+    },
+    {
+      "reelId": "0d790b82-d53d-47f2-9d1b-652f1036f3eb",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0101",
+      "start": 8,
+      "index": 4,
+      "boundary": 8,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 114.72
+    },
+    {
+      "reelId": "82c541e0-3167-47a7-a526-08eb702db4aa",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0143",
+      "start": 48,
+      "index": 24,
+      "boundary": 48,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 93.28
+    },
+    {
+      "reelId": "93aa0ff2-fc60-4bd1-9e19-87b7dc568e6a",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0053",
+      "start": 30,
+      "index": 15,
+      "boundary": 30,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 115.44
+    },
+    {
+      "reelId": "ec6577f4-962e-4789-8c14-1b5ae2a59a40",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0118",
+      "start": 83.24,
+      "index": 41,
+      "boundary": 82,
+      "segmentSeconds": 2,
+      "offset": 1.2399999999999949,
+      "playlistSeconds": 130.36
+    },
+    {
+      "reelId": "0d790b82-d53d-47f2-9d1b-652f1036f3eb",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0144",
+      "start": 85.6,
+      "index": 42,
+      "boundary": 84,
+      "segmentSeconds": 2,
+      "offset": 1.5999999999999943,
+      "playlistSeconds": 114.72
+    },
+    {
+      "reelId": "f6ff201b-637c-46d9-ac7f-5eea7327280b",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0068",
+      "start": 29.92,
+      "index": 14,
+      "boundary": 28,
+      "segmentSeconds": 2,
+      "offset": 1.9200000000000017,
+      "playlistSeconds": 173.4
+    },
+    {
+      "reelId": "f8d50010-e6a6-4e19-8522-c0ac7a6acebe",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0146",
+      "start": 78.28,
+      "index": 39,
+      "boundary": 78,
+      "segmentSeconds": 2,
+      "offset": 0.28000000000000114,
+      "playlistSeconds": 152.36
+    },
+    {
+      "reelId": "f1f412de-1855-4e1b-a38d-ab3a93fab920",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0197",
+      "start": 0,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 105.44
+    },
+    {
+      "reelId": "252532bd-b9c6-4ace-839d-ab9e6be0319a",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0104",
+      "start": 48,
+      "index": 24,
+      "boundary": 48,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 105.36
+    },
+    {
+      "reelId": "70757547-359f-4b13-9aec-296aa959fa66",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0049",
+      "start": 61.22,
+      "index": 30,
+      "boundary": 60,
+      "segmentSeconds": 2,
+      "offset": 1.2199999999999989,
+      "playlistSeconds": 118
+    },
+    {
+      "reelId": "e3a171f6-c6de-434a-bcaa-5b610b183250",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0139",
+      "start": 27.2,
+      "index": 13,
+      "boundary": 26,
+      "segmentSeconds": 2,
+      "offset": 1.1999999999999993,
+      "playlistSeconds": 105.56
+    },
+    {
+      "reelId": "ea526645-48dd-4d09-8864-a091b444a3a8",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0066",
+      "start": 59.2,
+      "index": 29,
+      "boundary": 58,
+      "segmentSeconds": 2,
+      "offset": 1.2000000000000028,
+      "playlistSeconds": 111.24
+    },
+    {
+      "reelId": "f8d50010-e6a6-4e19-8522-c0ac7a6acebe",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0146",
+      "start": 54.68,
+      "index": 27,
+      "boundary": 54,
+      "segmentSeconds": 2,
+      "offset": 0.6799999999999997,
+      "playlistSeconds": 152.36
+    },
+    {
+      "reelId": "d54eeb3c-316a-4c0c-b1ee-04bb59eec1be",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0114",
+      "start": 51.24,
+      "index": 25,
+      "boundary": 50,
+      "segmentSeconds": 2,
+      "offset": 1.240000000000002,
+      "playlistSeconds": 124.92
+    },
+    {
+      "reelId": "0d790b82-d53d-47f2-9d1b-652f1036f3eb",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0144",
+      "start": 58.44,
+      "index": 29,
+      "boundary": 58,
+      "segmentSeconds": 2,
+      "offset": 0.4399999999999977,
+      "playlistSeconds": 114.72
+    },
+    {
+      "reelId": "54edec61-0e0d-4cfd-8e6c-696606874334",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0105",
+      "start": 24,
+      "index": 12,
+      "boundary": 24,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 108.68
+    },
+    {
+      "reelId": "b6d445e0-38fe-4f13-8b02-11456b72d470",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0113",
+      "start": 90.64,
+      "index": 45,
+      "boundary": 90,
+      "segmentSeconds": 2,
+      "offset": 0.6400000000000006,
+      "playlistSeconds": 156.76
+    },
+    {
+      "reelId": "e3a171f6-c6de-434a-bcaa-5b610b183250",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0115",
+      "start": 23,
+      "index": 11,
+      "boundary": 22,
+      "segmentSeconds": 2,
+      "offset": 1,
+      "playlistSeconds": 105.56
+    },
+    {
+      "reelId": "82c541e0-3167-47a7-a526-08eb702db4aa",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0193",
+      "start": 0,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 93.28
+    },
+    {
+      "reelId": "54edec61-0e0d-4cfd-8e6c-696606874334",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0047",
+      "start": 28.36,
+      "index": 14,
+      "boundary": 28,
+      "segmentSeconds": 2,
+      "offset": 0.35999999999999943,
+      "playlistSeconds": 108.68
+    },
+    {
+      "reelId": "06d45cee-d6cd-4a2b-bb70-930a791d67b8",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0043",
+      "start": 27.36,
+      "index": 13,
+      "boundary": 26,
+      "segmentSeconds": 2,
+      "offset": 1.3599999999999994,
+      "playlistSeconds": 117.16
+    },
+    {
+      "reelId": "bcc9d93c-117e-40d8-8cdc-5b785a448fae",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0061",
+      "start": 112.721466,
+      "index": 56,
+      "boundary": 112,
+      "segmentSeconds": 2,
+      "offset": 0.7214660000000066,
+      "playlistSeconds": 162.52
+    },
+    {
+      "reelId": "252532bd-b9c6-4ace-839d-ab9e6be0319a",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0145",
+      "start": 32,
+      "index": 16,
+      "boundary": 32,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 105.36
+    },
+    {
+      "reelId": "82c541e0-3167-47a7-a526-08eb702db4aa",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0108",
+      "start": 56.44,
+      "index": 28,
+      "boundary": 56,
+      "segmentSeconds": 2,
+      "offset": 0.4399999999999977,
+      "playlistSeconds": 93.28
+    },
+    {
+      "reelId": "ec6577f4-962e-4789-8c14-1b5ae2a59a40",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0148",
+      "start": 32.44,
+      "index": 16,
+      "boundary": 32,
+      "segmentSeconds": 2,
+      "offset": 0.4399999999999977,
+      "playlistSeconds": 130.36
+    },
+    {
+      "reelId": "ad989463-021e-496d-8345-bc9e91f00a13",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0150",
+      "start": 57.84,
+      "index": 28,
+      "boundary": 56,
+      "segmentSeconds": 2,
+      "offset": 1.8400000000000034,
+      "playlistSeconds": 120.08
+    },
+    {
+      "reelId": "ea526645-48dd-4d09-8864-a091b444a3a8",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0149",
+      "start": 28.06,
+      "index": 14,
+      "boundary": 28,
+      "segmentSeconds": 2,
+      "offset": 0.05999999999999872,
+      "playlistSeconds": 111.24
+    },
+    {
+      "reelId": "89ca45e1-755f-49e2-abb1-b34f5d489ad1",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0199",
+      "start": 0,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 127.12
+    },
+    {
+      "reelId": "e10dd244-e14f-409e-999f-135ef41acde1",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0064",
+      "start": 65.42,
+      "index": 32,
+      "boundary": 64,
+      "segmentSeconds": 2,
+      "offset": 1.4200000000000017,
+      "playlistSeconds": 117.96
+    },
+    {
+      "reelId": "f1f412de-1855-4e1b-a38d-ab3a93fab920",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0119",
+      "start": 48.12,
+      "index": 24,
+      "boundary": 48,
+      "segmentSeconds": 2,
+      "offset": 0.11999999999999744,
+      "playlistSeconds": 105.44
+    },
+    {
+      "reelId": "710849de-247e-4f81-baa0-716faf9f8a3e",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0106",
+      "start": 7.88,
+      "index": 3,
+      "boundary": 6,
+      "segmentSeconds": 2,
+      "offset": 1.88,
+      "playlistSeconds": 95.04
+    },
+    {
+      "reelId": "b6d445e0-38fe-4f13-8b02-11456b72d470",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0140",
+      "start": 56.52,
+      "index": 28,
+      "boundary": 56,
+      "segmentSeconds": 2,
+      "offset": 0.5200000000000031,
+      "playlistSeconds": 156.76
+    },
+    {
+      "reelId": "1a2c1c74-38a3-4a0b-b003-a3b7a8c2182b",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0142",
+      "start": 21.88,
+      "index": 10,
+      "boundary": 20,
+      "segmentSeconds": 2,
+      "offset": 1.879999999999999,
+      "playlistSeconds": 90.24
+    },
+    {
+      "reelId": "ea526645-48dd-4d09-8864-a091b444a3a8",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0117",
+      "start": 90.44,
+      "index": 45,
+      "boundary": 90,
+      "segmentSeconds": 2,
+      "offset": 0.4399999999999977,
+      "playlistSeconds": 111.24
+    },
+    {
+      "reelId": "ea526645-48dd-4d09-8864-a091b444a3a8",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0149",
+      "start": 60,
+      "index": 30,
+      "boundary": 60,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 111.24
+    },
+    {
+      "reelId": "ec6577f4-962e-4789-8c14-1b5ae2a59a40",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0200",
+      "start": 0,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0,
+      "playlistSeconds": 130.36
+    },
+    {
+      "reelId": "8b787ff1-8799-4643-acc3-87aeed30e1f5",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0052",
+      "start": 77.48,
+      "index": 38,
+      "boundary": 76,
+      "segmentSeconds": 2,
+      "offset": 1.480000000000004,
+      "playlistSeconds": 177.4
+    },
+    {
+      "reelId": "e10dd244-e14f-409e-999f-135ef41acde1",
+      "caseId": "rag-coverage-v6-enriched-20261014-01-0063",
+      "start": 0.02,
+      "index": 0,
+      "boundary": 0,
+      "segmentSeconds": 2,
+      "offset": 0.02,
+      "playlistSeconds": 117.96
+    }
+  ]
+}

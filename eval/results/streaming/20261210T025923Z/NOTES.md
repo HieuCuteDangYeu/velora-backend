@@ -104,3 +104,21 @@ stack was removed (containers, volume, network, RabbitMQ image). The Qdrant imag
 The downloaded videos (2.0 GB, outside the repo) were kept so the run can be repeated; `videos.cjs` fetches them again.
 
 One leftover: my count script `/tmp/qcount.js` stays inside the production indexer container (removing it was not permitted; it is a few hundred bytes and is lost at the next container recreate). It was removed from the homelab host.
+
+## Update: root cause of the long-lane failures (re-run, same day)
+
+With the user's go-ahead ("change the prod"), `reel-indexing-long-service` was redeployed from the running image
+`9d01db23` with two lines patched so a thrown non-Error is logged and stored in full (source commit 5e13ac73; image
+`velora-reel-indexing-qdrant:9d01db23-errlog`; pin backup `index-rollout.yml.bak-9d01db23-errlog-*`). The 15-minute
+talk was uploaded again and failed the same way, now with the real error:
+
+`{ statusCode: 500, message: 'Structured completion timed out (model=gemma4:e2b-it-qat, timeoutMs=8000)' }`
+
+The AI service log shows it is the `METADATA_EXTRACTION` role: 8,006-8,012 ms against a configured 8,000 ms on all
+three tries. `AI_METADATA_EXTRACTION_TIMEOUT_MS` is not set on `ai-service`, so the code default of 8 s applies
+(`ai-application-config.adapter.ts`), and the failure of this optional title/tag step fails the whole index job. The
+model runs on a laptop reached over a tunnel. It was confirmed for this one talk; the 13 earlier failures show the
+same timing pattern but their error text was not kept.
+
+The re-run's test reel was deleted again (cleanup output in the re-run folder). Its Qdrant-side probe saw no points at
+any time, but did not print its tick count because the ssh session was closed on it.

@@ -2,7 +2,8 @@
  *   node qdrant-probe.cjs <reelId> <maxMinutes>
  * Each tick reads Qdrant FIRST and PostgreSQL second (rows are written before points), so a point whose
  * (attempt, generation) has no VectorProjection row, or more points than that row announces, is a violation.
- * Prints one JSON line per change and a final summary. Exits when stdin closes or time is up. */
+ * Prints one JSON line per change and a final summary. Exits 20 s after the attempt reaches COMPLETED or
+ * FAILED, when stdin closes, or when time is up. */
 const fs = require('fs');
 const { PrismaClient } = require('@prisma/reel-indexing-client');
 const [reelId, minutes = '90'] = process.argv.slice(2);
@@ -26,13 +27,16 @@ async function points() {
 
 (async () => {
   const end = Date.now() + Number(minutes) * 60e3;
-  while (!stop && Date.now() < end) {
+  let terminalAt = 0;
+  while (!stop && Date.now() < end && !(terminalAt && Date.now() - terminalAt > 20e3)) {
     try {
       const found = await points();
       const rows = await prisma.vectorProjection.findMany({ where: { reelId }, select: { indexAttemptId: true, generation: true, pointCount: true, revoked: true, publicationPhase: true } });
       const groups = {};
       for (const p of found) { const k = `${p.payload.indexAttemptId}:${p.payload.projectionGeneration}`; groups[k] = (groups[k] || 0) + 1; }
       const bad = Object.entries(groups).filter(([k, n]) => { const row = rows.find((r) => `${r.indexAttemptId}:${r.generation}` === k); return !row || n > row.pointCount; });
+      const attempt = await prisma.indexingAttempt.findFirst({ where: { reelId }, select: { status: true }, orderBy: { createdAt: 'desc' } });
+      if (!terminalAt && ['COMPLETED', 'FAILED'].includes(attempt?.status)) terminalAt = Date.now();
       sum.probes += 1; sum.ticksWithPoints += found.length ? 1 : 0; sum.maxPoints = Math.max(sum.maxPoints, found.length); sum.violations += bad.length ? 1 : 0;
       const state = JSON.stringify({ groups, rows: rows.map((r) => [String(r.generation), r.publicationPhase, r.revoked, r.pointCount]), bad });
       if (state !== last) { last = state; console.log(JSON.stringify({ t: Date.now(), ...JSON.parse(state) })); }

@@ -1,12 +1,12 @@
 /* Read-only Qdrant-side probe for one reel, run INSIDE the indexer container:
- *   node qdrant-probe.cjs <reelId> <maxMinutes>
+ *   node qdrant-probe.cjs <reelId> <maxMinutes> [pauseMs between ticks, default 1000]
  * Each tick reads Qdrant FIRST and PostgreSQL second (rows are written before points), so a point whose
  * (attempt, generation) has no VectorProjection row, or more points than that row announces, is a violation.
  * Prints one JSON line per change and a final summary. Exits 20 s after the attempt reaches COMPLETED or
  * FAILED, when stdin closes, or when time is up. */
 const fs = require('fs');
 const { PrismaClient } = require('@prisma/reel-indexing-client');
-const [reelId, minutes = '90'] = process.argv.slice(2);
+const [reelId, minutes = '90', intervalMs = '1000'] = process.argv.slice(2);
 const url = process.env.QDRANT_URL.replace(/\/+$/, ''), col = process.env.QDRANT_COLLECTION;
 const headers = { 'content-type': 'application/json', 'api-key': fs.readFileSync(process.env.QDRANT_API_KEY_FILE, 'utf8').trim() };
 const prisma = new PrismaClient({ datasources: { db: { url: process.env.REEL_INDEXING_DATABASE_URL } } });
@@ -41,7 +41,7 @@ async function points() {
       const state = JSON.stringify({ groups, rows: rows.map((r) => [String(r.generation), r.publicationPhase, r.revoked, r.pointCount]), bad });
       if (state !== last) { last = state; console.log(JSON.stringify({ t: Date.now(), ...JSON.parse(state) })); }
     } catch (error) { sum.errors += 1; if (sum.errors <= 5) console.log(JSON.stringify({ t: Date.now(), error: String(error.message).slice(0, 200) })); }
-    await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, Number(intervalMs)));
   }
   console.log(JSON.stringify({ summary: sum }));
   await prisma.$disconnect(); process.exit(0);

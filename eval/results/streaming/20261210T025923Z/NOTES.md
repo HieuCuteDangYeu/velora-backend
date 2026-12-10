@@ -4,36 +4,45 @@ Run window 2026-12-10 03:08 to 10:08 UTC (production freshness run). Code commit
 (`dirtyTree` is true only because this results folder was uncommitted when the manifest was written).
 Per-item logs: archive outside the repo, sha256 in `manifest.json`.
 
-## Read this first: long talks needed two production fixes
+## Read this first: long talks needed two production fixes, and one still fails
 
-The first run (30 reels) could not index any of its 10 long talks. The tables below keep that run as measured. After two
-production changes (listed in `manifest.json` under `productionChanges`), four talks of 15, 31, 45 and 53 minutes were
-re-run and all four became searchable. Three of the four needed a second attempt.
+The first run (30 reels) could not index any of its 10 long talks, nor 3 of its 10 clips of 5-9 minutes. Its tables below
+are kept as measured. After two production changes (`manifest.json`, `productionChanges`), every failed video was run
+again, plus one new 53-minute talk.
 
-| Long talks after the fixes (4 talks) | p50 | p95 | max |
-|---|---|---|---|
-| Playable (s) | 502 | 945 | 1014 |
-| Searchable (s) | 1168 | 1865 | 1973 |
+| After the fixes | Indexed | Playable p50 / p95 / max (s) | Searchable p50 / p95 / max (s) | Reels/hour |
+|---|---|---|---|---|
+| Long talks, 15-53 min (11) | 10 | 231 / 1114 / 1281 | 1462 / 2611 / 3062 | 2.4 |
+| 5-9 min clips that had failed (3) | 3 | 111 / 143 / 147 | 290 / 342 / 347 | 12.3 |
 
-Throughput 3.0 reels/hour. Stage shares: media queue 25 %, media processing 20 %, transcribe and frames 37 %, embedding
-16 %, everything after that under 2 %. With four talks, p95 is an interpolation between the two largest values and is not
-a stable percentile.
+- **These times leave out failed attempts.** Long talks: 14 attempts, 4 failed. Three failed while sending audio to Groq
+  (`fetch failed`) and succeeded on a second upload. One, the 39-minute talk, failed on the metadata call at the new
+  60 s limit and was not tried again. The three clips succeeded first time. The diagnostic re-run and one aborted run
+  (both before the working fix) are not counted.
+- **The 60 s limit is not enough for every long talk.** One talk sends many metadata calls at once and the local model
+  serves them one at a time, so each waits behind the others (seen: 20, 23, 26, 29, 31, 34, 42 s, then over 60 s). The
+  limit includes that waiting. Running the calls one at a time, or not failing the job on this optional step, would
+  address it; neither was done.
+- **A hidden fallback delay.** When the media worker's inline evidence step fails, a delayed outbox event should start the
+  evidence job 10 minutes later. The content service only dispatches when a new event is created, plus a sweep every 60
+  minutes, so on a quiet system it can wait up to an hour. The 18-minute talk waited about 45 minutes. Its 3062 s is the
+  maximum above and adds about 280 s to the long talks' mean "media evidence and index wait" in the stacked bar. Without
+  that talk: searchable p50 1252 s, max 2060 s.
+- "Long" here is 15 to 53 minutes (the brief asked for 10 to 60).
+- **Playable times were corrected in every run.** `Reel.processingCompletedAt` is rewritten when the evidence step ends.
+  Playable now comes from the media-completion transaction's outbox event, which matched the client's first sight of
+  the finished media within 0.1 to 1.1 s on the 42 reels checked (`playable.json` per run, `fix_playable.py`). Where the
+  row's start time was rewritten too, media queue and processing are shown together as processing.
 
-- **These times leave out failed attempts.** 7 attempts, 4 succeeded. The 31-minute talk succeeded first time. The 15-,
-  45- and 53-minute talks first failed while sending audio to Groq (`fetch failed`, three tries each on at least one
-  segment) and succeeded when uploaded again. A user in that position would have had to upload again. I did not fix or
-  explain this network failure.
-- **Not re-run:** 7 of the first run's 10 long talks and its 3 failed 5-9 minute clips. The first run's error text was not
-  kept, so that all of those failed for the metadata reason is likely from the timing pattern, not shown.
-- The 53-minute talk is new, added to cover the brief's upper range (50-60 minutes). The longest here is 53.
-- **Production Qdrant probe (re-runs only):** a read-only probe inside the indexer container read Qdrant, then
-  PostgreSQL, about once a second (slower than the 200 ms SQL probe). 5,921 ticks counted plus the 53-minute talk's run
-  (its tick count was lost when the session closed), up to 181 points, 0 points without a matching projection row. The
-  first run has no Qdrant check.
-- SQL probe on the re-runs (including the one diagnostic talk): 52,883 probes, 0 violations.
-- All test reels from the re-runs are deleted (see each run's `cleanup.json`); Qdrant holds 0 points for them.
+**Consistency probe, all runs:** 229,659 SQL-side probes on production (115,587 first run, 114,072 re-runs),
+0 violations. A Qdrant-side probe inside the indexer container (Qdrant first, then PostgreSQL, about once a second, so
+slower than the 200 ms SQL probe) ran on the re-runs only: 16,445 counted ticks (one talk's count was lost), up to 181
+points, 0 points without a matching projection row. **The first run has no Qdrant-side check.**
 
-Tables: `table_rerun.csv`, `table_rerun_summary.csv`. Figures show the re-run as its own series.
+All test reels from every run are deleted; PostgreSQL, storage and production Qdrant hold nothing for them. Homelab disk
+stayed at 47-48 Gi free (about 19 % used).
+
+Tables: `table_rerun.csv` (every attempt), `table_rerun_summary.csv`.
 
 ## Freshness (production, one reel at a time, 30 CC BY test reels, title prefix `[paper-test]`)
 
@@ -42,10 +51,10 @@ active index documents. Every timestamp comes from DB rows, outbox rows or the p
 
 | Group | Reels | Indexed | Index failed | Playable p50 / p95 / max (s) | Searchable p50 / p95 / max (s) |
 |---|---|---|---|---|---|
-| 100 s clips (short media lane) | 10 | 10 | 0 | 61.8 / 75.9 / 80.6 | 154.3 / 171.4 / 173.7 |
-| 5-9 min clips (long media lane) | 10 | 7 | 3 | 177.7 / 299.8 / 345.6 | 383.9 / 932.3 / 1104.2 |
-| Short total (<10 min) | 20 | 17 | 3 | 75.3 / 249.0 / 345.6 | 168.6 / 645.9 / 1104.2 |
-| Long talks (10-45 min) | 10 | 0 | 10 | 409.9 / 1274.8 / 1296.7 | none: no long talk became searchable |
+| 100 s clips (short media lane) | 10 | 10 | 0 | 38.2 / 51.4 / 56.5 | 154.3 / 171.4 / 173.7 |
+| 5-9 min clips (long media lane) | 10 | 7 | 3 | 133.7 / 222.2 / 264.1 | 383.9 / 932.3 / 1104.2 |
+| Short total (<10 min) | 20 | 17 | 3 | 50.8 / 175.6 / 264.1 | 168.6 / 645.9 / 1104.2 |
+| Long talks (10-45 min) | 10 | 0 | 10 | 195.7 / 968.1 / 986.9 | none: no long talk became searchable |
 
 Throughput, one reel at a time: 24.1 reels/hour for 100 s clips, 7.6 for 5-9 min clips, 12.7 across the 17 reels that
 finished. There is no throughput for long talks.
@@ -54,10 +63,10 @@ finished. There is no throughput for long talks.
 10 of 10 talks of 10-45 min). Each failed after transcription and frame description with the stored text `[object Object]`.
 The cause was found afterwards (below): the metadata call's 8 s limit. All 13 stayed playable.
 
-Stage shares for indexed short reels (mean 283.6 s): media queue 24.6 %, media processing 15.2 %, transcribe and
-frames 29.3 %, embedding 26.4 %, persist and gates 1.3 %, projection to Qdrant 0.7 %, activation 2.5 %. Index queue
-wait was 0.0 %. The long talks spent a mean 845.9 s before failing (media queue 46.0 %, processing 24.9 %,
-transcribe and frames 29.0 %).
+Stage shares for indexed short reels (mean 283.6 s): media queue 24.6 %, media processing 2.4 %, media evidence and index
+wait 12.8 %, transcribe and frames 29.3 %, embedding 26.4 %, persist and gates 1.3 %, projection to Qdrant 0.7 %,
+activation 2.5 %. The long talks spent a mean 845.9 s before failing (media queue 46.0 %, processing 2.7 %, evidence and
+index wait 22.2 %, transcribe and frames 29.0 %).
 
 Content status vs what readers can see: the content service marks a reel index-complete 7.0 to 14.6 s (median 8.8 s,
 17 reels) before the first active documents become visible to a reader. That is a lag, not a violation: readers see

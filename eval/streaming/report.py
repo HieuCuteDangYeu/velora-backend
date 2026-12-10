@@ -96,7 +96,7 @@ def load_reruns(dirs):
         for line in open(os.path.join(d, "freshness.jsonl")):
             if not line.strip(): continue
             r = corrected(json.loads(line), fix); st = row_stages(r)
-            if st: out.append({**st, "guid": r["guid"], "durationSeconds": r["durationSeconds"], "run": os.path.basename(os.path.normpath(d)), "probe": r.get("probe") or {}})
+            if st: out.append({**st, "guid": r["guid"], "group": r["group"], "durationSeconds": r["durationSeconds"], "run": os.path.basename(os.path.normpath(d)), "probe": r.get("probe") or {}})
     return out
 
 def rerun_table(rows):
@@ -104,12 +104,12 @@ def rerun_table(rows):
              "playable_s": round(r["toPlayable"], 1), "searchable_s": "" if r["toSearchable"] is None else round(r["toSearchable"], 1),
              "sql_probes": r["probe"].get("probes", ""), "sql_violations": r["probe"].get("violations", "")} for r in rows]
 
-def rerun_summary(rows):
+def rerun_summary(rows, name="long"):
     """One line over the talks that indexed, using each talk's latest attempt. Failed earlier attempts are not in these times."""
     final = latest(rows); ok = [r for r in final if r["toSearchable"] is not None]
     if not ok: return []
     play, srch = [r["toPlayable"] for r in ok], [r["toSearchable"] for r in ok]; tot = sum(srch)
-    return [{"talks": len(final), "indexed_ok": len(ok), "attempts": len(rows), "attempts_failed": sum(r["indexFailed"] for r in rows),
+    return [{"set": name, "videos": len(final), "indexed_ok": len(ok), "attempts": len(rows), "attempts_failed": sum(r["indexFailed"] for r in rows),
              "playable_p50_s": round(q(play, .5), 1), "playable_p95_s": round(q(play, .95), 1), "playable_max_s": round(max(play), 1),
              "searchable_p50_s": round(q(srch, .5), 1), "searchable_p95_s": round(q(srch, .95), 1), "searchable_max_s": round(max(srch), 1),
              "reels_per_hour_one_at_a_time": round(len(ok) / (tot / 3600), 2),
@@ -160,7 +160,7 @@ if __name__ == "__main__":
     extra = load_reruns([sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == "--rerun"])
     if extra:
         write_csv(os.path.join(d, "table_rerun.csv"), rerun_table(extra))
-        summary = rerun_summary(extra)
+        summary = rerun_summary([r for r in extra if r["group"] == "long"], "long talks") + rerun_summary([r for r in extra if r["group"] != "long"], "5-9 min clips")
         if summary: write_csv(os.path.join(d, "table_rerun_summary.csv"), summary)
-    if "--no-figures" not in sys.argv: figures(rows, d, latest(extra))
+    if "--no-figures" not in sys.argv: figures(rows, d, latest([r for r in extra if r["group"] == "long"]))
     print(open(os.path.join(d, "table_freshness.csv")).read())

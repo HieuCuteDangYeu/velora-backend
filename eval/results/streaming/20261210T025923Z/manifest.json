@@ -91,6 +91,10 @@
       {
         "dir": "20261210T152555Z",
         "what": "second attempt for the three that failed on the Groq audio upload"
+      },
+      {
+        "dir": "20261210T162621Z",
+        "what": "the 10 videos that had failed and were not yet re-run (7 long talks, 3 clips)"
       }
     ],
     "extraVideo": {
@@ -105,8 +109,10 @@
     },
     "archive": {
       "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/streaming_20261210_reruns_per_item.tar.gz",
-      "sha256": "c20ed2be52d3f3d9cf6819ba26fae47776b15c25a0630961cdbf491d5a0fbb88"
-    }
+      "sha256": "bf1879fb0130763c9321579edd86f8eb68c095215f77fae589b5c80da09bcbd0"
+    },
+    "end": "2026-12-10T19:57:46.404Z",
+    "start": "2026-12-10T12:58:42Z"
   },
   "productionChanges": [
     {

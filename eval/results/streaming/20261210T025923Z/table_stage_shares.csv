@@ -1,3 +1,3 @@
-group,reels,media_queue,media_processing,index_wait,evidence_transcribe_and_frames,embed,persist_and_gate,project_to_qdrant,activate,mean_total_s,reels_with_clamped_stage
-short (<10 min),17,24.6,15.2,0.0,29.3,26.4,1.3,0.7,2.5,283.6,0
-long (10-45 min) (indexing failed: stages up to the failure),10,46.0,24.9,0.0,29.0,0.0,0.0,0.0,0.0,845.9,0
+group,reels,media_queue,media_processing,media_evidence_and_index_wait,evidence_transcribe_and_frames,embed,persist_and_gate,project_to_qdrant,activate,mean_total_s,reels_with_clamped_stage
+short (<10 min),17,24.6,2.4,12.8,29.3,26.4,1.3,0.7,2.5,283.6,0
+long (10-45 min) (indexing failed: stages up to the failure),10,46.0,2.7,22.2,29.0,0.0,0.0,0.0,0.0,845.9,0

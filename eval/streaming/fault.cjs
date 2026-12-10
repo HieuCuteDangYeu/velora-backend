@@ -120,10 +120,12 @@ async function main() {
       } else if (scenario === 'duplicate') {
         const b = await startSupervised('B', logFile); workers.push(b); rec.replacementRestarts = b.restarts; rec.replacementFatals = [...new Set(b.fatals)];
         rec.tPublish = Date.now(); publish(msg); publish(msg); publish(msg); rec.deliveries = 3;
-        const s = await settle(); rec.settled = s.settled; rec.timeToSearchableMs = s.at - rec.tPublish; await sleep(3000);
+        const s = await settle(400000); rec.settled = s.settled; rec.timeToSearchableMs = s.at - rec.tPublish; await sleep(3000);
         rec.completions = events(workers, 'completeIndexing').length;
         rec.activeProjections = await ctx.prisma.vectorProjection.count({ where: { reelId, revoked: false } });
         rec.jobsStarted = events(workers, 'job_start').length;
+        rec.projectionRows = (await ctx.prisma.vectorProjection.findMany({ where: { reelId }, select: { generation: true, publicationPhase: true, revoked: true, readyAt: true }, orderBy: { generation: 'asc' } })).map((p) => ({ generation: String(p.generation), phase: p.publicationPhase, revoked: p.revoked, ready: !!p.readyAt }));
+        rec.taskRows = (await ctx.prisma.vectorProjectionTask.findMany({ where: { reelId }, select: { operation: true, attempts: true, lastError: true, completedAt: true } })).map((t) => ({ op: t.operation, attempts: t.attempts, done: !!t.completedAt, lastError: t.lastError }));
       } else if (scenario === 'qdrant_restart') {
         rec.tPublish = Date.now(); publish(msg);
         const c = await partial(); rec.partialPointsAtRestart = c; rec.midJob = c !== null;

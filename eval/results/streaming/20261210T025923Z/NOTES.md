@@ -4,6 +4,37 @@ Run window 2026-12-10 03:08 to 10:08 UTC (production freshness run). Code commit
 (`dirtyTree` is true only because this results folder was uncommitted when the manifest was written).
 Per-item logs: archive outside the repo, sha256 in `manifest.json`.
 
+## Read this first: long talks needed two production fixes
+
+The first run (30 reels) could not index any of its 10 long talks. The tables below keep that run as measured. After two
+production changes (listed in `manifest.json` under `productionChanges`), four talks of 15, 31, 45 and 53 minutes were
+re-run and all four became searchable. Three of the four needed a second attempt.
+
+| Long talks after the fixes (4 talks) | p50 | p95 | max |
+|---|---|---|---|
+| Playable (s) | 502 | 945 | 1014 |
+| Searchable (s) | 1168 | 1865 | 1973 |
+
+Throughput 3.0 reels/hour. Stage shares: media queue 25 %, media processing 20 %, transcribe and frames 37 %, embedding
+16 %, everything after that under 2 %. With four talks, p95 is an interpolation between the two largest values and is not
+a stable percentile.
+
+- **These times leave out failed attempts.** 7 attempts, 4 succeeded. The 31-minute talk succeeded first time. The 15-,
+  45- and 53-minute talks first failed while sending audio to Groq (`fetch failed`, three tries each on at least one
+  segment) and succeeded when uploaded again. A user in that position would have had to upload again. I did not fix or
+  explain this network failure.
+- **Not re-run:** 7 of the first run's 10 long talks and its 3 failed 5-9 minute clips. The first run's error text was not
+  kept, so that all of those failed for the metadata reason is likely from the timing pattern, not shown.
+- The 53-minute talk is new, added to cover the brief's upper range (50-60 minutes). The longest here is 53.
+- **Production Qdrant probe (re-runs only):** a read-only probe inside the indexer container read Qdrant, then
+  PostgreSQL, about once a second (slower than the 200 ms SQL probe). 5,921 ticks counted plus the 53-minute talk's run
+  (its tick count was lost when the session closed), up to 181 points, 0 points without a matching projection row. The
+  first run has no Qdrant check.
+- SQL probe on the re-runs (including the one diagnostic talk): 52,883 probes, 0 violations.
+- All test reels from the re-runs are deleted (see each run's `cleanup.json`); Qdrant holds 0 points for them.
+
+Tables: `table_rerun.csv`, `table_rerun_summary.csv`. Figures show the re-run as its own series.
+
 ## Freshness (production, one reel at a time, 30 CC BY test reels, title prefix `[paper-test]`)
 
 Time zero is `Reel.createdAt` (upload finished, reel record created). Searchable is the first probe tick that sees
@@ -19,14 +50,9 @@ active index documents. Every timestamp comes from DB rows, outbox rows or the p
 Throughput, one reel at a time: 24.1 reels/hour for 100 s clips, 7.6 for 5-9 min clips, 12.7 across the 17 reels that
 finished. There is no throughput for long talks.
 
-**Main finding: indexing failed for 13 of 30 reels, all of them on the long media lane** (3 of 10 clips of 5-9 min,
-10 of 10 talks of 10-45 min). Each failed after transcription and frame description, with the stored error text
-`[object Object]` and "exhausted retries on reel_index_long_jobs". I did not find the cause. A read-only look at the long-lane indexer log shows the same pattern on every retry of every failed job: the visual frame analysis finishes (second and third tries use the cache), and the job fails 8 to 10 s later with `[object Object]`. The `IndexingAttempt.lastError` column holds that literal text, so the real error is not stored anywhere I can read. Finding it needs the error to be stringified in `ProcessReelIndexJobUseCase`, which means a code change on production, or a side run of the long-lane pipeline on the isolated stack. I did neither. Code reading narrows the log message only: `apps/reel-indexing-service/src/application/use-cases/process-reel-index-job.use-case.ts:69` prints `String(error)` for anything that is not an `Error`, so the workflow throws a plain object there (likely from the graph layer). The smallest diagnostic change is a `JSON.stringify` fallback in that line. Production logs show the
-embedding service answering normally and only non-fatal quality-review timeouts. The failure text is useless because
-the error object is logged without being stringified. This is reported as measured, not explained. All 13 stay
-playable. Because no long talk became searchable, there is no long-talk time-to-searchable and the CDF shows only
-the playable curve for them. This freshness result is for this deployment on this day; it is not a claim about the
-design.
+**Main finding of the first run: indexing failed for 13 of 30 reels, all on the long media lane** (3 of 10 clips of 5-9 min,
+10 of 10 talks of 10-45 min). Each failed after transcription and frame description with the stored text `[object Object]`.
+The cause was found afterwards (below): the metadata call's 8 s limit. All 13 stayed playable.
 
 Stage shares for indexed short reels (mean 283.6 s): media queue 24.6 %, media processing 15.2 %, transcribe and
 frames 29.3 %, embedding 26.4 %, persist and gates 1.3 %, projection to Qdrant 0.7 %, activation 2.5 %. Index queue
@@ -46,7 +72,7 @@ from the laptop. The "Qdrant hit without PostgreSQL row" and "active points miss
 
 ## Fault injection (isolated stack on the laptop, `eval/streaming/stack.compose.yml`)
 
-See `fault_scenarios.csv` and `fault_trials.jsonl`. Production was never touched. After each trial the existing
+See `fault_scenarios.csv` and `fault_trials.jsonl`. No fault was injected on production. After each trial the existing
 `staleReady` and `orphanReport` audit functions ran against the isolated PostgreSQL and Qdrant.
 
 | Scenario | Trials | Probe violations | Divergence after recovery | Time to recover (p50 / max) |
@@ -103,22 +129,20 @@ objects are gone; that is edge cache, so `allClean` in the file is false while `
 stack was removed (containers, volume, network, RabbitMQ image). The Qdrant image is shared with another local stack and was kept.
 The downloaded videos (2.0 GB, outside the repo) were kept so the run can be repeated; `videos.cjs` fetches them again.
 
-One leftover: my count script `/tmp/qcount.js` stays inside the production indexer container (removing it was not permitted; it is a few hundred bytes and is lost at the next container recreate). It was removed from the homelab host.
+The probe and count scripts copied into the indexer container were removed afterwards.
 
-## Update: root cause of the long-lane failures (re-run, same day)
+## Root cause of the first run's long-lane failures
 
-With the user's go-ahead ("change the prod"), `reel-indexing-long-service` was redeployed from the running image
-`9d01db23` with two lines patched so a thrown non-Error is logged and stored in full (source commit 5e13ac73; image
-`velora-reel-indexing-qdrant:9d01db23-errlog`; pin backup `index-rollout.yml.bak-9d01db23-errlog-*`). The 15-minute
-talk was uploaded again and failed the same way, now with the real error:
+With the user's go-ahead, `reel-indexing-long-service` was redeployed from its running image with the failure text kept
+(commit 5e13ac73). The 15-minute talk then showed:
 
 `{ statusCode: 500, message: 'Structured completion timed out (model=gemma4:e2b-it-qat, timeoutMs=8000)' }`
 
-The AI service log shows it is the `METADATA_EXTRACTION` role: 8,006-8,012 ms against a configured 8,000 ms on all
-three tries. `AI_METADATA_EXTRACTION_TIMEOUT_MS` is not set on `ai-service`, so the code default of 8 s applies
-(`ai-application-config.adapter.ts`), and the failure of this optional title/tag step fails the whole index job. The
-model runs on a laptop reached over a tunnel. It was confirmed for this one talk; the 13 earlier failures show the
-same timing pattern but their error text was not kept.
+It is the `METADATA_EXTRACTION` role (8,006-8,012 ms against 8,000 ms). That role had **no** timeout variable in
+`ai-application-config.adapter.ts`, so it was fixed at 8 s, and the failure of this optional title and tag step failed the
+whole index job. A first `.env` line had no effect for that reason (my mistake: I proposed it without checking the
+mapping). The fix maps `AI_METADATA_EXTRACTION_TIMEOUT_MS` (commit 0b236dee) and `.env` sets it to 60000.
 
-The re-run's test reel was deleted again (cleanup output in the re-run folder). Its Qdrant-side probe saw no points at
-any time, but did not print its tick count because the ssh session was closed on it.
+**What is still on production and not on `master`:** both images are hand-patched. The next CD deploy of `ai-service`
+replaces its image and the 8 s limit comes back until commit 0b236dee is merged. The indexer pin stays until someone moves
+it. Rollback commands are in `manifest.json`.

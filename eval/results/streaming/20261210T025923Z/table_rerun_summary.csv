@@ -1,0 +1,2 @@
+talks,indexed_ok,attempts,attempts_failed,playable_p50_s,playable_p95_s,playable_max_s,searchable_p50_s,searchable_p95_s,searchable_max_s,reels_per_hour_one_at_a_time,share_media_queue,share_media_processing,share_index_wait,share_evidence_transcribe_and_frames,share_embed,share_persist_and_gate,share_project_to_qdrant,share_activate
+4,4,7,3,502.0,944.8,1013.5,1168.3,1864.6,1972.8,3.02,25.2,19.8,0.0,37.1,16.4,0.7,0.4,0.5

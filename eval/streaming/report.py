@@ -92,6 +92,17 @@ def rerun_table(rows):
              "playable_s": round(r["toPlayable"], 1), "searchable_s": "" if r["toSearchable"] is None else round(r["toSearchable"], 1),
              "sql_probes": r["probe"].get("probes", ""), "sql_violations": r["probe"].get("violations", "")} for r in rows]
 
+def rerun_summary(rows):
+    """One line over the talks that indexed, using each talk's latest attempt. Failed earlier attempts are not in these times."""
+    final = latest(rows); ok = [r for r in final if r["toSearchable"] is not None]
+    if not ok: return []
+    play, srch = [r["toPlayable"] for r in ok], [r["toSearchable"] for r in ok]; tot = sum(srch)
+    return [{"talks": len(final), "indexed_ok": len(ok), "attempts": len(rows), "attempts_failed": sum(r["indexFailed"] for r in rows),
+             "playable_p50_s": round(q(play, .5), 1), "playable_p95_s": round(q(play, .95), 1), "playable_max_s": round(max(play), 1),
+             "searchable_p50_s": round(q(srch, .5), 1), "searchable_p95_s": round(q(srch, .95), 1), "searchable_max_s": round(max(srch), 1),
+             "reels_per_hour_one_at_a_time": round(len(ok) / (tot / 3600), 2),
+             **{"share_" + k: round(100 * sum((r["stages"].get(k) or 0) for r in ok) / tot, 1) for k in STAGES}}]
+
 def latest(rows):
     return list({r["guid"]: r for r in sorted(rows, key=lambda r: r["run"])}.values())
 
@@ -119,7 +130,7 @@ def figures(rows, d, rerun=()):
         ok = [r for r in g if r["toSearchable"] is not None]
         if ok: entries.append((f"{name}\nindexed: {len(ok)} of {len(g)}", ok))
         bad = [r for r in g if r["toSearchable"] is None]
-        if bad: entries.append((f"{name}\nindexing failed: {len(bad)} (up to last stage)", bad))
+        if bad: entries.append((f"{name}\nfailed: {len(bad)}\n(up to last stage)", bad))
     ok = [r for r in rerun if r["toSearchable"] is not None]
     if ok: entries.append((f"long, re-run after fix\nindexed: {len(ok)} of {len(rerun)}", ok))
     colors = ["#8ab6d6", "#1b6ca8", "#c9d6df", "#e0a458", "#b5651d", "#7a9e7e", "#4f7cac", "#444444"]
@@ -135,6 +146,9 @@ if __name__ == "__main__":
     if not rows: sys.exit("no completed reels")
     write_csv(os.path.join(d, "table_freshness.csv"), table(rows)); write_csv(os.path.join(d, "table_stage_shares.csv"), shares(rows))
     extra = load_reruns([sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == "--rerun"])
-    if extra: write_csv(os.path.join(d, "table_rerun.csv"), rerun_table(extra))
+    if extra:
+        write_csv(os.path.join(d, "table_rerun.csv"), rerun_table(extra))
+        summary = rerun_summary(extra)
+        if summary: write_csv(os.path.join(d, "table_rerun_summary.csv"), summary)
     if "--no-figures" not in sys.argv: figures(rows, d, latest(extra))
     print(open(os.path.join(d, "table_freshness.csv")).read())

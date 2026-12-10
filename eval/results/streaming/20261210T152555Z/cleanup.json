@@ -1,0 +1,60 @@
+{
+  "dryRun": false,
+  "titlePrefixMatches": 3,
+  "ownedByTestUser": 3,
+  "notOurs": 0,
+  "recordedByRun": 3,
+  "strayNotRecorded": 0,
+  "reels": [
+    {
+      "reelId": "d94908c1-9a0c-4f25-b4f1-235850f8a43c",
+      "title": "[paper-test] long 56a5c6da",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2784  - \u001b[39m12/10/2026, 4:14:03 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/7e3e393d-5e92-47f9-ac6e-c0ec4748885b.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "f669bf35-ccb0-48f6-a089-7ebee92784eb",
+      "title": "[paper-test] long 4e309838",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2799  - \u001b[39m12/10/2026, 4:14:08 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/c33019f9-797b-4d9c-bc34-60d1d989dd6d.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "1013150f-a4a3-4dca-be75-2d0e901bd16b",
+      "title": "[paper-test] long 031fc5c8",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2814  - \u001b[39m12/10/2026, 4:14:10 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/3b12f779-bf1e-4882-9fc0-ab4ceafd861f.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 200
+      }
+    }
+  ],
+  "r2": {
+    "bucket": "velora-media",
+    "cdn": "https://cdn.velora-app.me"
+  },
+  "allClean": false
+}

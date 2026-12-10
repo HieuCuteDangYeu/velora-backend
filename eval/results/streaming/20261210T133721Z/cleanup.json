@@ -1,0 +1,75 @@
+{
+  "dryRun": false,
+  "titlePrefixMatches": 4,
+  "ownedByTestUser": 4,
+  "notOurs": 0,
+  "recordedByRun": 4,
+  "strayNotRecorded": 0,
+  "reels": [
+    {
+      "reelId": "f5a2e330-2ab0-466e-8707-366772d4b28d",
+      "title": "[paper-test] long 7668e889",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2591  - \u001b[39m12/10/2026, 3:25:12 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/0b333181-3de2-4e2d-9d27-30d97baf24c9.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 200
+      }
+    },
+    {
+      "reelId": "eff6c008-ce10-43ee-8358-40085e45dae1",
+      "title": "[paper-test] long 4e309838",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2606  - \u001b[39m12/10/2026, 3:25:18 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":false}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/b1a08f67-a189-4149-b713-50065368730b.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "44c86201-dd4e-4325-ad99-c15c6a1582e3",
+      "title": "[paper-test] long 031fc5c8",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2621  - \u001b[39m12/10/2026, 3:25:19 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":false}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/b95a3cbc-02a9-4019-8825-74b7eae2a97b.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 200
+      }
+    },
+    {
+      "reelId": "6d60399c-7474-4b49-8dad-17a8b8c2fb76",
+      "title": "[paper-test] long 56a5c6da",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 2636  - \u001b[39m12/10/2026, 3:25:22 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":false}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/05d53eea-429c-4577-aaba-b3d64c2efe2c.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    }
+  ],
+  "r2": {
+    "bucket": "velora-media",
+    "cdn": "https://cdn.velora-app.me"
+  },
+  "allClean": false
+}

@@ -96,45 +96,54 @@ async function runJob(ctx, msg) {
   await ctx.commit.execute({ job: c.job, completion: { reelId: msg.reelId, indexAttemptId: msg.attemptId } });
 }
 
-// What a reader can see right now, from one reel's perspective. Returns observations; `violations` lists broken invariants.
+// What a reader can see right now, from one reel's perspective. The four tables are read in ONE statement (one snapshot);
+// the SQL snapshot is read again after the Qdrant checks, and a probe whose snapshot moved in between is reported `unstable`
+// instead of being judged (a publication landing mid-probe is not a violation, and not a pass either).
+async function snapshot(ctx, reelId) {
+  const parts = Object.values(VECTOR_TABLES).map((table) => Prisma.sql`SELECT ${table}::text t, "indexAttemptId" a, count(*)::int n FROM ${Prisma.raw(`"${table}"`)} WHERE "reelId" = ${reelId} AND "isActive" GROUP BY 2`);
+  const rows = await ctx.prisma.$queryRaw(Prisma.join(parts, ' UNION ALL '));
+  const proj = await ctx.prisma.vectorProjection.findMany({ where: { reelId, revoked: false, readyAt: { not: null } }, select: { indexAttemptId: true, generation: true, pointCount: true } });
+  return { rows, proj, key: JSON.stringify([rows.map((r) => [r.t, r.a, r.n]).sort(), proj.map((p) => [p.indexAttemptId, String(p.generation)]).sort()]) };
+}
+
 async function observe(ctx, reelId, expected) {
-  const tables = Object.values(VECTOR_TABLES);
-  const active = new Map();
-  for (const table of tables) {
-    const rows = await ctx.prisma.$queryRaw(Prisma.sql`SELECT "indexAttemptId" a, count(*)::int n FROM ${Prisma.raw(`"${table}"`)} WHERE "reelId" = ${reelId} AND "isActive" GROUP BY 1`);
-    active.set(table, rows);
-  }
-  const attempts = new Set(); let rowsActive = 0;
-  for (const rows of active.values()) for (const r of rows) { attempts.add(r.a); rowsActive += r.n; }
+  const snap = await snapshot(ctx, reelId);
+  const attempts = new Set(snap.rows.map((r) => r.a));
   const obs = { state: 'absent', violations: [], stagedPoints: 0 };
-  const total = await ctx.store.request(`/collections/${ctx.store.collection}/points/count`, 'POST', { exact: true, filter: { must: [{ key: 'reelId', match: { value: reelId } }] } });
-  if (!attempts.size) { obs.stagedPoints = total.count; return obs; }
-  if (attempts.size > 1) obs.violations.push('mixes_attempts');
-  const [attempt] = [...attempts];
-  // all four tables must be active together and complete
-  for (const [kind, table] of Object.entries(VECTOR_TABLES)) {
-    const n = (active.get(table) || []).reduce((a, r) => a + r.n, 0);
-    if (expected && n !== expected[kind]) obs.violations.push(`partial_${kind}_${n}_of_${expected[kind]}`);
+  if (!attempts.size) {
+    const total = await ctx.store.request(`/collections/${ctx.store.collection}/points/count`, 'POST', { exact: true, filter: { must: [{ key: 'reelId', match: { value: reelId } }] } });
+    obs.stagedPoints = total.count;
+    if ((await snapshot(ctx, reelId)).rows.length) obs.state = 'unstable';
+    return obs;
   }
   obs.state = 'active';
-  const row = await ctx.prisma.vectorProjection.findFirst({ where: { reelId, indexAttemptId: attempt, revoked: false, readyAt: { not: null } } });
-  if (!row) { obs.violations.push('active_without_ready_projection'); return obs; }
-  const ids = (await sqlIdentities(ctx.prisma, row)).map((i) => vectorPointId(i.kind, reelId, attempt, row.generation.toString(), i.id));
-  const present = await presentPointIds(ctx.store, ids);
-  const missing = ids.length - [...present].filter((p) => ids.includes(p)).length;
-  if (missing) obs.violations.push(`active_points_missing_${missing}`);
-  if (ids.length !== row.pointCount) obs.violations.push('sql_rows_differ_from_manifest');
-  // a hit for the active (attempt, generation) with no PostgreSQL row
-  const idSet = new Set(ids);
-  let offset;
-  for (;;) {
-    const page = await ctx.store.request(`/collections/${ctx.store.collection}/points/scroll`, 'POST', {
-      limit: 512, with_payload: false, with_vector: false, offset,
-      filter: { must: [{ key: 'reelId', match: { value: reelId } }, { key: 'indexAttemptId', match: { value: attempt } }, { key: 'projectionGeneration', match: { value: row.generation.toString() } }] } });
-    for (const p of page.points) if (!idSet.has(String(p.id))) { obs.violations.push('qdrant_hit_without_sql_row'); break; }
-    if (!page.next_page_offset) break;
-    offset = page.next_page_offset;
+  if (attempts.size > 1) obs.violations.push('mixes_attempts');
+  const [attempt] = [...attempts];
+  for (const [kind, table] of Object.entries(VECTOR_TABLES)) {
+    const n = snap.rows.filter((r) => r.t === table).reduce((a, r) => a + r.n, 0);
+    if (expected && n !== expected[kind]) obs.violations.push(`partial_${kind}_${n}_of_${expected[kind]}`);
   }
+  const row = snap.proj.find((p) => p.indexAttemptId === attempt);
+  if (!row) obs.violations.push('active_without_ready_projection');
+  else {
+    const ids = (await sqlIdentities(ctx.prisma, { reelId, indexAttemptId: attempt })).map((i) => vectorPointId(i.kind, reelId, attempt, row.generation.toString(), i.id));
+    const present = await presentPointIds(ctx.store, ids);
+    const missing = ids.filter((id) => !present.has(id)).length;
+    if (missing) obs.violations.push(`active_points_missing_${missing}`);
+    if (ids.length !== row.pointCount) obs.violations.push('sql_rows_differ_from_manifest');
+    const idSet = new Set(ids);
+    let offset, orphan = false;
+    for (;;) {
+      const page = await ctx.store.request(`/collections/${ctx.store.collection}/points/scroll`, 'POST', {
+        limit: 512, with_payload: false, with_vector: false, offset,
+        filter: { must: [{ key: 'reelId', match: { value: reelId } }, { key: 'indexAttemptId', match: { value: attempt } }, { key: 'projectionGeneration', match: { value: row.generation.toString() } }] } });
+      for (const p of page.points) if (!idSet.has(String(p.id))) orphan = true;
+      if (!page.next_page_offset) break;
+      offset = page.next_page_offset;
+    }
+    if (orphan) obs.violations.push('qdrant_hit_without_sql_row');
+  }
+  if ((await snapshot(ctx, reelId)).key !== snap.key) return { state: 'unstable', violations: [], stagedPoints: 0 };
   return obs;
 }
 

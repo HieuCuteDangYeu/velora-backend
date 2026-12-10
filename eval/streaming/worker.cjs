@@ -3,8 +3,8 @@
  * and ticks the real VectorProjectionWorker (projection tasks, deferred publication). It can be SIGKILLed at any moment.
  * Config comes from the environment (set by fault.cjs). Each event is one JSON line on stdout with an epoch-ms timestamp. */
 const amqp = require('amqplib');
+const L = require('./lib.cjs'); // registers ts-node first
 const { ProjectionPendingError } = require('../../apps/reel-indexing-service/src/domain/interfaces/reel-vector-store.interface');
-const L = require('./lib.cjs');
 const log = (event, extra = {}) => process.stdout.write(`${JSON.stringify({ t: Date.now(), pid: process.pid, event, ...extra })}\n`);
 
 (async () => {

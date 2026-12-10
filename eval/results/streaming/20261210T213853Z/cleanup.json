@@ -1,0 +1,30 @@
+{
+  "dryRun": false,
+  "titlePrefixMatches": 1,
+  "ownedByTestUser": 1,
+  "notOurs": 0,
+  "recordedByRun": 1,
+  "strayNotRecorded": 0,
+  "reels": [
+    {
+      "reelId": "66995b33-9e0c-413d-8020-377e9ceee2e0",
+      "title": "[paper-test] short 3e0a51f5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4440  - \u001b[39m12/10/2026, 9:44:45 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/25ef832f-0690-4b05-a9fa-db529dbc4881.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 200
+      }
+    }
+  ],
+  "r2": {
+    "bucket": "velora-media",
+    "cdn": "https://cdn.velora-app.me"
+  },
+  "allClean": false
+}

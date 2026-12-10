@@ -34,10 +34,26 @@ again, plus one new 53-minute talk.
   the finished media within 0.1 to 1.1 s on the 42 reels checked (`playable.json` per run, `fix_playable.py`). Where the
   row's start time was rewritten too, media queue and processing are shown together as processing.
 
-**Consistency probe, all runs:** 229,659 SQL-side probes on production (115,587 first run, 114,072 re-runs),
-0 violations. A Qdrant-side probe inside the indexer container (Qdrant first, then PostgreSQL, about once a second, so
-slower than the 200 ms SQL probe) ran on the re-runs only: 16,445 counted ticks (one talk's count was lost), up to 181
-points, 0 points without a matching projection row. **The first run has no Qdrant-side check.**
+**Consistency probe, all runs:** 255,019 SQL-side probes on production, 0 violations, and 37,567 Qdrant-side ticks inside the
+indexer container (Qdrant first, then PostgreSQL), 0 points without a matching projection row. Up to 181 points seen.
+
+Qdrant-side coverage: the first run had none. Its 17 indexed reels were therefore uploaded again (run `20261210T200205Z`),
+with a Qdrant tick about every 209 ms. One probe there died after its first tick, so that clip was run once more
+(`20261210T213853Z`). Every video that was ever indexed now has a Qdrant-side check on at least one of its indexing runs; the
+first run's own indexing was never checked on that side. Earlier re-runs ticked about once a second, and one talk's
+tick count was lost.
+
+Repeat of the 17 (same files, same pipeline except the 60 s limit and the indexer's error logging), p50 / p95 / max in
+seconds (`table_repeat.csv`):
+
+| Set | Indexed | Playable | Searchable |
+|---|---|---|---|
+| 100 s clips | 10 of 10 | 40 / 59 / 60 | 153 / 175 / 176 |
+| 5-9 min clips | 7 of 7 | 148 / 255 / 280 | 326 / 464 / 502 |
+
+The 39-minute talk was tried again in that run and failed again, differently: the title and tag answer hit the 512-token
+cap and was cut off (`STRUCTURED_COMPLETION_TRUNCATED`). So this one optional step has now failed jobs in two ways after
+the fix (time limit, truncation).
 
 All test reels from every run are deleted; PostgreSQL, storage and production Qdrant hold nothing for them. Homelab disk
 stayed at 47-48 Gi free (about 19 % used).

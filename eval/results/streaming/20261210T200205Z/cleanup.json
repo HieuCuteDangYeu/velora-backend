@@ -1,0 +1,294 @@
+{
+  "dryRun": false,
+  "titlePrefixMatches": 18,
+  "ownedByTestUser": 18,
+  "notOurs": 0,
+  "recordedByRun": 18,
+  "strayNotRecorded": 0,
+  "reels": [
+    {
+      "reelId": "38f5d044-fd1b-4299-9a2e-9e04cba94814",
+      "title": "[paper-test] short 333a8580",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4118  - \u001b[39m12/10/2026, 9:36:53 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/eb1a9697-ef0e-4338-85ff-4afa65305c54.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "d53ce538-2de2-4ad2-ab3b-85cf74cde14d",
+      "title": "[paper-test] shortLane 0bc48f52",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4133  - \u001b[39m12/10/2026, 9:36:56 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/4fb8c6d5-250a-4197-b8fa-0499ea6f5512.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "71e2c4be-7b13-4aa5-9fbd-3edffc6546a4",
+      "title": "[paper-test] short 3aae5c0a",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4148  - \u001b[39m12/10/2026, 9:37:00 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/634fdc55-7d96-4c3a-8eb3-f2cc8faed637.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "122e3150-c7e5-4011-ac48-f883a6829d75",
+      "title": "[paper-test] shortLane 16fa19a5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4164  - \u001b[39m12/10/2026, 9:37:02 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/02da14ef-570c-43f3-be4e-0ff8fdc69062.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "8a7312cd-aadf-4276-9f2f-5c0327b7b845",
+      "title": "[paper-test] short 3e0a51f5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4179  - \u001b[39m12/10/2026, 9:37:06 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/73213905-20ee-4dd9-98b1-d1291026f598.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "1fb90590-278b-4baf-964d-3282f26024dd",
+      "title": "[paper-test] shortLane 18a492b2",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4194  - \u001b[39m12/10/2026, 9:37:08 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/2cc8a551-2efe-4cd3-8b53-60140101b6f4.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "447d5b61-570f-4bfe-9cd6-646d48375893",
+      "title": "[paper-test] shortLane 1c610210",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4209  - \u001b[39m12/10/2026, 9:37:10 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/d36fcfee-fe5b-465f-bf46-f00a8d63ece3.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "7b0a1752-0df1-48bc-9171-513dbe9e6fcf",
+      "title": "[paper-test] short 422a606e",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4224  - \u001b[39m12/10/2026, 9:37:14 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/01703c54-90fc-4a22-abfd-9065ccb20cf4.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "1f8314ff-8db0-4dd4-99ef-9e421740ef4e",
+      "title": "[paper-test] shortLane 1cc57eb1",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4239  - \u001b[39m12/10/2026, 9:37:16 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/97443b98-2f7f-4e9b-aa0d-f393b451f883.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "cbc310ac-bce9-4013-b727-da4eed0b77ec",
+      "title": "[paper-test] short 4385a0b5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4254  - \u001b[39m12/10/2026, 9:37:20 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/defe5ca9-66c6-4af6-b3ff-6ae8a531c92b.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "a9c63189-de31-4bdb-9716-1d4b903ec94e",
+      "title": "[paper-test] short 2264aaad",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4269  - \u001b[39m12/10/2026, 9:37:22 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/af309b9d-e50c-4054-98cd-4d8babb233b9.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "b51e90af-2433-40c4-b2f2-ae7e1afbdc90",
+      "title": "[paper-test] shortLane 06928e7a",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4284  - \u001b[39m12/10/2026, 9:37:25 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/22e3f546-cc26-478f-9a42-e91af671de1b.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "d0342e46-3fff-48ca-a718-ccd5dc8e18b1",
+      "title": "[paper-test] shortLane 070c97b2",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4299  - \u001b[39m12/10/2026, 9:37:27 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/cb618296-06f1-4fea-8bba-858a53f52f94.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "183205cf-a567-45fe-ad11-5ffea662f9b1",
+      "title": "[paper-test] short 3029ab5c",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4314  - \u001b[39m12/10/2026, 9:37:32 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/3f31f29e-a708-46da-b7e1-62b396e2fea9.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "d357272f-8915-4786-a63d-0738b2b6dcb7",
+      "title": "[paper-test] long 5ef93193",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4329  - \u001b[39m12/10/2026, 9:37:33 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":false}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/d68d303a-9f00-4315-a94e-94d245867d36.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 200
+      }
+    },
+    {
+      "reelId": "ffe31202-a424-4f1a-b7ff-cd7266275247",
+      "title": "[paper-test] shortLane 0827f402",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4344  - \u001b[39m12/10/2026, 9:37:36 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/416e9b73-c8b6-434e-a53b-e6b71a7a8e5a.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "b82424d0-0fa4-48ab-965d-4f29684a01f3",
+      "title": "[paper-test] shortLane 0886b5ea",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4359  - \u001b[39m12/10/2026, 9:37:38 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/e60e01ff-b7b4-4d52-9988-d528d32ba775.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "1ecce94d-5af0-4a01-966b-5dff2809e830",
+      "title": "[paper-test] shortLane 099b9161",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 4375  - \u001b[39m12/10/2026, 9:37:41 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/3f83c6ba-eea3-4648-bbaf-4abe3083c23a.mp4",
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    }
+  ],
+  "r2": {
+    "bucket": "velora-media",
+    "cdn": "https://cdn.velora-app.me"
+  },
+  "allClean": false,
+  "r2PrefixCheck": {
+    "reelsChecked": 18,
+    "reelsWithObjectsLeft": 0
+  },
+  "qdrantProductionCheck": {
+    "collection": "velora_reel_bge_m3_1024_v1",
+    "reelsChecked": 18,
+    "pointsLeftTotal": 0
+  }
+}

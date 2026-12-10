@@ -95,6 +95,14 @@
       {
         "dir": "20261210T162621Z",
         "what": "the 10 videos that had failed and were not yet re-run (7 long talks, 3 clips)"
+      },
+      {
+        "dir": "20261210T200205Z",
+        "what": "the 17 reels indexed in the first run, uploaded again for a Qdrant-side check, plus a second try of the 39-minute talk"
+      },
+      {
+        "dir": "20261210T213853Z",
+        "what": "one 5-9 min clip whose Qdrant probe had died"
       }
     ],
     "extraVideo": {
@@ -109,9 +117,9 @@
     },
     "archive": {
       "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/streaming_20261210_reruns_per_item.tar.gz",
-      "sha256": "bf1879fb0130763c9321579edd86f8eb68c095215f77fae589b5c80da09bcbd0"
+      "sha256": "041a6a228e84300541705b5479c3ebc5575d6ece77f74250e1c478e23a193b68"
     },
-    "end": "2026-12-10T19:57:46.404Z",
+    "end": "2026-12-10T21:44:04.491Z",
     "start": "2026-12-10T12:58:42Z"
   },
   "productionChanges": [

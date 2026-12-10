@@ -1,0 +1,38 @@
+# Isolated stack for the streaming experiment (Goal 5). Laptop only, loopback ports, disposable credentials.
+# Nothing here joins a production network or reuses a production volume; every name starts with paper-stream.
+#   PAPER_STREAM_PASSWORD=... docker compose -p paper-stream -f eval/streaming/stack.compose.yml up -d
+# Images are the ones production pins (docker-compose.yml, docker-compose.qdrant.yml).
+services:
+  pg:
+    image: pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
+    container_name: paper-stream-pg
+    environment:
+      POSTGRES_USER: paper
+      POSTGRES_PASSWORD: ${PAPER_STREAM_PASSWORD:?}
+      POSTGRES_DB: reel_indexing
+    ports: ["127.0.0.1:32790:5432"]
+    mem_limit: 512m
+    cpus: 1.0
+    tmpfs: [/var/lib/postgresql]
+    healthcheck: { test: [CMD-SHELL, "pg_isready -U paper -d reel_indexing"], interval: 3s, timeout: 3s, retries: 20 }
+  qdrant:
+    image: qdrant/qdrant:v1.20.0@sha256:9bfc89f9914fc14876a88c05270685921a55b8877b254a98bcc1cc2f0a424cd2
+    container_name: paper-stream-qdrant
+    ports: ["127.0.0.1:32791:6333"]
+    mem_limit: 768m
+    cpus: 1.0
+    volumes: [qdrant-data:/qdrant/storage]
+  rabbit:
+    image: rabbitmq:3.13-management
+    container_name: paper-stream-rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: paper
+      RABBITMQ_DEFAULT_PASS: ${PAPER_STREAM_PASSWORD:?}
+    ports: ["127.0.0.1:32792:5672"]
+    mem_limit: 512m
+    cpus: 1.0
+volumes:
+  qdrant-data: {}
+networks:
+  default:
+    name: paper-stream-net

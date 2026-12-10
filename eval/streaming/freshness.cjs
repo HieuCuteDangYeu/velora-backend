@@ -22,7 +22,8 @@ const TITLE_PREFIX = '[paper-test]';
 const remote = (target) => `export PATH=$PATH:/usr/local/bin; docker exec -i ${target.container} sh -c 'PGOPTIONS="-c default_transaction_read_only=on" psql -U "$POSTGRES_USER" -d ${target.db} -At -F "|"'`;
 function sql(target, text) { return execFileSync('ssh', ['-o', 'BatchMode=yes', HOST, remote(target)], { encoding: 'utf8', input: text, timeout: 120000 }); }
 const jsonRows = (target, query) => sql(target, `select row_to_json(t) from (${query}) t;`).split('\n').filter(Boolean).map((l) => JSON.parse(l));
-const utc = (s) => (s ? Date.parse(`${String(s).replace(' ', 'T')}Z`) : null);
+// DB timestamps are UTC; clock_timestamp()::text carries a '+00' suffix, row_to_json does not
+const utc = (s) => (s ? Date.parse(`${String(s).replace(' ', 'T').replace(/[+-]\d\d(:?\d\d)?$/, '')}Z`) : null);
 
 // ---- API ----
 let cookie = '';
@@ -105,6 +106,8 @@ async function main() {
   const resultsFile = path.join(out, 'freshness.jsonl'), inflightFile = path.join(out, 'inflight.json');
   const done = new Set(fs.existsSync(resultsFile) ? fs.readFileSync(resultsFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).guid) : []);
   await login();
+  // the gateway allows 20 publishes per user per hour (content_publish_user): never create faster than one per MIN_GAP_S
+  const MIN_GAP_S = Number(arg('min-gap-s', '190')); let lastCreate = 0;
   for (const v of videos) {
     if (done.has(v.guid)) continue;
     const inflight = fs.existsSync(inflightFile) ? JSON.parse(fs.readFileSync(inflightFile, 'utf8')) : null;
@@ -112,6 +115,7 @@ async function main() {
     const log = path.join(logs, `${v.group}-${v.guid.slice(0, 8)}`);
     try {
       if (!rec.reelId) {
+        const wait = lastCreate + MIN_GAP_S * 1000 - Date.now(); if (wait > 0) await sleep(wait);
         const file = path.join(videosDir, v.localFile); const size = fs.statSync(file).size;
         const presign = await api('/media/upload-url', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileType: 'video/mp4', purpose: 'reel' }) });
         rec.uploadStartLocal = Date.now();
@@ -119,7 +123,7 @@ async function main() {
         if (!put.ok) throw new Error(`PUT ${put.status}`);
         rec.uploadDoneLocal = Date.now(); rec.bytes = size;
         const created = await api('/content/reels', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mediaKey: presign.key, title: `${TITLE_PREFIX} ${v.group} ${v.guid.slice(0, 8)}`, description: `paper-test freshness run; source ${v.page}`, tags: ['paper-test'], visibility: 'private', clientObservedDurationMs: Math.round(v.durationSeconds * 1000) }) });
-        rec.reelId = created.id; rec.createdReturnedLocal = Date.now(); rec.mediaKey = presign.key;
+        rec.reelId = created.id; rec.createdReturnedLocal = Date.now(); lastCreate = Date.now(); rec.mediaKey = presign.key;
         fs.writeFileSync(inflightFile, JSON.stringify(rec));
       }
       const probe = startProbe(rec.reelId, `${log}.probe.txt`);

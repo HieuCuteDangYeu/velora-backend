@@ -147,6 +147,7 @@ labels on the target are the registry.
 | `host_role` | `primary` for the machine that runs this Compose stack, `worker` for any other VPS. Exactly one `primary`. |
 | `host_region`, `host_provider` | Optional, shown on the host card. |
 | `docker_port` | Optional. Port of the read-only Docker socket proxy on that VPS; turns on its per-container CPU/RAM/disk breakdown. |
+| `host_optional` | Optional. `true` for a machine that may legitimately be off (a standby). The deploy smoke check ignores its node-exporter target; the host-down alert still fires. |
 | `host_network` | Optional. `unavailable` when the exporter runs in a bridged container (as the Compose `node-exporter` does): its `node_network_*` then describes the container's own NIC, so the dashboard shows no network figures for that host. The agent in `infra/vps-agent/` uses host networking and needs no label. |
 
 To add a VPS:

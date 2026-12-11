@@ -132,6 +132,8 @@ scrape_configs:
   #   host_provider optional, shown on the host card
   #   docker_port   optional, port of a read-only Docker socket proxy on the
   #                 VPS; enables the per-container CPU/RAM/disk breakdown
+  #   host_optional optional, `true` for a standby that may be off: the deploy smoke
+  #                 check ignores its target (alerts still fire)
   #   host_network  optional, `unavailable` when the exporter runs in a bridged
   #                 container: node_network_* is then the container's own NIC
   #                 and the dashboard shows no network figures for the host
@@ -175,6 +177,10 @@ scrape_configs:
           host_region: Vietnam
           host_provider: Windows laptop (WSL2)
           docker_port: '2375'
+          # Hosts only standbys and serves no traffic, so a deploy's smoke check
+          # (scripts/ops/check-monitoring-stack.sh) does not wait for it.
+          # VeloraHostDown still alerts when it is down.
+          host_optional: 'true'
     metric_relabel_configs:
       # Registry-only label: it stays on `up`, which the dashboard reads to build
       # the host list, but is not copied onto every node_* series. Adding a label
@@ -182,4 +188,4 @@ scrape_configs:
       # old and new series of the same host together and double count(...) of
       # CPUs (halving every service CPU ratio).
       - action: labeldrop
-        regex: host_network
+        regex: host_network|host_optional

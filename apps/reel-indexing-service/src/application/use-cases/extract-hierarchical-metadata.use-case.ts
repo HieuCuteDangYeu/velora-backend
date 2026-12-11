@@ -2,10 +2,12 @@ import type { ExtractedReelMetadata } from '@common/ai/interfaces/reel-metadata-
 import type { ReelIndexJob } from '@common/processing/interfaces/reel-index-job.interface';
 import type { TranscriptSection } from '@indexing/domain/entities/index-checkpoint.entity';
 import type { IIndexingAiService } from '@indexing/domain/interfaces/ai-service.interface';
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
 export class ExtractHierarchicalMetadataUseCase {
+  private readonly logger = new Logger(ExtractHierarchicalMetadataUseCase.name);
+
   constructor(
     @Inject('IIndexingAiService') private readonly ai: IIndexingAiService,
   ) {}
@@ -36,7 +38,7 @@ export class ExtractHierarchicalMetadataUseCase {
       return {
         metadata: this.withUserAuthority(
           job,
-          await this.ai.extractReelMetadata({
+          await this.extractOrFallback(job, {
             title: job.title,
             description: job.description,
             tags: job.tags,
@@ -49,7 +51,7 @@ export class ExtractHierarchicalMetadataUseCase {
 
     const summarized = await Promise.all(
       sections.map(async (section) => {
-        const metadata = await this.ai.extractReelMetadata({
+        const metadata = await this.extractOrFallback(job, {
           title: job.title,
           tags: job.tags,
           transcript: section.text.slice(0, 6_000),
@@ -70,7 +72,7 @@ export class ExtractHierarchicalMetadataUseCase {
     return {
       metadata: this.withUserAuthority(
         job,
-        await this.ai.extractReelMetadata({
+        await this.extractOrFallback(job, {
           title: job.title,
           description: job.description,
           tags: job.tags,
@@ -79,6 +81,23 @@ export class ExtractHierarchicalMetadataUseCase {
       ),
       sections: summarized,
     };
+  }
+
+  // The AI title, description and tags only fill gaps in what the creator wrote,
+  // so a failed call (model timeout, cut-off answer) must not fail the index job.
+  private async extractOrFallback(
+    job: ReelIndexJob,
+    input: Parameters<IIndexingAiService['extractReelMetadata']>[0],
+  ): Promise<ExtractedReelMetadata> {
+    try {
+      return await this.ai.extractReelMetadata(input);
+    } catch (error) {
+      const reason = (error as { message?: unknown } | null)?.message;
+      this.logger.warn(
+        `Metadata extraction failed for reel ${job.reelId}, indexing without it: ${String(reason ?? error).slice(0, 300)}`,
+      );
+      return { tags: [] };
+    }
   }
 
   private hasStrongUserMetadata(job: ReelIndexJob): boolean {

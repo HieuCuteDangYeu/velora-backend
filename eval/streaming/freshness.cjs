@@ -50,6 +50,27 @@ function startProbe(reelId, logFile) {
   return { child, stop: async () => { child.kill('SIGTERM'); await sleep(500); out.end(); } };
 }
 // Judge a probe stream. Each tick is one statement-level snapshot. Final counts (last tick with an active attempt) define "complete".
+// Qdrant-side probe (qdrant-probe.cjs) inside the indexer container: reads Qdrant first, then PostgreSQL. It is copied to the
+// container's /tmp (gone at the next recreate) and stops when its stdin closes.
+const QPROBE_SRC = fs.readFileSync(path.join(__dirname, 'qdrant-probe.cjs'), 'utf8');
+const INDEXER = 'microservices-boilerplate-reel-indexing-service-1';
+function startQdrantProbe(reelId, logFile, maxMinutes) {
+  const file = `/tmp/qp-${reelId.slice(0, 8)}.cjs`; const dock = 'export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin; docker exec -i';
+  execFileSync('ssh', ['-o', 'BatchMode=yes', HOST, `${dock} ${INDEXER} sh -c 'cat > ${file}'`], { input: QPROBE_SRC, timeout: 60000 });
+  const child = spawn('ssh', ['-o', 'BatchMode=yes', HOST, `${dock} -e NODE_PATH=/usr/src/app/node_modules ${INDEXER} node ${file} ${reelId} ${maxMinutes} 1000`], { stdio: ['pipe', 'pipe', 'ignore'] });
+  const out = fs.createWriteStream(logFile); child.stdout.pipe(out);
+  return {
+    stop: async () => {
+      child.stdin.end(); await Promise.race([new Promise((r) => child.on('close', r)), sleep(15000)]); child.kill('SIGTERM'); await sleep(300); out.end();
+      try { execFileSync('ssh', ['-o', 'BatchMode=yes', HOST, `${dock} ${INDEXER} rm -f ${file}`], { timeout: 30000 }); } catch { /* best effort */ }
+    },
+  };
+}
+function judgeQdrantProbe(file) {
+  const lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  const summary = [...lines].reverse().find((l) => l.summary)?.summary || null;
+  return { summary, changes: lines.filter((l) => l.groups).length, badStates: lines.filter((l) => l.bad && l.bad.length).length };
+}
 function judgeProbe(file) {
   const ticks = []; let cur = null;
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
@@ -75,8 +96,8 @@ function judgeProbe(file) {
 // ---- stage timestamps from the pipeline's own rows ----
 function stageRows(reelId) {
   const [reel] = jsonRows(CONTENT, `select id, "createdAt", "processingStartedAt", "processingCompletedAt", "indexCompletedAt", "mediaStatus", "indexStatus", status, "indexAttemptId", "mediaAttemptId", "sourceDurationMs", "outputDurationMs", "processingStage" from "Reel" where id='${reelId}'`);
-  const outbox = jsonRows(CONTENT, `select "eventType", "createdAt", "publishedAt" from "OutboxEvent" where "aggregateId"='${reelId}' order by "createdAt"`);
-  const attempts = jsonRows(INDEXING, `select "indexAttemptId", "createdAt", "updatedAt", status, stage from "IndexingAttempt" where "reelId"='${reelId}' order by "createdAt"`);
+  const outbox = jsonRows(CONTENT, `select "eventType", "createdAt", "nextAttemptAt", "publishedAt", "attemptCount" from "OutboxEvent" where "aggregateId"='${reelId}' order by "createdAt"`);
+  const attempts = jsonRows(INDEXING, `select "indexAttemptId", "createdAt", "updatedAt", status, stage, "extractedMetadata"->>'metadataDegraded' as degraded, left("extractedMetadata"->>'metadataDegradedReason', 160) as degraded_reason, left("lastError", 160) as last_error from "IndexingAttempt" where "reelId"='${reelId}' order by "createdAt"`);
   const attempt = reel.indexAttemptId;
   const audio = jsonRows(INDEXING, `select min("createdAt") first_created, max("updatedAt") last_updated, count(*) segments from "AudioSegmentCheckpoint" where "indexAttemptId"='${attempt}'`)[0];
   const writes = jsonRows(INDEXING, `select channel, min("createdAt") at from "LangGraphCheckpointWrite" where "threadId" like '%${attempt}%' and channel like 'branch:to:%' group by channel order by 2`);
@@ -127,6 +148,7 @@ async function main() {
         fs.writeFileSync(inflightFile, JSON.stringify(rec));
       }
       const probe = startProbe(rec.reelId, `${log}.probe.txt`);
+      const qprobe = startQdrantProbe(rec.reelId, `${log}.qprobe.txt`, v.group === 'long' ? 240 : 90);
       const deadline = Date.now() + (v.group === 'long' ? 4 * 3600e3 : 90 * 60e3); let last;
       for (;;) {
         last = await api(`/content/reels/${rec.reelId}/status`).catch(() => null);
@@ -136,13 +158,14 @@ async function main() {
         if (Date.now() > deadline) { rec.timedOut = true; break; }
         await sleep(1000);
       }
-      await sleep(3000); await probe.stop();
+      await sleep(3000); await probe.stop(); await qprobe.stop();
       const rows = stageRows(rec.reelId); fs.writeFileSync(`${log}.rows.json`, JSON.stringify(rows, null, 1));
-      rec.timestamps = stages(rows, rec.uploadStartLocal, null); rec.probe = judgeProbe(`${log}.probe.txt`);
+      rec.timestamps = stages(rows, rec.uploadStartLocal, null); rec.probe = judgeProbe(`${log}.probe.txt`); rec.qdrantProbe = judgeQdrantProbe(`${log}.qprobe.txt`);
+      rec.metadataDegradedAttempts = rows.attempts.filter((a) => a.degraded === 'true').length;
       rec.counts = rows.counts; rec.attemptsSeen = rows.attempts.length; rec.warnings = rows.attempts.filter((a) => a.status !== 'COMPLETED').map((a) => a.status);
       rec.finishedAt = new Date().toISOString();
       fs.appendFileSync(resultsFile, `${JSON.stringify(rec)}\n`); fs.rmSync(inflightFile, { force: true }); done.add(v.guid);
-      console.log(JSON.stringify({ guid: v.guid.slice(0, 8), group: v.group, s: v.durationSeconds, ok: !rec.failed && !rec.timedOut, probes: rec.probe.probes, violations: rec.probe.violations }));
+      console.log(JSON.stringify({ guid: v.guid.slice(0, 8), group: v.group, s: v.durationSeconds, ok: !rec.failed && !rec.timedOut, probes: rec.probe.probes, violations: rec.probe.violations, qprobes: rec.qdrantProbe.summary?.probes, qviolations: rec.qdrantProbe.summary?.violations, degraded: rec.metadataDegradedAttempts, attempts: rec.attemptsSeen }));
     } catch (e) { rec.error = String(e.message).slice(0, 300); fs.writeFileSync(inflightFile, JSON.stringify(rec)); console.error(`stopped on ${v.guid.slice(0, 8)}: ${rec.error}`); process.exit(2); }
   }
 }

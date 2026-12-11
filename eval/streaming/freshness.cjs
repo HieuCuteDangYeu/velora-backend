@@ -19,7 +19,9 @@ const INDEXING = { container: 'microservices-boilerplate-reel-indexing-postgres-
 const TABLES = ['ReelDocument', 'ReelSection', 'ReelChunk', 'ReelVisualScene'];
 const TITLE_PREFIX = '[paper-test]';
 
-const remote = (target) => `export PATH=$PATH:/usr/local/bin; docker exec -i ${target.container} sh -c 'PGOPTIONS="-c default_transaction_read_only=on" psql -U "$POSTGRES_USER" -d ${target.db} -At -F "|"'`;
+// appName tags the session so it can be found and terminated: killing the local ssh does NOT end the remote psql (2026-12-11: 78 leaked
+// `\watch` sessions filled the 100 connection slots of the production indexing database).
+const remote = (target, appName = 'paper-sql') => `export PATH=$PATH:/usr/local/bin; docker exec -i ${target.container} sh -c 'PGAPPNAME=${appName} PGOPTIONS="-c default_transaction_read_only=on" psql -U "$POSTGRES_USER" -d ${target.db} -At -F "|"'`;
 function sql(target, text) { return execFileSync('ssh', ['-o', 'BatchMode=yes', HOST, remote(target)], { encoding: 'utf8', input: text, timeout: 120000 }); }
 const jsonRows = (target, query) => sql(target, `select row_to_json(t) from (${query}) t;`).split('\n').filter(Boolean).map((l) => JSON.parse(l));
 // DB timestamps are UTC; clock_timestamp()::text carries a '+00' suffix, row_to_json does not
@@ -44,10 +46,21 @@ async function api(route, options = {}, retry = true) {
 function startProbe(reelId, logFile) {
   const parts = TABLES.map((t) => `select '${t}' k, "indexAttemptId" a, count(*)::text n from "${t}" where "reelId"='${reelId}' and "isActive" group by 2`);
   const q = `select 'tick' k, clock_timestamp()::text a, '0' n union all ${parts.join(' union all ')} union all select 'proj', "indexAttemptId" || ':' || "generation"::text, "pointCount"::text from "VectorProjection" where "reelId"='${reelId}' and not revoked and "readyAt" is not null`;
-  const child = spawn('ssh', ['-o', 'BatchMode=yes', HOST, remote(INDEXING)], { stdio: ['pipe', 'pipe', 'ignore'] });
-  child.stdin.write(`${q}\n\\watch 0.2\n`);
+  const appName = `paper-probe-${reelId.slice(0, 8)}`;
+  const child = spawn('ssh', ['-o', 'BatchMode=yes', HOST, remote(INDEXING, appName)], { stdio: ['pipe', 'pipe', 'ignore'] });
+  child.stdin.write(`${q}\n\\watch i=0.2 c=72000\n`);
   const out = fs.createWriteStream(logFile); child.stdout.pipe(out);
-  return { child, stop: async () => { child.kill('SIGTERM'); await sleep(500); out.end(); } };
+  return {
+    child,
+    stop: async () => {
+      child.kill('SIGTERM'); await sleep(500); out.end();
+      // end the remote session explicitly, then prove no probe session is left
+      sql(INDEXING, `select pg_terminate_backend(pid) from pg_stat_activity where application_name='${appName}';`);
+      await sleep(1500);
+      const left = Number(sql(INDEXING, `select count(*) from pg_stat_activity where application_name like 'paper-probe-%';`).trim());
+      if (left > 0) throw new Error(`probe sessions still open on the indexing database: ${left}`);
+    },
+  };
 }
 // Judge a probe stream. Each tick is one statement-level snapshot. Final counts (last tick with an active attempt) define "complete".
 // Qdrant-side probe (qdrant-probe.cjs) inside the indexer container: reads Qdrant first, then PostgreSQL. It is copied to the

@@ -1,0 +1,109 @@
+{
+ "phase": "Goal 5b: deploy the fixes, re-measure freshness on the deployed build, clean up",
+ "commit": {
+  "deployed": "0ef9b6e73208b36434d5b573ece22c29378ccb61",
+  "prs": [
+   "#146 fb0d1cd6 (metadata timeout)",
+   "#147 d5634137 (metadata non-fatal, due-time outbox poll, rollback keeps Qdrant overlay, optional nodes)",
+   "#148 0ef9b6e7 (smoke check ignores stale series of an optional node)"
+  ],
+  "harnessBranch": "paper/streaming-5b",
+  "harnessCommitAtRunStart": "eab908c714df58f659bf827b381ccbf27e2c5239",
+  "harnessNote": "freshness.cjs probe-session leak fix (PGAPPNAME, terminate on stop) and qdrant-probe.cjs connection_limit=2 were applied while the run was in progress; they only change the probes, see NOTES.md"
+ },
+ "deployment": {
+  "runningImagesEqualCiImagesOfDeployedCommit": true,
+  "checkedAt": "2026-12-11T18:35Z",
+  "images": {
+   "ai-service": "hieucutedangyeu/ai-service@sha256:8b00307df28c8d8d8a451251d2fd0b973f48ba1d742d93f09c3ba909dac4c557",
+   "content-service (x2)": "hieucutedangyeu/content-service@sha256:1055a40203788fe07ed2ef8ec2d2e7b4ef82b26630aa1ec714fde3b5863d3a4a",
+   "reel-indexing-service + reel-indexing-long-service": "hieucutedangyeu/reel-indexing-service@sha256:7cc8e338e6c00e35523fca3f81bbb57b234e5601ac35105c120da1beb1b669a5 (run as velora-reel-indexing-qdrant:0ef9b6e7 through the Qdrant overlay; same image id)"
+  },
+  "deployedShaFile": "0ef9b6e73208b36434d5b573ece22c29378ccb61",
+  "handPatchedServices": "none; the two inert alias tags were removed after the run (images remain as the controller's rollback tags)",
+  "envChange": "AI_METADATA_EXTRACTION_MAX_TOKENS=1024, AI_METADATA_EXTRACTION_TIMEOUT_MS=60000 (approved)",
+  "notCoveredByTheCheck": "laptop media workers: velora-media-short-worker and velora-media-long-worker run hieucutedangyeu/media-processing-service:2baae052efc41177f3bbb452a5fac92a917bd3e4-amd64 (CD never updates them); both units and the RabbitMQ tunnel were restarted together at 2026-12-11T18:02:23Z (see NOTES.md)"
+ },
+ "hardware": {
+  "homelab": {
+   "host": "OrbStack on macOS",
+   "chip": "Apple M1",
+   "cores": 8,
+   "memGiB": 16
+  },
+  "laptop": {
+   "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+   "cores": 16,
+   "memGiB": 15,
+   "runs": "media workers, local Ollama (gemma4), harness"
+  }
+ },
+ "mainRun": {
+  "dir": "eval/results/streaming/20261211T1015Z-5b",
+  "start": "2026-12-11T10:07:06.598Z",
+  "end": "2026-12-11T17:23:59.349Z",
+  "reels": 33,
+  "order": "shortLane, short, long; one reel at a time"
+ },
+ "repeatRun": {
+  "dir": "eval/results/streaming/20261211T1015Z-5b-repeat",
+  "start": "2026-12-11T17:24:25.555Z",
+  "end": "2026-12-11T18:21:18.093Z",
+  "reels": 5,
+  "what": "3 shortLane clips with incomplete Qdrant-side probe data and the 2 talks that failed on audio segment transcription"
+ },
+ "before": {
+  "dir": "eval/results/streaming/20261210T025923Z",
+  "what": "Goal 5 first run on the hand-patched production build with the 8 s metadata timeout (kept unchanged as 'before fix')"
+ },
+ "videos": {
+  "count": 33,
+  "file": "videos_used.json",
+  "byGroup": {
+   "shortLane": 10,
+   "short": 10,
+   "long": 13
+  },
+  "licence": "all 33: CC BY 4.0, tag read from each file's own metadata (licenceTagInFile) and licenceUrl; durations in videos_used.json",
+  "newVsGoal5": "three long talks added: 031fc5c8 (53 min), 1c7eab0e (59 min), 252da3e6 (59 min)"
+ },
+ "probes": {
+  "sql": "psql \\watch every 0.2 s per reel (paper-probe-<reel8> sessions, terminated at the end of each reel)",
+  "qdrant": "qdrant-probe.cjs inside the indexer container (Qdrant first, PostgreSQL second)",
+  "timestamps": "database rows and outbox events; client clock not used"
+ },
+ "faultScenarios": {
+  "rerun": false,
+  "reason": "see NOTES.md: the persist, projection, activation and consumer idempotency code is unchanged; the metadata step and its checkpoint field and the outbox poll changed; Goal 5's table is reused, not re-measured"
+ },
+ "archive": {
+  "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/streaming_20261211T1015Z-5b_per_item.tar.gz",
+  "sha256": "9ce2527b475ac3b61aff31e5322262751053070293e32943f0d5b8bcf9b92c3a",
+  "contents": "logs/ (33 reels) and logs-repeat/ (5 reels): SQL probe streams, Qdrant probe streams, row dumps per reel"
+ },
+ "dlqBackup": {
+  "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/streaming-5b/dlq-backup-paper-test-20261211.json",
+  "sha256": "e8211aaf551c06658e617c7e399762c29b2b646d29230b68883532383af369d8",
+  "what": "the 19 [paper-test] messages purged from reel_index_long_dlq on 2026-12-11 (approved)"
+ },
+ "files": {
+  "freshness.jsonl": "beec3d504e439e66cecb908f5d73f6b60c4776f20ed8567b5968f9ab5eb2f789",
+  "playable.json": "b35912b8a1662ab1f2924b93ef1729c4316a6a3100cf6679110d6a379da5f94d",
+  "table_before_after.csv": "685b7ec13106a02fb562a2e286cb48644ea0373a08e2b441e4ed574f847139c1",
+  "table_attempts.csv": "883036fd223ea44f6484c28481516ac6fdfb9e95454af9150c7bef3c162cb9e8",
+  "table_stage_shares_before_after.csv": "cc09c5eba22d874b7116147e369aeebd084f5dc53462da41aec0e7bf27a518b3",
+  "outbox_dispatch_lag.json": "0dbda5223fe665a42c7e60923f4b2ed8b51e224b912fb33e537708f7d4e7eec0",
+  "fig_cdf_before_after.png": "a6e376c28a274f9f2ce011e11b72c5cd67e5cf2c23324a90461f65175f0f4888",
+  "fig_stage_shares_before_after.png": "9474bea9ccd06a4b2d951aefb3359e7d85cae05478f16b12b04a84d1d7d25b6c",
+  "cleanup.json": "333d3ea537628d8609f014b05eaa528077aaa79542c2202a5a91e3e26ac32a87",
+  "cleanup_verification.json": "dc9194894a05f8711dfbb146dbffb6fcc67c129cd4ce36552953600624845cb3",
+  "videos_used.json": "bdf9ea37645129634fabbb45d89e8aa0039c37b85b3bbf420ae0bfab41464795",
+  "NOTES.md": "e282558dfc1bb2d71f2e6dabdc9ab6c4e9694224706cd6650615c7430052f31f"
+ },
+ "partial": false,
+ "dlqBackupRun5b": {
+  "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/streaming-5b/dlq-backup-paper-test-5b-20261212.json",
+  "sha256": "45c552450358e041623877a9a89b47094f351f55c6ef90643412248c811bd41e",
+  "what": "the 2 [paper-test] messages purged from reel_index_long_dlq on 2026-12-12 (approved)"
+ }
+}

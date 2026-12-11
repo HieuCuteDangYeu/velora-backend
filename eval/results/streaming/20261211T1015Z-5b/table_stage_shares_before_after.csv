@@ -1,0 +1,6 @@
+group,series,indexed_reels,media_queue,media_processing,media_evidence_and_index_wait,evidence_transcribe_and_frames,embed,persist_and_gate,project_to_qdrant,activate
+100 s clips,before,10,19.3,3.4,15.0,39.8,14.5,2.0,1.7,4.3
+100 s clips,after,10,20.6,3.8,16.1,38.4,14.4,2.3,2.7,1.8
+5-9 min clips,before,7,27.0,2.0,11.8,24.6,31.7,1.0,0.3,1.6
+5-9 min clips,after,10,23.5,7.4,29.0,25.3,11.7,1.0,1.2,0.9
+15-60 min talks,after,11,34.7,2.5,14.3,34.7,12.7,0.6,0.2,0.3

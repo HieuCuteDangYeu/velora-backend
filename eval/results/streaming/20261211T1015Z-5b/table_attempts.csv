@@ -1,0 +1,69 @@
+run,group,video,minutes,indexed,playable_s,searchable_s,searchable_over_duration,failure
+before,shortLane,06928e7a,1.7,yes,45.2,146.3,1.461,
+before,shortLane,070c97b2,1.7,yes,42.8,168.6,1.682,
+before,shortLane,0827f402,1.7,yes,10.6,121.9,1.217,
+before,shortLane,0886b5ea,1.7,yes,44.3,148.2,1.48,
+before,shortLane,099b9161,1.7,yes,36.6,173.7,1.734,
+before,shortLane,0bc48f52,1.7,yes,56.5,165.4,1.651,
+before,shortLane,16fa19a5,1.7,yes,36.7,165.5,1.653,
+before,shortLane,18a492b2,1.7,yes,15.5,124.9,1.248,
+before,shortLane,1c610210,1.7,yes,39.6,160.4,1.601,
+before,shortLane,1cc57eb1,1.7,yes,11.5,120.6,1.205,
+before,short,2264aaad,5.0,yes,18.8,180.2,0.6,
+before,short,2fb147d5,6.0,no,128.6,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,short,3029ab5c,7.0,yes,111.3,324.8,0.773,
+before,short,333a8580,8.0,yes,171.0,1104.2,2.3,
+before,short,3aae5c0a,9.0,yes,143.8,383.9,0.711,
+before,short,3be4da1b,5.0,no,138.7,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,short,3d0170ed,6.0,no,90.8,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,short,3e0a51f5,7.0,yes,115.3,337.2,0.803,
+before,short,422a606e,8.0,yes,140.0,464.6,0.967,
+before,short,4385a0b5,9.0,yes,264.1,531.3,0.984,
+before,long,47606612,40.2,no,895.4,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,4e309838,44.9,no,163.1,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,51a9f476,18.5,no,64.6,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,56a5c6da,15.3,no,62.5,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,5ef93193,39.2,no,165.7,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,61ab92a1,44.7,no,225.6,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,669e8ad4,19.2,no,65.8,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,6f45a5e7,42.3,no,986.9,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,7668e889,30.5,no,548.1,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+before,long,77078359,38.1,no,945.0,,,"FAILED at TRANSCRIBING_AUDIO_SEGMENTS: no error text in the Goal 5 first-run rows; its NOTES.md attributes all 13 failures to the 8 s metadata call timeout (service logs), not re-checked per row"
+after,shortLane,18a492b2,1.7,yes,12.0,149.8,1.497,
+after,shortLane,06928e7a,1.7,yes,62.5,191.3,1.911,
+after,shortLane,16fa19a5,1.7,yes,38.7,168.3,1.681,
+after,shortLane,1cc57eb1,1.7,yes,14.1,107.6,1.074,
+after,shortLane,0827f402,1.7,yes,10.8,77.7,0.775,
+after,shortLane,0886b5ea,1.7,yes,45.1,142.3,1.421,
+after,shortLane,099b9161,1.7,yes,37.2,149.3,1.49,
+after,shortLane,070c97b2,1.7,yes,40.8,132.8,1.326,
+after,shortLane,0bc48f52,1.7,yes,40.3,143.6,1.433,
+after,shortLane,1c610210,1.7,yes,47.1,164.9,1.646,
+after,short,2264aaad,5.0,yes,20.0,122.1,0.407,
+after,short,3be4da1b,5.0,yes,83.8,244.3,0.814,
+after,short,2fb147d5,6.0,yes,98.3,370.1,1.028,
+after,short,3d0170ed,6.0,yes,96.9,261.0,0.725,
+after,short,3029ab5c,7.0,yes,117.6,327.9,0.78,
+after,short,3e0a51f5,7.0,yes,145.5,299.5,0.713,
+after,short,333a8580,8.0,yes,125.7,341.9,0.712,
+after,short,422a606e,8.0,yes,167.9,435.7,0.907,
+after,short,3aae5c0a,9.0,yes,141.8,344.2,0.637,
+after,short,4385a0b5,9.0,yes,203.5,1142.1,2.115,
+after,long,56a5c6da,15.3,yes,50.8,334.4,0.364,
+after,long,51a9f476,18.5,yes,95.1,484.0,0.436,
+after,long,669e8ad4,19.2,yes,66.1,465.9,0.404,
+after,long,7668e889,30.5,yes,610.2,1473.8,0.805,
+after,long,77078359,38.1,yes,701.3,1986.6,0.868,
+after,long,5ef93193,39.2,no,214.4,,,FAILED at TRANSCRIBING_AUDIO_SEGMENTS: Audio segment 5 failed: Segment transcription failed
+after,long,47606612,40.2,no,877.5,,,FAILED at TRANSCRIBING_AUDIO_SEGMENTS: Audio segment 4 failed: Segment transcription failed
+after,long,6f45a5e7,42.3,yes,830.6,1588.3,0.626,
+after,long,61ab92a1,44.7,yes,151.5,1388.6,0.518,
+after,long,4e309838,44.9,yes,258.6,1403.4,0.521,
+after,long,031fc5c8,53.2,yes,194.6,1004.0,0.315,
+after,long,1c7eab0e,58.7,yes,1551.2,2721.0,0.772,
+after,long,252da3e6,59.3,yes,1164.4,2401.1,0.675,
+after-repeat,shortLane,070c97b2,1.7,yes,38.9,227.5,2.271,
+after-repeat,shortLane,0bc48f52,1.7,yes,69.9,255.1,2.546,
+after-repeat,shortLane,1c610210,1.7,yes,40.8,193.8,1.934,
+after-repeat,long,5ef93193,39.2,yes,236.6,728.9,0.31,
+after-repeat,long,47606612,40.2,yes,965.3,1672.2,0.693,

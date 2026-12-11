@@ -1,0 +1,80 @@
+{
+ "delayed_events": 12,
+ "lag_s_max": 25.91,
+ "lag_s_p50": 16.385,
+ "poll_interval_s": 30,
+ "events": [
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 22.8,
+   "file": "long-6f45a5e7.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 22.35,
+   "file": "long-1c7eab0e.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 14.08,
+   "file": "long-61ab92a1.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 25.91,
+   "file": "long-031fc5c8.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 4.92,
+   "file": "long-5ef93193.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 23.7,
+   "file": "short-4385a0b5.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 23.42,
+   "file": "long-7668e889.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 9.17,
+   "file": "long-252da3e6.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 3.8,
+   "file": "long-77078359.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 18.69,
+   "file": "long-4e309838.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 13.16,
+   "file": "long-47606612.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 0.53,
+   "file": "long-47606612.rows.json"
+  }
+ ]
+}

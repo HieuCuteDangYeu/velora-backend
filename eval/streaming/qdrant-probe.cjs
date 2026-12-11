@@ -9,7 +9,9 @@ const { PrismaClient } = require('@prisma/reel-indexing-client');
 const [reelId, minutes = '90', intervalMs = '1000'] = process.argv.slice(2);
 const url = process.env.QDRANT_URL.replace(/\/+$/, ''), col = process.env.QDRANT_COLLECTION;
 const headers = { 'content-type': 'application/json', 'api-key': fs.readFileSync(process.env.QDRANT_API_KEY_FILE, 'utf8').trim() };
-const prisma = new PrismaClient({ datasources: { db: { url: process.env.REEL_INDEXING_DATABASE_URL } } });
+// two connections at most: the indexing database has 100 slots and production shares them
+const dbUrl = process.env.REEL_INDEXING_DATABASE_URL;
+const prisma = new PrismaClient({ datasources: { db: { url: `${dbUrl}${dbUrl.includes('?') ? '&' : '?'}connection_limit=2` } } });
 const sum = { probes: 0, ticksWithPoints: 0, maxPoints: 0, violations: 0, errors: 0 };
 let stop = false, last = '';
 process.stdin.on('end', () => { stop = true; }).resume();

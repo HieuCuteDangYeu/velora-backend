@@ -1,0 +1,61 @@
+{
+ "checkedAt": "2026-12-11T18:50Z (UTC, after cleanup.cjs --apply)",
+ "tool": {
+  "reelsProcessed": 38,
+  "allClean": true,
+  "apiDelete200": 38,
+  "sourceObjectsDeleted": 38,
+  "mediaObjectsDeleted": 14358,
+  "mediaObjectsLeft": 0,
+  "hlsMasterStatus404": 38
+ },
+ "independentChecks": {
+  "contentDb.Reel rows with title like '[paper-test]%'": 0,
+  "contentDb.Reel rows by the 38 ids": 0,
+  "contentDb.OutboxEvent rows mentioning the 38 ids": {
+   "total": 114,
+   "allPublished": true,
+   "note": "delivery history (38 index.requested + 76 media.requested); nothing pending; not removed by cleanup.cjs"
+  },
+  "indexingDb.IndexingAttempt": 0,
+  "indexingDb.ReelDocument": 0,
+  "indexingDb.VectorProjection": {
+   "rows": 36,
+   "revoked": 36,
+   "phase": "FINALIZED",
+   "note": "tombstones of the revoked projections (pointCount sum 2308); the 2 reels that never indexed have none"
+  },
+  "indexingDb.sessions named paper-%": 0,
+  "indexingDb.connections total": 30,
+  "qdrant.collection velora_reel_bge_m3_1024_v1": {
+   "pointsForTestReels": 0,
+   "pointsOfOtherReels": 12449
+  },
+  "r2.storageSweep(dry run, 38 reels)": {
+   "objectsFound": 0,
+   "skipped": 0
+  }
+ },
+ "deadLetterQueues": {
+  "reel_index_long_dlq": 0,
+  "reel_index_short_dlq": 1,
+  "reel_media_long_dlq": 0,
+  "reel_media_short_dlq": 0,
+  "note": "2 messages (reel 8d458f53 job e881eca1, reel 95f54743 job 08d80a01, first failed attempts of my test talks) purged 2026-12-12 with the user's approval, backup first; short_dlq keeps the real-reel message ec6577f4 on purpose"
+ },
+ "homelabDisk": {
+  "before": "228Gi total, 45Gi free, 19% used",
+  "after": "228Gi total, 45Gi free, 19% used",
+  "note": "test media lived in R2, so cleanup frees no host disk"
+ },
+ "leftovers": {
+  "homelabImageTags": "removed after the run (aliases of the controller's rollback images, 0 B freed)",
+  "homelabBuildCache": "11.98GB, none created by this goal (one 126 B record from Goal 2b), not pruned",
+  "localVideoFiles": "3.0 GB kept at ~/Documents/velora-eval-archives/streaming-videos-5b"
+ },
+ "spaceFreed": {
+  "homelab": "0 B (images are held by rollback tags; no build cache of this goal)",
+  "laptop": "about 186 MB (plotting virtualenv and scratch)",
+  "r2": "14,358 media objects and 38 source objects"
+ }
+}

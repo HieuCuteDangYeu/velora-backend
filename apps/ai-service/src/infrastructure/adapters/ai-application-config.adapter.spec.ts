@@ -84,6 +84,19 @@ describe('AiApplicationConfigAdapter completion budgets', () => {
   );
 });
 
+describe('AiApplicationConfigAdapter metadata extraction role', () => {
+  it('takes its call limit from its own variable', () => {
+    const config = {
+      get: jest.fn((key: string) =>
+        key === 'AI_METADATA_EXTRACTION_TIMEOUT_MS' ? '60000' : undefined,
+      ),
+    };
+    const adapter = new AiApplicationConfigAdapter(config as never);
+
+    expect(adapter.timeoutMs('METADATA_EXTRACTION')).toBe(60_000);
+  });
+});
+
 describe('AiApplicationConfigAdapter subtitle translation role', () => {
   const adapterWith = (values: Record<string, string>) =>
     new AiApplicationConfigAdapter({

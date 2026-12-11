@@ -1787,13 +1787,16 @@ reconcile_infrastructure() {
 # (docs/reel-indexing-qdrant-overlay-ci-gap-20261106.md). Re-apply it before
 # health verification. The step is opt-in by overlay presence, skipped when the
 # repository overlay is already selected through COMPOSE_FILE, and never fatal.
+# An automatic or manual rollback recreates the indexers from the plain Compose
+# model too, so it calls this with the restored SHA before verifying health.
 reapply_reel_indexing_qdrant_overlay() {
+  local image_tag="${1:-$TARGET_SHA}"
   local overlay="${VELORA_QDRANT_INDEX_OVERLAY:-$HOME/velora-operations/qdrant-staging/index-rollout.yml}"
   local helper="scripts/deploy/ensure-reel-indexing-qdrant"
   [[ -f "$overlay" && -x "$helper" ]] || return 0
   [[ "${COMPOSE_FILE:-}" != *docker-compose.qdrant.yml* ]] || return 0
   log "==> Ensuring reel-indexing services keep their Qdrant overlay..."
-  VELORA_APP_DIR="$PWD" VELORA_QDRANT_INDEX_OVERLAY="$overlay" VELORA_IMAGE_TAG="$TARGET_SHA" \
+  VELORA_APP_DIR="$PWD" VELORA_QDRANT_INDEX_OVERLAY="$overlay" VELORA_IMAGE_TAG="$image_tag" \
     "$helper" --apply || warn "reel-indexing Qdrant overlay is not healthy; run $helper --check"
 }
 
@@ -2066,6 +2069,7 @@ rollback_from_snapshot() {
   fi
 
   rm -f -- "$override"
+  reapply_reel_indexing_qdrant_overlay "$restore_sha"
   verify_deployment_health
 }
 

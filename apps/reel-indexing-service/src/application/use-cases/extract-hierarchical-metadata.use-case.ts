@@ -1,8 +1,71 @@
-import type { ExtractedReelMetadata } from '@common/ai/interfaces/reel-metadata-extraction.interface';
+import type {
+  ExtractedReelMetadata,
+  ReelMetadataExtractionInput,
+} from '@common/ai/interfaces/reel-metadata-extraction.interface';
+import { describeThrown } from '@indexing/application/describe-thrown';
 import type { ReelIndexJob } from '@common/processing/interfaces/reel-index-job.interface';
 import type { TranscriptSection } from '@indexing/domain/entities/index-checkpoint.entity';
 import type { IIndexingAiService } from '@indexing/domain/interfaces/ai-service.interface';
 import { Inject, Injectable, Logger } from '@nestjs/common';
+
+/** After this many failed calls in a row the job stops asking: the model is down or too slow for it. */
+const MAX_CONSECUTIVE_FAILURES = 2;
+
+export interface MetadataDegradation {
+  reason: string;
+  failedCalls: number;
+  skippedCalls: number;
+}
+
+/**
+ * The generated title, description and tags only fill gaps in what the creator wrote, so a failure of
+ * this step (timeout, a cut-off answer, any error) never fails the index job. Calls run one at a time,
+ * because the model behind them serves one request at a time and parallel calls only queue behind each
+ * other until they time out.
+ */
+class MetadataCalls {
+  private failed = 0;
+  private skipped = 0;
+  private consecutiveFailures = 0;
+  private lastReason = '';
+
+  constructor(
+    private readonly ai: IIndexingAiService,
+    private readonly job: ReelIndexJob,
+    private readonly logger: Logger,
+  ) {}
+
+  async extract(
+    input: ReelMetadataExtractionInput,
+  ): Promise<ExtractedReelMetadata | undefined> {
+    if (this.consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+      this.skipped += 1;
+      return undefined;
+    }
+    try {
+      const metadata = await this.ai.extractReelMetadata(input);
+      this.consecutiveFailures = 0;
+      return metadata;
+    } catch (error: unknown) {
+      this.failed += 1;
+      this.consecutiveFailures += 1;
+      this.lastReason = describeThrown(error).slice(0, 300);
+      this.logger.warn(
+        `Metadata extraction failed for reel ${this.job.reelId}, indexing without generated metadata for this call: ${this.lastReason}`,
+      );
+      return undefined;
+    }
+  }
+
+  degradation(): MetadataDegradation | undefined {
+    if (this.failed === 0) return undefined;
+    return {
+      reason: this.lastReason,
+      failedCalls: this.failed,
+      skippedCalls: this.skipped,
+    };
+  }
+}
 
 @Injectable()
 export class ExtractHierarchicalMetadataUseCase {
@@ -19,6 +82,7 @@ export class ExtractHierarchicalMetadataUseCase {
   ): Promise<{
     metadata: ExtractedReelMetadata;
     sections: TranscriptSection[];
+    degraded?: MetadataDegradation;
   }> {
     if (this.hasStrongUserMetadata(job)) {
       return {
@@ -34,70 +98,54 @@ export class ExtractHierarchicalMetadataUseCase {
       };
     }
 
+    const calls = new MetadataCalls(this.ai, job, this.logger);
+    const none: ExtractedReelMetadata = { tags: [] };
+
     if (sections.length <= 1 && transcript.length <= 6_000) {
+      const extracted = await calls.extract({
+        title: job.title,
+        description: job.description,
+        tags: job.tags,
+        transcript,
+      });
       return {
-        metadata: this.withUserAuthority(
-          job,
-          await this.extractOrFallback(job, {
-            title: job.title,
-            description: job.description,
-            tags: job.tags,
-            transcript,
-          }),
-        ),
+        metadata: this.withUserAuthority(job, extracted ?? none),
         sections,
+        degraded: calls.degradation(),
       };
     }
 
-    const summarized = await Promise.all(
-      sections.map(async (section) => {
-        const metadata = await this.extractOrFallback(job, {
-          title: job.title,
-          tags: job.tags,
-          transcript: section.text.slice(0, 6_000),
-          maxTags: 5,
-        });
-        const summary =
-          metadata.description?.trim() ||
-          metadata.title?.trim() ||
-          section.text.slice(0, 500);
-        return { ...section, summary };
-      }),
-    );
+    const summarized: TranscriptSection[] = [];
+    for (const section of sections) {
+      const metadata = await calls.extract({
+        title: job.title,
+        tags: job.tags,
+        transcript: section.text.slice(0, 6_000),
+        maxTags: 5,
+      });
+      const summary =
+        metadata?.description?.trim() ||
+        metadata?.title?.trim() ||
+        section.text.slice(0, 500);
+      summarized.push({ ...section, summary });
+    }
     const rollup = summarized
       .map((section) => `Section ${section.index + 1}: ${section.summary}`)
       .join('\n')
       .slice(0, 6_000);
 
-    return {
-      metadata: this.withUserAuthority(
-        job,
-        await this.extractOrFallback(job, {
-          title: job.title,
-          description: job.description,
-          tags: job.tags,
-          transcript: rollup,
-        }),
-      ),
-      sections: summarized,
-    };
-  }
+    const extracted = await calls.extract({
+      title: job.title,
+      description: job.description,
+      tags: job.tags,
+      transcript: rollup,
+    });
 
-  // The AI title, description and tags only fill gaps in what the creator wrote,
-  // so a failed call (model timeout, cut-off answer) must not fail the index job.
-  private async extractOrFallback(
-    job: ReelIndexJob,
-    input: Parameters<IIndexingAiService['extractReelMetadata']>[0],
-  ): Promise<ExtractedReelMetadata> {
-    try {
-      return await this.ai.extractReelMetadata(input);
-    } catch (error) {
-      const reason = (error as { message?: unknown } | null)?.message;
-      this.logger.warn(
-        `Metadata extraction failed for reel ${job.reelId}, indexing without it: ${String(reason ?? error).slice(0, 300)}`,
-      );
-      return { tags: [] };
-    }
+    return {
+      metadata: this.withUserAuthority(job, extracted ?? none),
+      sections: summarized,
+      degraded: calls.degradation(),
+    };
   }
 
   private hasStrongUserMetadata(job: ReelIndexJob): boolean {

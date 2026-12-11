@@ -1,4 +1,4 @@
-import { inspect } from 'node:util';
+import { describeThrown } from '@indexing/application/describe-thrown';
 import type { ReelIndexJob } from '@common/processing/interfaces/reel-index-job.interface';
 import type { IIndexingContentService } from '@indexing/domain/interfaces/content-service.interface';
 import type { IIndexCheckpointRepository } from '@indexing/domain/interfaces/index-checkpoint.repository.interface';
@@ -24,19 +24,6 @@ export function isDeferredProviderQuotaFailure(detail: string): boolean {
   return /visual provider rate limit or quota exhausted|daily free allocation|workers ai.*\b429\b/i.test(
     detail,
   );
-}
-
-function describeThrown(value: unknown): string {
-  return inspect(value, {
-    depth: 4,
-    breakLength: Infinity,
-    maxStringLength: 500,
-  })
-    .replace(
-      /((?:authorization|api[-_]?key|token|secret|password|cookie)['"]?\s*[:=]\s*)('[^']*'|"[^"]*"|Bearer \S+|[^,}\s]+)/gi,
-      '$1[redacted]',
-    )
-    .slice(0, 2000);
 }
 
 @Injectable()

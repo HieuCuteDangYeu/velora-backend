@@ -730,7 +730,13 @@ export class ReelIndexLangGraphWorkflow implements IReelIndexWorkflow {
         state.job.indexAttemptId,
         'EXTRACTING_METADATA',
         {
-          extractedMetadata: extracted.metadata,
+          extractedMetadata: extracted.degraded
+            ? {
+                ...extracted.metadata,
+                metadataDegraded: true,
+                metadataDegradedReason: extracted.degraded.reason,
+              }
+            : extracted.metadata,
           sections: extracted.sections,
         },
       );

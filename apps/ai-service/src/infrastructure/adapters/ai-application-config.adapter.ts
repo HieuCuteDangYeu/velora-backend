@@ -37,6 +37,8 @@ const MODEL_FALLBACK_ENV_BY_ROLE: Partial<Record<AiModelRole, string>> = {
 const DEFAULT_TIMEOUT_MS_BY_ROLE: Partial<Record<AiModelRole, number>> = {
   // A batch of subtitle lines is a long generation on a small local model.
   SUBTITLE_TRANSLATION: 90_000,
+  // Title and tags for a long reel on the local model take 20 to 45 s, and the limit includes the wait.
+  METADATA_EXTRACTION: 60_000,
 };
 
 const TIMEOUT_ENV_BY_ROLE: Partial<Record<AiModelRole, string>> = {
@@ -86,9 +88,10 @@ const MAX_COMPLETION_TOKENS_BY_ROLE: Record<
     fallback: 768,
   },
   INDEX_QUALITY: { key: 'AI_INDEX_QUALITY_MAX_TOKENS', fallback: 768 },
+  // 512 cut off a normal answer for a 40 minute talk (finishReason=length); the schema output needs about 300.
   METADATA_EXTRACTION: {
     key: 'AI_METADATA_EXTRACTION_MAX_TOKENS',
-    fallback: 512,
+    fallback: 1_024,
   },
   SECTION_SUMMARY: { key: 'AI_SECTION_SUMMARY_MAX_TOKENS', fallback: 512 },
   SUBTITLE_TRANSLATION: {

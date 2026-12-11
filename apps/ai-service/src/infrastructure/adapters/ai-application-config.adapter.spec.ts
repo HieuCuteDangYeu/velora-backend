@@ -85,15 +85,26 @@ describe('AiApplicationConfigAdapter completion budgets', () => {
 });
 
 describe('AiApplicationConfigAdapter metadata extraction role', () => {
-  it('takes its call limit from its own variable', () => {
-    const config = {
-      get: jest.fn((key: string) =>
-        key === 'AI_METADATA_EXTRACTION_TIMEOUT_MS' ? '60000' : undefined,
-      ),
-    };
-    const adapter = new AiApplicationConfigAdapter(config as never);
+  const adapterWith = (values: Record<string, string>) =>
+    new AiApplicationConfigAdapter({
+      get: jest.fn((key: string) => values[key]),
+    } as never);
+
+  it('allows 60 seconds and 1024 output tokens by default', () => {
+    const adapter = adapterWith({});
 
     expect(adapter.timeoutMs('METADATA_EXTRACTION')).toBe(60_000);
+    expect(adapter.maxCompletionTokens('METADATA_EXTRACTION')).toBe(1_024);
+  });
+
+  it('takes its limits from its own variables', () => {
+    const adapter = adapterWith({
+      AI_METADATA_EXTRACTION_TIMEOUT_MS: '90000',
+      AI_METADATA_EXTRACTION_MAX_TOKENS: '2048',
+    });
+
+    expect(adapter.timeoutMs('METADATA_EXTRACTION')).toBe(90_000);
+    expect(adapter.maxCompletionTokens('METADATA_EXTRACTION')).toBe(2_048);
   });
 });
 

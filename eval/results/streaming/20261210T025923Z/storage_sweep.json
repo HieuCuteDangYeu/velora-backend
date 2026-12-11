@@ -1,0 +1,84 @@
+{
+  "dryRun": false,
+  "reelsChecked": 68,
+  "skipped": [],
+  "reels": [
+    {
+      "reelId": "a6167442-d869-466b-9a96-f2e5d1a88292",
+      "objects": 1869,
+      "left": 0
+    },
+    {
+      "reelId": "2e94d00b-8403-4c9c-86e8-be1a0f787794",
+      "objects": 1961,
+      "left": 0
+    },
+    {
+      "reelId": "22e6021a-5323-4b17-b966-5ffe58fefc04",
+      "objects": 1419,
+      "left": 0
+    },
+    {
+      "reelId": "986ba1dc-0711-4aa9-a49e-78031acbcd8d",
+      "objects": 1770,
+      "left": 0
+    },
+    {
+      "reelId": "bced4dcc-c9f2-492a-9d25-6ad9eee346d2",
+      "objects": 263,
+      "left": 0
+    },
+    {
+      "reelId": "f5a2e330-2ab0-466e-8707-366772d4b28d",
+      "objects": 1419,
+      "left": 0
+    },
+    {
+      "reelId": "44c86201-dd4e-4325-ad99-c15c6a1582e3",
+      "objects": 868,
+      "left": 0
+    },
+    {
+      "reelId": "1013150f-a4a3-4dca-be75-2d0e901bd16b",
+      "objects": 868,
+      "left": 0
+    },
+    {
+      "reelId": "3177f75a-ea2c-405e-a18d-f9de2a9ab9aa",
+      "objects": 1770,
+      "left": 0
+    },
+    {
+      "reelId": "e7dd73d7-6d37-4fc8-acdd-c2cccfc04e8a",
+      "objects": 1869,
+      "left": 0
+    },
+    {
+      "reelId": "3e5e9bab-29c4-42b6-99ec-dc7de932f5d3",
+      "objects": 1961,
+      "left": 0
+    },
+    {
+      "reelId": "af39d831-e7fa-48d7-9b27-30f857a2cb87",
+      "objects": 730,
+      "left": 0
+    },
+    {
+      "reelId": "d357272f-8915-4786-a63d-0738b2b6dcb7",
+      "objects": 642,
+      "left": 0
+    },
+    {
+      "reelId": "66995b33-9e0c-413d-8020-377e9ceee2e0",
+      "objects": 351,
+      "left": 0
+    },
+    {
+      "reelId": "6021c436-0028-413e-afb4-fffaf2a67cad",
+      "objects": 263,
+      "left": 0
+    }
+  ],
+  "objectsFound": 18023,
+  "objectsLeft": 0
+}

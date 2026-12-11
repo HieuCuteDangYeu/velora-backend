@@ -144,5 +144,19 @@
       "what": "added AI_METADATA_EXTRACTION_TIMEOUT_MS=60000; hash baseline rewritten",
       "rollback": "~/velora-operations/env-backups/.env.before-metadata-timeout-20261210T132451Z and env.sha256.before-metadata-timeout-*"
     }
-  ]
+  ],
+  "storageSweep": {
+    "date": "2026-12-11",
+    "file": "storage_sweep.json",
+    "reelsWithLeftovers": 15,
+    "objectsDeleted": 18023,
+    "objectsLeft": 0
+  },
+  "rollout": {
+    "pr": 146,
+    "mergeCommit": "fb0d1cd61c5dd9de96e6427aad214b1c23c8813c",
+    "deployed": false,
+    "reason": "deploy smoke check failed: node-exporter on homelab-2 offline since 2026-12-09",
+    "indexerQdrantOutageMinutes": 5
+  }
 }

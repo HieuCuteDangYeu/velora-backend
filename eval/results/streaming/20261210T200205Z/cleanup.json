@@ -284,7 +284,8 @@
   "allClean": false,
   "r2PrefixCheck": {
     "reelsChecked": 18,
-    "reelsWithObjectsLeft": 0
+    "reelsWithObjectsLeft": 0,
+    "note": "listed reels/<reelId>/ only; media folders were missed. See ../20261210T025923Z/storage_sweep.json"
   },
   "qdrantProductionCheck": {
     "collection": "velora_reel_bge_m3_1024_v1",

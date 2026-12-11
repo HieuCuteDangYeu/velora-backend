@@ -6,6 +6,8 @@ Per-item logs: archive outside the repo, sha256 in `manifest.json`.
 
 ## Read this first: long talks needed two production fixes, and one still fails
 
+Status 2026-12-11: the fixes are on `master` (PR #146) but not deployed; production runs the hand patches.
+
 The first run (30 reels) could not index any of its 10 long talks, nor 3 of its 10 clips of 5-9 minutes. Its tables below
 are kept as measured. After two production changes (`manifest.json`, `productionChanges`), every failed video was run
 again, plus one new 53-minute talk.
@@ -55,8 +57,7 @@ The 39-minute talk was tried again in that run and failed again, differently: th
 cap and was cut off (`STRUCTURED_COMPLETION_TRUNCATED`). So this one optional step has now failed jobs in two ways after
 the fix (time limit, truncation).
 
-All test reels from every run are deleted; PostgreSQL, storage and production Qdrant hold nothing for them. Homelab disk
-stayed at 47-48 Gi free (about 19 % used).
+All test reels from every run are deleted. See **Cleanup** below: the first storage check was wrong and was corrected.
 
 Tables: `table_rerun.csv` (every attempt), `table_rerun_summary.csv`.
 
@@ -159,15 +160,43 @@ is the worst case: players that seek to the next keyframe would differ.
 
 ## Cleanup
 
-`cleanup.json`: 30 of 30 reels matched the title prefix, tag and owner; API delete returned 200 for all, `index.delete_reel`
-was sent for each, all 30 source files in R2 were deleted by exact key, and nothing was left in PostgreSQL (rows,
-attempts, documents, live projections, open tasks). A read-only R2 listing of `reels/<reelId>/` found no objects for any of the
-30. A read-only exact count in production Qdrant (collection `velora_reel_bge_m3_1024_v1`, filter on the indexed `reelId` payload key, run inside the indexer container) found 0 points for all 30 reels. Four HLS master URLs (long talks) still answered 200 on the CDN right after deletion although their origin
-objects are gone; that is edge cache, so `allClean` in the file is false while `allCleanOrigin` is true. The isolated
-stack was removed (containers, volume, network, RabbitMQ image). The Qdrant image is shared with another local stack and was kept.
-The downloaded videos (2.0 GB, outside the repo) were kept so the run can be repeated; `videos.cjs` fetches them again.
+**Correction.** Earlier versions of these notes said storage held nothing for the test reels. That was wrong. The check listed
+`reels/<reelId>/`, but an upload's renditions, thumbnail, transcription audio and frames sit under the media key without its
+extension (`reels/<userId>/<fileId>/`). 18,023 objects (11.6 GB for the 14 reels first listed) from 15 test reels were still
+there. They were deleted on 2026-12-11 with `cleanup.cjs --sweep-storage` (`storage_sweep.json`), which now also removes the
+media folder during a normal cleanup. The `r2PrefixCheck` entries in the `cleanup.json` files are annotated.
 
-The probe and count scripts copied into the indexer container were removed afterwards.
+State after that, checked for all 68 test reel ids (67 deleted through the API with a cleanup record, 1 from an aborted run
+whose record was lost and which was verified absent):
+
+- Content database: no `Reel` row, no title starting `[paper-test]`.
+- Indexing database: no documents, chunks, sections, scenes, attempts or checkpoints found by reel or attempt id.
+- Qdrant (production collection): 0 points for the 68 ids.
+- Storage: 0 objects under `reels/<reelId>/`, under each media folder, at each source key and under each semantic-bundle
+  prefix. No other upload folder written in the test window remains under the test account. A CDN edge may still serve a
+  cached copy until it expires.
+
+**What is left**, on purpose or not removable per reel:
+
+- Bookkeeping rows the application keeps for deleted reels: content `OutboxEvent` 204 and `ReelMediaAttemptLease` 68;
+  indexing `VectorReelState` 68, `VectorProjectionTask` 96, `VectorProjection` 48 (revoked), `ReelIndexQualityReview` 11.
+- 19 messages in `reel_index_long_dlq` from failed test jobs (not purged).
+- The frame-analysis cache (`reel-indexing/visual-analysis-cache/`) is keyed by content, not by reel. 1,648 objects (0.8 MB)
+  were written during the test window, possibly including other work, and were not deleted.
+- The Aiven user and AI databases were not checked.
+
+The side stack ran only on the laptop: containers, volume and network removed; the RabbitMQ (252 MB) and Postgres 18
+(about 450 MB) images it pulled were removed; the Qdrant image existed before. Volume size was not measured.
+
+## Production changes and incidents
+
+No fault was injected on any production component. Production was changed, each time with the owner's approval: hand patches
+to `ai-service` and the long indexer, one `.env` line, and on 2026-12-11 the merge of PR #146 (`fb0d1cd6`) to `master`.
+
+That release **failed and was not deployed**. The deploy's smoke check needs every `node-exporter` target up, and
+`homelab-2` had been offline since 2026-12-09. The automatic rollback restored the previous images but recreated both
+indexers without the Qdrant overlay, so indexing could not reach Qdrant for about 5 minutes (no jobs were queued; dead-letter
+counts did not change). The overlay was re-applied. Any further release will fail the same way while `homelab-2` is offline.
 
 ## Root cause of the first run's long-lane failures
 

@@ -38,6 +38,15 @@ run() (
   wait_for_prometheus_target node-exporter node-exporter
 )
 
+# The promtool test in infra/monitoring/prometheus/tests/smoke-node-exporter.test.yml evaluates this
+# exact expression against a stale pre-label series, so the script must still send it.
+expected='query=up{job=\"${job}\", host_optional!=\"true\"} and on(instance) (count_over_time(up{job=\"${job}\", host_optional!=\"true\"}[20s]) > 0)'
+grep -Fq -- "$expected" scripts/ops/check-monitoring-stack.sh \
+  || { echo "FAIL: the smoke query no longer matches the promtool-tested expression" >&2; exit 1; }
+grep -Fq 'up{job="node-exporter", host_optional!="true"} and on(instance) (count_over_time(up{job="node-exporter", host_optional!="true"}[20s]) > 0)' \
+  infra/monitoring/prometheus/tests/smoke-node-exporter.test.yml \
+  || { echo "FAIL: promtool test does not use the smoke expression" >&2; exit 1; }
+
 run >/dev/null 2>&1 || { echo "FAIL: an offline optional node blocked the smoke check" >&2; exit 1; }
 if FAKE_REQUIRED_DOWN=1 run >/dev/null 2>&1; then
   echo "FAIL: a required node that is down did not block the smoke check" >&2; exit 1

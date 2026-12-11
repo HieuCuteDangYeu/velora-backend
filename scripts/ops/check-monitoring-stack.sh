@@ -24,13 +24,17 @@ wait_for_prometheus_target() {
     # Targets labelled host_optional="true" (a standby machine that may be off,
     # see infra/monitoring/prometheus/prometheus.yml) do not block a release;
     # the VeloraHostDown alert still reports them.
+    # The same filter sits on both sides of "and on(instance)": after Prometheus is recreated
+    # with a new label, the old unlabelled series of that target answers for five minutes with
+    # its last value (0), and the new series would otherwise let it through the instance match
+    # (infra/monitoring/prometheus/tests/smoke-node-exporter.test.yml).
     # Every target that is still being scraped must be UP, so a job may have
     # several replicas. The 20 s window drops a target that is no longer scraped,
     # for example the old static address after a job switches to DNS discovery:
     # it would otherwise linger for five minutes with its last value, 0.
     response="$(
       curl --fail --silent --show-error --get \
-        --data-urlencode "query=up{job=\"${job}\", host_optional!=\"true\"} and on(instance) (count_over_time(up{job=\"${job}\"}[20s]) > 0)" \
+        --data-urlencode "query=up{job=\"${job}\", host_optional!=\"true\"} and on(instance) (count_over_time(up{job=\"${job}\", host_optional!=\"true\"}[20s]) > 0)" \
         "${PROMETHEUS_URL}/api/v1/query"
     )"
 

@@ -146,6 +146,12 @@ jobs:
             prom/prometheus:latest \
             test rules /etc/prometheus/tests/velora-replication.test.yml
 
+          docker run --rm \
+            --entrypoint /bin/promtool \
+            -v "$PWD/infra/monitoring/prometheus:/etc/prometheus:ro" \
+            prom/prometheus:latest \
+            test rules /etc/prometheus/tests/smoke-node-exporter.test.yml
+
           bash scripts/deploy/test-replication-probe.sh
 
       - name: Validate Grafana dashboard JSON

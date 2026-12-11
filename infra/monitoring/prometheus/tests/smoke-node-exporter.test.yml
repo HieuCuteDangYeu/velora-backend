@@ -1,0 +1,40 @@
+# The expression below is the one scripts/ops/check-monitoring-stack.sh sends for the
+# node-exporter job (scripts/deploy/test-smoke-optional-nodes.sh keeps the two in sync).
+#
+# A release recreates Prometheus with the new prometheus.yml. For up to five minutes the old
+# series of a target that has just gained a label (homelab-2 gaining host_optional) still
+# answers instant queries with its last value, 0, next to the new series. The check must
+# ignore both: the old series has no samples in the last 20 s and the new one is optional.
+evaluation_interval: 5s
+
+tests:
+  - name: an optional node that is down, and its stale pre-label series, do not block a release
+    interval: 5s
+    input_series:
+      - series: 'up{job="node-exporter",instance="node-exporter:9100",host="homelab"}'
+        values: '1x20'
+      # old series: scraped until 10 s, then replaced by the labelled one (no stale marker)
+      - series: 'up{job="node-exporter",instance="100.104.227.44:9100",host="homelab-2"}'
+        values: '0 0 0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'up{job="node-exporter",instance="100.104.227.44:9100",host="homelab-2",host_optional="true"}'
+        values: '_ _ _ 0x17'
+    promql_expr_test:
+      - expr: 'up{job="node-exporter", host_optional!="true"} and on(instance) (count_over_time(up{job="node-exporter", host_optional!="true"}[20s]) > 0)'
+        eval_time: 90s
+        exp_samples:
+          - labels: 'up{job="node-exporter",instance="node-exporter:9100",host="homelab"}'
+            value: 1
+
+  - name: a required node that is down still blocks
+    interval: 5s
+    input_series:
+      - series: 'up{job="node-exporter",instance="node-exporter:9100",host="homelab"}'
+        values: '0x20'
+      - series: 'up{job="node-exporter",instance="100.104.227.44:9100",host="homelab-2",host_optional="true"}'
+        values: '0x20'
+    promql_expr_test:
+      - expr: 'up{job="node-exporter", host_optional!="true"} and on(instance) (count_over_time(up{job="node-exporter", host_optional!="true"}[20s]) > 0)'
+        eval_time: 90s
+        exp_samples:
+          - labels: 'up{job="node-exporter",instance="node-exporter:9100",host="homelab"}'
+            value: 0

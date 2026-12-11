@@ -30,6 +30,12 @@ export interface TranscriptSection {
   summary?: string;
 }
 
+/** What the attempt row keeps as extractedMetadata: the metadata plus, when the AI step failed, why. */
+export interface StoredReelMetadata extends ExtractedReelMetadata {
+  metadataDegraded?: boolean;
+  metadataDegradedReason?: string;
+}
+
 export interface IndexJobCheckpoint {
   indexAttemptId: string;
   jobId: string;
@@ -42,7 +48,7 @@ export interface IndexJobCheckpoint {
   mergedTranscriptHash?: string;
   mergeAlgorithmVersion?: string;
   mergedSegments?: TranscriptSegment[];
-  extractedMetadata?: ExtractedReelMetadata;
+  extractedMetadata?: StoredReelMetadata;
   sections?: TranscriptSection[];
   chunks?: IndexChunkCheckpoint[];
   documentDrafts?: ReelEvidenceDocumentDraft[];

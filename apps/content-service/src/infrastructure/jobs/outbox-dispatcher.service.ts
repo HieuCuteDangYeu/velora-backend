@@ -10,6 +10,11 @@ import { ConfigService } from '@nestjs/config';
 
 const DEFAULT_SAFETY_SWEEP_MS = 60 * 60_000;
 const MIN_SAFETY_SWEEP_MS = 10 * 60_000;
+// Events can be created with a later nextAttemptAt (the evidence fallback waits 10 minutes). Nothing
+// wakes the dispatcher when that time arrives, so it looks for due events on this interval. The
+// claim query reads the (publishedAt, nextAttemptAt, createdAt) index, so an idle poll is cheap.
+const DEFAULT_DUE_POLL_MS = 30_000;
+const MIN_DUE_POLL_MS = 5_000;
 
 @Injectable()
 export class OutboxDispatcherService
@@ -24,6 +29,7 @@ export class OutboxDispatcherService
   private dispatchRequested = false;
   private dispatchTimer?: ReturnType<typeof setTimeout>;
   private safetySweepTimer?: ReturnType<typeof setInterval>;
+  private duePollTimer?: ReturnType<typeof setInterval>;
   private retryTimer?: ReturnType<typeof setTimeout>;
   private retryDueAt?: number;
 
@@ -34,6 +40,7 @@ export class OutboxDispatcherService
 
   onApplicationBootstrap(): void {
     this.scheduleSafetySweep();
+    this.scheduleDuePoll();
     this.requestDispatch('startup');
   }
 
@@ -47,6 +54,11 @@ export class OutboxDispatcherService
     if (this.safetySweepTimer) {
       clearInterval(this.safetySweepTimer);
       this.safetySweepTimer = undefined;
+    }
+
+    if (this.duePollTimer) {
+      clearInterval(this.duePollTimer);
+      this.duePollTimer = undefined;
     }
 
     if (this.retryTimer) {
@@ -137,6 +149,19 @@ export class OutboxDispatcherService
     this.logger.log(`Outbox safety sweep interval=${intervalMs}ms`);
   }
 
+  private scheduleDuePoll(): void {
+    const intervalMs = this.getDuePollMs();
+
+    this.duePollTimer = setInterval(() => {
+      // A dispatch that is running or queued already looks at everything that is due.
+      if (!this.dispatching && !this.dispatchScheduled) {
+        void this.dispatch('due-poll');
+      }
+    }, intervalMs);
+
+    this.logger.log(`Outbox due-time poll interval=${intervalMs}ms`);
+  }
+
   private scheduleRetry(delayMs: number): void {
     const normalizedDelayMs = Math.max(1000, Math.floor(delayMs));
     const dueAt = Date.now() + normalizedDelayMs;
@@ -169,6 +194,19 @@ export class OutboxDispatcherService
 
     if (!Number.isInteger(value) || value < MIN_SAFETY_SWEEP_MS) {
       return DEFAULT_SAFETY_SWEEP_MS;
+    }
+
+    return value;
+  }
+
+  private getDuePollMs(): number {
+    const value = Number(
+      this.configService.get<string>('OUTBOX_DUE_POLL_MS') ??
+        DEFAULT_DUE_POLL_MS,
+    );
+
+    if (!Number.isInteger(value) || value < MIN_DUE_POLL_MS) {
+      return DEFAULT_DUE_POLL_MS;
     }
 
     return value;

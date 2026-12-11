@@ -92,6 +92,8 @@ jobs:
           bash scripts/deploy/test-infra-validation-scope.sh
           bash scripts/deploy/test-image-cleanup-container-safety.sh
           bash scripts/deploy/test-deployment-metrics.sh
+          bash scripts/deploy/test-rollback-qdrant-overlay.sh
+          bash scripts/deploy/test-smoke-optional-nodes.sh
           bash scripts/deploy/test-turn-env-approval.sh
           bash scripts/deploy/test-mongo-compose-addition.sh
           bash scripts/deploy/test-mongo-shardsvr-migration.sh

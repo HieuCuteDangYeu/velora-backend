@@ -38,3 +38,32 @@ tests:
         exp_samples:
           - labels: 'up{job="node-exporter",instance="node-exporter:9100",host="homelab"}'
             value: 0
+
+  # The same expression is sent for the call-media job; its second node (velora-node-2) is optional.
+  - name: an optional call-media node that is down does not block a release, a required one does
+    interval: 5s
+    input_series:
+      - series: 'up{job="call-media",instance="call-media-1:3019"}'
+        values: '1x20'
+      - series: 'up{job="call-media",instance="call-media-2:3019",host_optional="true"}'
+        values: '0x20'
+    promql_expr_test:
+      - expr: 'up{job="call-media", host_optional!="true"} and on(instance) (count_over_time(up{job="call-media", host_optional!="true"}[20s]) > 0)'
+        eval_time: 90s
+        exp_samples:
+          - labels: 'up{job="call-media",instance="call-media-1:3019"}'
+            value: 1
+
+  - name: a required call-media node that is down still blocks
+    interval: 5s
+    input_series:
+      - series: 'up{job="call-media",instance="call-media-1:3019"}'
+        values: '0x20'
+      - series: 'up{job="call-media",instance="call-media-2:3019",host_optional="true"}'
+        values: '1x20'
+    promql_expr_test:
+      - expr: 'up{job="call-media", host_optional!="true"} and on(instance) (count_over_time(up{job="call-media", host_optional!="true"}[20s]) > 0)'
+        eval_time: 90s
+        exp_samples:
+          - labels: 'up{job="call-media",instance="call-media-1:3019"}'
+            value: 0

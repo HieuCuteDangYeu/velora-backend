@@ -44,6 +44,11 @@ scrape_configs:
       # infra/call-media-node/README.md.
       - targets:
           - 100.86.68.16:3019
+        labels:
+          # A second media node that may be off must not hold up a deploy of the homelab
+          # stack: the smoke check (scripts/ops/check-monitoring-stack.sh) skips targets
+          # labelled host_optional. VeloraCallMediaNodeDown still alerts when it is down.
+          host_optional: 'true'
     relabel_configs:
       # Keep the instance label readable in alerts and dashboards.
       - source_labels: [__address__]

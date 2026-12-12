@@ -60,6 +60,7 @@ import { HybridStructuredLlmAdapter } from '@ai/infrastructure/adapters/hybrid-s
 import { OllamaStructuredLlmAdapter } from '@ai/infrastructure/adapters/ollama-structured-llm.adapter';
 import { OllamaTextClient } from '@ai/infrastructure/adapters/ollama-text.client';
 import { OllamaToolCallingLlmAdapter } from '@ai/infrastructure/adapters/ollama-tool-calling-llm.adapter';
+import { CloudflareTranscriptionAdapter } from '@ai/infrastructure/adapters/cloudflare-transcription.adapter';
 import { GroqTranscriptionAdapter } from '@ai/infrastructure/adapters/groq-transcription.adapter';
 import { SharedReelEvidenceProbeAdapter } from '@ai/infrastructure/adapters/shared-reel-evidence-probe.adapter';
 import { RemoteEvidenceAnswerCheckAdapter } from '@ai/infrastructure/adapters/remote-evidence-answer-check.adapter';
@@ -271,7 +272,10 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
     },
     {
       provide: 'ITranscriptionService',
-      useClass: GroqTranscriptionAdapter,
+      useClass:
+        process.env.AI_TRANSCRIPTION_PROVIDER === 'cloudflare'
+          ? CloudflareTranscriptionAdapter
+          : GroqTranscriptionAdapter,
     },
     {
       provide: 'IVisionService',

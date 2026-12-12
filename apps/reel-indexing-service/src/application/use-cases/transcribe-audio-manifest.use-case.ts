@@ -98,13 +98,25 @@ export class TranscribeAudioManifestUseCase {
       1,
       5,
     );
+    const backoffMs = this.getPositiveInt(
+      'INDEX_SEGMENT_RETRY_BACKOFF_MS',
+      2_000,
+      0,
+      30_000,
+    );
     let lastError = 'Segment transcription failed';
 
-    for (
-      let attempt = segment.attemptCount;
-      attempt < maxAttempts;
-      attempt += 1
-    ) {
+    // Every delivery of the job gets the full attempt budget. The stored
+    // attemptCount keeps counting for the record but must not gate this loop:
+    // once one delivery had used all its attempts, the retry lane redelivered
+    // the job and every later delivery failed at once, without calling the
+    // provider, and with the default message instead of the real error. The
+    // job-level retry lanes bound the total. A pause that doubles between
+    // attempts gives a short network failure time to pass.
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      if (attempt > 0 && backoffMs > 0) {
+        await this.sleep(Math.min(30_000, backoffMs * 2 ** (attempt - 1)));
+      }
       await this.checkpoints.markAudioSegmentProcessing(
         job.indexAttemptId,
         segment.segmentNumber,
@@ -117,7 +129,7 @@ export class TranscribeAudioManifestUseCase {
         await this.checkpoints.completeAudioSegment({
           ...segment,
           status: 'COMPLETED',
-          attemptCount: attempt + 1,
+          attemptCount: segment.attemptCount + attempt + 1,
           transcriptText: result.text,
           transcriptSegments: result.segments,
           provider: result.provider ?? 'unknown',
@@ -185,6 +197,10 @@ export class TranscribeAudioManifestUseCase {
       },
     );
     await Promise.all(workers);
+  }
+
+  private sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   private getPositiveInt(

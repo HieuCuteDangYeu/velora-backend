@@ -120,3 +120,94 @@ describe('TranscribeAudioManifestUseCase stored transcripts', () => {
     expect(checkpoints.reuseStoredAudioSegments).not.toHaveBeenCalled();
   });
 });
+
+describe('TranscribeAudioManifestUseCase segment retries', () => {
+  const setSegment = (
+    checkpoints: ReturnType<typeof build>['checkpoints'],
+    segment: Partial<AudioSegmentCheckpoint>,
+  ) => checkpoints.listAudioSegments.mockResolvedValue([segment]);
+
+  afterEach(() => jest.useRealTimers());
+
+  it('retries a failing segment and succeeds on the third attempt', async () => {
+    const { useCase, ai, checkpoints } = build({
+      INDEX_SEGMENT_RETRY_BACKOFF_MS: '0',
+    });
+    ai.transcribeAudioKey
+      .mockRejectedValueOnce(new Error('fetch failed'))
+      .mockRejectedValueOnce(new Error('fetch failed'))
+      .mockResolvedValueOnce({ text: 'hello' });
+    await useCase.execute(job);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(3);
+    expect(checkpoints.completeAudioSegment).toHaveBeenCalledTimes(1);
+    expect(checkpoints.failAudioSegment).toHaveBeenCalledTimes(2);
+  });
+
+  it('pauses between attempts and doubles the pause each time', async () => {
+    jest.useFakeTimers();
+    const { useCase, ai } = build({ INDEX_SEGMENT_RETRY_BACKOFF_MS: '1000' });
+    ai.transcribeAudioKey
+      .mockRejectedValueOnce(new Error('fetch failed'))
+      .mockRejectedValueOnce(new Error('fetch failed'))
+      .mockResolvedValueOnce({ text: 'hello' });
+    const run = useCase.execute(job);
+    await jest.advanceTimersByTimeAsync(0);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(1);
+    await jest.advanceTimersByTimeAsync(999);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(1);
+    await jest.advanceTimersByTimeAsync(1);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(2);
+    await jest.advanceTimersByTimeAsync(1_999);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(2);
+    await jest.advanceTimersByTimeAsync(1);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(3);
+    await run;
+  });
+
+  it('fails with the real provider error once the attempts are used up', async () => {
+    const { useCase, ai } = build({ INDEX_SEGMENT_RETRY_BACKOFF_MS: '0' });
+    ai.transcribeAudioKey.mockRejectedValue(new Error('fetch failed'));
+    await expect(useCase.execute(job)).rejects.toThrow(
+      'Audio segment 0 failed: fetch failed',
+    );
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(3);
+  });
+
+  it('gives a redelivered job a fresh attempt budget for a segment that used all its attempts', async () => {
+    const { useCase, ai, checkpoints } = build({
+      INDEX_SEGMENT_RETRY_BACKOFF_MS: '0',
+    });
+    setSegment(checkpoints, {
+      ...pendingSegment,
+      status: 'FAILED',
+      attemptCount: 3,
+    });
+    await useCase.execute(job);
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(1);
+    expect(checkpoints.completeAudioSegment).toHaveBeenCalledTimes(1);
+  });
+
+  it('still stops after the attempt budget of that delivery, whatever the stored count', async () => {
+    const { useCase, ai, checkpoints } = build({
+      INDEX_SEGMENT_RETRY_BACKOFF_MS: '0',
+      INDEX_SEGMENT_MAX_ATTEMPTS: '2',
+    });
+    setSegment(checkpoints, {
+      ...pendingSegment,
+      status: 'FAILED',
+      attemptCount: 7,
+    });
+    ai.transcribeAudioKey.mockRejectedValue(new Error('upstream 503'));
+    await expect(useCase.execute(job)).rejects.toThrow(
+      'Audio segment 0 failed: upstream 503',
+    );
+    expect(ai.transcribeAudioKey).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves completed segments alone', async () => {
+    const { useCase, ai, checkpoints } = build({});
+    setSegment(checkpoints, { ...pendingSegment, status: 'COMPLETED' });
+    await useCase.execute(job);
+    expect(ai.transcribeAudioKey).not.toHaveBeenCalled();
+  });
+});

@@ -183,7 +183,7 @@ export class PrismaVectorProjectionRepository implements ISemanticPublication {
     if (vectors.size !== bundle.count)
       throw new Error('Semantic vector staging count mismatch');
     if (this.bundleCache.size >= 2)
-      this.bundleCache.delete(this.bundleCache.keys().next().value!);
+      this.bundleCache.delete(this.bundleCache.keys().next().value);
     this.bundleCache.set(projection.bundleSha256, vectors);
     return vectors;
   }
@@ -989,12 +989,16 @@ export class PrismaVectorProjectionRepository implements ISemanticPublication {
     });
   }
   async reconcile(): Promise<void> {
-    // Re-run obsolete-generation cleanup after bounded in-flight requests have settled.
+    // Re-run obsolete-generation cleanup after bounded in-flight requests have settled. Only for
+    // DELETE tasks created in the last hour: a task re-opened every 5 minutes for ever costs the
+    // worker (one task per second) more than it can do once a few hundred reels were deleted, and
+    // reels that are claimed last (highest reelId) are then never published (2026-12-12: 788
+    // revoked projections, 2.6 tasks/s needed).
     await this.prisma
       .$executeRaw`UPDATE "VectorProjectionTask" t SET "completedAt" = NULL, "availableAt" = now()
       FROM "VectorProjection" p WHERE p."reelId" = t."reelId" AND p."generation" = t."generation"
       AND t."completedAt" IS NOT NULL AND (
-        (t."operation" = 'DELETE' AND p."revoked" AND t."completedAt" < now() - interval '5 minutes') OR
+        (t."operation" = 'DELETE' AND p."revoked" AND t."completedAt" < now() - interval '5 minutes' AND t."createdAt" > now() - interval '1 hour') OR
         (t."operation" = 'UPSERT' AND NOT p."revoked" AND (p."readyAt" IS NULL OR NOT EXISTS (
           SELECT 1 FROM "VectorCollectionState" s WHERE s."collection" = p."readyCollection" AND s."epoch" = p."readyEpoch" AND s."fingerprint" = p."readyFingerprint"
         )))

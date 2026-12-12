@@ -169,6 +169,10 @@ scrape_configs:
           host_region: France
           host_provider: Contabo
           docker_port: '2375'
+          # Hosts mail, Langfuse, Loki and the second call-media node, not the homelab stack,
+          # so a deploy's smoke check (scripts/ops/check-monitoring-stack.sh) does not wait for it.
+          # VeloraHostDown still alerts when it is down.
+          host_optional: 'true'
       # Third server (the Windows laptop on the home LAN): the same agent stack
       # inside WSL2, see infra/windows-node/. Figures describe the WSL2 VM
       # (memory limit from .wslconfig, disk is the VM's virtual disk), not the

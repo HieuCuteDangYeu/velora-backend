@@ -1,0 +1,182 @@
+[
+ {
+  "file": "seg_000_56a5c6da_409.ogg",
+  "talk": "56a5c6da-625b-55e0-a919-647418670069",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 409,
+  "seconds": 300,
+  "bytes": 1205657,
+  "sha256": "209e91b133b45d4c85db3b25bbc4faf0b212bf0b4794390769d9e6e732bd7d6b"
+ },
+ {
+  "file": "seg_001_51a9f476_596.ogg",
+  "talk": "51a9f476-22d9-5844-ace2-a9078540bec5",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 596,
+  "seconds": 300,
+  "bytes": 1196424,
+  "sha256": "a59517a2575f2896c7e8eaa6d2e74ccd4c9491a2b17d738a755024fd533db665"
+ },
+ {
+  "file": "seg_002_669e8ad4_209.ogg",
+  "talk": "669e8ad4-d0a0-501d-aebd-c1a8c8423291",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 209,
+  "seconds": 300,
+  "bytes": 1213509,
+  "sha256": "cf2979962c934f8c31489fdac9f20ccb62a328f8d1357142d4187774ff5a6e7b"
+ },
+ {
+  "file": "seg_003_7668e889_929.ogg",
+  "talk": "7668e889-63d6-5dbe-8a5b-e81d54731b10",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 929,
+  "seconds": 300,
+  "bytes": 1190705,
+  "sha256": "e97309de8232655dc3541d146ce46ed4565cdd0180bc573fe1d2ede48e9dddd3"
+ },
+ {
+  "file": "seg_004_77078359_250.ogg",
+  "talk": "77078359-ac9b-4839-8b5b-bd4114903d1c",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 250,
+  "seconds": 300,
+  "bytes": 1215817,
+  "sha256": "46300b70e3737f6f712dcb8aa28bb9f74f7946c54d25e0837f312da41ebfb54c"
+ },
+ {
+  "file": "seg_005_5ef93193_1192.ogg",
+  "talk": "5ef93193-8ad9-4cb3-8804-548bbd6faf24",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 1192,
+  "seconds": 300,
+  "bytes": 1220541,
+  "sha256": "5d137937d4bfa434cb467ee735a049b1e75a032e6fd8252cd9b370b00222efcd"
+ },
+ {
+  "file": "seg_006_47606612_1468.ogg",
+  "talk": "47606612-c3c3-4a07-a2f5-fee3c83a6ddb",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 1468,
+  "seconds": 300,
+  "bytes": 1220051,
+  "sha256": "2da62e9a8c9bf1922210e250fc5e5d7f20226f1d1faef55f5176c40f5db8a96a"
+ },
+ {
+  "file": "seg_007_6f45a5e7_1029.ogg",
+  "talk": "6f45a5e7-d103-4011-b4d2-378c4f72a984",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 1029,
+  "seconds": 300,
+  "bytes": 1211523,
+  "sha256": "a6212a71e7061e39c21e3f18d0dda95af82951f87ce45b8c01ab92a86f0021d4"
+ },
+ {
+  "file": "seg_008_61ab92a1_2052.ogg",
+  "talk": "61ab92a1-92e5-56ff-9fa8-bb1156c73988",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 2052,
+  "seconds": 300,
+  "bytes": 1195570,
+  "sha256": "06e9498fe7f58f612458f8e3357efffec2c29aba149d8b1e73d50b2cca96a3ee"
+ },
+ {
+  "file": "seg_009_4e309838_611.ogg",
+  "talk": "4e309838-fedd-55f3-a48b-835c928cc1c0",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 611,
+  "seconds": 300,
+  "bytes": 1173360,
+  "sha256": "5243db3970dae51124b09f7d8792c4072ca84c27e00ac6b323e452d82d84daab"
+ },
+ {
+  "file": "seg_010_031fc5c8_2167.ogg",
+  "talk": "031fc5c8-09c3-5490-ad8e-3858d391763b",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 2167,
+  "seconds": 300,
+  "bytes": 1190766,
+  "sha256": "c1075ad1f8a8481f2f1886c8f80bc0377cd60f9407d826c292bebdc4a4b5ee61"
+ },
+ {
+  "file": "seg_011_1c7eab0e_2302.ogg",
+  "talk": "1c7eab0e-c799-49cd-b0f3-46acf5e1ab60",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 2302,
+  "seconds": 300,
+  "bytes": 1215991,
+  "sha256": "b3fca868b6fe7d72eccc0e5caea67fcc606041a6979104666ff6bf5eb5ea5668"
+ },
+ {
+  "file": "seg_012_252da3e6_2094.ogg",
+  "talk": "252da3e6-cdd0-42fe-8882-a0da51762d27",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 2094,
+  "seconds": 300,
+  "bytes": 1214774,
+  "sha256": "a2db0e03405d9d8c95007f7301a4ae5d91d7c36e531ab7fb57ff230a2303ca10"
+ },
+ {
+  "file": "seg_013_56a5c6da_38.ogg",
+  "talk": "56a5c6da-625b-55e0-a919-647418670069",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 38,
+  "seconds": 300,
+  "bytes": 1205990,
+  "sha256": "1ca1d3073cbdee55aa2707f22724ec03fa0003f90e1e9f5ad3fd0d589c34f3df"
+ },
+ {
+  "file": "seg_014_51a9f476_375.ogg",
+  "talk": "51a9f476-22d9-5844-ace2-a9078540bec5",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 375,
+  "seconds": 300,
+  "bytes": 1198888,
+  "sha256": "a100633f8402d351ead58aa696a1074cfcd3e24d9fe79ff6f2d4c6529dbf2df5"
+ },
+ {
+  "file": "seg_015_669e8ad4_270.ogg",
+  "talk": "669e8ad4-d0a0-501d-aebd-c1a8c8423291",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 270,
+  "seconds": 300,
+  "bytes": 1213664,
+  "sha256": "0bbb9588a7307b0b85bee9fe7d74b3ad974d233519417eaf9d2ee8a58d1c2e15"
+ },
+ {
+  "file": "seg_016_7668e889_1304.ogg",
+  "talk": "7668e889-63d6-5dbe-8a5b-e81d54731b10",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 1304,
+  "seconds": 300,
+  "bytes": 1183144,
+  "sha256": "b03605fac8b28493f8dabfedfd566fa0d6837a0e908e08352018ec6a5ee5dcec"
+ },
+ {
+  "file": "seg_017_77078359_612.ogg",
+  "talk": "77078359-ac9b-4839-8b5b-bd4114903d1c",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 612,
+  "seconds": 300,
+  "bytes": 1186658,
+  "sha256": "8ed18751f1d89dbc5495167714d1458f9e2ff680b6982964c717f70df2e57e7f"
+ },
+ {
+  "file": "seg_018_5ef93193_1492.ogg",
+  "talk": "5ef93193-8ad9-4cb3-8804-548bbd6faf24",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 1492,
+  "seconds": 300,
+  "bytes": 1219481,
+  "sha256": "4436b8613db4fe1b6c8ed41fd7f93c4e2eea72742c5de2e5a4f40d6384c2c89a"
+ },
+ {
+  "file": "seg_019_47606612_1475.ogg",
+  "talk": "47606612-c3c3-4a07-a2f5-fee3c83a6ddb",
+  "conference": "36C3: Resource Exhaustion",
+  "startSeconds": 1475,
+  "seconds": 300,
+  "bytes": 1219966,
+  "sha256": "f7072554a7cda5f9d41953e998420672d96f06ea68299064af15186cd8da1a57"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "startedAt": "2026-12-12T09:59:57.915Z",
+ "seconds": 240,
+ "threw": null,
+ "sections": 5,
+ "degraded": {
+  "reason": "Error\n    at _super (/home/hieucutedangyeu/Documents/microservices-boilerplate/microservices-boilerplate/node_modules/.pnpm/rxjs@7.8.2/node_modules/rxjs/src/internal/util/createErrorClass.ts:13:22)\n    at new TimeoutErrorImpl (/home/hieucutedangyeu/Documents/microservices-boilerplate/microservices-b",
+  "failedCalls": 2,
+  "skippedCalls": 4
+ },
+ "metadata": {
+  "title": "[paper-test] talk",
+  "tags": [
+   "paper-test"
+  ]
+ },
+ "sectionsReturned": 5,
+ "sectionsWithSummary": 5,
+ "pass": true
+}

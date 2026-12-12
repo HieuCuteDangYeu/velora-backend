@@ -118,10 +118,16 @@ NODE
   return 1
 }
 
+# Loki runs on velora-node-2, which is optional for a release (mail, Langfuse, Loki). A Loki that
+# cannot be reached at all (connection refused or timed out, curl exit 7 or 28) is reported as a
+# warning and the two Loki steps are skipped; a Loki that answers but is not ready still fails.
+LOKI_SKIPPED=0
 wait_for_loki_ready() {
-  local attempt
+  local attempt rc
   for ((attempt = 1; attempt <= TARGET_RETRY_ATTEMPTS; attempt += 1)); do
-    if curl --fail --silent --show-error --connect-timeout 3 --max-time 5 "${LOKI_URL}/ready" >/dev/null 2>&1; then
+    rc=0
+    curl --fail --silent --show-error --connect-timeout 3 --max-time 5 "${LOKI_URL}/ready" >/dev/null 2>&1 || rc=$?
+    if [ "$rc" = "0" ]; then
       echo "      Loki is ready"
       return 0
     fi
@@ -131,11 +137,20 @@ wait_for_loki_ready() {
     fi
   done
 
+  if [ "$rc" = "7" ] || [ "$rc" = "28" ]; then
+    echo "      WARNING: Loki is unreachable (${LOKI_URL}/ready, curl exit ${rc}); velora-node-2 is optional, skipping the Loki checks" >&2
+    LOKI_SKIPPED=1
+    return 0
+  fi
   echo "      Loki did not become ready after ${TARGET_RETRY_ATTEMPTS} attempts (${LOKI_URL}/ready)" >&2
   return 1
 }
 
 check_loki_from_monitoring_service() {
+  if [ "$LOKI_SKIPPED" = "1" ]; then
+    echo "      skipped: Loki is unreachable and velora-node-2 is optional"
+    return 0
+  fi
   if docker compose exec -T monitoring-service node <<'NODE'
 const url = `${process.env.LOKI_URL || 'http://100.86.68.16:3100'}/ready`;
 fetch(url, { signal: AbortSignal.timeout(5000) })

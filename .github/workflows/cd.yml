@@ -493,7 +493,12 @@ jobs:
       needs.build-and-push-node2-images.result == 'success'
     runs-on: ubuntu-24.04
     steps:
+      # velora-node-2 hosts mail, Langfuse, Loki and a second call-media node, no part of the homelab
+      # stack depends on it. If it is unreachable the release is still promoted; the warning below
+      # keeps the missed rollout visible and node-2 must be rolled out again once it is back.
       - name: Roll out mail and media workers on velora-node-2
+        id: rollout
+        continue-on-error: true
         env:
           TARGET_SHA: ${{ needs.prepare-release.outputs.target_sha }}
           NODE2_SSH_KEY: ${{ secrets.NODE2_DEPLOY_SSH_KEY }}
@@ -509,3 +514,7 @@ jobs:
             -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
             -o ConnectTimeout=20 -o ServerAliveInterval=15 \
             velora-deploy@144.91.101.1 "deploy ${TARGET_SHA}"
+
+      - name: Warn that velora-node-2 was not updated
+        if: steps.rollout.outcome == 'failure'
+        run: echo "::warning title=velora-node-2 not updated::The node-2 rollout failed (host unreachable?). The homelab release is unaffected; roll node-2 out again when it is back."

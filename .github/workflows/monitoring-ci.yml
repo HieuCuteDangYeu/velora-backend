@@ -153,6 +153,7 @@ jobs:
             test rules /etc/prometheus/tests/smoke-node-exporter.test.yml
 
           bash scripts/deploy/test-replication-probe.sh
+          bash scripts/deploy/test-smoke-loki-optional.sh
 
       - name: Validate Grafana dashboard JSON
         run: for f in infra/monitoring/grafana/dashboards/*.json; do jq -e . "$f" >/dev/null; done

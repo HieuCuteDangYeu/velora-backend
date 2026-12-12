@@ -47,7 +47,13 @@ All 160 requests succeeded; with 40 per arm the 95 % Wilson interval for 40/40 i
 - **Isolated stack** removed: containers, volume, network, the pulled PostgreSQL 18 and RabbitMQ images; the disposable password file was shredded.
 - The homelab temp copy of the audio segments in the ai-service container was removed (needed root); no credentials were printed or stored; the comparison used the container's own environment.
 
-## 6. Not done yet
+## 6. Deploy of the fixes (2026-12-12)
 
-- **Deploy of d6cc4064.** CD built and promoted the images, but `deploy-node2` failed (SSH to the France VPS timed out) and the homelab controller did not deploy: `deployed-sha` is still 0ef9b6e7. The controller's pending state says the monitoring smoke check failed: `call-media-2:3019` (on node-2, scraped over Tailscale) is down, and node-2 does not answer on its public or Tailscale address. Nothing was bypassed.
-- **Freshness re-run on the fixed build**, **provider switch in production** and the **live rollback drill** wait for that.
+PR #149 merged as d6cc4064 but did not deploy: velora-node-2 (France VPS; mail, Langfuse, Loki, second call-media node) was unreachable on SSH and Tailscale, `deploy-node2` failed, and the homelab smoke check failed on `call-media-2` (d6cc4064), then on node-2's node-exporter (a42f29c1, after #150 made call-media-2 optional). Both releases rolled back; the rollback itself reported "failed" (the containers kept running from the `velora-rollback/*` tags, with the same image ids as before, no unhealthy container, public gateway answering). #151 (dd5cae09) made node-2 optional in the pipeline (rollout step non-blocking with a warning, node-exporter target `host_optional`, Loki steps skip when Loki cannot be reached at all). dd5cae09 deployed at 12:36Z. One CD run failed once on a `toomanyrequests` from public.ecr.aws and succeeded on rerun of the failed jobs. After the deploy: `ai-service` and both indexers run the CI images (image ids equal the Docker Hub digests, retry setting present in the indexer bundle), indexers are on the Qdrant overlay pinned to dd5cae09 and `ensure-reel-indexing-qdrant --check` is ok. Transcription is still Groq. Node-2 has not been rolled out and is still unreachable at the time of writing. Gate weakening to state in the paper's limitations: while node-2 is down, a release is no longer checked against node-2 metrics or Loki.
+
+## 7. Not done yet
+
+- **Freshness re-run on the fixed build** (about 7 to 9 h, writes `[paper-test]` reels to production): not started, needs approval. Without it the retry fix is covered by unit tests only, not re-measured.
+- **Provider switch in production** (Cloudflare): not done, needs approval.
+- **Live rollback drill**: not done. The two real rollbacks above are evidence about the controller (they ran, restored the same image ids, and reported "failed" even though the stack stayed healthy), not a drill of the Qdrant-overlay rollback fix.
+- **Node-2 rollout** after it returns.

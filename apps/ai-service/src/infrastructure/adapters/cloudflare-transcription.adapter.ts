@@ -36,6 +36,10 @@ interface CloudflareTranscriptionResponse {
 
 type TimedItem = { id: number; start: number; end: number; text: string };
 
+// Detected language (code or name) of scripts that put no spaces between words.
+const UNSPACED_LANGUAGE =
+  /^(zh|ja|th|lo|km|my|yue|chinese|japanese|thai|lao|khmer|burmese)/iu;
+
 const finite = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
@@ -142,13 +146,18 @@ export class CloudflareTranscriptionAdapter implements ITranscriptionService {
       );
     }
 
-    const { words, segments } = this.timedItems(payload.result.segments);
+    const detected = payload.result.transcription_info?.language?.trim();
+    const { words, segments } = this.timedItems(
+      payload.result.segments,
+      !UNSPACED_LANGUAGE.test(
+        detected ?? this.config.get<string>('AI_TRANSCRIPTION_LANGUAGE') ?? '',
+      ),
+    );
     const timed = removeStretchedSignOffs(words, payload.result.text ?? '');
     const text = stripTranscriptionArtifactsFromText(timed.text);
     const cleaned = removeTranscriptionArtifacts(
       words.length > 0 ? timed.words : segments,
     );
-    const detected = payload.result.transcription_info?.language?.trim();
     return {
       text,
       detectedLanguage: detected ? detected.toLowerCase() : undefined,
@@ -180,7 +189,14 @@ export class CloudflareTranscriptionAdapter implements ITranscriptionService {
     }
   }
 
-  private timedItems(value: unknown): {
+  // Whisper starts every word with a space (" of"); a token without one continues the previous word
+  // ("-one", ".com", ",200", "'s"). Dropping that space made "twenty-one" two words, and the index
+  // validator then rejected the section whose evidence read "twenty -one". Languages written without
+  // spaces keep one entry per token.
+  private timedItems(
+    value: unknown,
+    joinUnspaced: boolean,
+  ): {
     words: TimedItem[];
     segments: TimedItem[];
   } {
@@ -199,9 +215,18 @@ export class CloudflareTranscriptionAdapter implements ITranscriptionService {
         });
       }
       if (!Array.isArray(item.words)) continue;
+      let first = true;
       for (const word of item.words as CloudflareWord[]) {
-        const spoken = typeof word?.word === 'string' ? word.word.trim() : '';
+        const raw = typeof word?.word === 'string' ? word.word : '';
+        const spoken = raw.trim();
         if (finite(word?.start) && finite(word?.end) && spoken) {
+          const previous = words[words.length - 1];
+          if (joinUnspaced && !first && previous && !/^\s/u.test(raw)) {
+            previous.text += spoken;
+            previous.end = word.end;
+            continue;
+          }
+          first = false;
           words.push({
             id: words.length,
             start: word.start,

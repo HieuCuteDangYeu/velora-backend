@@ -88,14 +88,14 @@ describe('CloudflareTranscriptionAdapter', () => {
               text: 'hello world',
               words: [
                 { word: ' hello', start: 0.1, end: 0.35 },
-                { word: 'world', start: 0.55, end: 0.9 },
+                { word: ' world', start: 0.55, end: 0.9 },
               ],
             },
             {
               start: 1,
               end: 2,
               text: 'again',
-              words: [{ word: 'again', start: 1.1, end: 1.5 }],
+              words: [{ word: ' again', start: 1.1, end: 1.5 }],
             },
           ],
         },
@@ -115,6 +115,104 @@ describe('CloudflareTranscriptionAdapter', () => {
       version: 'cf-test-v1',
       wordCount: 3,
     });
+  });
+
+  it('joins tokens that carry no leading space onto the previous word', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue(
+      reply({
+        success: true,
+        result: {
+          text: 'twenty-one years at example.com for 1,200 dollars',
+          transcription_info: { language: 'en' },
+          segments: [
+            {
+              start: 0,
+              end: 3,
+              text: 'twenty-one years at example.com for 1,200 dollars',
+              words: [
+                { word: ' twenty', start: 0, end: 0.4 },
+                { word: '-one', start: 0.4, end: 0.6 },
+                { word: ' years', start: 0.6, end: 1 },
+                { word: ' at', start: 1, end: 1.2 },
+                { word: ' example', start: 1.2, end: 1.7 },
+                { word: '.com', start: 1.7, end: 2 },
+                { word: ' for', start: 2, end: 2.2 },
+                { word: ' 1', start: 2.2, end: 2.4 },
+                { word: ',200', start: 2.4, end: 2.7 },
+                { word: ' dollars', start: 2.7, end: 3 },
+              ],
+            },
+          ],
+        },
+      }),
+    );
+    const result = await adapter().transcribeAudio(Buffer.from('a'));
+    expect(result.segments?.map((item) => item.text)).toEqual([
+      'twenty-one',
+      'years',
+      'at',
+      'example.com',
+      'for',
+      '1,200',
+      'dollars',
+    ]);
+    expect(result.segments?.[0]).toMatchObject({ start: 0, end: 0.6 });
+    expect(result.segments?.map((item) => item.id)).toEqual([
+      0, 1, 2, 3, 4, 5, 6,
+    ]);
+  });
+
+  it('never joins the first word of a segment onto the previous segment', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue(
+      reply({
+        success: true,
+        result: {
+          text: 'one two',
+          transcription_info: { language: 'en' },
+          segments: [
+            {
+              start: 0,
+              end: 1,
+              text: 'one',
+              words: [{ word: ' one', start: 0, end: 1 }],
+            },
+            {
+              start: 1,
+              end: 2,
+              text: 'two',
+              words: [{ word: 'two', start: 1, end: 2 }],
+            },
+          ],
+        },
+      }),
+    );
+    const result = await adapter().transcribeAudio(Buffer.from('a'));
+    expect(result.segments?.map((item) => item.text)).toEqual(['one', 'two']);
+  });
+
+  it('keeps one entry per token for languages written without spaces', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue(
+      reply({
+        success: true,
+        result: {
+          text: '你好世界',
+          transcription_info: { language: 'zh' },
+          segments: [
+            {
+              start: 0,
+              end: 2,
+              text: '你好世界',
+              words: [
+                { word: '你好', start: 0, end: 1 },
+                { word: '世界', start: 1, end: 2 },
+              ],
+            },
+          ],
+        },
+      }),
+    );
+    const result = await adapter().transcribeAudio(Buffer.from('a'));
+    expect(result.segments?.map((item) => item.text)).toEqual(['你好', '世界']);
   });
 
   it('falls back to coarse segments when the response has no word times', async () => {

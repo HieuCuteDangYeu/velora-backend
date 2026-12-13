@@ -80,3 +80,7 @@ Groq arm: 33 reels, `allClean`. Cloudflare arm: 31 reels (30 recorded plus the s
 - **Node-2 rollout** after it returns; until then releases are not checked against node-2 metrics or Loki.
 - **Retry fix against a real Groq failure**: not exercised (unit tests and the fault trials only).
 - `metadataDegradedReason` is a stack-trace string for timeouts (observation only).
+
+## 10. Transcription provider and retrieval (2026-12-13)
+
+Follow-up to section 7: the same Groq-vs-Cloudflare question measured on retrieval quality, with 17 videos re-uploaded per arm and 181 questions. Overall retrieval is a tie; Vietnamese is worse on Groq (diacritics dropped in some segments), and Cloudflare loops on two short Vietnamese videos. Details, tables and limits: `eval/results/transcription/20261213T0710Z-retrieval/NOTES.md`. The run found two more bugs, both fixed and live (Cloudflare glued word tokens, PR #153; merge tie-order, PR #154). Production was switched back to Groq for the second arm and left there.

@@ -59,3 +59,9 @@ Recall@5 is lower on Groq in all four configurations and the interval excludes z
 - 17 videos, 6 languages; per-language cells are small (8 to 20 rows beyond English).
 - The Cloudflare arm ran with the glued-token fix; Groq ran after the homelab was switched back with identical indexer images (67679ba0) and ai-service image (d45fa780).
 - Latency and cost are not part of this comparison. Freshness (earlier run, NOTES.md section 7 of the 5c results) was a tie.
+
+## State after the run
+
+- All 42 test reels (25 Cloudflare arm incl. failed and glued-token ones, 17 Groq arm) were deleted with `eval/streaming/cleanup.cjs --prefix '[IT:tr-' --tag bench-diverse-v1 --r2-env <file> --apply`: Reel rows, index rows, Qdrant points (projection DELETE tasks completed), HLS and source objects in R2. Checked afterwards: no `[IT:tr-` reel in the content DB, 49 older `bench-diverse-v1` reels untouched, no open projection task, both of my dead-letter messages (failed uploads) purged from `reel_index_long_dlq`. One unrelated message (a 3 December "Pet Chat Group" reel) remains in `reel_index_short_dlq`.
+- Production transcription provider after the experiment: Groq (env restored from the backup taken before the Cloudflare switch; ai-service image d45fa780, indexers 67679ba0). Cloudflare stays available through `AI_TRANSCRIPTION_PROVIDER=cloudflare` + `INDEX_TRANSCRIPTION_PROVIDER=cloudflare`.
+- The eval cannot be re-run on these reels (deleted); the raw per-case results and stored transcripts are in this folder.

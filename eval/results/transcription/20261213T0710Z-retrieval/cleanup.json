@@ -1,0 +1,729 @@
+{
+  "dryRun": false,
+  "titlePrefixMatches": 42,
+  "ownedByTestUser": 42,
+  "notOurs": 0,
+  "recordedByRun": 0,
+  "strayNotRecorded": 42,
+  "reels": [
+    {
+      "reelId": "6cacdd10-4c83-4614-9e4a-a60d2be7b915",
+      "title": "[IT:tr-groq] Je Découvre la Street-Food Grecque (En Grèce) 🇬🇷 #14",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 234  - \u001b[39m12/13/2026, 4:39:37 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/35e817f8-4d6c-4009-b29b-8773569dab01.mp4",
+      "mediaObjectsDeleted": 1197,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "c79dcd52-3589-471d-b0f1-72f3601846ba",
+      "title": "[IT:tr-cloudflare] Mastering Omelette Making: Country Style & Traditional Techniques! #10",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 249  - \u001b[39m12/13/2026, 4:39:46 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/f189b138-ad09-4ee1-8ba1-c4eb07ad3622.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "0bd4e0de-2ce8-4307-ab63-dd065173a39b",
+      "title": "[IT:tr-cloudflare-b] NIHPAP Lecture, pt 5: The Policy & eRA Commons #3",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 265  - \u001b[39m12/13/2026, 4:39:51 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/83c9feee-7a3f-4028-b95d-cf802f75843e.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "f6108b27-7619-4684-acb1-864118b440c9",
+      "title": "[IT:tr-cloudflare] Creative Commons: How to apply CC licenses and use CC licensed works #1",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 280  - \u001b[39m12/13/2026, 4:39:57 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/8bae059f-79ec-4a93-b174-703071c9284f.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "96f06d52-3929-454e-9cf6-54fe51d50d86",
+      "title": "[IT:tr-cloudflare] Phỏng vấn Vũ Linh: Tại sao Vũ Linh lại theo con đường cổ nhạc? #7",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 295  - \u001b[39m12/13/2026, 4:40:00 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/ed914db3-9d0d-4a92-81d6-8738ea5385ec.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "657a5a7d-13f8-4f37-ad05-5ea3c3150896",
+      "title": "[IT:tr-cloudflare-b] IELTS Speaking Test- Perfect Band 9 [+ Free Speaking PDF] #9",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 310  - \u001b[39m12/13/2026, 4:40:06 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/3ebe571c-52f6-47a7-8037-ed3b3a65a904.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "55f1c415-e8ab-405f-9309-3350f8ebe37b",
+      "title": "[IT:tr-groq] C3S Repertoire Screencast (end of 2018, english version) #2",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 325  - \u001b[39m12/13/2026, 4:40:10 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/7eea57c6-f8c0-43bf-bbb1-f4fce72b2d1d.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "5c16a865-3dfc-4813-a57e-762de006d9f5",
+      "title": "[IT:tr-cloudflare] The Grateful Dead's Thanksgiving Massacre: The Fight Over the Tapes #6",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 340  - \u001b[39m12/13/2026, 4:40:14 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":false}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/f950bc99-8c71-4474-bdd4-72326a613d13.mp4",
+      "mediaObjectsDeleted": 1005,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "31db5b93-92e9-4c4d-8e81-59ae6fae0c02",
+      "title": "[IT:tr-groq] IELTS Speaking Test- Perfect Band 9 [+ Free Speaking PDF] #15",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 355  - \u001b[39m12/13/2026, 4:40:21 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/23756596-198a-4941-aecc-1bd23dfd505c.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "ede126a7-4a3a-44f5-a211-74eacb3c83a7",
+      "title": "[IT:tr-cloudflare] C3S Repertoire Screencast (end of 2018, english version) #2",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 370  - \u001b[39m12/13/2026, 4:40:25 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/d4de2da8-1fb6-407a-bd7e-b1abafb17655.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "e1d53a27-9693-40bc-b575-58c33331975d",
+      "title": "[IT:tr-groq] Baltasar Garzón - Conferencia \"Ética, conflicto y Derecho Internacional\" #5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 385  - \u001b[39m12/13/2026, 4:40:30 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/8fbcd569-4927-4c47-83df-49907f7aa71a.mp4",
+      "mediaObjectsDeleted": 2524,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "8a8b21ef-46ef-4c4f-86ee-95e8653fab81",
+      "title": "[IT:tr-cloudflare-b] Je Découvre la Street-Food Grecque (En Grèce) 🇬🇷 #8",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 400  - \u001b[39m12/13/2026, 4:40:41 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/8e0593a8-927d-47a3-b6fd-6a858a3e4823.mp4",
+      "mediaObjectsDeleted": 1197,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "8d0a7b45-c27a-401b-8ecf-8e969f5e03df",
+      "title": "[IT:tr-cloudflare] الأرجنتين 7 - 0 كوستاريكا | مبارة ودية | 18 نوفمبر 2026 #12",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 415  - \u001b[39m12/13/2026, 4:40:49 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/da5a5f09-dc33-478e-9c6d-5396ea0b1a21.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "27afc306-fca6-4351-9e0e-ff57983555f3",
+      "title": "[IT:tr-groq] Creative Commons: How to apply CC licenses and use CC licensed works #1",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 431  - \u001b[39m12/13/2026, 4:40:54 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/ae3b5ea6-219e-4efd-a5bb-ff47ca591100.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "39e2364b-ff7d-4a77-82d7-6ec3633ea7d8",
+      "title": "[IT:tr-cloudflare] lần đầu đặt chân đến cappadocia (a cappadocia i didnt expect) | travel vlog #3",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 446  - \u001b[39m12/13/2026, 4:40:58 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/b7eff305-1f1e-4d0f-91c5-3edfe724eb2e.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "c6949450-ff70-462c-8700-928244ec9486",
+      "title": "[IT:tr-cloudflare] Ông Nguyễn Cao Kỳ chia sẻ về ngày đi và ngày về Việt Nam #8",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 461  - \u001b[39m12/13/2026, 4:41:02 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/995b3db9-d9dc-4538-995d-b45f650f2ed2.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "a24c768b-67a7-465e-91e8-2fea96316f50",
+      "title": "[IT:tr-groq] Ông Nguyễn Cao Kỳ chia sẻ về ngày đi và ngày về Việt Nam #8",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 476  - \u001b[39m12/13/2026, 4:41:07 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/39d0e4bd-f639-4bec-84a0-4152a98398f1.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "55bc6fad-705e-42c4-8a2d-0bdecc9ad7f7",
+      "title": "[IT:tr-groq] Ông Phạm Nhật Vượng nói về con đường Vingroup đang đi #16",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 492  - \u001b[39m12/13/2026, 4:41:12 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/45e493a0-39e3-47b3-be90-5f9c9e4eb2ad.mp4",
+      "mediaObjectsDeleted": 1687,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "fdf6ebb9-5a6d-4aed-8b1f-4629ca801499",
+      "title": "[IT:tr-cloudflare] NIHPAP Lecture, pt 5: The Policy & eRA Commons #4",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 507  - \u001b[39m12/13/2026, 4:41:22 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/41e0cdfe-2120-4ffa-8b72-9a18499f63ac.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "bb6a95be-5da3-480b-b5ea-c70c869cb2ac",
+      "title": "[IT:tr-groq] lần đầu đặt chân đến cappadocia (a cappadocia i didnt expect) | travel vlog #3",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 522  - \u001b[39m12/13/2026, 4:41:25 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/84dd27be-346d-442a-a5c1-3102991a2b52.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "05957b4e-b65f-4108-8feb-933616e7b3cf",
+      "title": "[IT:tr-cloudflare-b] Baltasar Garzón - Conferencia \"Ética, conflicto y Derecho Internacional\" #4",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 537  - \u001b[39m12/13/2026, 4:41:31 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/6777a92d-ab4a-4b66-9eb1-fb90fe5d8598.mp4",
+      "mediaObjectsDeleted": 2524,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "afc77e86-6867-479c-a649-7d73ad754975",
+      "title": "[IT:tr-groq] How To Make Soft Layered Roti | Paratha #recipe #9",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 552  - \u001b[39m12/13/2026, 4:41:42 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/a596fe83-12ce-4c57-8810-c983c083ac14.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "4a7cb56e-2248-429b-9d3d-d9ac89bc6227",
+      "title": "[IT:tr-cloudflare] How To Make Soft Layered Roti | Paratha #recipe #9",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 567  - \u001b[39m12/13/2026, 4:41:46 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/327b56ef-2245-445b-85d7-b877a91d5247.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "d2400dd5-1dab-4bdb-991e-786ba079a1b9",
+      "title": "[IT:tr-cloudflare-b] C3S Repertoire Screencast (end of 2018, english version) #2",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 582  - \u001b[39m12/13/2026, 4:41:50 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/85c03640-7f96-4b99-b267-77f333f225c9.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "78e154d8-37e2-4206-aea4-c95538f622e2",
+      "title": "[IT:tr-groq] Korean Conversation with John | 이렇게 귀하신 분이 ③ #17",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 597  - \u001b[39m12/13/2026, 4:41:54 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/eba9d545-e5a2-4559-ad23-9e743e9dff69.mp4",
+      "mediaObjectsDeleted": 3270,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "625bbf50-e147-4695-9b0b-ccb1c046d4db",
+      "title": "[IT:tr-cloudflare-b] Ông Phạm Nhật Vượng nói về con đường Vingroup đang đi #10",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 612  - \u001b[39m12/13/2026, 4:42:08 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/9fc73e9d-2c08-4baa-b76f-e5f15726a620.mp4",
+      "mediaObjectsDeleted": 1687,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "80fedc4b-128d-4c8f-9ca3-f7d2f1263fb0",
+      "title": "[IT:tr-cloudflare-b] The Grateful Dead's Thanksgiving Massacre: The Fight Over the Tapes #5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 627  - \u001b[39m12/13/2026, 4:42:16 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":false}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/8097496e-c2a6-4db8-89c3-2424803d3ac5.mp4",
+      "mediaObjectsDeleted": 1005,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "5af16033-2b2f-4253-bc25-bb4df6f69e33",
+      "title": "[IT:tr-groq] NIHPAP Lecture, pt 5: The Policy & eRA Commons #4",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 642  - \u001b[39m12/13/2026, 4:42:24 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/177ac831-cb27-46be-99a3-d7c8ae8a1f60.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "688aa39b-3120-42d5-9f61-032289e6e6b3",
+      "title": "[IT:tr-cloudflare] Kenya 1-2 South Africa Match Highlights #11",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 657  - \u001b[39m12/13/2026, 4:42:29 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/ecb91172-e69d-460c-b828-adabf05cb906.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "5871b868-4337-42f6-b1f2-719b46d93369",
+      "title": "[IT:tr-cloudflare] Baltasar Garzón - Conferencia \"Ética, conflicto y Derecho Internacional\" #5",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 672  - \u001b[39m12/13/2026, 4:42:34 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/2ef53822-2f78-47e1-a7c1-279665f8ff64.mp4",
+      "mediaObjectsDeleted": 2524,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "590a9003-1982-4a37-a967-7076f72c1557",
+      "title": "[IT:tr-groq] Mastering Omelette Making: Country Style & Traditional Techniques! #10",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 687  - \u001b[39m12/13/2026, 4:42:45 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/3c90a272-988c-4ee7-9949-85625128720e.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "04387175-14b2-4e69-bc6d-592e966eed9e",
+      "title": "[IT:tr-groq] Kenya 1-2 South Africa Match Highlights #11",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 702  - \u001b[39m12/13/2026, 4:42:49 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/ed0999c5-db7d-4310-b4a1-36a849243907.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "dec1ff90-a66c-4827-8575-294149d249b1",
+      "title": "[IT:tr-cloudflare] Ultimate Da Nang Food Tour: Local Eats Vietnam! #13",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 717  - \u001b[39m12/13/2026, 4:42:53 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/8d5c6e10-b6b4-4ea2-a5fd-94ab62678c0c.mp4",
+      "mediaObjectsDeleted": 1041,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "2b3edd68-95b0-4279-b28a-c1f09038f51e",
+      "title": "[IT:tr-cloudflare-b] Creative Commons: How to apply CC licenses and use CC licensed works #1",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 732  - \u001b[39m12/13/2026, 4:43:00 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/71306fec-8bf1-44b0-b53e-1f12f168dc8e.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "75d2e654-81ab-427f-a5e3-c246c3b71360",
+      "title": "[IT:tr-cloudflare-b] Mastering Omelette Making: Country Style & Traditional Techniques! #6",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 747  - \u001b[39m12/13/2026, 4:43:05 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/3ece4bfd-a596-46df-a5a9-8b22eed7d4ad.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "06f3b14f-6992-4c95-9bc7-8b129662550e",
+      "title": "[IT:tr-cloudflare-b] Korean Conversation with John | 이렇게 귀하신 분이 ③ #11",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 763  - \u001b[39m12/13/2026, 4:43:12 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/7945ca2d-881d-4def-a263-e0941e822dcd.mp4",
+      "mediaObjectsDeleted": 3270,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "4b58ba84-c021-4119-9f69-a9e63069074d",
+      "title": "[IT:tr-groq] الأرجنتين 7 - 0 كوستاريكا | مبارة ودية | 18 نوفمبر 2026 #12",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 778  - \u001b[39m12/13/2026, 4:43:26 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/d962f8c8-e227-487c-b5dd-e570a1c3b7bd.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "ed993ab0-11ea-46ca-8188-d48c8df76f15",
+      "title": "[IT:tr-cloudflare-b] Ultimate Da Nang Food Tour: Local Eats Vietnam! #7",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 793  - \u001b[39m12/13/2026, 4:43:30 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/0335e52b-54f0-46a0-a6a9-714d3cb1a989.mp4",
+      "mediaObjectsDeleted": 1041,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "2ec45866-4388-4715-8299-c28ab75450b3",
+      "title": "[IT:tr-groq] The Grateful Dead's Thanksgiving Massacre: The Fight Over the Tapes #6",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 808  - \u001b[39m12/13/2026, 4:43:37 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/7d0f2f88-3448-480c-b4d5-9f253d757052.mp4",
+      "mediaObjectsDeleted": 1005,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "2efb9e10-ed1f-4f96-9b51-a227cfbddbde",
+      "title": "[IT:tr-cloudflare-c] The Grateful Dead's Thanksgiving Massacre: The Fight Over the Tapes #1",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 823  - \u001b[39m12/13/2026, 4:43:44 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/ceec0943-516a-48be-8b72-bf6692efe978.mp4",
+      "mediaObjectsDeleted": 1005,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "077e4ad6-edeb-4ee4-ae0a-a7a5a07721e3",
+      "title": "[IT:tr-groq] Phỏng vấn Vũ Linh: Tại sao Vũ Linh lại theo con đường cổ nhạc? #7",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 838  - \u001b[39m12/13/2026, 4:43:51 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/f9af339a-b9b5-47d4-90bf-bd2719abe4be.mp4",
+      "mediaObjectsDeleted": 0,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    },
+    {
+      "reelId": "3643a41c-81d9-4179-b1de-04310b82c9de",
+      "title": "[IT:tr-groq] Ultimate Da Nang Food Tour: Local Eats Vietnam! #13",
+      "apiDelete": 200,
+      "indexDelete": "\u001b[32m[Nest] 853  - \u001b[39m12/13/2026, 4:43:56 PM \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[ClientProxy] \u001b[39m\u001b[32mSuccessfully connected to RMQ broker\u001b[39m\n{\"deleted\":true}",
+      "sourceDeleted": "reels/2769b54f-f2ed-432d-8a30-45eb4e73a2d1/0dabe47d-d98f-4561-ad92-2b6f72f8d9a3.mp4",
+      "mediaObjectsDeleted": 1041,
+      "mediaObjectsLeft": 0,
+      "verify": {
+        "reelRowsLeft": 0,
+        "attempts": 0,
+        "documents": 0,
+        "live_projections": 0,
+        "open_tasks": 0,
+        "hlsMasterStatus": 404
+      }
+    }
+  ],
+  "r2": {
+    "bucket": "velora-media",
+    "cdn": "https://cdn.velora-app.me"
+  },
+  "allClean": true
+}

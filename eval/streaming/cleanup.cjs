@@ -20,14 +20,15 @@ const BASE = arg('base-url', 'https://velora-app.me'), HOST = arg('ssh', 'velora
 const CONTENT = { container: 'microservices-boilerplate-postgres-1', db: 'content-service' };
 const INDEXING = { container: 'microservices-boilerplate-reel-indexing-postgres-1', db: 'reel_indexing' };
 const INDEXER = 'microservices-boilerplate-reel-indexing-service-1';
-const PREFIX = '[paper-test] ';
+const PREFIX = arg('prefix', '[paper-test] ');
+const TAG = arg('tag', 'paper-test'); // --prefix '[IT:tr-' --tag bench-diverse-v1 cleans the transcription comparison reels (no deleted-by-accident risk: the prefix must still match)
 const remote = (t, ro = true) => `export PATH=$PATH:/usr/local/bin; docker exec -i ${t.container} sh -c '${ro ? 'PGOPTIONS="-c default_transaction_read_only=on" ' : ''}psql -U "$POSTGRES_USER" -d ${t.db} -At -F "|"'`;
 const rows = (t, q) => execFileSync('ssh', ['-o', 'BatchMode=yes', HOST, remote(t)], { encoding: 'utf8', input: `select row_to_json(x) from (${q}) x;`, timeout: 120000 }).split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const uuid = (s) => /^[0-9a-f-]{36}$/i.test(s);
 
 // pure: the reels this tool is allowed to delete
 function ours(candidates, userId) {
-  return candidates.filter((r) => r.title?.startsWith(PREFIX) && (r.tags || []).includes('paper-test') && r.userId === userId && uuid(r.id));
+  return candidates.filter((r) => r.title?.startsWith(PREFIX) && (r.tags || []).includes(TAG) && r.userId === userId && uuid(r.id));
 }
 
 // pure: the storage folder of one upload, only when the key is an upload of this user

@@ -40,7 +40,7 @@ export class MergeTranscriptSegmentsUseCase {
     if (expectedCount === 0) {
       return {
         transcriptHash: this.hash([]),
-        mergeAlgorithmVersion: 'transcript-merge-v2',
+        mergeAlgorithmVersion: 'transcript-merge-v3',
       };
     }
 
@@ -99,9 +99,13 @@ export class MergeTranscriptSegmentsUseCase {
       previousArtifactEndMs = Math.max(previousArtifactEndMs, checkpoint.endMs);
     }
 
+    // Same keys as the section and chunk builders (start, end), then the source segment: when two
+    // overlapping copies of a word start together but read differently ("wasn't" vs "was"), the
+    // evidence they assemble must read in the order of this list or the validator rejects the reel.
     mergedSegments.sort(
       (left, right) =>
         left.start - right.start ||
+        left.end - right.end ||
         left.sourceSegmentNumber - right.sourceSegmentNumber,
     );
 
@@ -117,7 +121,7 @@ export class MergeTranscriptSegmentsUseCase {
           transcriptionVersion: segment.transcriptionVersion,
         })),
       ),
-      mergeAlgorithmVersion: 'transcript-merge-v2',
+      mergeAlgorithmVersion: 'transcript-merge-v3',
     };
   }
 

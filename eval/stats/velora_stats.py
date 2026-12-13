@@ -7,6 +7,11 @@
     wilson_interval          interval for a proportion
     format_ci                "0.864 [0.84, 0.88]" for tables
     cohen_kappa              chance-corrected agreement of two raters on the same items
+    weighted_kappa           the same for ordered labels (linear or quadratic weights)
+    cluster_bootstrap_stat   percentile CI of any statistic, resampling whole clusters (for example cases)
+    ppi_mean                 prediction-powered inference: a judge's mean on many items, corrected by humans on a few
+    spearman_rho             rank correlation (average ranks for ties)
+    kendall_tau_b            rank agreement of two orderings, ties handled
 
 Convention: "a" and "b" are the SAME items scored under two configurations, in the same order;
 every effect is a minus b. Resamples are over items, or over `clusters` (for example videos)
@@ -200,3 +205,143 @@ def cohen_kappa(a: Sequence, b: Sequence) -> dict:
     expected = sum((sum(1 for x in a if x == label) / n) * (sum(1 for y in b if y == label) / n) for label in set(a) | set(b))
     kappa = None if math.isclose(expected, 1.0) else (observed - expected) / (1.0 - expected)
     return {"kappa": kappa, "observed": observed, "expected": expected, "n": n}
+
+
+def weighted_kappa(a: Sequence, b: Sequence, levels: Sequence, *, weights: str = "linear") -> dict:
+    """Weighted Cohen's kappa for ordered labels. `levels` lists the labels from lowest to highest.
+    Disagreement weight of two labels i, j (positions 0..k-1): |i-j|/(k-1) (linear) or its square (quadratic).
+    kappa = 1 - sum(w * observed) / sum(w * expected); None when the expected disagreement is 0
+    (both raters used one and the same label throughout)."""
+    _check_paired(a, b)
+    if weights not in ("linear", "quadratic"):
+        raise ValueError("weights must be 'linear' or 'quadratic'")
+    k = len(levels)
+    pos = {label: i for i, label in enumerate(levels)}
+    if any(x not in pos for x in a) or any(y not in pos for y in b):
+        raise ValueError("a label is not in `levels`")
+    n = len(a)
+
+    def w(i: int, j: int) -> float:
+        d = abs(i - j) / (k - 1) if k > 1 else 0.0
+        return d if weights == "linear" else d * d
+
+    obs = math.fsum(w(pos[x], pos[y]) for x, y in zip(a, b)) / n
+    pa = [sum(1 for x in a if pos[x] == i) / n for i in range(k)]
+    pb = [sum(1 for y in b if pos[y] == i) / n for i in range(k)]
+    exp = math.fsum(w(i, j) * pa[i] * pb[j] for i in range(k) for j in range(k))
+    kappa = None if math.isclose(exp, 0.0, abs_tol=1e-15) else 1.0 - obs / exp
+    return {"kappa": kappa, "observed_disagreement": obs, "expected_disagreement": exp, "n": n, "weights": weights}
+
+
+def cluster_bootstrap_stat(
+    rows: Sequence[object],
+    clusters: Sequence[object],
+    statistic,
+    *,
+    resamples: int = 2_000,
+    seed: int = DEFAULT_SEED,
+    alpha: float = 0.05,
+) -> dict:
+    """Percentile bootstrap CI of `statistic(list_of_rows)` resampling whole clusters with replacement.
+    `statistic` may return None (undefined on a resample, for example kappa when one label is used): those resamples are
+    dropped and counted in `undefined`. Returns {"estimate", "lo", "hi", "units", "resamples", "undefined", ...};
+    lo and hi are None when fewer than 20 resamples are defined."""
+    if len(rows) != len(clusters):
+        raise ValueError("clusters must have one entry per row")
+    if not rows:
+        raise ValueError("need at least one row")
+    by: dict[object, list[object]] = {}
+    for c, r in zip(clusters, rows):
+        by.setdefault(c, []).append(r)
+    groups = list(by.values())
+    rng = random.Random(seed)
+    draws: list[float] = []
+    undefined = 0
+    for _ in range(resamples):
+        picked: list[object] = []
+        for i in rng.choices(range(len(groups)), k=len(groups)):
+            picked.extend(groups[i])
+        v = statistic(picked)
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            undefined += 1
+        else:
+            draws.append(v)
+    draws.sort()
+    est = statistic(list(rows))
+    ok = len(draws) >= 20
+    return {"estimate": est, "lo": _quantile(draws, alpha / 2) if ok else None, "hi": _quantile(draws, 1 - alpha / 2) if ok else None,
+            "units": len(groups), "resamples": resamples, "undefined": undefined, "seed": seed, "alpha": alpha}
+
+
+def ppi_mean(f_all: Sequence[float], y_labelled: Sequence[float], f_labelled: Sequence[float], *, alpha: float = 0.05) -> dict:
+    """Prediction-powered estimate of the mean of Y (the human value) over all items, from a judge's value f on every item
+    and human values Y on a labelled subset (Angelopoulos et al., 2023, the mean-estimation case):
+        estimate = mean(f over all N items) + mean(Y - f over the n labelled items)
+        se       = sqrt( var(f over N)/N + var(Y - f over n)/n )   (sample variances)
+        CI       = estimate +/- z * se, z = normal quantile.
+    The labelled items are a subset of the N items, which makes the interval slightly conservative.
+    For a difference between two configurations pass the per-item differences of f and of Y."""
+    _check_paired(y_labelled, f_labelled)
+    big_n, n = len(f_all), len(y_labelled)
+    if big_n < 2 or n < 2:
+        raise ValueError("need at least two items with a judge value and two labelled items")
+
+    def var(xs: Sequence[float]) -> float:
+        m = _mean(xs)
+        return math.fsum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+
+    resid = [y - f for y, f in zip(y_labelled, f_labelled)]
+    rectifier = _mean(resid)
+    est = _mean(f_all) + rectifier
+    se = math.sqrt(var(f_all) / big_n + var(resid) / n)
+    z = NormalDist().inv_cdf(1 - alpha / 2)
+    return {"estimate": est, "se": se, "lo": est - z * se, "hi": est + z * se, "judge_mean_all": _mean(f_all), "rectifier": rectifier,
+            "n_all": big_n, "n_labelled": n, "alpha": alpha}
+
+
+def _average_ranks(xs: Sequence[float]) -> list[float]:
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    ranks = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for t in range(i, j + 1):
+            ranks[order[t]] = (i + j) / 2 + 1
+        i = j + 1
+    return ranks
+
+
+def spearman_rho(x: Sequence[float], y: Sequence[float]) -> float | None:
+    """Pearson correlation of the average ranks; None when either side is constant."""
+    _check_paired(x, y)
+    rx, ry = _average_ranks(x), _average_ranks(y)
+    mx, my = _mean(rx), _mean(ry)
+    sxx = math.fsum((a - mx) ** 2 for a in rx)
+    syy = math.fsum((b - my) ** 2 for b in ry)
+    if sxx == 0 or syy == 0:
+        return None
+    return math.fsum((a - mx) * (b - my) for a, b in zip(rx, ry)) / math.sqrt(sxx * syy)
+
+
+def kendall_tau_b(x: Sequence[float], y: Sequence[float]) -> dict:
+    """Kendall's tau-b: (concordant - discordant) / sqrt((pairs - ties in x) * (pairs - ties in y)); None when undefined."""
+    _check_paired(x, y)
+    n = len(x)
+    conc = disc = tie_x = tie_y = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            dx, dy = x[i] - x[j], y[i] - y[j]
+            if dx == 0 and dy == 0:
+                continue
+            if dx == 0:
+                tie_x += 1
+            elif dy == 0:
+                tie_y += 1
+            elif (dx > 0) == (dy > 0):
+                conc += 1
+            else:
+                disc += 1
+    denom = math.sqrt((conc + disc + tie_x) * (conc + disc + tie_y))
+    return {"tau": None if denom == 0 else (conc - disc) / denom, "concordant": conc, "discordant": disc, "n": n}

@@ -1,0 +1,86 @@
+{
+  "description": "Human calibration of Judge v2.4: sampled held-out cases (ids only). Items = these cases x the five configs, shuffled by a seeded hash; the order and the config of each item are in the private key.",
+  "seed": 20261214,
+  "configs": [
+    "full",
+    "naive_rag",
+    "no_verifier",
+    "no_sufficiency_check",
+    "transcript_only"
+  ],
+  "judgedCases": 68,
+  "casesByType": {
+    "QUOTE": 10,
+    "SEMANTIC_FACTS": 18,
+    "SCENE_DESCRIPTION": 20,
+    "MULTIMODAL_FACTS": 12,
+    "MULTI_SOURCE_FACTS": 8
+  },
+  "seatsByType": {
+    "SCENE_DESCRIPTION": 5,
+    "QUOTE": 3,
+    "SEMANTIC_FACTS": 6,
+    "MULTIMODAL_FACTS": 4,
+    "MULTI_SOURCE_FACTS": 2
+  },
+  "strata": {
+    "SCENE_DESCRIPTION": [
+      "rag-coverage-v6-enriched-20261014-01-0102",
+      "rag-coverage-v6-enriched-20261014-01-0107",
+      "rag-coverage-v6-enriched-20261014-01-0109",
+      "rag-coverage-v6-enriched-20261014-01-0114",
+      "rag-coverage-v6-enriched-20261014-01-0120"
+    ],
+    "QUOTE": [
+      "rag-coverage-v6-enriched-20261014-01-0043",
+      "rag-coverage-v6-enriched-20261014-01-0052",
+      "rag-coverage-v6-enriched-20261014-01-0070"
+    ],
+    "SEMANTIC_FACTS": [
+      "rag-coverage-v6-enriched-20261014-01-0048",
+      "rag-coverage-v6-enriched-20261014-01-0051",
+      "rag-coverage-v6-enriched-20261014-01-0054",
+      "rag-coverage-v6-enriched-20261014-01-0056",
+      "rag-coverage-v6-enriched-20261014-01-0062",
+      "rag-coverage-v6-enriched-20261014-01-0068"
+    ],
+    "MULTIMODAL_FACTS": [
+      "rag-coverage-v6-enriched-20261014-01-0142",
+      "rag-coverage-v6-enriched-20261014-01-0147",
+      "rag-coverage-v6-enriched-20261014-01-0148",
+      "rag-coverage-v6-enriched-20261014-01-0149"
+    ],
+    "MULTI_SOURCE_FACTS": [
+      "rag-coverage-v6-enriched-20261014-01-0191",
+      "rag-coverage-v6-enriched-20261014-01-0200"
+    ]
+  },
+  "cases": [
+    "rag-coverage-v6-enriched-20261014-01-0043",
+    "rag-coverage-v6-enriched-20261014-01-0048",
+    "rag-coverage-v6-enriched-20261014-01-0051",
+    "rag-coverage-v6-enriched-20261014-01-0052",
+    "rag-coverage-v6-enriched-20261014-01-0054",
+    "rag-coverage-v6-enriched-20261014-01-0056",
+    "rag-coverage-v6-enriched-20261014-01-0062",
+    "rag-coverage-v6-enriched-20261014-01-0068",
+    "rag-coverage-v6-enriched-20261014-01-0070",
+    "rag-coverage-v6-enriched-20261014-01-0102",
+    "rag-coverage-v6-enriched-20261014-01-0107",
+    "rag-coverage-v6-enriched-20261014-01-0109",
+    "rag-coverage-v6-enriched-20261014-01-0114",
+    "rag-coverage-v6-enriched-20261014-01-0120",
+    "rag-coverage-v6-enriched-20261014-01-0142",
+    "rag-coverage-v6-enriched-20261014-01-0147",
+    "rag-coverage-v6-enriched-20261014-01-0148",
+    "rag-coverage-v6-enriched-20261014-01-0149",
+    "rag-coverage-v6-enriched-20261014-01-0191",
+    "rag-coverage-v6-enriched-20261014-01-0200"
+  ],
+  "items": 100,
+  "source": {
+    "generationRun": "20261209T163918Z",
+    "archiveSha256": "ec7b9e8aa805e971e53d0de8b7c70e299e5e50d904ee37597f5f0834f057b9d6",
+    "judgeRun": "20261209T211238Z"
+  }
+}

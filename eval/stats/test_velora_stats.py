@@ -4,7 +4,12 @@ import random
 import unittest
 
 from velora_stats import (
+    cluster_bootstrap_stat,
     cohen_kappa,
+    kendall_tau_b,
+    ppi_mean,
+    spearman_rho,
+    weighted_kappa,
     chi2_sf_df1,
     format_ci,
     holm_correction,
@@ -203,6 +208,117 @@ class Kappa(unittest.TestCase):
         self.assertIsNone(cohen_kappa([1, 1], [1, 1])["kappa"])
         with self.assertRaises(ValueError):
             cohen_kappa([1], [])
+
+
+class WeightedKappa(unittest.TestCase):
+    LEVELS = ["absent", "partial", "present"]
+
+    def test_known_answer_linear(self):
+        # a: 2x absent, 1x partial, 1x present; b: absent, partial, partial, present.
+        # Pairs (absent,absent) (absent,partial) (partial,partial) (present,present): observed linear disagreement = 0.5/4 = 0.125.
+        # Marginals a = (.5,.25,.25), b = (.25,.5,.25): expected = sum w_ij pa_i pb_j with w = 0, .5, 1:
+        #   (0,1)(.5*.5*.5=.125)+(0,2)(1*.5*.25=.125)+(1,0)(.5*.25*.25=.03125)+(1,2)(.5*.25*.25=.03125)+(2,0)(1*.25*.25=.0625)+(2,1)(.5*.25*.5=.0625)
+        #   = .4375. kappa = 1 - .125/.4375 = 0.7142857...
+        a = ["absent", "absent", "partial", "present"]
+        b = ["absent", "partial", "partial", "present"]
+        r = weighted_kappa(a, b, self.LEVELS)
+        self.assertAlmostEqual(r["observed_disagreement"], 0.125)
+        self.assertAlmostEqual(r["expected_disagreement"], 0.4375)
+        self.assertAlmostEqual(r["kappa"], 1 - 0.125 / 0.4375)
+
+    def test_two_levels_equal_cohen_and_identical_is_one(self):
+        a = [True] * 40 + [False] * 30 + [True] * 20 + [False] * 10
+        b = [True] * 40 + [False] * 30 + [False] * 20 + [True] * 10
+        self.assertAlmostEqual(weighted_kappa(a, b, [False, True])["kappa"], cohen_kappa(a, b)["kappa"])
+        self.assertAlmostEqual(weighted_kappa(["absent", "present", "partial"], ["absent", "present", "partial"], self.LEVELS)["kappa"], 1.0)
+
+    def test_undefined_and_bad_labels(self):
+        self.assertIsNone(weighted_kappa(["absent", "absent"], ["absent", "absent"], self.LEVELS)["kappa"])
+        with self.assertRaises(ValueError):
+            weighted_kappa(["maybe"], ["absent"], self.LEVELS)
+
+    def test_quadratic_known_answer(self):
+        # a = absent, present, absent, present; b = present, present, absent, absent (middle level unused).
+        # Observed: two of four pairs are 2 steps apart (weight 1) -> 0.5. Marginals (.5, 0, .5) both sides:
+        # expected = 1*.5*.5 + 1*.5*.5 = 0.5, so kappa = 1 - .5/.5 = 0 (agreement no better than chance).
+        a = ["absent", "present", "absent", "present"]
+        b = ["present", "present", "absent", "absent"]
+        r = weighted_kappa(a, b, self.LEVELS, weights="quadratic")
+        self.assertAlmostEqual(r["observed_disagreement"], 0.5)
+        self.assertAlmostEqual(r["kappa"], 0.0)
+
+
+class RankCorrelation(unittest.TestCase):
+    def test_spearman_known_answer(self):
+        # ranks 1..5 against 1,3,2,5,4: sum d^2 = 0+1+1+1+1 = 4, rho = 1 - 6*4/(5*24) = 0.8
+        self.assertAlmostEqual(spearman_rho([1, 2, 3, 4, 5], [1, 3, 2, 5, 4]), 0.8)
+
+    def test_spearman_ties_and_constant(self):
+        self.assertAlmostEqual(spearman_rho([1, 2, 2, 3], [1, 2, 2, 3]), 1.0)
+        self.assertIsNone(spearman_rho([1, 1, 1], [1, 2, 3]))
+
+    def test_kendall_known_answer(self):
+        # 1,2,3,4,5 against 1,3,2,5,4: 8 concordant, 2 discordant, tau = 0.6
+        r = kendall_tau_b([1, 2, 3, 4, 5], [1, 3, 2, 5, 4])
+        self.assertEqual((r["concordant"], r["discordant"]), (8, 2))
+        self.assertAlmostEqual(r["tau"], 0.6)
+
+    def test_kendall_with_ties_and_reversed(self):
+        self.assertAlmostEqual(kendall_tau_b([1, 2, 3], [3, 2, 1])["tau"], -1.0)
+        # x = 1,1,2,3 against y = 1,2,3,3: concordant 4 (pairs 1-3,1-4,2-3,2-4), discordant 0, tie in x 1, tie in y 1
+        r = kendall_tau_b([1, 1, 2, 3], [1, 2, 3, 3])
+        self.assertAlmostEqual(r["tau"], 4 / math.sqrt(5 * 5))
+        self.assertIsNone(kendall_tau_b([1, 1], [1, 2])["tau"])
+
+
+class PredictionPoweredInference(unittest.TestCase):
+    def test_known_answer(self):
+        # f over 4 items = 0,1,0,1 (mean .5, sample variance 1/3); 2 labelled items with Y = 1,0 and f = 0,0:
+        # rectifier = .5, estimate = 1.0, variance of residuals (1,0) = .5, se = sqrt((1/3)/4 + .5/2) = sqrt(1/3)
+        r = ppi_mean([0, 1, 0, 1], [1, 0], [0, 0])
+        self.assertAlmostEqual(r["estimate"], 1.0)
+        self.assertAlmostEqual(r["se"], math.sqrt(1 / 3))
+        z = 1.959963984540054
+        self.assertAlmostEqual(r["lo"], 1.0 - z * math.sqrt(1 / 3), places=6)
+        self.assertAlmostEqual(r["hi"], 1.0 + z * math.sqrt(1 / 3), places=6)
+
+    def test_a_perfect_judge_adds_no_correction_or_variance(self):
+        f = [0.2, 0.4, 0.6, 0.8]
+        r = ppi_mean(f, [0.2, 0.8], [0.2, 0.8])
+        self.assertAlmostEqual(r["rectifier"], 0.0)
+        self.assertAlmostEqual(r["estimate"], 0.5)
+        self.assertAlmostEqual(r["se"], math.sqrt(sum((x - 0.5) ** 2 for x in f) / 3 / 4))
+
+    def test_constant_judge_bias_is_removed(self):
+        # the judge is always 0.1 too high: the corrected mean is the human mean regardless of the judge's spread
+        f = [0.5, 0.7, 0.9, 0.6, 0.8]
+        y = [0.4, 0.8]
+        fl = [0.5, 0.9]
+        r = ppi_mean(f, [v - 0.1 for v in fl], fl)
+        self.assertAlmostEqual(r["estimate"], sum(f) / 5 - 0.1)
+
+    def test_needs_data(self):
+        with self.assertRaises(ValueError):
+            ppi_mean([1.0], [1, 0], [1, 0])
+
+
+class ClusterBootstrapStat(unittest.TestCase):
+    def test_mean_matches_cluster_logic(self):
+        # clusters a (values 1,1) and b (values 3,3): resampled means are 1, 2 or 3 -> interval [1, 3]
+        r = cluster_bootstrap_stat([1, 1, 3, 3], ["a", "a", "b", "b"], lambda xs: sum(xs) / len(xs), resamples=2000)
+        self.assertEqual((r["estimate"], r["lo"], r["hi"], r["units"]), (2.0, 1.0, 3.0, 2))
+
+    def test_undefined_resamples_are_counted(self):
+        r = cluster_bootstrap_stat([1, 2, 3, 4], [1, 2, 3, 4], lambda xs: None if len(set(xs)) == 1 else float(len(set(xs))), resamples=500)
+        self.assertGreater(r["undefined"], 0)
+        self.assertLessEqual(r["hi"], 4.0)
+
+    def test_deterministic_and_validates(self):
+        a = cluster_bootstrap_stat([1, 2, 3], [1, 2, 3], lambda xs: sum(xs) / len(xs))
+        self.assertEqual(a, cluster_bootstrap_stat([1, 2, 3], [1, 2, 3], lambda xs: sum(xs) / len(xs)))
+        with self.assertRaises(ValueError):
+            cluster_bootstrap_stat([1], [1, 2], lambda xs: 0.0)
+
 
 
 if __name__ == "__main__":

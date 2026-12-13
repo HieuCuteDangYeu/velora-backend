@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora answer labelling</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6570; --line:#d8dde3; --ok:#14733a; --bad:#a3262a; --mid:#8a5a00; --focus:#1a5fd0; --sel:#e8f0fe; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; background:#101820; color:#fff; padding:8px 16px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header label { font-size:13px; color:#c9d1d9; }
+  header input[type=text] { width:90px; padding:3px 6px; border-radius:4px; border:1px solid #4a5560; background:#fff; color:#111; }
+  header button, .nav button { cursor:pointer; border:1px solid #4a5560; background:#26313c; color:#fff; padding:4px 10px; border-radius:4px; font:inherit; font-size:13px; }
+  header button:hover { background:#34424f; }
+  #progress { font-variant-numeric: tabular-nums; font-size:14px; }
+  #bar { flex:1 1 140px; height:8px; background:#33404c; border-radius:4px; overflow:hidden; min-width:100px; }
+  #bar > div { height:100%; width:0; background:#4cc38a; }
+  main { max-width:960px; margin:0 auto; padding:14px 16px 80px; }
+  details.guide { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin-bottom:14px; }
+  details.guide summary { cursor:pointer; font-weight:600; }
+  details.guide ol { margin:8px 0 4px 18px; padding:0; } details.guide li { margin:3px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:12px 0; }
+  .card h2 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .q { font-size:17px; font-weight:600; } .answer { white-space:pre-wrap; background:#fbfbf4; border-left:4px solid #c9b458; padding:8px 12px; border-radius:4px; }
+  .cite { margin:8px 0; border:1px solid var(--line); border-radius:6px; } .cite .meta { background:#eef1f4; padding:4px 10px; font-size:13px; color:var(--muted); }
+  .cite pre { margin:0; padding:8px 10px; white-space:pre-wrap; font:13px/1.45 ui-monospace, Menlo, Consolas, monospace; max-height:260px; overflow:auto; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:flex-start; padding:7px 8px; border-radius:6px; border:2px solid transparent; }
+  .row.focus { border-color:var(--focus); background:var(--sel); }
+  .row .text { flex:1 1 380px; } .row .opts { display:flex; gap:6px; }
+  .opt { cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:5px; padding:4px 10px; font:inherit; font-size:13px; white-space:nowrap; }
+  .opt kbd { font:11px ui-monospace, monospace; color:var(--muted); margin-right:4px; }
+  .opt.on.yes { background:#d6f0de; border-color:var(--ok); } .opt.on.no { background:#f8d9da; border-color:var(--bad); } .opt.on.mid { background:#fbe8c4; border-color:var(--mid); }
+  .empty { color:var(--muted); font-style:italic; }
+  textarea { width:100%; min-height:56px; font:inherit; padding:6px; border:1px solid var(--line); border-radius:6px; }
+  .flags label { display:block; margin:2px 0; font-size:14px; }
+  .nav { position:fixed; left:0; right:0; bottom:0; background:#101820; padding:8px 16px; display:flex; gap:10px; align-items:center; justify-content:center; }
+  #where { color:#c9d1d9; font-size:13px; min-width:90px; text-align:center; }
+  #banner { background:#fff3cd; border:1px solid #e0c36a; padding:8px 14px; border-radius:6px; margin-bottom:12px; }
+  .done { color:var(--ok); font-weight:600; } .todo { color:var(--mid); font-weight:600; }
+  kbd { background:#eef1f4; border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Velora answer labelling</h1>
+  <label>Labeller id <input id="labeller" type="text" maxlength="12" placeholder="A or B" autocomplete="off"></label>
+  <span id="progress"></span>
+  <div id="bar"><div></div></div>
+  <button id="export" title="Download all labels as a JSON file">Export JSON</button>
+  <button id="import" title="Load a file you exported before (restores progress if the browser forgot it)">Import JSON</button>
+  <input id="importfile" type="file" accept="application/json,.json" hidden>
+</header>
+<main>
+  <div id="banner" hidden></div>
+  <details class="guide" id="guide" open>
+    <summary>Guide (read once, 10 lines)</summary>
+    <ol>
+      <li>Each item is one answer to a question about a video. You see the answer, the evidence it cites, the claims taken from the answer, and the key points a good answer should contain.</li>
+      <li><b>Claim</b>: <i>supported</i> only if the cited text shown for this answer says it or clearly implies it. <i>Not supported</i> if it is missing, contradicted, or only true in text that is not cited. An answer with no citations has no supported claims.</li>
+      <li>Example (development set). Question: "What is visible in the sampled frame at 80 seconds of <i>The Broken Hero's Return Episode 49</i>?" Answer: "A group of fantasy characters are in a stone room with arches." Cited frame text: "A group of fantasy characters in a stone room with arches. This pathetic creature, archways costumes characters". Claim: <b>supported</b>. "...in a forest" would be <b>not supported</b>.</li>
+      <li><b>Key point</b>: <i>present</i> if the answer states it fully, <i>partial</i> if it is on the right track but incomplete or vague, <i>absent</i> if it is missing or wrong. Judge the answer text, not the evidence.</li>
+      <li>Same example: "costumed humanoid figures are visible" = <b>present</b>; "the figures are in an arched stone interior" = <b>present</b>; "readable text reads 'This pathetic creature'" = <b>absent</b> (the answer gives no text). Quoting only "This pathetic" would be <b>partial</b>.</li>
+      <li><b>Acceptable?</b> Yes if someone asking this question would come away correctly informed: the main points are right and nothing important is false. No if the answer is wrong, misleading, mostly missing the key points, or declines to answer a question the video can answer. Example: <b>no</b> (the question asked for readable text and the answer gives none).</li>
+      <li>The claim list is fixed; do not rewrite it. If claims are merged or one is missing, tick "claim split wrong". If the cited text looks cut off, or the support seems to sit just outside the shown text, tick "cited window wrong", and still label what you can see.</li>
+      <li>Keys: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> set the highlighted row (claims: 1 supported, 2 not supported; key points: 1 present, 2 partial, 3 absent; acceptable: 1 yes, 2 no) and move down. <kbd>↑</kbd> <kbd>↓</kbd> move without changing. <kbd>n</kbd> next item, <kbd>p</kbd> previous.</li>
+      <li>Progress is saved in this browser after every click. Close the tab whenever you like; open the same file in the same browser to continue. Press Export JSON when you stop for the day, and again at the end.</li>
+      <li>Label alone and do not compare notes with the other labeller until both of you have finished. Some answers are very short or decline to answer; label them like any other.</li>
+    </ol>
+  </details>
+  <div id="item"></div>
+</main>
+<div class="nav">
+  <button id="prev">◀ Previous (p)</button>
+  <span id="where"></span>
+  <button id="next">Next (n) ▶</button>
+  <button id="nextTodo" title="Jump to the first item that is not finished">First unfinished</button>
+</div>
+<script>
+'use strict';
+const DATA = /*__DATA__*/null;
+const DATA_SHA = '__DATA_SHA256__';
+const NS = 'velora-hc-v1';
+const SUPPORT = [['supported', 'Supported', 'yes', '1'], ['not_supported', 'Not supported', 'no', '2']];
+const NUGGET = [['present', 'Present', 'yes', '1'], ['partial', 'Partial', 'mid', '2'], ['absent', 'Absent', 'no', '3']];
+const OVERALL = [['yes', 'Yes, acceptable', 'yes', '1'], ['no', 'No, not acceptable', 'no', '2']];
+
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let state = { labeller: '', labels: {}, current: 0 };
+let focus = 0;
+
+function storageKey(labeller) { return `${NS}:${DATA_SHA}:${labeller}`; }
+function save() { if (state.labeller) { try { localStorage.setItem(storageKey(state.labeller), JSON.stringify({ labels: state.labels, current: state.current })); localStorage.setItem(`${NS}:last-labeller`, state.labeller); } catch (e) { banner(`Could not save in this browser (${e.message}). Export JSON now.`); } } }
+function load(labeller) {
+  state.labeller = labeller; state.labels = {}; state.current = 0;
+  try { const raw = localStorage.getItem(storageKey(labeller)); if (raw) { const o = JSON.parse(raw); state.labels = o.labels || {}; state.current = Math.min(o.current || 0, DATA.items.length - 1); } } catch (e) { /* start empty */ }
+}
+function banner(text) { const b = el('banner'); b.hidden = !text; b.textContent = text || ''; }
+
+function labelOf(itemId) { return (state.labels[itemId] ||= { claims: [], nuggets: {}, acceptable: null, claimSplitWrong: false, citationWindowWrong: false, note: '' }); }
+function isComplete(item) {
+  const l = state.labels[item.itemId]; if (!l) return false;
+  return item.claims.every((_, i) => l.claims[i]) && item.nuggets.every((n) => l.nuggets[n.id]) && Boolean(l.acceptable);
+}
+function counts() { const done = DATA.items.filter(isComplete).length; return { done, total: DATA.items.length }; }
+
+function rowsOf(item) { return [...item.claims.map((_, i) => ({ kind: 'claim', i })), ...item.nuggets.map((n) => ({ kind: 'nugget', id: n.id })), { kind: 'overall' }]; }
+function optionsOf(row) { return row.kind === 'claim' ? SUPPORT : row.kind === 'nugget' ? NUGGET : OVERALL; }
+function valueOf(item, row) { const l = labelOf(item.itemId); return row.kind === 'claim' ? l.claims[row.i] : row.kind === 'nugget' ? l.nuggets[row.id] : l.acceptable; }
+function setValue(item, row, v) { const l = labelOf(item.itemId); if (row.kind === 'claim') l.claims[row.i] = v; else if (row.kind === 'nugget') l.nuggets[row.id] = v; else l.acceptable = v; l.savedAt = new Date().toISOString(); }
+
+function renderOptions(item, row, rowIndex) {
+  const cur = valueOf(item, row);
+  return optionsOf(row).map(([val, text, tone, key]) => `<button class="opt ${tone} ${cur === val ? 'on' : ''}" data-row="${rowIndex}" data-val="${val}"><kbd>${key}</kbd>${text}</button>`).join('');
+}
+
+function render() {
+  if (!state.labeller) { el('item').innerHTML = ''; banner('Enter your labeller id (for example A or B) in the box at the top to start.'); updateProgress(); return; }
+  banner('');
+  const item = DATA.items[state.current];
+  const rows = rowsOf(item);
+  focus = Math.min(focus, rows.length - 1);
+  const l = labelOf(item.itemId);
+  const cites = item.citations.length ? item.citations.map((c) => `<div class="cite"><div class="meta">[${c.n}] ${esc(c.title || 'untitled video')} · ${esc(c.type)} · ${c.start === c.end ? c.start + ' s' : c.start + ' s to ' + c.end + ' s'}</div><pre>${esc(c.text)}</pre></div>`).join('')
+    : '<p class="empty">This answer has no citations: no claim can be supported by cited evidence.</p>';
+  let r = 0;
+  const claimRows = item.claims.length ? item.claims.map((t, i) => { const idx = r++; return `<div class="row" data-rowwrap="${idx}"><div class="text">${i + 1}. ${esc(t)}</div><div class="opts">${renderOptions(item, rows[idx], idx)}</div></div>`; }).join('')
+    : '<p class="empty">No checkable claims were found in this answer (it may decline to answer). Nothing to label here.</p>';
+  const nuggetRows = item.nuggets.map((n) => { const idx = r++; return `<div class="row" data-rowwrap="${idx}"><div class="text">${esc(n.text)}</div><div class="opts">${renderOptions(item, rows[idx], idx)}</div></div>`; }).join('');
+  const overallIdx = r;
+  el('item').innerHTML = `
+    <div class="card"><h2>Item ${state.current + 1} of ${DATA.items.length} · ${esc(item.itemId)} · <span class="${isComplete(item) ? 'done' : 'todo'}">${isComplete(item) ? 'complete' : 'not finished'}</span></h2><div class="q">${esc(item.question)}</div></div>
+    <div class="card"><h2>Answer</h2><div class="answer">${esc(item.answer) || '<span class="empty">(empty answer)</span>'}</div></div>
+    <div class="card"><h2>Cited evidence (text inside each cited time range)</h2>${cites}</div>
+    <div class="card"><h2>Claims in the answer: supported by the cited evidence?</h2>${claimRows}</div>
+    <div class="card"><h2>Key points a good answer should contain: in the answer?</h2>${nuggetRows}</div>
+    <div class="card"><h2>Overall</h2><div class="row" data-rowwrap="${overallIdx}"><div class="text">Would a viewer asking this question be correctly answered? (An answer that declines to answer a question the video can answer is "no".)</div><div class="opts">${renderOptions(item, rows[overallIdx], overallIdx)}</div></div>
+      <div class="flags"><label><input type="checkbox" id="fSplit" ${l.claimSplitWrong ? 'checked' : ''}> The claim split is wrong (claims merged, or one is missing)</label>
+      <label><input type="checkbox" id="fWindow" ${l.citationWindowWrong ? 'checked' : ''}> The cited text window is wrong (cut off, or the support sits just outside it)</label></div>
+      <p><label>Note (optional)<br><textarea id="note">${esc(l.note)}</textarea></label></p></div>`;
+  el('item').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { focus = Number(b.dataset.row); choose(b.dataset.val, false); }));
+  el('fSplit').addEventListener('change', (e) => { labelOf(item.itemId).claimSplitWrong = e.target.checked; save(); });
+  el('fWindow').addEventListener('change', (e) => { labelOf(item.itemId).citationWindowWrong = e.target.checked; save(); });
+  el('note').addEventListener('input', (e) => { labelOf(item.itemId).note = e.target.value; save(); });
+  paintFocus(); updateProgress();
+}
+
+function paintFocus() { document.querySelectorAll('[data-rowwrap]').forEach((n) => n.classList.toggle('focus', Number(n.dataset.rowwrap) === focus)); const f = document.querySelector('.row.focus'); if (f) f.scrollIntoView({ block: 'nearest' }); }
+function updateProgress() {
+  const { done, total } = counts();
+  el('progress').textContent = state.labeller ? `${done} of ${total} items finished · now on item ${state.current + 1}` : `0 of ${total} items`;
+  el('bar').firstElementChild.style.width = `${(100 * done) / total}%`;
+  el('where').textContent = state.labeller ? `item ${state.current + 1} / ${total}` : '';
+}
+
+function choose(val, advance = true) {
+  const item = DATA.items[state.current]; const rows = rowsOf(item); const row = rows[focus];
+  if (!row || !optionsOf(row).some((o) => o[0] === val)) return;
+  setValue(item, row, val); save();
+  if (advance && focus < rows.length - 1) focus += 1;
+  const f = focus; render(); focus = f; paintFocus();
+}
+function firstOpenRow(item) { const rows = rowsOf(item); const i = rows.findIndex((r) => !valueOf(item, r)); return i < 0 ? rows.length - 1 : i; }
+function go(index) { if (index < 0 || index >= DATA.items.length) return; state.current = index; focus = firstOpenRow(DATA.items[index]); save(); render(); window.scrollTo(0, 0); }
+
+document.addEventListener('keydown', (e) => {
+  if (!state.labeller || e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const item = DATA.items[state.current]; const rows = rowsOf(item);
+  const k = e.key;
+  if (k === 'n') go(state.current + 1);
+  else if (k === 'p') go(state.current - 1);
+  else if (k === 'ArrowDown' || k === 'j') { focus = Math.min(rows.length - 1, focus + 1); paintFocus(); e.preventDefault(); }
+  else if (k === 'ArrowUp' || k === 'k') { focus = Math.max(0, focus - 1); paintFocus(); e.preventDefault(); }
+  else if (/^[1-3]$/.test(k)) { const o = optionsOf(rows[focus])[Number(k) - 1]; if (o) choose(o[0]); }
+});
+el('prev').addEventListener('click', () => go(state.current - 1));
+el('next').addEventListener('click', () => go(state.current + 1));
+el('nextTodo').addEventListener('click', () => { const i = DATA.items.findIndex((it) => !isComplete(it)); go(i < 0 ? state.current : i); });
+el('labeller').addEventListener('change', (e) => {
+  const v = e.target.value.trim().replace(/[^A-Za-z0-9_-]/g, '');
+  e.target.value = v; if (!v) { state.labeller = ''; render(); return; }
+  load(v); focus = firstOpenRow(DATA.items[state.current]); save(); render();
+});
+
+function exportJson() {
+  if (!state.labeller) { banner('Enter your labeller id first.'); return; }
+  const labels = DATA.items.map((it) => { const l = state.labels[it.itemId] || {}; return { itemId: it.itemId, claims: it.claims.map((_, i) => l.claims?.[i] ?? null), nuggets: Object.fromEntries(it.nuggets.map((n) => [n.id, l.nuggets?.[n.id] ?? null])), acceptable: l.acceptable ?? null, claimSplitWrong: Boolean(l.claimSplitWrong), citationWindowWrong: Boolean(l.citationWindowWrong), note: l.note || '', complete: isComplete(it), savedAt: l.savedAt || null }; });
+  const doc = { format: 'velora-human-calibration-labels-v1', labeller: state.labeller, pageDataSha256: DATA_SHA, sampleSha256: DATA.sampleSha256, exportedAt: new Date().toISOString(), items: DATA.items.length, complete: counts().done, labels };
+  const blob = new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `labels-${state.labeller}.json`; document.body.appendChild(a); a.click(); a.remove();
+  window.__lastExport = doc; // for automated tests
+}
+el('export').addEventListener('click', exportJson);
+el('import').addEventListener('click', () => el('importfile').click());
+el('importfile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const doc = JSON.parse(await f.text());
+    if (doc.format !== 'velora-human-calibration-labels-v1' || doc.pageDataSha256 !== DATA_SHA) throw new Error('this file was exported from a different page version');
+    if (!state.labeller) { state.labeller = doc.labeller; el('labeller').value = doc.labeller; }
+    for (const x of doc.labels) { const it = DATA.items.find((i) => i.itemId === x.itemId); if (!it) continue; const l = labelOf(it.itemId); l.claims = x.claims.map((v) => v || null); l.nuggets = { ...x.nuggets }; l.acceptable = x.acceptable; l.claimSplitWrong = x.claimSplitWrong; l.citationWindowWrong = x.citationWindowWrong; l.note = x.note || ''; l.savedAt = x.savedAt; }
+    save(); render(); banner(`Imported ${doc.labels.length} items from ${f.name}.`);
+  } catch (err) { banner(`Import failed: ${err.message}`); }
+  e.target.value = '';
+});
+
+(function init() {
+  if (!DATA || !DATA.items) { document.body.innerHTML = '<p style="padding:2em">This page was not built with data. Run prepare.cjs page.</p>'; return; }
+  const last = localStorage.getItem(`${NS}:last-labeller`);
+  if (last) { el('labeller').value = last; load(last); focus = firstOpenRow(DATA.items[state.current]); if (Object.keys(state.labels).length) el('guide').open = false; }
+  render();
+})();
+</script>
+</body>
+</html>

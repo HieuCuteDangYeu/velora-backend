@@ -1,0 +1,32 @@
+{
+ "delayed_events": 4,
+ "lag_s_max": 27.04,
+ "lag_s_p50": 18.130000000000003,
+ "poll_interval_s": 30,
+ "events": [
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 27.04,
+   "file": "long-1c7eab0e.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 12.48,
+   "file": "long-031fc5c8.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 23.78,
+   "file": "long-252da3e6.rows.json"
+  },
+  {
+   "event": "reel.media.requested.v1",
+   "delay_s": 600.0,
+   "lag_s": 5.0,
+   "file": "shortLane-099b9161.rows.json"
+  }
+ ]
+}

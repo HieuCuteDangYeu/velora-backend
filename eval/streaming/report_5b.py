@@ -102,8 +102,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", required=True); ap.add_argument("--after", required=True); ap.add_argument("--repeat"); ap.add_argument("--logs", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--no-figures", action="store_true")
+    ap.add_argument("--exclude", default="", help="comma-separated video guid prefixes dropped from --after (e.g. a reel whose probes were interrupted); use a separate --out")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    before = load(a.before, a.logs); after = load(a.after, a.logs); repeat = load(a.repeat, a.logs) if a.repeat else []
+    before = load(a.before, a.logs); after = load(a.after, a.logs)
+    skip = tuple(x for x in a.exclude.split(",") if x)
+    if skip: after = [r for r in after if not r["guid"].startswith(skip)]
+    repeat = load(a.repeat, a.logs) if a.repeat else []
     before_ids = {r["guid"] for r in before}
     rows_out = []
     for key, label in GROUPS:

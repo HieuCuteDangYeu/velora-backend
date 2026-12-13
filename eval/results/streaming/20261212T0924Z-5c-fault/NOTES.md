@@ -51,9 +51,32 @@ All 160 requests succeeded; with 40 per arm the 95 % Wilson interval for 40/40 i
 
 PR #149 merged as d6cc4064 but did not deploy: velora-node-2 (France VPS; mail, Langfuse, Loki, second call-media node) was unreachable on SSH and Tailscale, `deploy-node2` failed, and the homelab smoke check failed on `call-media-2` (d6cc4064), then on node-2's node-exporter (a42f29c1, after #150 made call-media-2 optional). Both releases rolled back; the rollback itself reported "failed" (the containers kept running from the `velora-rollback/*` tags, with the same image ids as before, no unhealthy container, public gateway answering). #151 (dd5cae09) made node-2 optional in the pipeline (rollout step non-blocking with a warning, node-exporter target `host_optional`, Loki steps skip when Loki cannot be reached at all). dd5cae09 deployed at 12:36Z. One CD run failed once on a `toomanyrequests` from public.ecr.aws and succeeded on rerun of the failed jobs. After the deploy: `ai-service` and both indexers run the CI images (image ids equal the Docker Hub digests, retry setting present in the indexer bundle), indexers are on the Qdrant overlay pinned to dd5cae09 and `ensure-reel-indexing-qdrant --check` is ok. Transcription is still Groq. Node-2 has not been rolled out and is still unreachable at the time of writing. Gate weakening to state in the paper's limitations: while node-2 is down, a release is no longer checked against node-2 metrics or Loki.
 
-## 7. Not done yet
+## 7. Freshness re-run on the fixed build, Groq vs Cloudflare (2026-12-12 and 13)
 
-- **Freshness re-run on the fixed build** (about 7 to 9 h, writes `[paper-test]` reels to production): not started, needs approval. Without it the retry fix is covered by unit tests only, not re-measured.
-- **Provider switch in production** (Cloudflare): not done, needs approval.
-- **Live rollback drill**: not done. The two real rollbacks above are evidence about the controller (they ran, restored the same image ids, and reported "failed" even though the stack stayed healthy), not a drill of the Qdrant-overlay rollback fix.
-- **Node-2 rollout** after it returns.
+Same harness, same 30 videos, same Goal 5 "before" run as in 5b. Production served build dd5cae09 (arm 1, Groq, `20261212T1437Z-5c-groq/`) and then, after switching the homelab to `AI_TRANSCRIPTION_PROVIDER=cloudflare` (`@cf/openai/whisper-large-v3-turbo`), the same build and later 272e7546 (arm 2, `20261212T2046Z-5c-cloudflare/`). The Groq arm also ran three extra 53-59 min talks (`031fc5c8`, `1c7eab0e`, `252da3e6`) that are not in `videos.json`; they are left out of the comparison below (33/33 indexed in that arm, 0 violations). Times are seconds from Reel.createdAt, p50 with 95 % bootstrap interval, tables from `table_before_after.csv` ("same videos as before only", interrupted reel excluded, see below).
+
+| group | arm | indexed | playable p50 [CI] | searchable p50 [CI] | searchable p95 |
+|---|---|---|---|---|---|
+| 100 s clips | Groq | 9/9 | 40.7 [14.2, 43.7] | 152.3 [121.1, 176.7] | 182.1 |
+| 100 s clips | Cloudflare | 10/10 | 36.5 [11.7, 40.6] | 157.6 [88.2, 172.4] | 197.4 |
+| 5-9 min clips | Groq | 10/10 | 127.5 [100.7, 149.1] | 351.6 [316.6, 388.8] | 413.0 |
+| 5-9 min clips | Cloudflare | 9/9 | 114.6 [91.9, 147.6] | 312.9 [237.0, 335.6] | 336.2 |
+| 15-60 min talks | Groq | 10/10 | 184.7 [85.3, 745.3] | 648.8 [343.0, 1263.3] | 1419.9 |
+| 15-60 min talks | Cloudflare | 10/10 | 178.0 [66.1, 691.2] | 736.2 [348.5, 1196.6] | 1472.4 |
+
+- **Result.** All intervals overlap in every group. End to end there is no measurable difference between the providers, although Cloudflare was about a third faster per 300 s segment in the section 4 test (22 vs 34 s median): transcription is only part of the path and the 10-reel groups cannot resolve a gain of that size. Reliability: 0 failed attempts and 0 probe violations in the complete reels of both arms; the retry fix was not exercised by a real Groq failure in either arm.
+- **Interrupted reels.** The harness died with `spawnSync ssh ETIMEDOUT` twice: Groq reel `099b9161` (its probe started 40 min after the reel was already visible, readyAt 157 s after creation) and Cloudflare reel `3be4da1b` (21 probes). Both are counted as indexed, but their timing columns are read from the `excluding-interrupted-reel/` tables above; the full tables are kept next to them.
+- **Stalled reel (Cloudflare arm, first start).** Reel `0886b5ea` (`fa7d3ab9`) was not published for 2 h 53 min. Cause: the projection worker re-opened every finished DELETE task of a revoked projection every 5 minutes without limit (`reconcile()`); with about 750 such tasks (788 revoked projections after the November-December test deletions) it needed about 2.6 tasks/s against 1 task/s, and `claim()` serves reels in `reelId` order, so the new reel waited. Not a transcription fault: transcription, embedding and the SQL write of that reel finished within 4 minutes. Fixed in PR #152 (272e7546): only tasks created in the last hour are re-opened. On a disposable Postgres and Qdrant, master re-opens a 2-hour-old finished DELETE task and the fix does not; after the deploy the backlog went to 0 pending tasks. The harness then re-uploaded that video (recorded `0886b5ea`, clean); the stalled reel is not in the table. The `qdrant-reel-vector-store.integration.spec.ts` spec fails all 22 tests on master (it builds the store without the artifact storage the code needs) and was not used.
+- **Probe-dependent numbers.** Searchable time is the first reader-visible probe tick, so a late-starting probe inflates it (the Groq reel above). It is not the same as the publish time of the vector projection.
+
+## 8. Cleanup after the freshness runs
+
+Groq arm: 33 reels, `allClean`. Cloudflare arm: 31 reels (30 recorded plus the stalled one), `allClean`, 0 errors; storage sweep over all results folders: 169 reels checked, 0 objects left. Afterwards: 0 `[paper-test]` reels in the content database, no `paper-*` sessions on the indexing database, 0 pending projection tasks. The `reel_index_short_dlq` message from 2026-12-03 is not from these runs and was left alone. The R2 credentials were copied to a mode-600 scratch file and shredded.
+
+## 9. Not done yet
+
+- **Production still runs Cloudflare transcription** (arm 2). Rollback: restore `.env` from `env-backup-cf-transcription-20261212T204557Z` and `env.sha256.before-cf-transcription-20261212T204557Z`, recreate ai-service and both indexers, run the Qdrant ensure check.
+- **Live rollback drill** of the Qdrant-overlay rollback: not done. The two real rollbacks in section 6 show that the controller restores the same image ids and reports "failed" although the stack stays healthy.
+- **Node-2 rollout** after it returns; until then releases are not checked against node-2 metrics or Loki.
+- **Retry fix against a real Groq failure**: not exercised (unit tests and the fault trials only).
+- `metadataDegradedReason` is a stack-trace string for timeouts (observation only).

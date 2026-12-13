@@ -1,0 +1,13 @@
+group,series,attempts,indexed,failed,success_rate,wilson95_lo,wilson95_hi,playable_p50_s,playable_p50_ci_lo,playable_p50_ci_hi,playable_p95_s,playable_max_s,searchable_p50_s,searchable_p50_ci_lo,searchable_p50_ci_hi,searchable_p95_s,searchable_max_s,searchable_over_duration_p50,searchable_over_duration_p95,reels_per_hour_one_at_a_time,metadata_degraded_attempts,sql_probes,sql_violations,qdrant_probes,qdrant_violations
+100 s clips,before fix (Goal 5 first run),10,10,0,1.0,0.722,1.0,38.2,15.5,44.3,51.4,56.5,154.3,124.9,167.0,171.4,173.7,1.54,1.711,24.07,0,7587,0,0,0
+100 s clips,"after fix, first attempt per video",10,10,0,1.0,0.722,1.0,36.5,11.7,40.6,46.0,48.3,157.6,88.2,172.4,197.4,217.5,1.573,1.971,25.15,0,7229,0,1472,0
+100 s clips,"after fix, same videos as before only",10,10,0,1.0,0.722,1.0,36.5,11.7,40.6,46.0,48.3,157.6,88.2,172.4,197.4,217.5,1.573,1.971,25.15,0,7229,0,1472,0
+100 s clips,"after fix, all attempts incl. repeats",10,10,0,1.0,0.722,1.0,36.5,11.7,40.6,46.0,48.3,157.6,88.2,172.4,197.4,217.5,1.573,1.971,25.15,0,7229,0,1472,0
+5-9 min clips,before fix (Goal 5 first run),10,7,3,0.7,0.397,0.892,133.7,109.7,155.5,222.2,264.1,383.9,324.8,531.3,932.3,1104.2,0.803,1.905,7.58,0,31536,0,0,0
+5-9 min clips,"after fix, first attempt per video",9,9,0,1.0,0.701,1.0,114.6,91.9,147.6,158.9,166.4,312.9,237.0,335.6,336.2,336.6,0.623,0.82,12.96,0,12564,0,2527,0
+5-9 min clips,"after fix, same videos as before only",9,9,0,1.0,0.701,1.0,114.6,91.9,147.6,158.9,166.4,312.9,237.0,335.6,336.2,336.6,0.623,0.82,12.96,0,12564,0,2527,0
+5-9 min clips,"after fix, all attempts incl. repeats",9,9,0,1.0,0.701,1.0,114.6,91.9,147.6,158.9,166.4,312.9,237.0,335.6,336.2,336.6,0.623,0.82,12.96,0,12564,0,2527,0
+15-60 min talks,before fix (Goal 5 first run),10,0,10,0.0,0.0,0.278,195.7,65.8,895.4,968.1,986.9,,,,,,,,,0,76464,0,0,0
+15-60 min talks,"after fix, first attempt per video",10,10,0,1.0,0.722,1.0,178.0,66.1,691.2,865.5,898.1,736.2,348.5,1196.6,1472.4,1572.8,0.307,0.615,4.39,0,41065,0,8175,0
+15-60 min talks,"after fix, same videos as before only",10,10,0,1.0,0.722,1.0,178.0,66.1,691.2,865.5,898.1,736.2,348.5,1196.6,1472.4,1572.8,0.307,0.615,4.39,0,41065,0,8175,0
+15-60 min talks,"after fix, all attempts incl. repeats",10,10,0,1.0,0.722,1.0,178.0,66.1,691.2,865.5,898.1,736.2,348.5,1196.6,1472.4,1572.8,0.307,0.615,4.39,0,41065,0,8175,0

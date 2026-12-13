@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "tag": "bench-diverse-v1",
+  "entries": {
+    "diverse-OdbOX7HtF9A": [
+      {
+        "reelId": "2b3edd68-95b0-4279-b28a-c1f09038f51e",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 658047,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-r24e9TC1yI8": [
+      {
+        "reelId": "d2400dd5-1dab-4bdb-991e-786ba079a1b9",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 448606,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-lnhxWA9tLTw": [
+      {
+        "reelId": "0bd4e0de-2ce8-4307-ab63-dd065173a39b",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 543375,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-57hjyb2E5xM": [
+      {
+        "reelId": "05957b4e-b65f-4108-8feb-933616e7b3cf",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 1827901,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-qX3I9o6SQbY": [
+      {
+        "reelId": "80fedc4b-128d-4c8f-9ca3-f7d2f1263fb0",
+        "runId": "tr-cloudflare-b",
+        "success": false,
+        "error": "reel 80fedc4b-128d-4c8f-9ca3-f7d2f1263fb0 failed stage=READY message=Video is ready to watch",
+        "processingMs": null,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-INXURwh-duw": [
+      {
+        "reelId": "75d2e654-81ab-427f-a5e3-c246c3b71360",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 643091,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-F2VVCqq3Oac": [
+      {
+        "reelId": "ed993ab0-11ea-46ca-8188-d48c8df76f15",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 1016534,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-jIZSM8XJlTw": [
+      {
+        "reelId": "8a8b21ef-46ef-4c4f-86ee-95e8653fab81",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 1390038,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-k4715CJ0Ii8": [
+      {
+        "reelId": "657a5a7d-13f8-4f37-ad05-5ea3c3150896",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 650393,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-AWNWRM4nERQ": [
+      {
+        "reelId": "625bbf50-e147-4695-9b0b-ccb1c046d4db",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 2491870,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-8oL03cm1kMc": [
+      {
+        "reelId": "06f3b14f-6992-4c95-9bc7-8b129662550e",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 6702892,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ]
+  }
+}

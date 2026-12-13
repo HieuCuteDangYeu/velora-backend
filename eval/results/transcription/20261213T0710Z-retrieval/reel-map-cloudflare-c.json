@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "tag": "bench-diverse-v1",
+  "entries": {
+    "diverse-qX3I9o6SQbY": [
+      {
+        "reelId": "2efb9e10-ed1f-4f96-9b51-a227cfbddbde",
+        "runId": "tr-cloudflare-c",
+        "success": true,
+        "error": null,
+        "processingMs": 736378,
+        "uploadedAt": "2026-12-13T12:54:50.811Z"
+      }
+    ]
+  }
+}

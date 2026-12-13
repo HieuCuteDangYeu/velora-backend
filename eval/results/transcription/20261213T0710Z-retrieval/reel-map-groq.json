@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "tag": "bench-diverse-v1",
+  "entries": {
+    "diverse-OdbOX7HtF9A": [
+      {
+        "reelId": "27afc306-fca6-4351-9e0e-ff57983555f3",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 645165,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-r24e9TC1yI8": [
+      {
+        "reelId": "55f1c415-e8ab-405f-9309-3350f8ebe37b",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 354178,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-XXGSO0pySps": [
+      {
+        "reelId": "bb6a95be-5da3-480b-b5ea-c70c869cb2ac",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 582854,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-lnhxWA9tLTw": [
+      {
+        "reelId": "5af16033-2b2f-4253-bc25-bb4df6f69e33",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 882681,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-57hjyb2E5xM": [
+      {
+        "reelId": "e1d53a27-9693-40bc-b575-58c33331975d",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 4334052,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-qX3I9o6SQbY": [
+      {
+        "reelId": "2ec45866-4388-4715-8299-c28ab75450b3",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 2895416,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-SKGigfdYHdI": [
+      {
+        "reelId": "077e4ad6-edeb-4ee4-ae0a-a7a5a07721e3",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 168548,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-NNTzPbHtlRY": [
+      {
+        "reelId": "a24c768b-67a7-465e-91e8-2fea96316f50",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 895577,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-FX3KAGdnKQk": [
+      {
+        "reelId": "afc77e86-6867-479c-a649-7d73ad754975",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 467456,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-INXURwh-duw": [
+      {
+        "reelId": "590a9003-1982-4a37-a967-7076f72c1557",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 807772,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-ZVxiZXgUVZk": [
+      {
+        "reelId": "04387175-14b2-4e69-bc6d-592e966eed9e",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 915249,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-Cnnq1ShPKvQ": [
+      {
+        "reelId": "4b58ba84-c021-4119-9f69-a9e63069074d",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 646714,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-F2VVCqq3Oac": [
+      {
+        "reelId": "3643a41c-81d9-4179-b1de-04310b82c9de",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 1133167,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-jIZSM8XJlTw": [
+      {
+        "reelId": "6cacdd10-4c83-4614-9e4a-a60d2be7b915",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 1436785,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-k4715CJ0Ii8": [
+      {
+        "reelId": "31db5b93-92e9-4c4d-8e81-59ae6fae0c02",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 983718,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-AWNWRM4nERQ": [
+      {
+        "reelId": "55bc6fad-705e-42c4-8a2d-0bdecc9ad7f7",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 1476851,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ],
+    "diverse-8oL03cm1kMc": [
+      {
+        "reelId": "78e154d8-37e2-4206-aea4-c95538f622e2",
+        "runId": "tr-groq",
+        "success": true,
+        "error": null,
+        "processingMs": 2762642,
+        "uploadedAt": "2026-12-13T16:24:18.727Z"
+      }
+    ]
+  }
+}

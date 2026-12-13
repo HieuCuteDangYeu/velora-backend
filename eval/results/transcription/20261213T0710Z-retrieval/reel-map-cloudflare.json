@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "tag": "bench-diverse-v1",
+  "entries": {
+    "diverse-XXGSO0pySps": [
+      {
+        "reelId": "39e2364b-ff7d-4a77-82d7-6ec3633ea7d8",
+        "runId": "tr-cloudflare",
+        "success": true,
+        "error": null
+      }
+    ],
+    "diverse-SKGigfdYHdI": [
+      {
+        "reelId": "96f06d52-3929-454e-9cf6-54fe51d50d86",
+        "runId": "tr-cloudflare",
+        "success": true,
+        "error": null
+      }
+    ],
+    "diverse-NNTzPbHtlRY": [
+      {
+        "reelId": "c6949450-ff70-462c-8700-928244ec9486",
+        "runId": "tr-cloudflare",
+        "success": true,
+        "error": null
+      }
+    ],
+    "diverse-FX3KAGdnKQk": [
+      {
+        "reelId": "4a7cb56e-2248-429b-9d3d-d9ac89bc6227",
+        "runId": "tr-cloudflare",
+        "success": true,
+        "error": null
+      }
+    ],
+    "diverse-ZVxiZXgUVZk": [
+      {
+        "reelId": "688aa39b-3120-42d5-9f61-032289e6e6b3",
+        "runId": "tr-cloudflare",
+        "success": true,
+        "error": null
+      }
+    ],
+    "diverse-Cnnq1ShPKvQ": [
+      {
+        "reelId": "8d0a7b45-c27a-401b-8ecf-8e969f5e03df",
+        "runId": "tr-cloudflare",
+        "success": true,
+        "error": null
+      }
+    ],
+    "diverse-OdbOX7HtF9A": [
+      {
+        "reelId": "2b3edd68-95b0-4279-b28a-c1f09038f51e",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 658047,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-r24e9TC1yI8": [
+      {
+        "reelId": "d2400dd5-1dab-4bdb-991e-786ba079a1b9",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 448606,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-lnhxWA9tLTw": [
+      {
+        "reelId": "0bd4e0de-2ce8-4307-ab63-dd065173a39b",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 543375,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-57hjyb2E5xM": [
+      {
+        "reelId": "05957b4e-b65f-4108-8feb-933616e7b3cf",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 1827901,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-INXURwh-duw": [
+      {
+        "reelId": "75d2e654-81ab-427f-a5e3-c246c3b71360",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 643091,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-F2VVCqq3Oac": [
+      {
+        "reelId": "ed993ab0-11ea-46ca-8188-d48c8df76f15",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 1016534,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-jIZSM8XJlTw": [
+      {
+        "reelId": "8a8b21ef-46ef-4c4f-86ee-95e8653fab81",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 1390038,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-k4715CJ0Ii8": [
+      {
+        "reelId": "657a5a7d-13f8-4f37-ad05-5ea3c3150896",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 650393,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-AWNWRM4nERQ": [
+      {
+        "reelId": "625bbf50-e147-4695-9b0b-ccb1c046d4db",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 2491870,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-8oL03cm1kMc": [
+      {
+        "reelId": "06f3b14f-6992-4c95-9bc7-8b129662550e",
+        "runId": "tr-cloudflare-b",
+        "success": true,
+        "error": null,
+        "processingMs": 6702892,
+        "uploadedAt": "2026-12-13T11:51:11.572Z"
+      }
+    ],
+    "diverse-qX3I9o6SQbY": [
+      {
+        "reelId": "2efb9e10-ed1f-4f96-9b51-a227cfbddbde",
+        "runId": "tr-cloudflare-c",
+        "success": true,
+        "error": null,
+        "processingMs": 736378,
+        "uploadedAt": "2026-12-13T12:54:50.811Z"
+      }
+    ]
+  }
+}

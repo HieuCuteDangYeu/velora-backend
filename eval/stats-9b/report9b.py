@@ -105,12 +105,17 @@ def item1(ctx) -> str:
     lines += ["", f"The two borderline effects (combined score, published Holm {f(cv['orig_p_holm'], 4)} and {f(cs['orig_p_holm'], 4)}) have video-level Holm p {f(cv['cluster_p_holm'], 4)} and {f(cs['cluster_p_holm'], 4)}. "
               "The video-level p is smaller because the per-case differences inside a video do not share a sign (see the ICC below), so flipping whole videos gives a narrower null distribution than flipping cases; "
               "a brute-force flip of 200,000 draws gave the same p to within Monte Carlo error.", ""]
-    pass_change = [r for r in ch if r["metric"] == "pass"]
-    lines += ["**Reading.** Treating whole videos as the unit does not weaken the generation ablation: "
-              f"{len(ch)} of {len(cl)} comparisons change significance" + (f" (pass rate without the verifier, Holm {f(pass_change[0]['orig_p_holm'], 3)} to {f(pass_change[0]['cluster_p_holm'], 3)})" if pass_change else "") + ", and the borderline combined-score effects become clearer. "
-              "The 25 videos carry 68 content cases, about 2.7 per video, so the case-level and video-level analyses are close.", "",
+    both = sum(1 for r in cl if r["orig_significant"] and r["cluster_significant"])
+    lost = [r for r in ch if r["significance_change"].startswith("significant")]
+    gained = [r for r in ch if r["significance_change"].startswith("not significant")]
+    bits = [f"{r['metric'].replace('_', ' ')}, {LABEL.get(r['config'], r['config'])} (Holm {f(r['orig_p_holm'], 3)} to {f(r['cluster_p_holm'], 3)})" for r in ch]
+    borderline_clearer = cv["cluster_p_holm"] < cv["orig_p_holm"] and cs["cluster_p_holm"] < cs["orig_p_holm"]
+    lines += ["**Reading.** " + (f"Using whole videos as the unit changes the significance of {len(ch)} of {len(cl)} comparisons ({'; '.join(bits)}), " if ch else "Using whole videos as the unit changes the significance of no comparison, ")
+              + ("and the two borderline combined-score effects become clearer, not weaker." if borderline_clearer else "and the two borderline combined-score effects do not become clearer.")
+              + " The reason is the one given above: within a video the per-case differences point both ways, so the video totals vary less than independent cases would.", "",
               f"**For the paper.** \"All {len(cl)} comparisons were repeated with videos (25 clusters) as the unit of resampling and of sign-flipping, with Holm correction inside the same families; "
-              f"{n_cl} of the {n_orig} comparisons significant at the case level remain significant" + (", and the only one that does not is the pass rate without the verifier" if len(ch) == 1 and pass_change else f", {len(ch)} change") + ".\"", ""]
+              f"{both} of the {n_orig} comparisons significant at the case level remain significant at the video level"
+              + (f", {len(lost)} loses significance ({'; '.join(bits[:len(lost)])})" if lost else "") + (f" and {len(gained)} gains it" if gained else "") + ".\"", ""]
     return "\n".join(lines)
 
 
@@ -120,7 +125,8 @@ def item1b(ctx) -> str:
     full = pick(icc, quantity="full combined score")
     lines = ["### ICC and design effect (combined score)", "", table(["quantity", "cases", "videos", "cases per video", "ICC(1)", "design effect", "effective n"], rows), "",
              f"**Reading.** For the full configuration the intraclass correlation of the combined score within videos is {sg(full['icc'], 2)}, i.e. no sign that answers to questions about the same video resemble each other, "
-             f"so the design effect is {f(full['design_effect'], 2)} and the effective sample size stays {f(full['effective_n'], 0)} of {full['n_cases']}. With about 2.7 cases per video the ICC itself is imprecise, "
+             f"so the design effect is {f(full['design_effect'], 2)} and the effective sample size stays {f(full['effective_n'], 0)} of {full['n_cases']}; the largest design effect among all configurations and differences is {f(max(r['design_effect'] for r in icc), 2)} "
+             f"({max(icc, key=lambda r: r['design_effect'])['quantity']}). With about 2.7 cases per video the ICC itself is imprecise, "
              "and an ICC near zero or below is a statement that clustering is not detectable, not that it is absent.", "",
              f"**For the paper.** \"The combined score showed no detectable clustering within videos (ICC(1) {sg(full['icc'], 2)}, design effect {f(full['design_effect'], 2)}, 68 cases in 25 videos); we nevertheless resampled and flipped whole videos.\"", "",
              "### Per question type (exploratory)", "",
@@ -137,7 +143,8 @@ def item1b(ctx) -> str:
                 worst[r["config"]] = r
     bits = [f"{LABEL[c]}: largest loss in {r['category']} ({sg(r['diff_vs_full'])} {ci(r['diff_lo'], r['diff_hi'])}, {r['n_cases']} cases)" for c, r in worst.items()]
     lines += ["**Reading.** " + ("; ".join(bits) + "." if bits else "No question type shows a loss whose interval excludes zero.") + " These cells were not planned and are not corrected for multiple looks, so they point to where to look, not to findings.", "",
-              "**For the paper.** \"An exploratory breakdown by question type (not corrected for multiplicity) suggests that the losses from removing the verifier and the sufficiency check are concentrated in some question types rather than uniform; per-type cells hold 8 to 20 cases.\"", ""]
+              "**For the paper.** \"An exploratory breakdown by question type (not corrected for multiplicity; cells of 8 to 20 cases) suggests that the losses are not uniform: "
+              + ("; ".join(f"without the {LABEL[c].replace('no ', '')} the combined score falls most for {r['category']} questions ({sg(r['diff_vs_full'])})" for c, r in worst.items()) or "no type shows a clear loss") + ".\"", ""]
     return "\n".join(lines)
 
 
@@ -190,14 +197,18 @@ def item3(ctx) -> str:
                      sg(-r["human_only_diff"]) + " " + ci(-r["human_only_hi"], -r["human_only_lo"]), "yes" if r["video_ppi_excludes_zero"] else "no"])
     lines += [table(["comparison (combined)", "labelled cases", "judge only", "corrected", "published 95% CI", "video-bootstrap 95% CI", "human only, video CI", "excludes 0"], rows), "",
               "The pass-rate version of the same table is in `ppi_video.csv` (metric `pass`).", ""]
-    fl = flags(ctx)
-    v, s, fr = fl[0], fl[1], fl[2]
-    lines += [f"**Reading.** Resampling by video changes the corrected intervals little: they stay about the same width, and none of the four conclusions flips. The verifier's combined-score effect is {v['verdict'].split(' (')[0].lower()} after correction: "
-              f"the corrected estimate is about {f(-pick(ppi, metric='combined', target='full minus no_verifier')['ppi_estimate'], 3)} and its interval reaches zero. The sufficiency check and frame evidence effects stay clearly away from zero.", "",
-              "**For the paper.** " + "\"After correcting the judge with human labels and resampling by video, removing the sufficiency check lowers the combined score by "
-              f"{f(-pick(ppi, metric='combined', target='full minus no_sufficiency_check')['ppi_estimate'] * -1, 3)} ({ci(-pick(ppi, metric='combined', target='full minus no_sufficiency_check')['video_ppi_hi'], -pick(ppi, metric='combined', target='full minus no_sufficiency_check')['video_ppi_lo'])}) "
-              f"and removing frame evidence by {f(-pick(ppi, metric='combined', target='full minus transcript_only')['ppi_estimate'] * -1, 3)} ({ci(-pick(ppi, metric='combined', target='full minus transcript_only')['video_ppi_hi'], -pick(ppi, metric='combined', target='full minus transcript_only')['video_ppi_lo'])}); "
-              f"for the verifier the corrected difference is {sg(-pick(ppi, metric='combined', target='full minus no_verifier')['ppi_estimate'])} ({ci(-pick(ppi, metric='combined', target='full minus no_verifier')['video_ppi_hi'], -pick(ppi, metric='combined', target='full minus no_verifier')['video_ppi_lo'])}) and is not distinguishable from zero.\"", ""]
+    c_ = {r["target"].replace("full minus ", ""): r for r in ppi if r["metric"] == "combined"}
+    flips = [LABEL[k] for k, r in c_.items() if r["conclusion_changes_video_vs_committed"]]
+    zero = [LABEL[k] for k, r in c_.items() if not r["video_ppi_excludes_zero"]]
+    away = [LABEL[k] for k, r in c_.items() if r["video_ppi_excludes_zero"]]
+    v = c_["no_verifier"]
+    lines += [f"**Reading.** Resampling by video " + ("changes no conclusion of the published corrected intervals" if not flips else f"flips the conclusion for {', '.join(flips)}") + ". "
+              f"After correction the interval excludes zero for {', '.join(away) or 'none of the configurations'}" + (f" and includes it for {', '.join(zero)}" if zero else "")
+              + f"; for the verifier the corrected difference is {sg(-v['ppi_estimate'])} against {sg(-v['judge_mean_all'])} from the judge alone.", "",
+              "**For the paper.** \"After correcting the judge with human labels and resampling by video, the combined score is lower than full's by "
+              + ", ".join(f"{f(c_[k]['ppi_estimate'], 3)} (95% CI {f(c_[k]['video_ppi_lo'], 3)} to {f(c_[k]['video_ppi_hi'], 3)}) {w}" for k, w in (("no_sufficiency_check", "without the sufficiency check"), ("transcript_only", "without frame evidence")) if k in c_)
+              + f"; for the verifier the corrected difference is {f(v['ppi_estimate'], 3)} ({f(v['video_ppi_lo'], 3)} to {f(v['video_ppi_hi'], 3)}), "
+              + ("which excludes zero" if v["video_ppi_excludes_zero"] else "which does not exclude zero") + ".\"", ""]
     return "\n".join(lines)
 
 
@@ -208,7 +219,7 @@ def item4(ctx) -> str:
         return "\n".join(lines + ["No packet was found in the private folder.", ""])
     lines += [f"30 of the {p['population']} answers that labeller A finished were drawn with seed {p['seed']}, shared out over configuration x A's acceptable yes/no (largest remainder, at least one per stratum, order inside a stratum by hash). "
               "The page is the existing labelling page in a single-labeller mode: the id is fixed to B, the 30 items come in a new shuffled order, and nothing about the configuration, the judge or A's labels is on the page.", "",
-              table(["stratum (configuration | A's label)", "A's finished answers", "drawn"], [[k, p["stratumSizes"][k], p["allocation"][k]] for k in sorted(p["allocation"])]), "",
+              table(["stratum (configuration / A's label)", "A's finished answers", "drawn"], [[k.replace("|", " / "), p["stratumSizes"][k], p["allocation"][k]] for k in sorted(p["allocation"])]), "",
               f"Item ids drawn (in the order B sees them): {', '.join(p['itemIds'])}.", "",
               "**To send it to B** (the page contains the held-out answers and evidence, so send it privately, never in git or a public link): give B the two files in `~/Documents/velora-eval-archives/stats-9b/packet-B/`, `labelling-B.html` and `LABELLER-B-GUIDE.md`. "
               "B opens the html in Chrome or Firefox, labels, presses Export JSON and returns `labels-B.json` (about 2.5 to 3 hours). Then run `eval/stats-9b/run-b <path to labels-B.json>`: it checks that the export comes from this packet, "

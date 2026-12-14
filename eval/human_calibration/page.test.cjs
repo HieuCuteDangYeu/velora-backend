@@ -39,6 +39,7 @@ class Chrome {
     const target = targetInfos.find((t) => t.type === 'page');
     const { sessionId } = await this.send('Target.attachToTarget', { targetId: target.targetId, flatten: true });
     this.session = sessionId;
+    await this.send('Browser.setDownloadBehavior', { behavior: 'deny' }); // the export button must not write into the real Downloads folder
     await this.send('Page.enable', {}, sessionId);
     await this.send('Page.navigate', { url }, sessionId);
     for (let i = 0; i < 100; i++) { if ((await this.eval('document.readyState')) === 'complete' && (await this.eval('location.href')) === url) return; await new Promise((r) => setTimeout(r, 100)); }

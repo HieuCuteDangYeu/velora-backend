@@ -32,7 +32,7 @@ def heldout_references() -> list[tuple[str, set[str]]]:
     private = Path(os.environ.get("HC_PRIVATE_DIR", Path.home() / "Documents" / "velora-eval-archives" / "human-calibration"))
     cands = [("human-calibration/items.json", private / "items.json")]
     cands += [(f"eval/nuggets/{p.name}", p) for p in sorted((REPO / "eval" / "nuggets").glob("*.json")) if "sha256" not in p.name]
-    cands += [(f".benchmarks/{p.name}", p) for p in sorted((REPO / ".benchmarks").glob("**/held_out.json"))] if (REPO / ".benchmarks").exists() else []
+    cands += [(str(p.relative_to(REPO)), p) for p in sorted((REPO / ".benchmarks").glob("**/held_out.json"))] if (REPO / ".benchmarks").exists() else []
     for name, p in cands:
         s: set[str] = set()
         if p.is_file():

@@ -109,11 +109,16 @@ def build(out: Path, freeze: bool = True) -> dict:
     report = {"registry": "ok", "table_cells_with_source": cells, "tables": len(tex_names), "figures": len(fig_names)}
     report.update(checks.check_numbers(reg.items))
     report.update(checks.check_all_runs_read(runs))
-    report["heldout_scan"] = checks.scan_for_heldout(out)
-    report["freeze_check"] = checks.check_freeze() if freeze else {"passed": None, "line": "skipped (--no-freeze)"}
+    scan = checks.scan_for_heldout(out)
+    freeze_res = checks.check_freeze() if freeze else {"passed": None, "line": "skipped (--no-freeze)"}
+    # environment-dependent results are printed, not written: out/ must be identical on every machine
+    report["heldout_scan"] = {"files_scanned": scan["files_scanned"], "result": "no held-out text found"}
+    report["environment"] = {"heldout_scan_mode": scan["mode"], "references": scan["references"], "freeze_check": freeze_res}
     report["newer_runs_not_used"] = checks.newer_runs_not_used()
     report["runs_without_manifest_registered_instead"] = sorted(k for k, v in S["runs"].items() if v["registry_substitute"])
+    env_part = report.pop("environment")
     write(out / "checks.json", json.dumps(report, indent=1, sort_keys=True) + "\n")
+    report["environment"] = env_part
     write(out / "SOURCES.md", sources_md(S, runs, report))
     # the scan must also cover files written after it (SOURCES.md, checks.json)
     checks.scan_for_heldout(out)
@@ -158,7 +163,7 @@ def main(argv=None) -> int:
                 return 0
         report = build(Path(a.out), not a.no_freeze)
         print(json.dumps({k: report[k] for k in ("tables", "figures", "table_cells_with_source", "numbers", "runs_read")}, indent=1))
-        print("freeze:", report["freeze_check"]["line"]); print("held-out scan:", report["heldout_scan"]["mode"])
+        print("freeze:", report["environment"]["freeze_check"]["line"]); print("held-out scan:", report["environment"]["heldout_scan_mode"], "-", ", ".join(f"{r['reference']}={'present' if r['present'] else 'absent'}" for r in report["environment"]["references"]))
         return 0
     except BuildError as e:
         print("BUILD FAILED: " + str(e), file=sys.stderr)

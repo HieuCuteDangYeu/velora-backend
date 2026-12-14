@@ -4,7 +4,7 @@
  * Generation ablation on the 160 held-out cases: the real LangGraph answer workflow (production prompts, production model ids,
  * hosted Llama 3.3 70B for ANSWER) replayed on the frozen fixtures, once per configuration, one request at a time.
  *   node eval/gen_ablation/runner.cjs generate --env-file <copy of the homelab .env> [--configs full,naive_rag] [--limit N]
- *        [--resume <run dir>] [--retry-failed] [--deadline <ISO time>] [--timeout-ms 420000] [--langfuse-env <file>]
+ *        [--goal <folder under eval/results, default gen_ablation>] [--resume <run dir>] [--retry-failed] [--deadline <ISO time>] [--timeout-ms 420000] [--langfuse-env <file>]
  * Retrieval is the fixture replay of scripts/ops/rag-coverage-fixture.cjs (lexical ranking; embeddings and the reranker service are
  * stubbed), so `no_reranker` cannot differ from `full` here; the report says so. Failed and timed-out items are saved as such.
  */
@@ -66,7 +66,7 @@ async function generate(args) {
   const deadline = args.deadline ? new Date(String(args.deadline)) : null;
   const dsFile = path.join(L.DATASET_DIR, 'held_out.json');
   const run = harness.openRun({
-    goal: 'gen_ablation', resumeDir: args.resume,
+    goal: args.goal ?? 'gen_ablation', resumeDir: args.resume,
     flags: { judge: 'judge-v2.4 (scored separately)', configs: Object.fromEntries(configs.map((c) => [c.name, c.overrides])), defaults: DEFAULTS, retries: RETRIES, timeoutMs, path: 'fixture replay, real workflow and models',
       cases: cases.length, notRun: NOT_RUN, freezeTag: 'paper-freeze-20261209', langfuse: Boolean(langfuse) },
     models: { ...description.roleModels, hostedAnswer: description.hostedAnswerModel, ollamaHost: description.ollamaHost },

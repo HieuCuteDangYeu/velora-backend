@@ -1,0 +1,3 @@
+build,trials_counted,events,scenarios,left_out_trials,left_out_events,source
+build before the fix (first run),32,0,duplicate=17;kill=5;kill_in_persist=5;qdrant_restart=5,5,2,20261210T025923Z/fault_trials.jsonl + fault_scenarios.csv
+fixed build (5c-fault),20,0,duplicate=5;kill=5;kill_in_persist=5;qdrant_restart=5,0,0,20261212T0924Z-5c-fault/fault_trials.jsonl + fault_scenarios.csv

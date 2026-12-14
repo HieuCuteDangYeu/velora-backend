@@ -1,0 +1,17 @@
+comparison,group,n_videos,indexed_in_a,indexed_in_b,both_indexed,a_only,b_only,neither,discordant,p_exact,interrupted_reels_counted_as_indexed
+first vs 5b,all videos,30,17,28,17,0,11,2,11,0.0009765625,
+first vs 5b,100 s clips,10,10,10,10,0,0,0,0,1.0,
+first vs 5b,5-9 min clips,10,7,10,7,0,3,0,3,0.25,
+first vs 5b,15-60 min talks,10,0,8,0,0,8,2,8,0.0078125,
+first vs 5c-groq,all videos,30,17,30,17,0,13,0,13,0.000244140625,099b9161
+first vs 5c-groq,100 s clips,10,10,10,10,0,0,0,0,1.0,099b9161
+first vs 5c-groq,5-9 min clips,10,7,10,7,0,3,0,3,0.25,
+first vs 5c-groq,15-60 min talks,10,0,10,0,0,10,0,10,0.001953125,
+first vs 5c-cloudflare,all videos,30,17,30,17,0,13,0,13,0.000244140625,3be4da1b
+first vs 5c-cloudflare,100 s clips,10,10,10,10,0,0,0,0,1.0,
+first vs 5c-cloudflare,5-9 min clips,10,7,10,7,0,3,0,3,0.25,3be4da1b
+first vs 5c-cloudflare,15-60 min talks,10,0,10,0,0,10,0,10,0.001953125,
+5c-groq vs 5c-cloudflare,all videos,30,30,30,30,0,0,0,0,1.0,099b9161;3be4da1b
+5c-groq vs 5c-cloudflare,100 s clips,10,10,10,10,0,0,0,0,1.0,099b9161
+5c-groq vs 5c-cloudflare,5-9 min clips,10,10,10,10,0,0,0,0,1.0,3be4da1b
+5c-groq vs 5c-cloudflare,15-60 min talks,10,10,10,10,0,0,0,0,1.0,

@@ -1,0 +1,737 @@
+metric,scope,method,run,video,group,duration_s,observed_s,fitted_s,residual_s
+searchable_s,pooled (5b + both final arms),OLS,5b,031fc5c8,15-60 min talks,3191.52,1004.0,1560.9736886488768,-556.9736886488768
+searchable_s,pooled (5b + both final arms),OLS,5b,06928e7a,100 s clips,100.12,191.3,137.76838443256892,53.53161556743109
+searchable_s,pooled (5b + both final arms),OLS,5b,070c97b2,100 s clips,100.2,132.8,137.80521448508148,-5.005214485081467
+searchable_s,pooled (5b + both final arms),OLS,5b,0827f402,100 s clips,100.16,77.7,137.78679945882521,-60.08679945882521
+searchable_s,pooled (5b + both final arms),OLS,5b,0886b5ea,100 s clips,100.16,142.3,137.78679945882521,4.513200541174797
+searchable_s,pooled (5b + both final arms),OLS,5b,099b9161,100 s clips,100.16,149.3,137.78679945882521,11.513200541174797
+searchable_s,pooled (5b + both final arms),OLS,5b,0bc48f52,100 s clips,100.2,143.6,137.80521448508148,5.794785514918516
+searchable_s,pooled (5b + both final arms),OLS,5b,16fa19a5,100 s clips,100.12,168.3,137.76838443256892,30.53161556743109
+searchable_s,pooled (5b + both final arms),OLS,5b,18a492b2,100 s clips,100.08,149.8,137.74996940631266,12.050030593687353
+searchable_s,pooled (5b + both final arms),OLS,5b,1c610210,100 s clips,100.2,164.9,137.80521448508148,27.094785514918527
+searchable_s,pooled (5b + both final arms),OLS,5b,1c7eab0e,15-60 min talks,3522.72,2721.0,1713.4501060508437,1007.5498939491563
+searchable_s,pooled (5b + both final arms),OLS,5b,1cc57eb1,100 s clips,100.12,107.6,137.76838443256892,-30.168384432568928
+searchable_s,pooled (5b + both final arms),OLS,5b,2264aaad,5-9 min clips,300.08,122.1,229.82510068769375,-107.72510068769375
+searchable_s,pooled (5b + both final arms),OLS,5b,252da3e6,15-60 min talks,3558.32,2401.1,1729.8394794189296,671.2605205810703
+searchable_s,pooled (5b + both final arms),OLS,5b,2fb147d5,5-9 min clips,360.16,370.1,257.48447012462066,112.61552987537937
+searchable_s,pooled (5b + both final arms),OLS,5b,3029ab5c,5-9 min clips,420.08,327.9,285.0701794565224,42.82982054347758
+searchable_s,pooled (5b + both final arms),OLS,5b,333a8580,5-9 min clips,480.08,341.9,312.6927188409368,29.2072811590632
+searchable_s,pooled (5b + both final arms),OLS,5b,3aae5c0a,5-9 min clips,540.08,344.2,340.3152582253511,3.8847417746488873
+searchable_s,pooled (5b + both final arms),OLS,5b,3be4da1b,5-9 min clips,300.12,244.3,229.84351571395004,14.456484286049971
+searchable_s,pooled (5b + both final arms),OLS,5b,3d0170ed,5-9 min clips,360.2,261.0,257.5028851508769,3.4971148491230792
+searchable_s,pooled (5b + both final arms),OLS,5b,3e0a51f5,5-9 min clips,420.2,299.5,285.12542453529124,14.374575464708755
+searchable_s,pooled (5b + both final arms),OLS,5b,422a606e,5-9 min clips,480.2,435.7,312.74796391970557,122.95203608029442
+searchable_s,pooled (5b + both final arms),OLS,5b,4385a0b5,5-9 min clips,540.12,1142.1,340.33367325160737,801.7663267483925
+searchable_s,pooled (5b + both final arms),OLS,5b,4e309838,15-60 min talks,2692.56,1403.4,1331.264651128087,72.13534887191304
+searchable_s,pooled (5b + both final arms),OLS,5b,51a9f476,15-60 min talks,1109.918,484.0,602.6548015209493,-118.65480152094926
+searchable_s,pooled (5b + both final arms),OLS,5b,56a5c6da,15-60 min talks,919.278,334.4,514.8887863835369,-180.48878638353688
+searchable_s,pooled (5b + both final arms),OLS,5b,61ab92a1,15-60 min talks,2681.52,1388.6,1326.1821038813548,62.4178961186451
+searchable_s,pooled (5b + both final arms),OLS,5b,669e8ad4,15-60 min talks,1153.838,465.9,622.8745003503406,-156.97450035034058
+searchable_s,pooled (5b + both final arms),OLS,5b,6f45a5e7,15-60 min talks,2535.24,1588.3,1258.8383528621525,329.4616471378474
+searchable_s,pooled (5b + both final arms),OLS,5b,7668e889,15-60 min talks,1831.278,1473.8,934.7513850266347,539.0486149733653
+searchable_s,pooled (5b + both final arms),OLS,5b,77078359,15-60 min talks,2287.878,1986.6,1144.9589097420278,841.6410902579721
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,031fc5c8,15-60 min talks,3191.52,830.2,1560.9736886488768,-730.7736886488767
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,06928e7a,100 s clips,100.12,152.3,137.76838443256892,14.53161556743109
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,070c97b2,100 s clips,100.2,128.2,137.80521448508148,-9.60521448508149
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,0827f402,100 s clips,100.16,133.8,137.78679945882521,-3.986799458825203
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,0886b5ea,100 s clips,100.16,152.9,137.78679945882521,15.113200541174791
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,0bc48f52,100 s clips,100.2,153.4,137.80521448508148,15.594785514918527
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,16fa19a5,100 s clips,100.12,185.7,137.76838443256892,47.931615567431066
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,18a492b2,100 s clips,100.08,121.1,137.74996940631266,-16.649969406312664
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,1c610210,100 s clips,100.2,176.7,137.80521448508148,38.89478551491851
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,1c7eab0e,15-60 min talks,3522.72,2001.6,1713.4501060508437,288.1498939491562
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,1cc57eb1,100 s clips,100.12,101.5,137.76838443256892,-36.26838443256892
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,2264aaad,5-9 min clips,300.08,219.2,229.82510068769375,-10.62510068769376
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,252da3e6,15-60 min talks,3558.32,2090.3,1729.8394794189296,360.46052058107057
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,2fb147d5,5-9 min clips,360.16,420.2,257.48447012462066,162.71552987537933
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,3029ab5c,5-9 min clips,420.08,356.0,285.0701794565224,70.9298205434776
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,333a8580,5-9 min clips,480.08,321.5,312.6927188409368,8.807281159063223
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,3aae5c0a,5-9 min clips,540.08,328.4,340.3152582253511,-11.915258225351124
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,3be4da1b,5-9 min clips,300.12,347.3,229.84351571395004,117.45648428604997
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,3d0170ed,5-9 min clips,360.2,373.5,257.5028851508769,115.99711484912308
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,3e0a51f5,5-9 min clips,420.2,304.7,285.12542453529124,19.574575464708744
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,422a606e,5-9 min clips,480.2,376.3,312.74796391970557,63.55203608029444
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,4385a0b5,5-9 min clips,540.12,404.1,340.33367325160737,63.76632674839266
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,47606612,15-60 min talks,2413.358,1534.8,1202.7268471079663,332.0731528920337
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,4e309838,15-60 min talks,2692.56,653.1,1331.264651128087,-678.164651128087
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,51a9f476,15-60 min talks,1109.918,343.0,602.6548015209493,-259.65480152094926
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,56a5c6da,15-60 min talks,919.278,249.9,514.8887863835369,-264.9887863835369
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,5ef93193,15-60 min talks,2354.318,644.4,1175.5462683537025,-531.1462683537026
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,61ab92a1,15-60 min talks,2681.52,610.5,1326.1821038813548,-715.6821038813548
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,669e8ad4,15-60 min talks,1153.838,301.5,622.8745003503406,-321.37450035034055
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,6f45a5e7,15-60 min talks,2535.24,1263.3,1258.8383528621525,4.461647137847422
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,7668e889,15-60 min talks,1831.278,1034.5,934.7513850266347,99.7486149733653
+searchable_s,pooled (5b + both final arms),OLS,5c-groq,77078359,15-60 min talks,2287.878,1279.4,1144.9589097420278,134.4410902579723
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,06928e7a,100 s clips,100.12,217.5,137.76838443256892,79.73161556743108
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,070c97b2,100 s clips,100.2,164.8,137.80521448508148,26.994785514918533
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,0827f402,100 s clips,100.16,70.5,137.78679945882521,-67.28679945882521
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,0886b5ea,100 s clips,100.16,172.4,137.78679945882521,34.61320054117479
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,099b9161,100 s clips,100.16,157.1,137.78679945882521,19.31320054117478
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,0bc48f52,100 s clips,100.2,172.9,137.80521448508148,35.09478551491853
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,16fa19a5,100 s clips,100.12,155.7,137.76838443256892,17.931615567431066
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,18a492b2,100 s clips,100.08,74.3,137.74996940631266,-63.44996940631266
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,1c610210,100 s clips,100.2,158.1,137.80521448508148,20.294785514918516
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,1cc57eb1,100 s clips,100.12,88.2,137.76838443256892,-49.56838443256892
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,2264aaad,5-9 min clips,300.08,119.0,229.82510068769375,-110.82510068769375
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,2fb147d5,5-9 min clips,360.16,313.2,257.48447012462066,55.71552987537933
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3029ab5c,5-9 min clips,420.08,312.9,285.0701794565224,27.82982054347758
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,333a8580,5-9 min clips,480.08,269.1,312.6927188409368,-43.592718840936755
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,335.6,340.3152582253511,-4.715258225351079
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3d0170ed,5-9 min clips,360.2,237.0,257.5028851508769,-20.50288515087692
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,258.5,285.12542453529124,-26.625424535291245
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,422a606e,5-9 min clips,480.2,318.8,312.74796391970557,6.052036080294442
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,4385a0b5,5-9 min clips,540.12,336.6,340.33367325160737,-3.7336732516073425
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,47606612,15-60 min talks,2413.358,1572.8,1202.7268471079663,370.0731528920337
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,4e309838,15-60 min talks,2692.56,721.7,1331.264651128087,-609.564651128087
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,51a9f476,15-60 min talks,1109.918,319.9,602.6548015209493,-282.7548015209493
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,56a5c6da,15-60 min talks,919.278,287.6,514.8887863835369,-227.28878638353683
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,5ef93193,15-60 min talks,2354.318,638.3,1175.5462683537025,-537.2462683537026
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,750.6,1326.1821038813548,-575.5821038813548
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,348.5,622.8745003503406,-274.37450035034055
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,1349.8,1258.8383528621525,90.96164713784742
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,7668e889,15-60 min talks,1831.278,1043.4,934.7513850266347,108.6486149733654
+searchable_s,pooled (5b + both final arms),OLS,5c-cloudflare,77078359,15-60 min talks,2287.878,1167.4,1144.9589097420278,22.44109025797229
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,031fc5c8,15-60 min talks,3191.52,1004.0,1585.3637507620317,-581.3637507620317
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,06928e7a,100 s clips,100.12,191.3,151.26782544495978,40.03217455504023
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,070c97b2,100 s clips,100.2,132.8,151.30493732761016,-18.50493732761015
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,0827f402,100 s clips,100.16,77.7,151.28638138628497,-73.58638138628497
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,0886b5ea,100 s clips,100.16,142.3,151.28638138628497,-8.986381386284961
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,099b9161,100 s clips,100.16,149.3,151.28638138628497,-1.986381386284961
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,0bc48f52,100 s clips,100.2,143.6,151.30493732761016,-7.704937327610168
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,16fa19a5,100 s clips,100.12,168.3,151.26782544495978,17.03217455504023
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,18a492b2,100 s clips,100.08,149.8,151.2492695036346,-1.4492695036345822
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,1c610210,100 s clips,100.2,164.9,151.30493732761016,13.595062672389844
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,1c7eab0e,15-60 min talks,3522.72,2721.0,1739.0069449345795,981.9930550654205
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,1cc57eb1,100 s clips,100.12,107.6,151.26782544495978,-43.66782544495979
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,2264aaad,5-9 min clips,300.08,122.1,244.02897612956923,-121.92897612956924
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,252da3e6,15-60 min talks,3558.32,2401.1,1755.5217327139958,645.5782672860041
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,2fb147d5,5-9 min clips,360.16,370.1,271.90000000000003,98.19999999999999
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,3029ab5c,5-9 min clips,420.08,327.9,299.69680010513,28.203199894869954
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,333a8580,5-9 min clips,480.08,341.9,327.53071209291045,14.369287907089529
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,3aae5c0a,5-9 min clips,540.08,344.2,355.3646240806908,-11.164624080690828
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,3be4da1b,5-9 min clips,300.12,244.3,244.04753207089442,0.2524679291055918
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,3d0170ed,5-9 min clips,360.2,261.0,271.9185559413252,-10.918555941325224
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,3e0a51f5,5-9 min clips,420.2,299.5,299.7524679291056,-0.2524679291055918
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,422a606e,5-9 min clips,480.2,435.7,327.58637991688596,108.11362008311403
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,4385a0b5,5-9 min clips,540.12,1142.1,355.383180022016,786.716819977984
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,4e309838,15-60 min talks,2692.56,1403.4,1353.8969386716499,49.50306132835021
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,51a9f476,15-60 min talks,1109.918,484.0,619.7116364022374,-135.71163640223745
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,56a5c6da,15-60 min talks,919.278,334.4,531.2740200463967,-196.8740200463967
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,61ab92a1,15-60 min talks,2681.52,1388.6,1348.7754988658983,39.82450113410164
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,669e8ad4,15-60 min talks,1153.838,465.9,640.0860599772927,-174.18605997729276
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,6f45a5e7,15-60 min talks,2535.24,1588.3,1280.9164214396897,307.3835785603103
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,7668e889,15-60 min talks,1831.278,1473.8,954.3494822606586,519.4505177393413
+searchable_s,pooled (5b + both final arms),Theil-Sen,5b,77078359,15-60 min talks,2287.878,1986.6,1166.1655524876676,820.4344475123323
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,031fc5c8,15-60 min talks,3191.52,830.2,1585.3637507620317,-755.1637507620317
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,06928e7a,100 s clips,100.12,152.3,151.26782544495978,1.0321745550402284
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,070c97b2,100 s clips,100.2,128.2,151.30493732761016,-23.104937327610173
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,0827f402,100 s clips,100.16,133.8,151.28638138628497,-17.48638138628496
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,0886b5ea,100 s clips,100.16,152.9,151.28638138628497,1.6136186137150332
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,0bc48f52,100 s clips,100.2,153.4,151.30493732761016,2.095062672389844
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,16fa19a5,100 s clips,100.12,185.7,151.26782544495978,34.432174555040206
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,18a492b2,100 s clips,100.08,121.1,151.2492695036346,-30.1492695036346
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,1c610210,100 s clips,100.2,176.7,151.30493732761016,25.395062672389827
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,1c7eab0e,15-60 min talks,3522.72,2001.6,1739.0069449345795,262.59305506542046
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,1cc57eb1,100 s clips,100.12,101.5,151.26782544495978,-49.76782544495978
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,2264aaad,5-9 min clips,300.08,219.2,244.02897612956923,-24.82897612956924
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,252da3e6,15-60 min talks,3558.32,2090.3,1755.5217327139958,334.7782672860044
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,2fb147d5,5-9 min clips,360.16,420.2,271.90000000000003,148.29999999999995
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3029ab5c,5-9 min clips,420.08,356.0,299.69680010513,56.30319989486998
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,333a8580,5-9 min clips,480.08,321.5,327.53071209291045,-6.0307120929104485
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3aae5c0a,5-9 min clips,540.08,328.4,355.3646240806908,-26.96462408069084
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3be4da1b,5-9 min clips,300.12,347.3,244.04753207089442,103.25246792910559
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3d0170ed,5-9 min clips,360.2,373.5,271.9185559413252,101.58144405867478
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3e0a51f5,5-9 min clips,420.2,304.7,299.7524679291056,4.947532070894397
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,422a606e,5-9 min clips,480.2,376.3,327.58637991688596,48.71362008311405
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,4385a0b5,5-9 min clips,540.12,404.1,355.383180022016,48.71681997798402
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,47606612,15-60 min talks,2413.358,1534.8,1224.375540424779,310.4244595752209
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,4e309838,15-60 min talks,2692.56,653.1,1353.8969386716499,-700.7969386716499
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,51a9f476,15-60 min talks,1109.918,343.0,619.7116364022374,-276.71163640223745
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,56a5c6da,15-60 min talks,919.278,249.9,531.2740200463967,-281.3740200463967
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,5ef93193,15-60 min talks,2354.318,644.4,1196.986971028803,-552.5869710288031
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,61ab92a1,15-60 min talks,2681.52,610.5,1348.7754988658983,-738.2754988658983
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,669e8ad4,15-60 min talks,1153.838,301.5,640.0860599772927,-338.58605997729273
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,6f45a5e7,15-60 min talks,2535.24,1263.3,1280.9164214396897,-17.616421439689702
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,7668e889,15-60 min talks,1831.278,1034.5,954.3494822606586,80.15051773934135
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,77078359,15-60 min talks,2287.878,1279.4,1166.1655524876676,113.23444751233251
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,06928e7a,100 s clips,100.12,217.5,151.26782544495978,66.23217455504022
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,070c97b2,100 s clips,100.2,164.8,151.30493732761016,13.49506267238985
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,0827f402,100 s clips,100.16,70.5,151.28638138628497,-80.78638138628497
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,0886b5ea,100 s clips,100.16,172.4,151.28638138628497,21.113618613715033
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,099b9161,100 s clips,100.16,157.1,151.28638138628497,5.813618613715022
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,0bc48f52,100 s clips,100.2,172.9,151.30493732761016,21.595062672389844
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,16fa19a5,100 s clips,100.12,155.7,151.26782544495978,4.432174555040206
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,18a492b2,100 s clips,100.08,74.3,151.2492695036346,-76.9492695036346
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,1c610210,100 s clips,100.2,158.1,151.30493732761016,6.795062672389832
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,1cc57eb1,100 s clips,100.12,88.2,151.26782544495978,-63.06782544495978
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,2264aaad,5-9 min clips,300.08,119.0,244.02897612956923,-125.02897612956923
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,2fb147d5,5-9 min clips,360.16,313.2,271.90000000000003,41.299999999999955
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3029ab5c,5-9 min clips,420.08,312.9,299.69680010513,13.203199894869954
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,333a8580,5-9 min clips,480.08,269.1,327.53071209291045,-58.430712092910426
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,335.6,355.3646240806908,-19.764624080690794
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3d0170ed,5-9 min clips,360.2,237.0,271.9185559413252,-34.918555941325224
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,258.5,299.7524679291056,-41.25246792910559
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,422a606e,5-9 min clips,480.2,318.8,327.58637991688596,-8.786379916885949
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,4385a0b5,5-9 min clips,540.12,336.6,355.383180022016,-18.783180022015983
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,47606612,15-60 min talks,2413.358,1572.8,1224.375540424779,348.4244595752209
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,4e309838,15-60 min talks,2692.56,721.7,1353.8969386716499,-632.1969386716498
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,51a9f476,15-60 min talks,1109.918,319.9,619.7116364022374,-299.81163640223747
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,56a5c6da,15-60 min talks,919.278,287.6,531.2740200463967,-243.67402004639666
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,5ef93193,15-60 min talks,2354.318,638.3,1196.986971028803,-558.6869710288031
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,750.6,1348.7754988658983,-598.1754988658982
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,348.5,640.0860599772927,-291.58605997729273
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,1349.8,1280.9164214396897,68.8835785603103
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,7668e889,15-60 min talks,1831.278,1043.4,954.3494822606586,89.05051773934144
+searchable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,77078359,15-60 min talks,2287.878,1167.4,1166.1655524876676,1.2344475123325083
+searchable_s,5b,OLS,5b,031fc5c8,15-60 min talks,3191.52,1004.0,1942.2710428985408,-938.2710428985408
+searchable_s,5b,OLS,5b,06928e7a,100 s clips,100.12,191.3,146.6418680943458,44.658131905654216
+searchable_s,5b,OLS,5b,070c97b2,100 s clips,100.2,132.8,146.688335822231,-13.888335822231
+searchable_s,5b,OLS,5b,0827f402,100 s clips,100.16,77.7,146.6651019582884,-68.9651019582884
+searchable_s,5b,OLS,5b,0886b5ea,100 s clips,100.16,142.3,146.6651019582884,-4.365101958288392
+searchable_s,5b,OLS,5b,099b9161,100 s clips,100.16,149.3,146.6651019582884,2.634898041711608
+searchable_s,5b,OLS,5b,0bc48f52,100 s clips,100.2,143.6,146.688335822231,-3.0883358222310164
+searchable_s,5b,OLS,5b,16fa19a5,100 s clips,100.12,168.3,146.6418680943458,21.658131905654216
+searchable_s,5b,OLS,5b,18a492b2,100 s clips,100.08,149.8,146.6186342304032,3.181365769596823
+searchable_s,5b,OLS,5b,1c610210,100 s clips,100.2,164.9,146.688335822231,18.211664177768995
+searchable_s,5b,OLS,5b,1c7eab0e,15-60 min talks,3522.72,2721.0,2134.6474363433067,586.3525636566933
+searchable_s,5b,OLS,5b,1cc57eb1,100 s clips,100.12,107.6,146.6418680943458,-39.0418680943458
+searchable_s,5b,OLS,5b,2264aaad,5-9 min clips,300.08,122.1,262.7879539434261,-140.6879539434261
+searchable_s,5b,OLS,5b,252da3e6,15-60 min talks,3558.32,2401.1,2155.3255752522255,245.77442474777445
+searchable_s,5b,OLS,5b,2fb147d5,5-9 min clips,360.16,370.1,297.6852175852182,72.41478241478183
+searchable_s,5b,OLS,5b,3029ab5c,5-9 min clips,420.08,327.9,332.4895457712398,-4.589545771239841
+searchable_s,5b,OLS,5b,333a8580,5-9 min clips,480.08,341.9,367.3403416851467,-25.440341685146734
+searchable_s,5b,OLS,5b,3aae5c0a,5-9 min clips,540.08,344.2,402.1911375990536,-57.991137599053616
+searchable_s,5b,OLS,5b,3be4da1b,5-9 min clips,300.12,244.3,262.8111878073687,-18.511187807368685
+searchable_s,5b,OLS,5b,3d0170ed,5-9 min clips,360.2,261.0,297.70845144916075,-36.70845144916075
+searchable_s,5b,OLS,5b,3e0a51f5,5-9 min clips,420.2,299.5,332.55924736306764,-33.05924736306764
+searchable_s,5b,OLS,5b,422a606e,5-9 min clips,480.2,435.7,367.41004327697453,68.28995672302545
+searchable_s,5b,OLS,5b,4385a0b5,5-9 min clips,540.12,1142.1,402.2143714629962,739.8856285370036
+searchable_s,5b,OLS,5b,4e309838,15-60 min talks,2692.56,1403.4,1652.4518240784914,-249.05182407849134
+searchable_s,5b,OLS,5b,51a9f476,15-60 min talks,1109.918,484.0,733.1796016322013,-249.1796016322013
+searchable_s,5b,OLS,5b,56a5c6da,15-60 min talks,919.278,334.4,622.4470060817479,-288.0470060817479
+searchable_s,5b,OLS,5b,61ab92a1,15-60 min talks,2681.52,1388.6,1646.0392776303324,-257.4392776303325
+searchable_s,5b,OLS,5b,669e8ad4,15-60 min talks,1153.838,465.9,758.6903842411812,-292.7903842411812
+searchable_s,5b,OLS,5b,6f45a5e7,15-60 min talks,2535.24,1588.3,1561.0730371922275,27.226962807772452
+searchable_s,5b,OLS,5b,7668e889,15-60 min talks,1831.278,1473.8,1152.1791039731324,321.6208960268675
+searchable_s,5b,OLS,5b,77078359,15-60 min talks,2287.878,1986.6,1417.3936608779638,569.2063391220361
+searchable_s,5b,Theil-Sen,5b,031fc5c8,15-60 min talks,3191.52,1004.0,1761.854979496911,-757.854979496911
+searchable_s,5b,Theil-Sen,5b,06928e7a,100 s clips,100.12,191.3,142.91861224675955,48.38138775324046
+searchable_s,5b,Theil-Sen,5b,070c97b2,100 s clips,100.2,132.8,142.96050747525797,-10.160507475257958
+searchable_s,5b,Theil-Sen,5b,0827f402,100 s clips,100.16,77.7,142.93955986100875,-65.23955986100874
+searchable_s,5b,Theil-Sen,5b,0886b5ea,100 s clips,100.16,142.3,142.93955986100875,-0.6395598610087347
+searchable_s,5b,Theil-Sen,5b,099b9161,100 s clips,100.16,149.3,142.93955986100875,6.360440138991265
+searchable_s,5b,Theil-Sen,5b,0bc48f52,100 s clips,100.2,143.6,142.96050747525797,0.6394925247420247
+searchable_s,5b,Theil-Sen,5b,16fa19a5,100 s clips,100.12,168.3,142.91861224675955,25.38138775324046
+searchable_s,5b,Theil-Sen,5b,18a492b2,100 s clips,100.08,149.8,142.89766463251033,6.902335367489684
+searchable_s,5b,Theil-Sen,5b,1c610210,100 s clips,100.2,164.9,142.96050747525797,21.939492524742036
+searchable_s,5b,Theil-Sen,5b,1c7eab0e,15-60 min talks,3522.72,2721.0,1935.301225480365,785.698774519635
+searchable_s,5b,Theil-Sen,5b,1cc57eb1,100 s clips,100.12,107.6,142.91861224675955,-35.31861224675956
+searchable_s,5b,Theil-Sen,5b,2264aaad,5-9 min clips,300.08,122.1,247.6357358785575,-125.53573587855752
+searchable_s,5b,Theil-Sen,5b,252da3e6,15-60 min talks,3558.32,2401.1,1953.9446021621616,447.15539783783834
+searchable_s,5b,Theil-Sen,5b,2fb147d5,5-9 min clips,360.16,370.1,279.0990524808701,91.00094751912991
+searchable_s,5b,Theil-Sen,5b,3029ab5c,5-9 min clips,420.08,327.9,310.4785786261858,17.421421373814155
+searchable_s,5b,Theil-Sen,5b,333a8580,5-9 min clips,480.08,341.9,341.9,0.0
+searchable_s,5b,Theil-Sen,5b,3aae5c0a,5-9 min clips,540.08,344.2,373.32142137381413,-29.121421373814144
+searchable_s,5b,Theil-Sen,5b,3be4da1b,5-9 min clips,300.12,244.3,247.65668349280674,-3.3566834928067237
+searchable_s,5b,Theil-Sen,5b,3d0170ed,5-9 min clips,360.2,261.0,279.1200000951193,-18.12000009511928
+searchable_s,5b,Theil-Sen,5b,3e0a51f5,5-9 min clips,420.2,299.5,310.54142146893344,-11.041421468933436
+searchable_s,5b,Theil-Sen,5b,422a606e,5-9 min clips,480.2,435.7,341.9628428427476,93.7371571572524
+searchable_s,5b,Theil-Sen,5b,4385a0b5,5-9 min clips,540.12,1142.1,373.3423689880634,768.7576310119365
+searchable_s,5b,Theil-Sen,5b,4e309838,15-60 min talks,2692.56,1403.4,1500.5544393522723,-97.15443935227222
+searchable_s,5b,Theil-Sen,5b,51a9f476,15-60 min talks,1109.918,484.0,671.7400865873393,-187.7400865873393
+searchable_s,5b,Theil-Sen,5b,56a5c6da,15-60 min talks,919.278,334.4,571.9037570756071,-237.50375707560715
+searchable_s,5b,Theil-Sen,5b,61ab92a1,15-60 min talks,2681.52,1388.6,1494.7728978194907,-106.1728978194908
+searchable_s,5b,Theil-Sen,5b,669e8ad4,15-60 min talks,1153.838,465.9,694.7405670329713,-228.8405670329713
+searchable_s,5b,Theil-Sen,5b,6f45a5e7,15-60 min talks,2535.24,1588.3,1418.1674725101316,170.13252748986838
+searchable_s,5b,Theil-Sen,5b,7668e889,15-60 min talks,1831.278,1473.8,1049.5093619575823,424.29063804241764
+searchable_s,5b,Theil-Sen,5b,77078359,15-60 min talks,2287.878,1986.6,1288.6263786123081,697.9736213876918
+searchable_s,5c-groq,OLS,5c-groq,031fc5c8,15-60 min talks,3191.52,830.2,1382.1676934115105,-551.9676934115105
+searchable_s,5c-groq,OLS,5c-groq,06928e7a,100 s clips,100.12,152.3,149.01600079563045,3.2839992043695645
+searchable_s,5c-groq,OLS,5c-groq,070c97b2,100 s clips,100.2,128.2,149.0479125946242,-20.847912594624205
+searchable_s,5c-groq,OLS,5c-groq,0827f402,100 s clips,100.16,133.8,149.0319566951273,-15.23195669512728
+searchable_s,5c-groq,OLS,5c-groq,0886b5ea,100 s clips,100.16,152.9,149.0319566951273,3.868043304872714
+searchable_s,5c-groq,OLS,5c-groq,0bc48f52,100 s clips,100.2,153.4,149.0479125946242,4.352087405375812
+searchable_s,5c-groq,OLS,5c-groq,16fa19a5,100 s clips,100.12,185.7,149.01600079563045,36.68399920436954
+searchable_s,5c-groq,OLS,5c-groq,18a492b2,100 s clips,100.08,121.1,149.00004489613355,-27.90004489613355
+searchable_s,5c-groq,OLS,5c-groq,1c610210,100 s clips,100.2,176.7,149.0479125946242,27.652087405375795
+searchable_s,5c-groq,OLS,5c-groq,1c7eab0e,15-60 min talks,3522.72,2001.6,1514.2825412456243,487.3174587543756
+searchable_s,5c-groq,OLS,5c-groq,1cc57eb1,100 s clips,100.12,101.5,149.01600079563045,-47.51600079563045
+searchable_s,5c-groq,OLS,5c-groq,2264aaad,5-9 min clips,300.08,219.2,228.77954238050182,-9.579542380501834
+searchable_s,5c-groq,OLS,5c-groq,252da3e6,15-60 min talks,3558.32,2090.3,1528.483291797842,561.8167082021582
+searchable_s,5c-groq,OLS,5c-groq,2fb147d5,5-9 min clips,360.16,420.2,252.74530342480605,167.45469657519394
+searchable_s,5c-groq,OLS,5c-groq,3029ab5c,5-9 min clips,420.08,356.0,276.6472408711228,79.35275912887721
+searchable_s,5c-groq,OLS,5c-groq,333a8580,5-9 min clips,480.08,321.5,300.58109011643324,20.918909883566755
+searchable_s,5c-groq,OLS,5c-groq,3aae5c0a,5-9 min clips,540.08,328.4,324.5149393617437,3.8850606382562773
+searchable_s,5c-groq,OLS,5c-groq,3be4da1b,5-9 min clips,300.12,347.3,228.7954982799987,118.50450172000131
+searchable_s,5c-groq,OLS,5c-groq,3d0170ed,5-9 min clips,360.2,373.5,252.7612593243029,120.7387406756971
+searchable_s,5c-groq,OLS,5c-groq,3e0a51f5,5-9 min clips,420.2,304.7,276.69510856961335,28.004891430386635
+searchable_s,5c-groq,OLS,5c-groq,422a606e,5-9 min clips,480.2,376.3,300.62895781492387,75.67104218507615
+searchable_s,5c-groq,OLS,5c-groq,4385a0b5,5-9 min clips,540.12,404.1,324.53089526124063,79.56910473875939
+searchable_s,5c-groq,OLS,5c-groq,47606612,15-60 min talks,2413.358,1534.8,1071.760826804356,463.039173195644
+searchable_s,5c-groq,OLS,5c-groq,4e309838,15-60 min talks,2692.56,653.1,1183.1338030875086,-530.0338030875085
+searchable_s,5c-groq,OLS,5c-groq,51a9f476,15-60 min talks,1109.918,343.0,551.8218857992308,-208.8218857992308
+searchable_s,5c-groq,OLS,5c-groq,56a5c6da,15-60 min talks,919.278,249.9,475.77606879713113,-225.87606879713113
+searchable_s,5c-groq,OLS,5c-groq,5ef93193,15-60 min talks,2354.318,644.4,1048.2099191469702,-403.8099191469702
+searchable_s,5c-groq,OLS,5c-groq,61ab92a1,15-60 min talks,2681.52,610.5,1178.7299748263715,-568.2299748263715
+searchable_s,5c-groq,OLS,5c-groq,669e8ad4,15-60 min talks,1153.838,301.5,569.3414634467981,-267.8414634467981
+searchable_s,5c-groq,OLS,5c-groq,6f45a5e7,15-60 min talks,2535.24,1263.3,1120.3792503663044,142.92074963369555
+searchable_s,5c-groq,OLS,5c-groq,7668e889,15-60 min talks,1831.278,1034.5,839.5705773258503,194.9294226741497
+searchable_s,5c-groq,OLS,5c-groq,77078359,15-60 min talks,2287.878,1279.4,1021.7071700826631,257.692829917337
+searchable_s,5c-groq,Theil-Sen,5c-groq,031fc5c8,15-60 min talks,3191.52,830.2,1562.193903180235,-731.9939031802351
+searchable_s,5c-groq,Theil-Sen,5c-groq,06928e7a,100 s clips,100.12,152.3,153.12265178395427,-0.8226517839542566
+searchable_s,5c-groq,Theil-Sen,5c-groq,070c97b2,100 s clips,100.2,128.2,153.15911607201525,-24.959116072015263
+searchable_s,5c-groq,Theil-Sen,5c-groq,0827f402,100 s clips,100.16,133.8,153.14088392798476,-19.34088392798475
+searchable_s,5c-groq,Theil-Sen,5c-groq,0886b5ea,100 s clips,100.16,152.9,153.14088392798476,-0.2408839279847541
+searchable_s,5c-groq,Theil-Sen,5c-groq,0bc48f52,100 s clips,100.2,153.4,153.15911607201525,0.2408839279847541
+searchable_s,5c-groq,Theil-Sen,5c-groq,16fa19a5,100 s clips,100.12,185.7,153.12265178395427,32.57734821604572
+searchable_s,5c-groq,Theil-Sen,5c-groq,18a492b2,100 s clips,100.08,121.1,153.10441963992378,-32.00441963992378
+searchable_s,5c-groq,Theil-Sen,5c-groq,1c610210,100 s clips,100.2,176.7,153.15911607201525,23.540883927984737
+searchable_s,5c-groq,Theil-Sen,5c-groq,1c7eab0e,15-60 min talks,3522.72,2001.6,1713.1560557526773,288.44394424732263
+searchable_s,5c-groq,Theil-Sen,5c-groq,1cc57eb1,100 s clips,100.12,101.5,153.12265178395427,-51.62265178395427
+searchable_s,5c-groq,Theil-Sen,5c-groq,2264aaad,5-9 min clips,300.08,219.2,244.2651397923648,-25.065139792364818
+searchable_s,5c-groq,Theil-Sen,5c-groq,252da3e6,15-60 min talks,3558.32,2090.3,1729.382663939812,360.9173360601883
+searchable_s,5c-groq,Theil-Sen,5c-groq,2fb147d5,5-9 min clips,360.16,420.2,271.6498201261581,148.5501798738419
+searchable_s,5c-groq,Theil-Sen,5c-groq,3029ab5c,5-9 min clips,420.08,356.0,298.9615718838294,57.03842811617062
+searchable_s,5c-groq,Theil-Sen,5c-groq,333a8580,5-9 min clips,480.08,321.5,326.3097879295617,-4.809787929561708
+searchable_s,5c-groq,Theil-Sen,5c-groq,3aae5c0a,5-9 min clips,540.08,328.4,353.65800397529404,-25.25800397529406
+searchable_s,5c-groq,Theil-Sen,5c-groq,3be4da1b,5-9 min clips,300.12,347.3,244.2833719363953,103.01662806360471
+searchable_s,5c-groq,Theil-Sen,5c-groq,3d0170ed,5-9 min clips,360.2,373.5,271.6680522701886,101.83194772981142
+searchable_s,5c-groq,Theil-Sen,5c-groq,3e0a51f5,5-9 min clips,420.2,304.7,299.0162683159209,5.683731684079078
+searchable_s,5c-groq,Theil-Sen,5c-groq,422a606e,5-9 min clips,480.2,376.3,326.3644843616532,49.93551563834683
+searchable_s,5c-groq,Theil-Sen,5c-groq,4385a0b5,5-9 min clips,540.12,404.1,353.6762361193245,50.423763880675494
+searchable_s,5c-groq,Theil-Sen,5c-groq,47606612,15-60 min talks,2413.358,1534.8,1207.504861603916,327.295138396084
+searchable_s,5c-groq,Theil-Sen,5c-groq,4e309838,15-60 min talks,2692.56,653.1,1334.766138543925,-681.6661385439251
+searchable_s,5c-groq,Theil-Sen,5c-groq,51a9f476,15-60 min talks,1109.918,343.0,613.3922162264274,-270.3922162264274
+searchable_s,5c-groq,Theil-Sen,5c-groq,56a5c6da,15-60 min talks,919.278,249.9,526.4978177771206,-276.59781777712067
+searchable_s,5c-groq,Theil-Sen,5c-groq,5ef93193,15-60 min talks,2354.318,644.4,1180.5942170149156,-536.1942170149156
+searchable_s,5c-groq,Theil-Sen,5c-groq,61ab92a1,15-60 min talks,2681.52,610.5,1329.7340667915105,-719.2340667915105
+searchable_s,5c-groq,Theil-Sen,5c-groq,669e8ad4,15-60 min talks,1153.838,301.5,633.4111103719035,-331.91111037190353
+searchable_s,5c-groq,Theil-Sen,5c-groq,6f45a5e7,15-60 min talks,2535.24,1263.3,1263.059116072015,0.24088392798489622
+searchable_s,5c-groq,Theil-Sen,5c-groq,7668e889,15-60 min talks,1831.278,1034.5,942.1907016722517,92.30929832774825
+searchable_s,5c-groq,Theil-Sen,5c-groq,77078359,15-60 min talks,2287.878,1279.4,1150.3106257802747,129.0893742197254
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,06928e7a,100 s clips,100.12,217.5,138.46235116114156,79.03764883885844
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,070c97b2,100 s clips,100.2,164.8,138.49189574023498,26.30810425976503
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,0827f402,100 s clips,100.16,70.5,138.47712345068825,-67.97712345068825
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,0886b5ea,100 s clips,100.16,172.4,138.47712345068825,33.92287654931175
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,099b9161,100 s clips,100.16,157.1,138.47712345068825,18.62287654931174
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,0bc48f52,100 s clips,100.2,172.9,138.49189574023498,34.408104259765025
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,16fa19a5,100 s clips,100.12,155.7,138.46235116114156,17.237648838858433
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,18a492b2,100 s clips,100.08,74.3,138.44757887159483,-64.14757887159483
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,1c610210,100 s clips,100.2,158.1,138.49189574023498,19.608104259765014
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,1cc57eb1,100 s clips,100.12,88.2,138.46235116114156,-50.26235116114155
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,2264aaad,5-9 min clips,300.08,119.0,212.3090266051759,-93.30902660517589
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,2fb147d5,5-9 min clips,360.16,313.2,234.49700550434366,78.70299449565633
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,3029ab5c,5-9 min clips,420.08,312.9,256.6258952453245,56.27410475467548
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,333a8580,5-9 min clips,480.08,269.1,278.7843295653988,-9.684329565398798
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,335.6,300.94276388547314,34.65723611452688
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,3d0170ed,5-9 min clips,360.2,237.0,234.51177779389036,2.48822220610964
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,258.5,256.6702121139647,1.8297878860353194
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,422a606e,5-9 min clips,480.2,318.8,278.828646434039,39.97135356596101
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,4385a0b5,5-9 min clips,540.12,336.6,300.95753617501987,35.642463824980155
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,47606612,15-60 min talks,2413.358,1572.8,992.7578893228097,580.0421106771903
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,4e309838,15-60 min talks,2692.56,721.7,1095.869208973366,-374.16920897336604
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,51a9f476,15-60 min talks,1109.918,319.9,511.38806215351497,-191.488062153515
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,56a5c6da,15-60 min talks,919.278,287.6,440.9833301738655,-153.3833301738655
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,5ef93193,15-60 min talks,2354.318,638.3,970.9539899518566,-332.6539899518566
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,750.6,1091.7920570584724,-341.1920570584724
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,348.5,527.6080360758094,-179.10803607580942
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,1349.8,1037.769794186131,312.03020581386886
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,7668e889,15-60 min talks,1831.278,1043.4,777.7915318389953,265.6084681610048
+searchable_s,5c-cloudflare,OLS,5c-cloudflare,77078359,15-60 min talks,2287.878,1167.4,946.4172170147608,220.98278298523928
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,06928e7a,100 s clips,100.12,217.5,158.07489999999999,59.425100000000015
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,070c97b2,100 s clips,100.2,164.8,158.1,6.700000000000017
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,0827f402,100 s clips,100.16,70.5,158.08745,-87.58744999999999
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,0886b5ea,100 s clips,100.16,172.4,158.08745,14.312550000000016
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,099b9161,100 s clips,100.16,157.1,158.08745,-0.9874499999999955
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,0bc48f52,100 s clips,100.2,172.9,158.1,14.800000000000011
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,16fa19a5,100 s clips,100.12,155.7,158.07489999999999,-2.3748999999999967
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,18a492b2,100 s clips,100.08,74.3,158.06234999999998,-83.76234999999998
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,1c610210,100 s clips,100.2,158.1,158.1,0.0
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,1cc57eb1,100 s clips,100.12,88.2,158.07489999999999,-69.87489999999998
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,2264aaad,5-9 min clips,300.08,119.0,220.81234999999998,-101.81234999999998
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,2fb147d5,5-9 min clips,360.16,313.2,239.66245,73.53754999999998
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3029ab5c,5-9 min clips,420.08,312.9,258.46235,54.43764999999996
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,333a8580,5-9 min clips,480.08,269.1,277.28735,-8.18734999999998
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,335.6,296.11235,39.48765000000003
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3d0170ed,5-9 min clips,360.2,237.0,239.675,-2.6750000000000114
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,258.5,258.5,0.0
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,422a606e,5-9 min clips,480.2,318.8,277.325,41.47500000000002
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,4385a0b5,5-9 min clips,540.12,336.6,296.1249,40.4751
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,47606612,15-60 min talks,2413.358,1572.8,883.8533225000001,688.9466774999999
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,4e309838,15-60 min talks,2692.56,721.7,971.45295,-249.75294999999994
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,51a9f476,15-60 min talks,1109.918,319.9,474.89902249999994,-154.99902249999997
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,56a5c6da,15-60 min talks,919.278,287.6,415.08572250000003,-127.48572250000001
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,5ef93193,15-60 min talks,2354.318,638.3,865.3295225,-227.0295225000001
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,750.6,967.98915,-217.38914999999997
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,348.5,488.6789225,-140.1789225
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,1349.8,922.0938,427.70619999999997
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,7668e889,15-60 min talks,1831.278,1043.4,701.2257225000001,342.1742775
+searchable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,77078359,15-60 min talks,2287.878,1167.4,844.4839725,322.91602750000004
+playable_s,pooled (5b + both final arms),OLS,5b,031fc5c8,15-60 min talks,3191.52,194.6,721.0506982793484,-526.4506982793483
+playable_s,pooled (5b + both final arms),OLS,5b,06928e7a,100 s clips,100.12,62.5,17.885489770069192,44.61451022993081
+playable_s,pooled (5b + both final arms),OLS,5b,070c97b2,100 s clips,100.2,40.8,17.90368645011084,22.896313549889157
+playable_s,pooled (5b + both final arms),OLS,5b,0827f402,100 s clips,100.16,10.8,17.894588110090012,-7.094588110090012
+playable_s,pooled (5b + both final arms),OLS,5b,0886b5ea,100 s clips,100.16,45.1,17.894588110090012,27.20541188990999
+playable_s,pooled (5b + both final arms),OLS,5b,099b9161,100 s clips,100.16,37.2,17.894588110090012,19.30541188990999
+playable_s,pooled (5b + both final arms),OLS,5b,0bc48f52,100 s clips,100.2,40.3,17.90368645011084,22.396313549889157
+playable_s,pooled (5b + both final arms),OLS,5b,16fa19a5,100 s clips,100.12,38.7,17.885489770069192,20.81451022993081
+playable_s,pooled (5b + both final arms),OLS,5b,18a492b2,100 s clips,100.08,12.0,17.87639143004837,-5.876391430048368
+playable_s,pooled (5b + both final arms),OLS,5b,1c610210,100 s clips,100.2,47.1,17.90368645011084,29.19631354988916
+playable_s,pooled (5b + both final arms),OLS,5b,1c7eab0e,15-60 min talks,3522.72,1551.2,796.3849536517599,754.8150463482401
+playable_s,pooled (5b + both final arms),OLS,5b,1cc57eb1,100 s clips,100.12,14.1,17.885489770069192,-3.7854897700691925
+playable_s,pooled (5b + both final arms),OLS,5b,2264aaad,5-9 min clips,300.08,20.0,63.368091534161664,-43.368091534161664
+playable_s,pooled (5b + both final arms),OLS,5b,252da3e6,15-60 min talks,3558.32,1164.4,804.4824762702922,359.9175237297079
+playable_s,pooled (5b + both final arms),OLS,5b,2fb147d5,5-9 min clips,360.16,98.3,77.0337982454373,21.2662017545627
+playable_s,pooled (5b + both final arms),OLS,5b,3029ab5c,5-9 min clips,420.08,117.6,90.66311159662963,26.93688840337036
+playable_s,pooled (5b + both final arms),OLS,5b,333a8580,5-9 min clips,480.08,125.7,104.31062162786363,21.389378372136377
+playable_s,pooled (5b + both final arms),OLS,5b,3aae5c0a,5-9 min clips,540.08,141.8,117.95813165909762,23.841868340902394
+playable_s,pooled (5b + both final arms),OLS,5b,3be4da1b,5-9 min clips,300.12,83.8,63.37718987418249,20.422810125817506
+playable_s,pooled (5b + both final arms),OLS,5b,3d0170ed,5-9 min clips,360.2,96.9,77.04289658545811,19.857103414541896
+playable_s,pooled (5b + both final arms),OLS,5b,3e0a51f5,5-9 min clips,420.2,145.5,90.6904066166921,54.8095933833079
+playable_s,pooled (5b + both final arms),OLS,5b,422a606e,5-9 min clips,480.2,167.9,104.3379166479261,63.56208335207391
+playable_s,pooled (5b + both final arms),OLS,5b,4385a0b5,5-9 min clips,540.12,203.5,117.96722999911843,85.53277000088157
+playable_s,pooled (5b + both final arms),OLS,5b,4e309838,15-60 min talks,2692.56,258.6,607.5580048596065,-348.9580048596065
+playable_s,pooled (5b + both final arms),OLS,5b,51a9f476,15-60 min talks,1109.918,95.1,247.57262867873612,-152.47262867873613
+playable_s,pooled (5b + both final arms),OLS,5b,56a5c6da,15-60 min talks,919.278,50.8,204.2099401394954,-153.4099401394954
+playable_s,pooled (5b + both final arms),OLS,5b,61ab92a1,15-60 min talks,2681.52,151.5,605.0468630138595,-453.5468630138595
+playable_s,pooled (5b + both final arms),OLS,5b,669e8ad4,15-60 min talks,1153.838,66.1,257.56260602159944,-191.46260602159944
+playable_s,pooled (5b + both final arms),OLS,5b,6f45a5e7,15-60 min talks,2535.24,830.6,571.774233557711,258.825766442289
+playable_s,pooled (5b + both final arms),OLS,5b,7668e889,15-60 min talks,1831.278,610.2,411.65209261425196,198.5479073857481
+playable_s,pooled (5b + both final arms),OLS,5b,77078359,15-60 min talks,2287.878,701.3,515.5096439519427,185.79035604805722
+playable_s,pooled (5b + both final arms),OLS,5c-groq,031fc5c8,15-60 min talks,3191.52,197.8,721.0506982793484,-523.2506982793484
+playable_s,pooled (5b + both final arms),OLS,5c-groq,06928e7a,100 s clips,100.12,55.0,17.885489770069192,37.11451022993081
+playable_s,pooled (5b + both final arms),OLS,5c-groq,070c97b2,100 s clips,100.2,42.1,17.90368645011084,24.19631354988916
+playable_s,pooled (5b + both final arms),OLS,5c-groq,0827f402,100 s clips,100.16,18.3,17.894588110090012,0.40541188990998833
+playable_s,pooled (5b + both final arms),OLS,5c-groq,0886b5ea,100 s clips,100.16,43.7,17.894588110090012,25.80541188990999
+playable_s,pooled (5b + both final arms),OLS,5c-groq,0bc48f52,100 s clips,100.2,40.7,17.90368645011084,22.796313549889163
+playable_s,pooled (5b + both final arms),OLS,5c-groq,16fa19a5,100 s clips,100.12,38.9,17.885489770069192,21.014510229930806
+playable_s,pooled (5b + both final arms),OLS,5c-groq,18a492b2,100 s clips,100.08,11.1,17.87639143004837,-6.776391430048369
+playable_s,pooled (5b + both final arms),OLS,5c-groq,1c610210,100 s clips,100.2,43.0,17.90368645011084,25.09631354988916
+playable_s,pooled (5b + both final arms),OLS,5c-groq,1c7eab0e,15-60 min talks,3522.72,1314.6,796.3849536517599,518.21504634824
+playable_s,pooled (5b + both final arms),OLS,5c-groq,1cc57eb1,100 s clips,100.12,14.2,17.885489770069192,-3.685489770069193
+playable_s,pooled (5b + both final arms),OLS,5c-groq,2264aaad,5-9 min clips,300.08,18.9,63.368091534161664,-44.468091534161665
+playable_s,pooled (5b + both final arms),OLS,5c-groq,252da3e6,15-60 min talks,3558.32,1186.4,804.4824762702922,381.9175237297079
+playable_s,pooled (5b + both final arms),OLS,5c-groq,2fb147d5,5-9 min clips,360.16,100.7,77.0337982454373,23.666201754562707
+playable_s,pooled (5b + both final arms),OLS,5c-groq,3029ab5c,5-9 min clips,420.08,123.0,90.66311159662963,32.33688840337037
+playable_s,pooled (5b + both final arms),OLS,5c-groq,333a8580,5-9 min clips,480.08,132.1,104.31062162786363,27.78937837213637
+playable_s,pooled (5b + both final arms),OLS,5c-groq,3aae5c0a,5-9 min clips,540.08,145.1,117.95813165909762,27.141868340902377
+playable_s,pooled (5b + both final arms),OLS,5c-groq,3be4da1b,5-9 min clips,300.12,106.5,63.37718987418249,43.12281012581751
+playable_s,pooled (5b + both final arms),OLS,5c-groq,3d0170ed,5-9 min clips,360.2,100.6,77.04289658545811,23.557103414541885
+playable_s,pooled (5b + both final arms),OLS,5c-groq,3e0a51f5,5-9 min clips,420.2,135.7,90.6904066166921,45.00959338330789
+playable_s,pooled (5b + both final arms),OLS,5c-groq,422a606e,5-9 min clips,480.2,162.5,104.3379166479261,58.16208335207391
+playable_s,pooled (5b + both final arms),OLS,5c-groq,4385a0b5,5-9 min clips,540.12,218.1,117.96722999911843,100.13277000088156
+playable_s,pooled (5b + both final arms),OLS,5c-groq,47606612,15-60 min talks,2413.358,953.9,544.0511365972634,409.8488634027366
+playable_s,pooled (5b + both final arms),OLS,5c-groq,4e309838,15-60 min talks,2692.56,193.2,607.5580048596065,-414.3580048596065
+playable_s,pooled (5b + both final arms),OLS,5c-groq,51a9f476,15-60 min talks,1109.918,85.3,247.57262867873612,-162.2726286787361
+playable_s,pooled (5b + both final arms),OLS,5c-groq,56a5c6da,15-60 min talks,919.278,51.7,204.2099401394954,-152.50994013949537
+playable_s,pooled (5b + both final arms),OLS,5c-groq,5ef93193,15-60 min talks,2354.318,176.1,530.6219867265291,-354.5219867265291
+playable_s,pooled (5b + both final arms),OLS,5c-groq,61ab92a1,15-60 min talks,2681.52,145.9,605.0468630138595,-459.1468630138595
+playable_s,pooled (5b + both final arms),OLS,5c-groq,669e8ad4,15-60 min talks,1153.838,68.1,257.56260602159944,-189.46260602159944
+playable_s,pooled (5b + both final arms),OLS,5c-groq,6f45a5e7,15-60 min talks,2535.24,787.5,571.774233557711,215.725766442289
+playable_s,pooled (5b + both final arms),OLS,5c-groq,7668e889,15-60 min talks,1831.278,580.4,411.65209261425196,168.74790738574802
+playable_s,pooled (5b + both final arms),OLS,5c-groq,77078359,15-60 min talks,2287.878,745.3,515.5096439519427,229.79035604805722
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,06928e7a,100 s clips,100.12,48.3,17.885489770069192,30.414510229930805
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,070c97b2,100 s clips,100.2,35.2,17.90368645011084,17.296313549889163
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,0827f402,100 s clips,100.16,10.4,17.894588110090012,-7.494588110090012
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,0886b5ea,100 s clips,100.16,38.9,17.894588110090012,21.005411889909986
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,099b9161,100 s clips,100.16,34.9,17.894588110090012,17.005411889909986
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,0bc48f52,100 s clips,100.2,43.2,17.90368645011084,25.296313549889163
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,16fa19a5,100 s clips,100.12,38.3,17.885489770069192,20.414510229930805
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,18a492b2,100 s clips,100.08,11.7,17.87639143004837,-6.176391430048369
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,1c610210,100 s clips,100.2,37.9,17.90368645011084,19.99631354988916
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,1cc57eb1,100 s clips,100.12,11.5,17.885489770069192,-6.385489770069192
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,2264aaad,5-9 min clips,300.08,18.4,63.368091534161664,-44.968091534161665
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,2fb147d5,5-9 min clips,360.16,93.8,77.0337982454373,16.7662017545627
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3029ab5c,5-9 min clips,420.08,114.6,90.66311159662963,23.93688840337036
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,333a8580,5-9 min clips,480.08,118.3,104.31062162786363,13.989378372136372
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,147.6,117.95813165909762,29.641868340902377
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3d0170ed,5-9 min clips,360.2,91.9,77.04289658545811,14.857103414541896
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,112.1,90.6904066166921,21.409593383307893
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,422a606e,5-9 min clips,480.2,137.1,104.3379166479261,32.7620833520739
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,4385a0b5,5-9 min clips,540.12,166.4,117.96722999911843,48.432770000881575
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,47606612,15-60 min talks,2413.358,898.1,544.0511365972634,354.04886340273663
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,4e309838,15-60 min talks,2692.56,173.5,607.5580048596065,-434.0580048596065
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,51a9f476,15-60 min talks,1109.918,62.8,247.57262867873612,-184.7726286787361
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,56a5c6da,15-60 min talks,919.278,66.1,204.2099401394954,-138.1099401394954
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,5ef93193,15-60 min talks,2354.318,142.3,530.6219867265291,-388.32198672652913
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,182.4,605.0468630138595,-422.6468630138595
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,64.2,257.56260602159944,-193.36260602159945
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,825.7,571.774233557711,253.92576644228905
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,7668e889,15-60 min talks,1831.278,554.4,411.65209261425196,142.74790738574802
+playable_s,pooled (5b + both final arms),OLS,5c-cloudflare,77078359,15-60 min talks,2287.878,691.2,515.5096439519427,175.6903560480573
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,031fc5c8,15-60 min talks,3191.52,194.6,829.5663998999623,-634.9663998999623
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,06928e7a,100 s clips,100.12,62.5,34.68191196698763,27.818088033012373
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,070c97b2,100 s clips,100.2,40.8,34.70248218081781,6.097517819182187
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,0827f402,100 s clips,100.16,10.8,34.69219707390272,-23.892197073902718
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,0886b5ea,100 s clips,100.16,45.1,34.69219707390272,10.407802926097283
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,099b9161,100 s clips,100.16,37.2,34.69219707390272,2.507802926097284
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,0bc48f52,100 s clips,100.2,40.3,34.70248218081781,5.597517819182187
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,16fa19a5,100 s clips,100.12,38.7,34.68191196698763,4.018088033012376
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,18a492b2,100 s clips,100.08,12.0,34.67162686007253,-22.67162686007253
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,1c610210,100 s clips,100.2,47.1,34.70248218081781,12.397517819182191
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,1c7eab0e,15-60 min talks,3522.72,1551.2,914.7270851569336,636.4729148430664
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,1cc57eb1,100 s clips,100.12,14.1,34.68191196698763,-20.581911966987626
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,2264aaad,5-9 min clips,300.08,20.0,86.09716143553833,-66.09716143553833
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,252da3e6,15-60 min talks,3558.32,1164.4,923.8808303113667,240.51916968863338
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,2fb147d5,5-9 min clips,360.16,98.3,101.54539202200826,-3.245392022008261
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,3029ab5c,5-9 min clips,420.08,117.6,116.9524821808178,0.6475178191821982
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,333a8580,5-9 min clips,480.08,125.7,132.38014255345752,-6.6801425534575145
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,3aae5c0a,5-9 min clips,540.08,141.8,147.80780292609728,-6.00780292609727
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,3be4da1b,5-9 min clips,300.12,83.8,86.10744654245342,-2.3074465424534196
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,3d0170ed,5-9 min clips,360.2,96.9,101.55567712892334,-4.65567712892333
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,3e0a51f5,5-9 min clips,420.2,145.5,116.98333750156307,28.51666249843693
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,422a606e,5-9 min clips,480.2,167.9,132.41099787420282,35.489002125797185
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,4385a0b5,5-9 min clips,540.12,203.5,147.81808803301237,55.68191196698763
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,4e309838,15-60 min talks,2692.56,258.6,701.2699762410903,-442.66997624109024
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,51a9f476,15-60 min talks,1109.918,95.1,294.32892178316865,-199.22892178316866
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,56a5c6da,15-60 min talks,919.278,50.8,245.31010222583467,-194.51010222583466
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,61ab92a1,15-60 min talks,2681.52,151.5,698.4312867325247,-546.9312867325247
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,669e8ad4,15-60 min talks,1153.838,66.1,305.62196917594093,-239.52196917594094
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,6f45a5e7,15-60 min talks,2535.24,830.6,660.8186507440289,169.78134925597112
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,7668e889,15-60 min talks,1831.278,610.2,479.8105398899587,130.38946011004134
+playable_s,pooled (5b + both final arms),Theil-Sen,5b,77078359,15-60 min talks,2287.878,701.3,597.2150353257471,104.08496467425289
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,031fc5c8,15-60 min talks,3191.52,197.8,829.5663998999623,-631.7663998999624
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,06928e7a,100 s clips,100.12,55.0,34.68191196698763,20.318088033012373
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,070c97b2,100 s clips,100.2,42.1,34.70248218081781,7.397517819182191
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,0827f402,100 s clips,100.16,18.3,34.69219707390272,-16.392197073902718
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,0886b5ea,100 s clips,100.16,43.7,34.69219707390272,9.007802926097284
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,0bc48f52,100 s clips,100.2,40.7,34.70248218081781,5.9975178191821925
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,16fa19a5,100 s clips,100.12,38.9,34.68191196698763,4.218088033012371
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,18a492b2,100 s clips,100.08,11.1,34.67162686007253,-23.571626860072527
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,1c610210,100 s clips,100.2,43.0,34.70248218081781,8.29751781918219
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,1c7eab0e,15-60 min talks,3522.72,1314.6,914.7270851569336,399.87291484306627
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,1cc57eb1,100 s clips,100.12,14.2,34.68191196698763,-20.481911966987628
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,2264aaad,5-9 min clips,300.08,18.9,86.09716143553833,-67.19716143553833
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,252da3e6,15-60 min talks,3558.32,1186.4,923.8808303113667,262.5191696886334
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,2fb147d5,5-9 min clips,360.16,100.7,101.54539202200826,-0.8453920220082551
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3029ab5c,5-9 min clips,420.08,123.0,116.9524821808178,6.047517819182204
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,333a8580,5-9 min clips,480.08,132.1,132.38014255345752,-0.28014255345752304
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3aae5c0a,5-9 min clips,540.08,145.1,147.80780292609728,-2.707802926097287
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3be4da1b,5-9 min clips,300.12,106.5,86.10744654245342,20.392553457546583
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3d0170ed,5-9 min clips,360.2,100.6,101.55567712892334,-0.955677128923341
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,3e0a51f5,5-9 min clips,420.2,135.7,116.98333750156307,18.716662498436918
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,422a606e,5-9 min clips,480.2,162.5,132.41099787420282,30.08900212579718
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,4385a0b5,5-9 min clips,540.12,218.1,147.81808803301237,70.28191196698762
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,47606612,15-60 min talks,2413.358,953.9,629.4794157183943,324.42058428160567
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,4e309838,15-60 min talks,2692.56,193.2,701.2699762410903,-508.0699762410903
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,51a9f476,15-60 min talks,1109.918,85.3,294.32892178316865,-209.02892178316864
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,56a5c6da,15-60 min talks,919.278,51.7,245.31010222583467,-193.61010222583468
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,5ef93193,15-60 min talks,2354.318,176.1,614.2985979117169,-438.1985979117169
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,61ab92a1,15-60 min talks,2681.52,145.9,698.4312867325247,-552.5312867325247
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,669e8ad4,15-60 min talks,1153.838,68.1,305.62196917594093,-237.52196917594094
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,6f45a5e7,15-60 min talks,2535.24,787.5,660.8186507440289,126.6813492559711
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,7668e889,15-60 min talks,1831.278,580.4,479.8105398899587,100.58946011004127
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-groq,77078359,15-60 min talks,2287.878,745.3,597.2150353257471,148.0849646742529
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,06928e7a,100 s clips,100.12,48.3,34.68191196698763,13.61808803301237
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,070c97b2,100 s clips,100.2,35.2,34.70248218081781,0.4975178191821925
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,0827f402,100 s clips,100.16,10.4,34.69219707390272,-24.29219707390272
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,0886b5ea,100 s clips,100.16,38.9,34.69219707390272,4.20780292609728
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,099b9161,100 s clips,100.16,34.9,34.69219707390272,0.2078029260972798
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,0bc48f52,100 s clips,100.2,43.2,34.70248218081781,8.497517819182193
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,16fa19a5,100 s clips,100.12,38.3,34.68191196698763,3.61808803301237
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,18a492b2,100 s clips,100.08,11.7,34.67162686007253,-22.97162686007253
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,1c610210,100 s clips,100.2,37.9,34.70248218081781,3.1975178191821882
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,1cc57eb1,100 s clips,100.12,11.5,34.68191196698763,-23.181911966987627
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,2264aaad,5-9 min clips,300.08,18.4,86.09716143553833,-67.69716143553833
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,2fb147d5,5-9 min clips,360.16,93.8,101.54539202200826,-7.745392022008261
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3029ab5c,5-9 min clips,420.08,114.6,116.9524821808178,-2.352482180817802
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,333a8580,5-9 min clips,480.08,118.3,132.38014255345752,-14.08014255345752
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,147.6,147.80780292609728,-0.2078029260972869
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3d0170ed,5-9 min clips,360.2,91.9,101.55567712892334,-9.65567712892333
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,112.1,116.98333750156307,-4.883337501563076
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,422a606e,5-9 min clips,480.2,137.1,132.41099787420282,4.689002125797174
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,4385a0b5,5-9 min clips,540.12,166.4,147.81808803301237,18.581911966987633
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,47606612,15-60 min talks,2413.358,898.1,629.4794157183943,268.6205842816057
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,4e309838,15-60 min talks,2692.56,173.5,701.2699762410903,-527.7699762410903
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,51a9f476,15-60 min talks,1109.918,62.8,294.32892178316865,-231.52892178316864
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,56a5c6da,15-60 min talks,919.278,66.1,245.31010222583467,-179.21010222583467
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,5ef93193,15-60 min talks,2354.318,142.3,614.2985979117169,-471.9985979117169
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,182.4,698.4312867325247,-516.0312867325247
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,64.2,305.62196917594093,-241.42196917594094
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,825.7,660.8186507440289,164.88134925597114
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,7668e889,15-60 min talks,1831.278,554.4,479.8105398899587,74.58946011004127
+playable_s,pooled (5b + both final arms),Theil-Sen,5c-cloudflare,77078359,15-60 min talks,2287.878,691.2,597.2150353257471,93.98496467425298
+playable_s,5b,OLS,5b,031fc5c8,15-60 min talks,3191.52,194.6,777.3641471831718,-582.7641471831718
+playable_s,5b,OLS,5b,06928e7a,100 s clips,100.12,62.5,13.041580810646732,49.458419189353265
+playable_s,5b,OLS,5b,070c97b2,100 s clips,100.2,40.8,13.061360135648286,27.73863986435171
+playable_s,5b,OLS,5b,0827f402,100 s clips,100.16,10.8,13.051470473147507,-2.2514704731475064
+playable_s,5b,OLS,5b,0886b5ea,100 s clips,100.16,45.1,13.051470473147507,32.04852952685249
+playable_s,5b,OLS,5b,099b9161,100 s clips,100.16,37.2,13.051470473147507,24.148529526852496
+playable_s,5b,OLS,5b,0bc48f52,100 s clips,100.2,40.3,13.061360135648286,27.23863986435171
+playable_s,5b,OLS,5b,16fa19a5,100 s clips,100.12,38.7,13.041580810646732,25.65841918935327
+playable_s,5b,OLS,5b,18a492b2,100 s clips,100.08,12.0,13.031691148145956,-1.0316911481459563
+playable_s,5b,OLS,5b,1c610210,100 s clips,100.2,47.1,13.061360135648286,34.038639864351715
+playable_s,5b,OLS,5b,1c7eab0e,15-60 min talks,3522.72,1551.2,859.2505526896026,691.9494473103974
+playable_s,5b,OLS,5b,1cc57eb1,100 s clips,100.12,14.1,13.041580810646732,1.058419189353268
+playable_s,5b,OLS,5b,2264aaad,5-9 min clips,300.08,20.0,62.48000365202931,-42.48000365202931
+playable_s,5b,OLS,5b,252da3e6,15-60 min talks,3558.32,1164.4,868.0523523152939,296.3476476847062
+playable_s,5b,OLS,5b,2fb147d5,5-9 min clips,360.16,98.3,77.33427672819587,20.965723271804123
+playable_s,5b,OLS,5b,3029ab5c,5-9 min clips,420.08,117.6,92.14899115435932,25.451008845640672
+playable_s,5b,OLS,5b,333a8580,5-9 min clips,480.08,125.7,106.98348490552434,18.716515094475668
+playable_s,5b,OLS,5b,3aae5c0a,5-9 min clips,540.08,141.8,121.81797865668935,19.982021343310663
+playable_s,5b,OLS,5b,3be4da1b,5-9 min clips,300.12,83.8,62.48989331453009,21.310106685469904
+playable_s,5b,OLS,5b,3d0170ed,5-9 min clips,360.2,96.9,77.34416639069664,19.555833609303363
+playable_s,5b,OLS,5b,3e0a51f5,5-9 min clips,420.2,145.5,92.17866014186166,53.321339858138344
+playable_s,5b,OLS,5b,422a606e,5-9 min clips,480.2,167.9,107.01315389302665,60.88684610697335
+playable_s,5b,OLS,5b,4385a0b5,5-9 min clips,540.12,203.5,121.82786831919012,81.67213168080988
+playable_s,5b,OLS,5b,4e309838,15-60 min talks,2692.56,258.6,654.0004971484836,-395.4004971484836
+playable_s,5b,OLS,5b,51a9f476,15-60 min talks,1109.918,95.1,262.7056161596288,-167.6056161596288
+playable_s,5b,OLS,5b,56a5c6da,15-60 min talks,919.278,50.8,215.57148468092714,-164.77148468092713
+playable_s,5b,OLS,5b,61ab92a1,15-60 min talks,2681.52,151.5,651.2709502982692,-499.7709502982692
+playable_s,5b,OLS,5b,669e8ad4,15-60 min talks,1153.838,66.1,273.56446558548157,-207.46446558548158
+playable_s,5b,OLS,5b,6f45a5e7,15-60 min talks,2535.24,830.6,615.1044545329289,215.4955454670711
+playable_s,5b,OLS,5b,7668e889,15-60 min talks,1831.278,610.2,441.0557896986353,169.14421030136475
+playable_s,5b,OLS,5b,77078359,15-60 min talks,2287.878,701.3,553.9462871450011,147.3537128549989
+playable_s,5b,Theil-Sen,5b,031fc5c8,15-60 min talks,3191.52,194.6,915.186939495165,-720.586939495165
+playable_s,5b,Theil-Sen,5b,06928e7a,100 s clips,100.12,62.5,26.292429999642724,36.20757000035728
+playable_s,5b,Theil-Sen,5b,070c97b2,100 s clips,100.2,40.8,26.315433027642868,14.484566972357129
+playable_s,5b,Theil-Sen,5b,0827f402,100 s clips,100.16,10.8,26.303931513642794,-15.503931513642794
+playable_s,5b,Theil-Sen,5b,0886b5ea,100 s clips,100.16,45.1,26.303931513642794,18.796068486357207
+playable_s,5b,Theil-Sen,5b,099b9161,100 s clips,100.16,37.2,26.303931513642794,10.896068486357208
+playable_s,5b,Theil-Sen,5b,0bc48f52,100 s clips,100.2,40.3,26.315433027642868,13.984566972357129
+playable_s,5b,Theil-Sen,5b,16fa19a5,100 s clips,100.12,38.7,26.292429999642724,12.407570000357278
+playable_s,5b,Theil-Sen,5b,18a492b2,100 s clips,100.08,12.0,26.28092848564265,-14.28092848564265
+playable_s,5b,Theil-Sen,5b,1c610210,100 s clips,100.2,47.1,26.315433027642868,20.784566972357133
+playable_s,5b,Theil-Sen,5b,1c7eab0e,15-60 min talks,3522.72,1551.2,1010.4194754157566,540.7805245842435
+playable_s,5b,Theil-Sen,5b,1cc57eb1,100 s clips,100.12,14.1,26.292429999642724,-12.192429999642725
+playable_s,5b,Theil-Sen,5b,2264aaad,5-9 min clips,300.08,20.0,83.78849848599991,-63.78849848599991
+playable_s,5b,Theil-Sen,5b,252da3e6,15-60 min talks,3558.32,1164.4,1020.6558228758203,143.74417712417983
+playable_s,5b,Theil-Sen,5b,2fb147d5,5-9 min clips,360.16,98.3,101.06377251410724,-2.763772514107245
+playable_s,5b,Theil-Sen,5b,3029ab5c,5-9 min clips,420.08,117.6,118.29304048621428,-0.6930404862142865
+playable_s,5b,Theil-Sen,5b,333a8580,5-9 min clips,480.08,125.7,135.54531148632145,-9.84531148632145
+playable_s,5b,Theil-Sen,5b,3aae5c0a,5-9 min clips,540.08,141.8,152.79758248642864,-10.997582486428627
+playable_s,5b,Theil-Sen,5b,3be4da1b,5-9 min clips,300.12,83.8,83.8,0.0
+playable_s,5b,Theil-Sen,5b,3d0170ed,5-9 min clips,360.2,96.9,101.07527402810732,-4.17527402810731
+playable_s,5b,Theil-Sen,5b,3e0a51f5,5-9 min clips,420.2,145.5,118.32754502821449,27.172454971785513
+playable_s,5b,Theil-Sen,5b,422a606e,5-9 min clips,480.2,167.9,135.57981602832166,32.32018397167835
+playable_s,5b,Theil-Sen,5b,4385a0b5,5-9 min clips,540.12,203.5,152.8090840004287,50.6909159995713
+playable_s,5b,Theil-Sen,5b,4e309838,15-60 min talks,2692.56,258.6,771.7170538582737,-513.1170538582737
+playable_s,5b,Theil-Sen,5b,51a9f476,15-60 min talks,1109.918,95.1,316.6475758557465,-221.5475758557465
+playable_s,5b,Theil-Sen,5b,56a5c6da,15-60 min talks,919.278,50.8,261.831360131406,-211.03136013140596
+playable_s,5b,Theil-Sen,5b,61ab92a1,15-60 min talks,2681.52,151.5,768.5426359942539,-617.0426359942539
+playable_s,5b,Theil-Sen,5b,669e8ad4,15-60 min talks,1153.838,66.1,329.27623822782505,-263.176238227825
+playable_s,5b,Theil-Sen,5b,6f45a5e7,15-60 min talks,2535.24,830.6,726.4815992959926,104.1184007040074
+playable_s,5b,Theil-Sen,5b,7668e889,15-60 min talks,1831.278,610.2,524.0658793330351,86.13412066696492
+playable_s,5b,Theil-Sen,5b,77078359,15-60 min talks,2287.878,701.3,655.3556616438509,45.944338356149046
+playable_s,5c-groq,OLS,5c-groq,031fc5c8,15-60 min talks,3191.52,197.8,734.228760266159,-536.4287602661591
+playable_s,5c-groq,OLS,5c-groq,06928e7a,100 s clips,100.12,55.0,18.537725646451936,36.46227435354807
+playable_s,5c-groq,OLS,5c-groq,070c97b2,100 s clips,100.2,42.1,18.556246472863776,23.543753527136225
+playable_s,5c-groq,OLS,5c-groq,0827f402,100 s clips,100.16,18.3,18.546986059657854,-0.24698605965785347
+playable_s,5c-groq,OLS,5c-groq,0886b5ea,100 s clips,100.16,43.7,18.546986059657854,25.15301394034215
+playable_s,5c-groq,OLS,5c-groq,0bc48f52,100 s clips,100.2,40.7,18.556246472863776,22.143753527136226
+playable_s,5c-groq,OLS,5c-groq,16fa19a5,100 s clips,100.12,38.9,18.537725646451936,20.362274353548063
+playable_s,5c-groq,OLS,5c-groq,18a492b2,100 s clips,100.08,11.1,18.52846523324601,-7.42846523324601
+playable_s,5c-groq,OLS,5c-groq,1c610210,100 s clips,100.2,43.0,18.556246472863776,24.443753527136224
+playable_s,5c-groq,OLS,5c-groq,1c7eab0e,15-60 min talks,3522.72,1314.6,810.9049816111958,503.6950183888041
+playable_s,5c-groq,OLS,5c-groq,1cc57eb1,100 s clips,100.12,14.2,18.537725646451936,-4.337725646451936
+playable_s,5c-groq,OLS,5c-groq,2264aaad,5-9 min clips,300.08,18.9,64.83053126285765,-45.93053126285765
+playable_s,5c-groq,OLS,5c-groq,252da3e6,15-60 min talks,3558.32,1186.4,819.1467493644668,367.2532506355333
+playable_s,5c-groq,OLS,5c-groq,2fb147d5,5-9 min clips,360.16,100.7,78.73967189815299,21.96032810184701
+playable_s,5c-groq,OLS,5c-groq,3029ab5c,5-9 min clips,420.08,123.0,92.61177088062463,30.388229119375367
+playable_s,5c-groq,OLS,5c-groq,333a8580,5-9 min clips,480.08,132.1,106.50239068950812,25.597609310491876
+playable_s,5c-groq,OLS,5c-groq,3aae5c0a,5-9 min clips,540.08,145.1,120.39301049839162,24.706989501608376
+playable_s,5c-groq,OLS,5c-groq,3be4da1b,5-9 min clips,300.12,106.5,64.83979167606357,41.66020832393643
+playable_s,5c-groq,OLS,5c-groq,3d0170ed,5-9 min clips,360.2,100.6,78.7489323113589,21.851067688641095
+playable_s,5c-groq,OLS,5c-groq,3e0a51f5,5-9 min clips,420.2,135.7,92.6395521202424,43.06044787975759
+playable_s,5c-groq,OLS,5c-groq,422a606e,5-9 min clips,480.2,162.5,106.53017192912588,55.969828070874115
+playable_s,5c-groq,OLS,5c-groq,4385a0b5,5-9 min clips,540.12,218.1,120.40227091159754,97.69772908840245
+playable_s,5c-groq,OLS,5c-groq,47606612,15-60 min talks,2413.358,953.9,554.0762187374858,399.8237812625142
+playable_s,5c-groq,OLS,5c-groq,4e309838,15-60 min talks,2692.56,193.2,618.7143659354838,-425.5143659354838
+playable_s,5c-groq,OLS,5c-groq,51a9f476,15-60 min talks,1109.918,85.3,252.31639400930078,-167.01639400930077
+playable_s,5c-groq,OLS,5c-groq,56a5c6da,15-60 min talks,919.278,51.7,208.181264669875,-156.48126466987497
+playable_s,5c-groq,OLS,5c-groq,5ef93193,15-60 min talks,2354.318,176.1,540.4078488455445,-364.3078488455445
+playable_s,5c-groq,OLS,5c-groq,61ab92a1,15-60 min talks,2681.52,145.9,616.1584918906494,-470.25849189064945
+playable_s,5c-groq,OLS,5c-groq,669e8ad4,15-60 min talks,1153.838,68.1,262.4843277094035,-194.3843277094035
+playable_s,5c-groq,OLS,5c-groq,6f45a5e7,15-60 min talks,2535.24,787.5,582.2931607965913,205.20683920340866
+playable_s,5c-groq,OLS,5c-groq,7668e889,15-60 min talks,1831.278,580.4,419.31868576490405,161.08131423509593
+playable_s,5c-groq,OLS,5c-groq,77078359,15-60 min talks,2287.878,745.3,525.0263025105075,220.2736974894924
+playable_s,5c-groq,Theil-Sen,5c-groq,031fc5c8,15-60 min talks,3191.52,197.8,938.39035,-740.59035
+playable_s,5c-groq,Theil-Sen,5c-groq,06928e7a,100 s clips,100.12,55.0,34.15585,20.84415
+playable_s,5c-groq,Theil-Sen,5c-groq,070c97b2,100 s clips,100.2,42.1,34.17925,7.920749999999998
+playable_s,5c-groq,Theil-Sen,5c-groq,0827f402,100 s clips,100.16,18.3,34.167550000000006,-15.867550000000005
+playable_s,5c-groq,Theil-Sen,5c-groq,0886b5ea,100 s clips,100.16,43.7,34.167550000000006,9.532449999999997
+playable_s,5c-groq,Theil-Sen,5c-groq,0bc48f52,100 s clips,100.2,40.7,34.17925,6.52075
+playable_s,5c-groq,Theil-Sen,5c-groq,16fa19a5,100 s clips,100.12,38.9,34.15585,4.744149999999998
+playable_s,5c-groq,Theil-Sen,5c-groq,18a492b2,100 s clips,100.08,11.1,34.14415,-23.044150000000002
+playable_s,5c-groq,Theil-Sen,5c-groq,1c610210,100 s clips,100.2,43.0,34.17925,8.820749999999997
+playable_s,5c-groq,Theil-Sen,5c-groq,1c7eab0e,15-60 min talks,3522.72,1314.6,1035.2663499999999,279.33365000000003
+playable_s,5c-groq,Theil-Sen,5c-groq,1cc57eb1,100 s clips,100.12,14.2,34.15585,-19.95585
+playable_s,5c-groq,Theil-Sen,5c-groq,2264aaad,5-9 min clips,300.08,18.9,92.64415,-73.74414999999999
+playable_s,5c-groq,Theil-Sen,5c-groq,252da3e6,15-60 min talks,3558.32,1186.4,1045.67935,140.72064999999998
+playable_s,5c-groq,Theil-Sen,5c-groq,2fb147d5,5-9 min clips,360.16,100.7,110.21755,-9.51755
+playable_s,5c-groq,Theil-Sen,5c-groq,3029ab5c,5-9 min clips,420.08,123.0,127.74414999999999,-4.7441499999999905
+playable_s,5c-groq,Theil-Sen,5c-groq,333a8580,5-9 min clips,480.08,132.1,145.29415,-13.194150000000008
+playable_s,5c-groq,Theil-Sen,5c-groq,3aae5c0a,5-9 min clips,540.08,145.1,162.84415,-17.74415000000002
+playable_s,5c-groq,Theil-Sen,5c-groq,3be4da1b,5-9 min clips,300.12,106.5,92.65585,13.844149999999999
+playable_s,5c-groq,Theil-Sen,5c-groq,3d0170ed,5-9 min clips,360.2,100.6,110.22925,-9.629249999999999
+playable_s,5c-groq,Theil-Sen,5c-groq,3e0a51f5,5-9 min clips,420.2,135.7,127.77924999999999,7.920749999999998
+playable_s,5c-groq,Theil-Sen,5c-groq,422a606e,5-9 min clips,480.2,162.5,145.32925,17.170749999999998
+playable_s,5c-groq,Theil-Sen,5c-groq,4385a0b5,5-9 min clips,540.12,218.1,162.85585,55.24414999999999
+playable_s,5c-groq,Theil-Sen,5c-groq,47606612,15-60 min talks,2413.358,953.9,710.7779650000001,243.12203499999987
+playable_s,5c-groq,Theil-Sen,5c-groq,4e309838,15-60 min talks,2692.56,193.2,792.4445499999999,-599.2445499999999
+playable_s,5c-groq,Theil-Sen,5c-groq,51a9f476,15-60 min talks,1109.918,85.3,329.52176499999996,-244.22176499999995
+playable_s,5c-groq,Theil-Sen,5c-groq,56a5c6da,15-60 min talks,919.278,51.7,273.75956499999995,-222.05956499999996
+playable_s,5c-groq,Theil-Sen,5c-groq,5ef93193,15-60 min talks,2354.318,176.1,693.508765,-517.408765
+playable_s,5c-groq,Theil-Sen,5c-groq,61ab92a1,15-60 min talks,2681.52,145.9,789.21535,-643.31535
+playable_s,5c-groq,Theil-Sen,5c-groq,669e8ad4,15-60 min talks,1153.838,68.1,342.368365,-274.268365
+playable_s,5c-groq,Theil-Sen,5c-groq,6f45a5e7,15-60 min talks,2535.24,787.5,746.4284499999999,41.071550000000116
+playable_s,5c-groq,Theil-Sen,5c-groq,7668e889,15-60 min talks,1831.278,580.4,540.5195650000001,39.88043499999992
+playable_s,5c-groq,Theil-Sen,5c-groq,77078359,15-60 min talks,2287.878,745.3,674.075065,71.22493499999996
+playable_s,5c-cloudflare,OLS,5c-cloudflare,06928e7a,100 s clips,100.12,48.3,31.09445995626307,17.205540043736928
+playable_s,5c-cloudflare,OLS,5c-cloudflare,070c97b2,100 s clips,100.2,35.2,31.109272520770713,4.09072747922929
+playable_s,5c-cloudflare,OLS,5c-cloudflare,0827f402,100 s clips,100.16,10.4,31.101866238516887,-20.701866238516885
+playable_s,5c-cloudflare,OLS,5c-cloudflare,0886b5ea,100 s clips,100.16,38.9,31.101866238516887,7.798133761483111
+playable_s,5c-cloudflare,OLS,5c-cloudflare,099b9161,100 s clips,100.16,34.9,31.101866238516887,3.798133761483111
+playable_s,5c-cloudflare,OLS,5c-cloudflare,0bc48f52,100 s clips,100.2,43.2,31.109272520770713,12.09072747922929
+playable_s,5c-cloudflare,OLS,5c-cloudflare,16fa19a5,100 s clips,100.12,38.3,31.09445995626307,7.205540043736928
+playable_s,5c-cloudflare,OLS,5c-cloudflare,18a492b2,100 s clips,100.08,11.7,31.087053674009244,-19.387053674009245
+playable_s,5c-cloudflare,OLS,5c-cloudflare,1c610210,100 s clips,100.2,37.9,31.109272520770713,6.790727479229286
+playable_s,5c-cloudflare,OLS,5c-cloudflare,1cc57eb1,100 s clips,100.12,11.5,31.09445995626307,-19.59445995626307
+playable_s,5c-cloudflare,OLS,5c-cloudflare,2264aaad,5-9 min clips,300.08,18.4,68.11846494311806,-49.71846494311806
+playable_s,5c-cloudflare,OLS,5c-cloudflare,2fb147d5,5-9 min clips,360.16,93.8,79.24270088835834,14.557299111641655
+playable_s,5c-cloudflare,OLS,5c-cloudflare,3029ab5c,5-9 min clips,420.08,114.6,90.33731170458334,24.262688295416652
+playable_s,5c-cloudflare,OLS,5c-cloudflare,333a8580,5-9 min clips,480.08,118.3,101.44673508531598,16.85326491468402
+playable_s,5c-cloudflare,OLS,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,147.6,112.55615846604863,35.043841533951365
+playable_s,5c-cloudflare,OLS,5c-cloudflare,3d0170ed,5-9 min clips,360.2,91.9,79.25010717061217,12.649892829387838
+playable_s,5c-cloudflare,OLS,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,112.1,90.3595305513448,21.74046944865519
+playable_s,5c-cloudflare,OLS,5c-cloudflare,422a606e,5-9 min clips,480.2,137.1,101.46895393207745,35.63104606792254
+playable_s,5c-cloudflare,OLS,5c-cloudflare,4385a0b5,5-9 min clips,540.12,166.4,112.56356474830245,53.83643525169755
+playable_s,5c-cloudflare,OLS,5c-cloudflare,47606612,15-60 min talks,2413.358,898.1,459.4067986629167,438.69320133708334
+playable_s,5c-cloudflare,OLS,5c-cloudflare,4e309838,15-60 min talks,2692.56,173.5,511.1030191087053,-337.6030191087053
+playable_s,5c-cloudflare,OLS,5c-cloudflare,51a9f476,15-60 min talks,1109.918,62.8,218.06568513988074,-155.26568513988076
+playable_s,5c-cloudflare,OLS,5c-cloudflare,56a5c6da,15-60 min talks,919.278,66.1,182.76734391816623,-116.66734391816624
+playable_s,5c-cloudflare,OLS,5c-cloudflare,5ef93193,15-60 min talks,2354.318,142.3,448.4751260562758,-306.1751260562758
+playable_s,5c-cloudflare,OLS,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,182.4,509.05888520665053,-326.65888520665055
+playable_s,5c-cloudflare,OLS,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,64.2,226.19778305457706,-161.99778305457704
+playable_s,5c-cloudflare,OLS,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,825.7,481.97411100442423,343.7258889955758
+playable_s,5c-cloudflare,OLS,5c-cloudflare,7668e889,15-60 min talks,1831.278,554.4,351.6305793053024,202.7694206946976
+playable_s,5c-cloudflare,OLS,5c-cloudflare,77078359,15-60 min talks,2287.878,691.2,436.1732912326779,255.02670876732213
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,06928e7a,100 s clips,100.12,48.3,35.18170228721411,13.118297712785889
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,070c97b2,100 s clips,100.2,35.2,35.2,0.0
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,0827f402,100 s clips,100.16,10.4,35.19085114360705,-24.79085114360705
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,0886b5ea,100 s clips,100.16,38.9,35.19085114360705,3.70914885639295
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,099b9161,100 s clips,100.16,34.9,35.19085114360705,-0.2908511436070498
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,0bc48f52,100 s clips,100.2,43.2,35.2,8.0
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,16fa19a5,100 s clips,100.12,38.3,35.18170228721411,3.118297712785889
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,18a492b2,100 s clips,100.08,11.7,35.172553430821154,-23.472553430821154
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,1c610210,100 s clips,100.2,37.9,35.2,2.6999999999999957
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,1cc57eb1,100 s clips,100.12,11.5,35.18170228721411,-23.681702287214108
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,2264aaad,5-9 min clips,300.08,18.4,80.91683539557556,-62.51683539557556
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,2fb147d5,5-9 min clips,360.16,93.8,94.65841769778777,-0.8584176977877718
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3029ab5c,5-9 min clips,420.08,114.6,108.36340457442819,6.236595425571807
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,333a8580,5-9 min clips,480.08,118.3,122.08668916385452,-3.7866891638545184
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3aae5c0a,5-9 min clips,540.08,147.6,135.80997375328084,11.790026246719151
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3d0170ed,5-9 min clips,360.2,91.9,94.66756655418072,-2.7675665541807177
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,3e0a51f5,5-9 min clips,420.2,112.1,108.39085114360705,3.709148856392943
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,422a606e,5-9 min clips,480.2,137.1,122.11413573303335,14.985864266966644
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,4385a0b5,5-9 min clips,540.12,166.4,135.8191226096738,30.580877390326208
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,47606612,15-60 min talks,2413.358,898.1,564.2687589051369,333.8312410948631
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,4e309838,15-60 min talks,2692.56,173.5,628.1282339707536,-454.6282339707536
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,51a9f476,15-60 min talks,1109.918,62.8,266.14412448443943,-203.34412448443942
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,56a5c6da,15-60 min talks,919.278,66.1,222.54067491563552,-156.44067491563553
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,5ef93193,15-60 min talks,2354.318,142.3,550.7650468691414,-408.4650468691414
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,61ab92a1,15-60 min talks,2681.52,182.4,625.6031496062992,-443.20314960629923
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,669e8ad4,15-60 min talks,1153.838,64.2,276.18956880389953,-211.98956880389954
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,6f45a5e7,15-60 min talks,2535.24,825.7,592.1457817772778,233.55421822272228
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,7668e889,15-60 min talks,1831.278,554.4,431.13460067491565,123.26539932508433
+playable_s,5c-cloudflare,Theil-Sen,5c-cloudflare,77078359,15-60 min talks,2287.878,691.2,535.56879640045,155.63120359955008

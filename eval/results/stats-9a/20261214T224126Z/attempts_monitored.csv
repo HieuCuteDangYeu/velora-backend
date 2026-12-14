@@ -1,0 +1,5 @@
+run,attempts_all_attempts_series,violations_in_series,attempts_in_freshness_jsonl,violations_in_freshness_jsonl,repeat_attempts_from_unlisted_repeat_run,series,source
+first,30,0,30,0,0,before fix (Goal 5 first run),20261211T1015Z-5b/table_before_after.csv
+5b,38,0,33,0,5,"after fix, all attempts incl. repeats",20261211T1015Z-5b/table_before_after.csv
+5c-groq,33,0,33,0,0,"after fix, all attempts incl. repeats",20261212T1437Z-5c-groq/table_before_after.csv
+5c-cloudflare,30,0,30,0,0,"after fix, all attempts incl. repeats",20261212T2046Z-5c-cloudflare/table_before_after.csv

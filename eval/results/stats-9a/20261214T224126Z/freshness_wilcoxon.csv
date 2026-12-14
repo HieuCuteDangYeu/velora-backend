@@ -1,0 +1,13 @@
+comparison,group,metric,n_pairs,extra,median_a_s,median_b_s,hl_shift_s,hl_ci_lo_s,hl_ci_hi_s,videos_faster_in_b,videos_slower_in_b,w_plus,w_minus,n_nonzero,p_exact,min_possible_p,note,p_holm_across_groups
+5b minus first,100 s clips,searchable_s,10,False,154.3,146.45,-9.449999999999989,-24.399999999999977,10.300000000000011,6,4,20.0,35.0,10,0.4921875,0.001953125,,0.59375
+5b minus first,5-9 min clips,searchable_s,7,False,383.9,341.9,-36.0,-400.0,285.54999999999995,5,2,7.0,21.0,7,0.296875,0.015625,,0.59375
+5b minus first,15-60 min talks,searchable_s,0,False,,,,,,,,,,,,,"no video indexed in both runs (11 indexed in 5b, 0 in first)",
+5c-cloudflare minus 5c-groq,100 s clips,searchable_s,9,False,152.3,158.1,-5.099999999999987,-30.049999999999997,23.299999999999997,5,4,22.0,23.0,9,0.984375,0.00390625,,0.984375
+5c-cloudflare minus 5c-groq,5-9 min clips,searchable_s,9,False,356.0,312.9,-64.64999999999998,-97.0,-44.650000000000006,8,1,1.0,44.0,9,0.0078125,0.00390625,,0.0234375
+5c-cloudflare minus 5c-groq,15-60 min talks,searchable_s,10,False,648.75,736.1500000000001,31.69999999999999,-12.75,67.0,3,7,42.0,13.0,10,0.16015625,0.001953125,,0.3203125
+5c-groq minus first,100 s clips,searchable_s,9,True,148.2,152.3,0.45000000000000284,-14.25,11.900000000000006,4,5,23.0,22.0,9,1.0,0.00390625,,1.0
+5c-groq minus first,5-9 min clips,searchable_s,7,True,383.9,328.4,-57.95,-407.6,1.3487499999992878,5,2,4.0,24.0,7,0.109375,0.015625,,0.21875
+5c-groq minus first,15-60 min talks,searchable_s,0,True,,,,,,,,,,,,,"no video indexed in both runs (13 indexed in 5c-groq, 0 in first)",
+5c-cloudflare minus first,100 s clips,searchable_s,10,True,154.3,157.6,-9.450000000000003,-27.599999999999994,10.950000000000003,7,3,19.0,36.0,10,0.431640625,0.001953125,,0.431640625
+5c-cloudflare minus first,5-9 min clips,searchable_s,7,True,383.9,312.9,-107.875,-456.9,-48.299999999999955,7,0,0.0,28.0,7,0.015625,0.015625,,0.03125
+5c-cloudflare minus first,15-60 min talks,searchable_s,0,True,,,,,,,,,,,,,"no video indexed in both runs (10 indexed in 5c-cloudflare, 0 in first)",

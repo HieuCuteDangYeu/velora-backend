@@ -1,0 +1,30 @@
+{
+ "comparisons": 78,
+ "significant_question_level": 18,
+ "significant_video_level": 8,
+ "significance_changes": 10,
+ "verdicts": {
+  "The reranker is significant in 3 of 6 cells": "CONTRADICTED at the video level",
+  "RRF k=10 is better on all 22 videos": "CONTRADICTED",
+  "The keyword branch adds at most +0.013 MRR": "CONTRADICTED",
+  "The final build indexed 30 of 30": "consistent"
+ },
+ "headline": [
+  "8 of 78 retrieval comparisons are significant with videos as the unit, against 18 at the question level; 10 lose significance and 0 gain it.",
+  "Reranker, reel-scope MRR on the 9 test videos: -0.096 [-0.141, -0.051], video-level Holm p = 0.117; worse on 8 of 9 videos.",
+  "With 9 videos the smallest possible two-sided p is 0.0039; in a family of 7 Holm rejects nothing unless some comparison has all 9 videos agreeing.",
+  "Design effect 1.66 (ICC 0.064): the 102 test questions are worth about 62 independent ones.",
+  "Minimum detectable MRR difference with 9 videos: 0.037 (RRF k=10) to 0.122 (reranker), reel scope; 13 to 117 videos for 0.03, 26 to 260 for 0.02.",
+  "Indexing, first run to 5b: 11 gains, 0 losses on the same 30 videos (exact McNemar p < 0.001); both final arms 30 of 30.",
+  "100 s clips, 5b minus first: Hodges-Lehmann shift -9.4 s [-24.4, +10.3], Wilcoxon p = 0.492 (no change).",
+  "Cloudflare minus Groq, 5 to 9 minute clips: -64.6 s [-97.0, -44.7], 9 pairs, Holm p = 0.023 (sequential arms).",
+  "Cost model, searchable: 92 s + 27.6 s per video minute, R^2 0.75 (OLS, 92 attempts).",
+  "Zero-event bounds confirmed: 131 attempts <= 2.3 %, 101 <= 2.9 %, 52 fault trials <= 5.6 %, 20 <= 13.9 %."
+ ],
+ "other_disagreements": [
+  "eval/paper/out T1 (bold = significant), FINDINGS.md headline 2 and unsupported-claim 1",
+  "eval/paper/out FINDINGS.md unsupported-claim 5 (freshness intervals overlap in every group, no end-to-end provider difference)",
+  "eval/paper/out FINDINGS.md unsupported-claim 3 (no speed-up from the fix)",
+  "the numbers 131 and 101 (and 2.3 % and 2.9 %)"
+ ]
+}

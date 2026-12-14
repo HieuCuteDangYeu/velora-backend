@@ -1,0 +1,11 @@
+pair,quantity,scope,kind,n_units,n_cases,kappa,kappa_lo,kappa_hi,kappa_undefined_resamples,raw_agreement,raw_lo,raw_hi,note
+human A vs judge,answer acceptable (human yes/no) vs judge pass,all_items,cohen,99,20,0.5707,0.3801,0.7406,0,0.7879,0.6869,0.8788,
+human A vs judge,pass derived from human scores (combined >= 0.7) vs judge pass,all_items,cohen,99,20,0.7926,0.6056,0.9392,0,0.8990,0.8061,0.9700,
+human A vs judge,claim support (supported / not supported),all_items,cohen,429,20,0.7843,0.6500,0.8950,0,0.9231,0.8794,0.9630,
+human A vs judge,nugget presence (absent < partial < present),all_items,linear-weighted,692,20,0.8461,0.7816,0.9001,0,0.8757,0.8385,0.9142,
+human A vs judge,answer acceptable (human yes/no) vs judge pass,answered_items,cohen,90,20,0.5060,0.3279,0.6950,0,0.7667,0.6630,0.8667,
+human A vs judge,pass derived from human scores (combined >= 0.7) vs judge pass,answered_items,cohen,90,20,0.7587,0.5559,0.9375,0,0.8889,0.7912,0.9759,
+human A vs judge,claim support (supported / not supported),answered_items,cohen,429,20,0.7843,0.6500,0.8950,0,0.9231,0.8794,0.9630,
+human A vs judge,nugget presence (absent < partial < present),answered_items,linear-weighted,622,20,0.8201,0.7452,0.8816,0,0.8617,0.8193,0.9039,
+judge re-run vs frozen record,pass (combined >= 0.7),all_items,cohen,100,20,0.8944,0.7720,1.0000,0,0.9500,0.8900,1.0000,
+"Claude vs GPT juror (dev-100, context)",pass (combined >= 0.7),"dev set, 100 cases",cohen,100,,0.4898,,,,0.9000,,,"from eval/results/judge-v2-jury/20261208T102413Z/summary.json; different data, no interval computed"

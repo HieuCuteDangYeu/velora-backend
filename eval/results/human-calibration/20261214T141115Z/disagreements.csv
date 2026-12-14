@@ -1,0 +1,22 @@
+labeller,item,config,case,category,judge_pass,judge_combined,human_acceptable,human_combined,tag,flag_claim_split,flag_citation_window
+A,HC-002,full,rag-coverage-v6-enriched-20261014-01-0147,MULTIMODAL_FACTS,True,1,False,0.7500,judge too lenient,False,False
+A,HC-010,no_verifier,rag-coverage-v6-enriched-20261014-01-0147,MULTIMODAL_FACTS,True,0.9286,False,0.7500,judge too lenient,False,False
+A,HC-015,no_verifier,rag-coverage-v6-enriched-20261014-01-0068,SEMANTIC_FACTS,False,0.3571,True,0.3929,judge too strict,False,False
+A,HC-019,no_sufficiency_check,rag-coverage-v6-enriched-20261014-01-0056,SEMANTIC_FACTS,True,0.8013,False,0.5000,citation-window problem,False,True
+A,HC-022,no_verifier,rag-coverage-v6-enriched-20261014-01-0052,QUOTE,False,0.5000,True,1.0000,judge too strict,False,False
+A,HC-029,transcript_only,rag-coverage-v6-enriched-20261014-01-0191,MULTI_SOURCE_FACTS,True,1,False,1.0000,claim-split problem,True,False
+A,HC-030,full,rag-coverage-v6-enriched-20261014-01-0052,QUOTE,False,0.5000,True,1.0000,judge too strict,False,False
+A,HC-045,full,rag-coverage-v6-enriched-20261014-01-0200,MULTI_SOURCE_FACTS,True,1,False,1.0000,judge too lenient,False,False
+A,HC-056,transcript_only,rag-coverage-v6-enriched-20261014-01-0056,SEMANTIC_FACTS,True,0.9615,False,0.6456,citation-window problem,False,True
+A,HC-060,no_sufficiency_check,rag-coverage-v6-enriched-20261014-01-0200,MULTI_SOURCE_FACTS,False,0.6786,True,0.6786,judge too strict,False,False
+A,HC-066,no_verifier,rag-coverage-v6-enriched-20261014-01-0102,SCENE_DESCRIPTION,True,0.7626,False,0.6515,judge too lenient,False,False
+A,HC-070,no_sufficiency_check,rag-coverage-v6-enriched-20261014-01-0102,SCENE_DESCRIPTION,True,0.7626,False,0.6515,judge too lenient,False,False
+A,HC-071,no_verifier,rag-coverage-v6-enriched-20261014-01-0062,SEMANTIC_FACTS,False,0.3846,True,0.3846,judge too strict,False,False
+A,HC-076,full,rag-coverage-v6-enriched-20261014-01-0148,MULTIMODAL_FACTS,True,0.8111,False,0.8000,judge too lenient,False,False
+A,HC-078,full,rag-coverage-v6-enriched-20261014-01-0056,SEMANTIC_FACTS,True,0.8077,False,0.5692,citation-window problem,False,True
+A,HC-082,naive_rag,rag-coverage-v6-enriched-20261014-01-0054,SEMANTIC_FACTS,True,0.7560,False,0.6012,citation-window problem,False,True
+A,HC-085,full,rag-coverage-v6-enriched-20261014-01-0102,SCENE_DESCRIPTION,True,0.7626,False,0.6515,judge too lenient,False,False
+A,HC-091,full,rag-coverage-v6-enriched-20261014-01-0142,MULTIMODAL_FACTS,True,0.7083,False,0.7500,claim-split problem,True,False
+A,HC-098,naive_rag,rag-coverage-v6-enriched-20261014-01-0051,SEMANTIC_FACTS,False,0.3214,True,0.2857,judge too strict,False,False
+A,HC-099,transcript_only,rag-coverage-v6-enriched-20261014-01-0200,MULTI_SOURCE_FACTS,True,1,False,0.9375,judge too lenient,False,False
+A,HC-100,full,rag-coverage-v6-enriched-20261014-01-0191,MULTI_SOURCE_FACTS,True,1,False,1.0000,judge too lenient,False,False

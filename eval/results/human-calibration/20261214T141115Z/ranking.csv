@@ -1,0 +1,18 @@
+human,kind,item,n_cases,human_combined,judge_combined_same_cases,judge_combined_all_68,human_rank,judge_rank,tau,concordant_pairs,discordant_pairs,human_diff,human_lo,human_hi,judge_diff,same_sign,human_excludes_zero,same_sign_pairs,pairs
+A,config,full,19,0.8376,0.8534,0.8434,1,1,,,,,,,,,,,
+A,config,no_verifier,19,0.7398,0.7400,0.7784,2,2,,,,,,,,,,,
+A,config,no_sufficiency_check,19,0.7008,0.7288,0.7242,3,3,,,,,,,,,,,
+A,config,transcript_only,19,0.5166,0.5475,0.4968,4,4,,,,,,,,,,,
+A,config,naive_rag,19,0.2385,0.2664,0.3022,5,5,,,,,,,,,,,
+A,kendall_tau_b,human vs judge ordering of the configurations,19,,,,,,1.0000,10,0,,,,,,,,
+A,pair,full minus no_verifier,19,,,,,,,,,0.0978,0.0074,0.1975,0.1134,True,True,,
+A,pair,full minus no_sufficiency_check,19,,,,,,,,,0.1368,0.0239,0.2686,0.1247,True,True,,
+A,pair,full minus transcript_only,19,,,,,,,,,0.3210,0.1334,0.5165,0.3059,True,True,,
+A,pair,full minus naive_rag,19,,,,,,,,,0.5991,0.4535,0.7303,0.5870,True,True,,
+A,pair,no_verifier minus no_sufficiency_check,19,,,,,,,,,0.0390,-0.1038,0.1830,0.0112,True,False,,
+A,pair,no_verifier minus transcript_only,19,,,,,,,,,0.2232,0.0222,0.4285,0.1925,True,True,,
+A,pair,no_verifier minus naive_rag,19,,,,,,,,,0.5013,0.3429,0.6604,0.4736,True,True,,
+A,pair,no_sufficiency_check minus transcript_only,19,,,,,,,,,0.1842,0.0008,0.3890,0.1812,True,True,,
+A,pair,no_sufficiency_check minus naive_rag,19,,,,,,,,,0.4623,0.2473,0.6576,0.4623,True,True,,
+A,pair,transcript_only minus naive_rag,19,,,,,,,,,0.2780,0.0958,0.4756,0.2811,True,True,,
+A,pairs_same_sign,pairwise differences with the same sign for human and judge,19,,,,,,,,,,,,,,,10,10

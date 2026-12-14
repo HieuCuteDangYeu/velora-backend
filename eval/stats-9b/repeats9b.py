@@ -108,3 +108,56 @@ def conclusion_rows(verdicts: list[dict], committed: list[dict], runs: int) -> l
             row[f"runs_agreeing_{rule}"] = sum(1 for v in vs_ if v == w)
         rows.append(row)
     return rows
+
+
+# ------------------------------------------------------------------ loading the repeat runs
+
+
+def load_repeat_runs(base_records: list[dict]):
+    """Runs 1 (Goal 4b) and 2.. (new replays) as run[config][caseId] -> score record, plus the committed description of the inputs and a status line.
+    Returns None when eval/stats-9b/repeat-inputs.json does not exist yet."""
+    from common9b import PRIVATE, REPO, InputMismatch, load_json, read_items, sha256_file
+    import subprocess
+    from pathlib import Path
+    spec_file = Path(__file__).resolve().parent / "repeat-inputs.json"
+    if not spec_file.exists():
+        return None
+    spec = load_json(spec_file)
+    arc = Path(spec["archive"]["path"])
+    if sha256_file(arc) != spec["archive"]["sha256"]:
+        raise InputMismatch(f"repeat-run archive {arc} does not match the sha256 recorded in repeat-inputs.json")
+    work = PRIVATE / "work-repeats"
+    stamp = work / ".archive-sha256"
+    if not (stamp.exists() and stamp.read_text() == spec["archive"]["sha256"]):
+        subprocess.run(["rm", "-rf", str(work)], check=True)
+        work.mkdir(parents=True, exist_ok=True, mode=0o700)
+        subprocess.run(["tar", "xzf", str(arc), "-C", str(work)], check=True)
+        stamp.write_text(spec["archive"]["sha256"])
+    runs = [{c: {r["caseId"]: r for r in base_records if r["config"] == c} for c in REPEATED}]
+    lines = []
+    for entry in spec["runs"]:
+        recs = read_items(work / "eval/results/stats-9b" / entry["score"])
+        run = {c: {r["caseId"]: r for r in recs if r["config"] == c} for c in REPEATED}
+        runs.append(run)
+        gen = load_json(REPO / "eval/results/stats-9b" / entry["generation"] / "generation-summary.json")
+        per = "; ".join(f"{c}: {gen['byConfig'][c]['ok']}/{gen['byConfig'][c]['planned']} answered" + (f", {gen['byConfig'][c]['failed']} failed, {gen['byConfig'][c]['timeout']} timed out" if gen["byConfig"][c]["failed"] or gen["byConfig"][c]["timeout"] else "") for c in REPEATED)
+        lines.append((entry["run"], gen["status"], per, entry.get("note", "")))
+    complete = all(l[1] == "complete" and "failed" not in l[2] and "timed out" not in l[2] for l in lines)
+    status = (("Complete: " if complete else "**Partial or with failures**: ") + f"{len(spec['runs'])} extra replays of {', '.join(REPEATED)} on the 160 held-out cases. " +
+              " ".join(f"Run {n}: {st}; {per}." + (f" {note}" if note else "") for n, st, per, note in lines))
+    return runs, spec, status
+
+
+def repeats_bundle(base_records: list[dict], committed: list[dict], *, resamples: int = RESAMPLES, seed: int = SEED):
+    loaded = load_repeat_runs(base_records)
+    if loaded is None:
+        return None
+    runs, spec, status = loaded
+    per_config = per_config_rows(runs, resamples=resamples, seed=seed)
+    diffs = difference_rows(runs, resamples=resamples, seed=seed)
+    verdicts = per_run_verdicts(runs, base_records, committed, resamples=resamples, seed=seed)
+    concl = conclusion_rows(verdicts, committed, len(runs))
+    secondary = []
+    for m in ("nugget_recall", "faithfulness", "pass"):
+        secondary += per_config_rows(runs, resamples=resamples, seed=seed, metric=m)
+    return {"n_runs": len(runs), "status": status, "per_config": per_config, "per_config_other_metrics": secondary, "differences": diffs, "verdicts": verdicts, "conclusions": concl, "spec": spec}

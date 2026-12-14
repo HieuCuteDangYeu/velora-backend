@@ -179,6 +179,7 @@ el('prev').addEventListener('click', () => go(state.current - 1));
 el('next').addEventListener('click', () => go(state.current + 1));
 el('nextTodo').addEventListener('click', () => { const i = DATA.items.findIndex((it) => !isComplete(it)); go(i < 0 ? state.current : i); });
 el('labeller').addEventListener('change', (e) => {
+  if (DATA.onlyLabeller) { e.target.value = DATA.onlyLabeller; return; } // a single-labeller packet: the id is fixed
   const v = e.target.value.trim().replace(/[^A-Za-z0-9_-]/g, '');
   e.target.value = v; if (!v) { state.labeller = ''; render(); return; }
   load(v); focus = firstOpenRow(DATA.items[state.current]); save(); render();
@@ -199,6 +200,7 @@ el('importfile').addEventListener('change', async (e) => {
   try {
     const doc = JSON.parse(await f.text());
     if (doc.format !== 'velora-human-calibration-labels-v1' || doc.pageDataSha256 !== DATA_SHA) throw new Error('this file was exported from a different page version');
+    if (DATA.onlyLabeller && doc.labeller !== DATA.onlyLabeller) throw new Error(`this packet is for labeller ${DATA.onlyLabeller} only`);
     if (!state.labeller) { state.labeller = doc.labeller; el('labeller').value = doc.labeller; }
     for (const x of doc.labels) { const it = DATA.items.find((i) => i.itemId === x.itemId); if (!it) continue; const l = labelOf(it.itemId); l.claims = x.claims.map((v) => v || null); l.nuggets = { ...x.nuggets }; l.acceptable = x.acceptable; l.claimSplitWrong = x.claimSplitWrong; l.citationWindowWrong = x.citationWindowWrong; l.note = x.note || ''; l.savedAt = x.savedAt; }
     save(); render(); banner(`Imported ${doc.labels.length} items from ${f.name}.`);
@@ -208,6 +210,12 @@ el('importfile').addEventListener('change', async (e) => {
 
 (function init() {
   if (!DATA || !DATA.items) { document.body.innerHTML = '<p style="padding:2em">This page was not built with data. Run prepare.cjs page.</p>'; return; }
+  if (DATA.onlyLabeller) { // labeller-only mode: the id is fixed and the saved progress of this exact page is reopened
+    const box = el('labeller'); box.value = DATA.onlyLabeller; box.readOnly = true;
+    if (DATA.packetTitle) { document.querySelector('header h1').textContent = DATA.packetTitle; document.title = DATA.packetTitle; }
+    load(DATA.onlyLabeller); focus = firstOpenRow(DATA.items[state.current]); if (Object.keys(state.labels).length) el('guide').open = false;
+    render(); return;
+  }
   const last = localStorage.getItem(`${NS}:last-labeller`);
   if (last) { el('labeller').value = last; load(last); focus = firstOpenRow(DATA.items[state.current]); if (Object.keys(state.labels).length) el('guide').open = false; }
   render();

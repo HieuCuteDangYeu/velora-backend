@@ -116,3 +116,43 @@ test('labelling page: label, close the browser, reopen, continue, export', { ski
   await b.close();
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('labelling page, single-labeller packet: the id is fixed to B, progress survives, export carries B and the packet hash', { skip: !CHROME && 'Chrome not installed' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hc-page-b-'));
+  const file = path.join(dir, 'labelling-B.html');
+  const data = { ...DATA, onlyLabeller: 'B', packetTitle: 'Velora answer labelling, second labeller', items: [DATA.items[2], DATA.items[0]] };
+  const { html, dataSha } = renderPage(data);
+  fs.writeFileSync(file, html);
+  const url = `file://${file}`;
+  const profile = path.join(dir, 'profile');
+  let b = new Chrome(profile);
+  await b.open(url);
+  assert.equal(await b.eval("document.getElementById('labeller').value"), 'B');
+  assert.equal(await b.eval("document.getElementById('labeller').readOnly"), true);
+  assert.equal(await b.eval("document.querySelector('header h1').textContent"), 'Velora answer labelling, second labeller');
+  assert.equal(await b.eval("document.getElementById('banner').hidden"), true); // no "enter your labeller id" prompt
+  await b.eval("(() => { const i = document.getElementById('labeller'); i.value = 'X'; i.dispatchEvent(new Event('change')); })()");
+  assert.equal(await b.eval("document.getElementById('labeller').value"), 'B'); // cannot be changed
+  assert.match(await b.eval("document.getElementById('progress').textContent"), /^0 of 2 items/);
+  for (const k of ['2', '1', '1']) await b.key(k); // first item of the packet is HC-003 (one claim, one key point)
+  assert.match(await b.eval("document.getElementById('progress').textContent"), /^1 of 2 items finished/);
+  await b.key('n');
+  await b.close();
+  b = new Chrome(profile);
+  await b.open(url);
+  assert.match(await b.eval("document.getElementById('progress').textContent"), /^1 of 2 items finished · now on item 2/);
+  for (const k of ['1', '2', '1', '3', '2']) await b.key(k);
+  await b.eval("document.getElementById('export').click()");
+  const doc = await b.eval('window.__lastExport');
+  assert.equal(doc.labeller, 'B');
+  assert.equal(doc.pageDataSha256, dataSha);
+  assert.equal(doc.items, 2);
+  assert.equal(doc.complete, 2);
+  assert.deepEqual(doc.labels.map((l) => l.itemId), ['HC-003', 'HC-001']);
+  // another labeller's export is refused by the packet page
+  await b.eval(`(async () => { const f = new File([${JSON.stringify(JSON.stringify({ ...doc, labeller: 'A' }))}], 'labels-A.json'); const dt = new DataTransfer(); dt.items.add(f);
+    const i = document.getElementById('importfile'); i.files = dt.files; i.dispatchEvent(new Event('change')); await new Promise((r) => setTimeout(r, 300)); })()`);
+  assert.match(await b.eval("document.getElementById('banner').textContent"), /packet is for labeller B only/);
+  await b.close();
+  fs.rmSync(dir, { recursive: true, force: true });
+});

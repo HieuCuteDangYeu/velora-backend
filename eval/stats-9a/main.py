@@ -66,7 +66,7 @@ def inputs() -> dict:
     return out
 
 
-def compute(out: Path, ts: str, freeze: bool) -> dict:
+def compute(out: Path, ts: str, freeze: bool, commit: str | None = None) -> dict:
     problems = registry.check()
     if problems:
         raise SystemExit("source registry check failed (an input run changed):\n  " + "\n  ".join(problems))
@@ -88,7 +88,7 @@ def compute(out: Path, ts: str, freeze: bool) -> dict:
     zero, claims, att = T.zero_event_rows(sd)
     ft, _ = T.fault_trials()
     import velora_stats_ext as X
-    ctx = {"ts": ts, "commit": git("rev-parse", "--short", "HEAD"), "cluster": cluster, "icc": icc, "consistency": consistency, "power": power, "wilcoxon": wilcoxon, "mcnemar": mcnemar,
+    ctx = {"ts": ts, "commit": commit or git("rev-parse", "--short", "HEAD"), "cluster": cluster, "icc": icc, "consistency": consistency, "power": power, "wilcoxon": wilcoxon, "mcnemar": mcnemar,
            "cost": cost, "zero": zero, "claims": claims, "attempts": att, "outcome": sd["outcome"], "interrupted": sd["interrupted"],
            "bound_126": 100 * X.clopper_pearson_upper(0, sum(a["attempts_in_freshness_jsonl"] for a in att)),
            "bound_96": 100 * X.clopper_pearson_upper(0, sum(a["attempts_in_freshness_jsonl"] for a in att if a["run"] != "first"))}
@@ -147,7 +147,8 @@ def main(argv=None) -> int:
         ref = Path(a.check).resolve()
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td) / ref.name
-            compute(tmp, ref.name, not a.no_freeze)
+            recorded = json.loads((ref / "manifest.json").read_text())["git"]["commit"][:8]  # the report names the commit the run was made from
+            compute(tmp, ref.name, not a.no_freeze, commit=recorded)
             bad = [n for n in OUTPUT_FILES if not (ref / n).exists() or (ref / n).read_bytes() != (tmp / n).read_bytes()]
             old = json.loads((ref / "manifest.json").read_text())
             for rel, h in old["inputs"]["files"].items():

@@ -45,6 +45,7 @@ interface NormalizedFusion {
   mode: 'rrf' | 'convex';
   rrfK: number;
   weights: { vector: number; keyword: number; tag: number };
+  anyWords: boolean;
 }
 
 interface SearchRow {
@@ -645,8 +646,20 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
     const rrfK = Prisma.raw(String(normalized.fusion?.rrfK ?? 60));
     const branchScores =
       convex !== undefined || normalized.includeBranchScores === true;
+    // Keyword branch query. Default: websearch_to_tsquery, every word required, ranked by ts_rank_cd.
+    // any_words (ablation only): the OR of the words, ranked by ts_rank. The words come from the same
+    // parser that built the index (to_tsvector 'simple'), quoted with quote_literal, so no query text can
+    // add an operator. A text with no words yields a NULL query and matches nothing.
+    const anyWords = normalized.fusion?.anyWords === true;
+    const tsQuery = anyWords
+      ? Prisma.sql`(SELECT to_tsquery('simple', string_agg(quote_literal(w.lexeme), ' | '))
+          FROM unnest(to_tsvector('simple', ${normalized.queryText})) AS w)`
+      : Prisma.sql`websearch_to_tsquery('simple', ${normalized.queryText})`;
+    const keywordRank = anyWords
+      ? Prisma.sql`ts_rank(t."searchVector", ${tsQuery})`
+      : Prisma.sql`ts_rank_cd(t."searchVector", ${tsQuery})`;
     const keywordScore = branchScores
-      ? Prisma.sql`, ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) AS score`
+      ? Prisma.sql`, ${keywordRank} AS score`
       : Prisma.empty;
     const metadataScore = branchScores
       ? Prisma.sql`, cardinality(ARRAY(
@@ -677,16 +690,16 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       ), keyword_candidates AS (
         SELECT t."rowId",
           row_number() OVER (
-            ORDER BY ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) DESC,
+            ORDER BY ${keywordRank} DESC,
               t."rowId"
           ) AS rank${keywordScore}
         FROM ${table} t
         WHERE t."isActive" = true
           AND ${normalized.queryText} <> ''
-          AND t."searchVector" @@ websearch_to_tsquery('simple', ${normalized.queryText})
+          AND t."searchVector" @@ ${tsQuery}
           ${embeddingIdentity}
           ${where}
-        ORDER BY ts_rank_cd(t."searchVector", websearch_to_tsquery('simple', ${normalized.queryText})) DESC,
+        ORDER BY ${keywordRank} DESC,
           t."rowId"
         LIMIT ${normalized.candidateLimit}
       ), metadata_candidates AS (
@@ -1226,6 +1239,13 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
   private normalizeFusion(
     fusion: NonNullable<SemanticIndexSearchRequest['fusion']>,
   ): NormalizedFusion {
+    if (
+      fusion.keywordQueryMode !== undefined &&
+      fusion.keywordQueryMode !== 'all_words' &&
+      fusion.keywordQueryMode !== 'any_words'
+    ) {
+      throw new Error('fusion.keywordQueryMode must be all_words or any_words');
+    }
     if (fusion.fusionMode !== 'rrf' && fusion.fusionMode !== 'convex') {
       throw new Error('fusion.fusionMode must be rrf or convex');
     }
@@ -1252,6 +1272,7 @@ export class PrismaSemanticIndexRepository implements ISemanticIndexRepository {
       mode: fusion.fusionMode,
       rrfK: fusion.rrfK,
       weights: { vector: vector!, keyword: keyword!, tag: tag! },
+      anyWords: fusion.keywordQueryMode === 'any_words',
     };
   }
 

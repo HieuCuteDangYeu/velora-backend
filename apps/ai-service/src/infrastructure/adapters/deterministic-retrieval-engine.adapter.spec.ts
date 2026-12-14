@@ -1498,6 +1498,25 @@ describe('component flags in retrieval', () => {
     });
   });
 
+  it('KEYWORD_QUERY_MODE=any_words reaches the index inside the fusion override, and only then', async () => {
+    const { adapter, searchChunks } = buildAdapter({});
+    await withFlags({ KEYWORD_QUERY_MODE: 'any_words' }, () =>
+      retrieve(adapter),
+    );
+    const request = firstChunkRequest(searchChunks);
+    expect(request.fusion).toMatchObject({
+      fusionMode: 'rrf',
+      rrfK: 60,
+      keywordQueryMode: 'any_words',
+    });
+    expect(request.queryText).toBe('noodle recipe #food');
+    searchChunks.mockClear();
+    await withFlags({ KEYWORD_QUERY_MODE: 'all_words' }, () =>
+      retrieve(adapter),
+    );
+    expect(firstChunkRequest(searchChunks)).not.toHaveProperty('fusion');
+  });
+
   it('USE_FRAME_EVIDENCE=false never searches visual scenes and never returns VISUAL evidence', async () => {
     const on = buildAdapter({});
     const withFrames = await retrieve(on.adapter, multimodalRoute);

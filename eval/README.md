@@ -52,6 +52,7 @@ Every step of the assistant can be switched off without a code change. All flags
 | `USE_SECTION_SUMMARIES` | true | direct chunk search only. Turning it **on** does not enable the hierarchy; that still needs `RAG_HIERARCHICAL_RETRIEVAL_ENABLED` and its promotion approval |
 | `USE_KEYWORD_BRANCH` / `USE_TAG_BRANCH` / `USE_VECTOR_BRANCH` | true | that branch is left out of the hybrid query (at least one must stay on) |
 | `USE_FRAME_EVIDENCE` | true | no VISUAL evidence: scenes are not searched, any returned are dropped (reel METADATA evidence stays) |
+| `KEYWORD_QUERY_MODE` | `all_words` | `any_words`: the keyword branch ORs the query's words and ranks by `ts_rank`, instead of requiring every word (`websearch_to_tsquery`, ranked by `ts_rank_cd`). Evaluation only; the default is unchanged |
 | `FUSION_MODE` | `rrf` | `convex`: min-max normalised branch scores combined with `CONVEX_WEIGHTS` |
 | `RRF_K` | 60 | the RRF constant (1 to 1000) |
 | `CONVEX_WEIGHTS` | `{vector:0.6,keyword:0.3,tag:0.1}` | JSON, normalised to sum 1 |

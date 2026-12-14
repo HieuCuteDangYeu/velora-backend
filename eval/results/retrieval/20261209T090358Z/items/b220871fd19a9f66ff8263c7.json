@@ -1,0 +1,82 @@
+{
+  "id": "div-cb052260fe27|reel",
+  "result": {
+    "caseId": "div-cb052260fe27",
+    "scope": "reel",
+    "fixtureId": "diverse-SKGigfdYHdI",
+    "type": "detail",
+    "datasetSplit": "dev",
+    "durationBand": "under-3min",
+    "language": "vi",
+    "crossLingual": false,
+    "goldReelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+    "gold": {
+      "startSec": 0.08,
+      "endSec": 48.76
+    },
+    "question": "Vũ Linh bắt đầu làm quen với dòng nhạc giải trí ở tuổi bao nhiêu, sớm hơn cả lúc gắn bó với sân khấu cải lương?",
+    "queryText": "Vũ Linh bắt đầu làm quen với dòng nhạc giải trí ở tuổi bao nhiêu, sớm hơn cả lúc gắn bó với sân khấu cải lương?",
+    "queryFrom": "question",
+    "keywordQueryMode": "all_words",
+    "poolPerBranch": 100,
+    "resultLimit": 100,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "version": "bge-m3-tei-v1"
+    },
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "candidates": [
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:0",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 0.24,
+        "endTime": 45.18,
+        "vectorRank": 1,
+        "vectorDistance": 0.33096683000000005,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:1",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 35.7,
+        "endTime": 79.9315,
+        "vectorRank": 2,
+        "vectorDistance": 0.34027004000000005,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:2",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 69.9,
+        "endTime": 114.5715,
+        "vectorRank": 3,
+        "vectorDistance": 0.4773136,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:90460d54-0ac6-4013-86e4-1ecb82f99aa0:chunk:3",
+        "reelId": "90460d54-0ac6-4013-86e4-1ecb82f99aa0",
+        "startTime": 102.4915,
+        "endTime": 141.7315,
+        "vectorRank": 4,
+        "vectorDistance": 0.5023914300000001,
+        "keywordRank": null,
+        "keywordScore": null,
+        "tagRank": null,
+        "tagScore": null
+      }
+    ]
+  },
+  "savedAt": "2026-12-09T09:08:42.238Z"
+}

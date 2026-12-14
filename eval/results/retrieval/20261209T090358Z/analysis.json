@@ -1,0 +1,135 @@
+{
+ "stage": "production",
+ "n_items": 726,
+ "n_videos_pool": 22,
+ "split": {
+  "dev": [
+   "diverse-AWNWRM4nERQ",
+   "diverse-Cnnq1ShPKvQ",
+   "diverse-DU7k1j5LejA",
+   "diverse-ExLUKA7zbHI",
+   "diverse-F2VVCqq3Oac",
+   "diverse-OdbOX7HtF9A",
+   "diverse-SKGigfdYHdI",
+   "diverse-XXGSO0pySps",
+   "diverse-ZVxiZXgUVZk",
+   "diverse-_xqul0kAnCc",
+   "diverse-k4715CJ0Ii8",
+   "diverse-kW4OWlprgyk",
+   "diverse-q8eInHZD1VA"
+  ],
+  "test": [
+   "diverse-57hjyb2E5xM",
+   "diverse-8oL03cm1kMc",
+   "diverse-BX_fbdbUxsg",
+   "diverse-CYyRY3lmdJE",
+   "diverse-NNTzPbHtlRY",
+   "diverse-NjW5Ady12x0",
+   "diverse-jIZSM8XJlTw",
+   "diverse-koEDMDuAw0k",
+   "diverse-qX3I9o6SQbY"
+  ]
+ },
+ "convex_weights": {
+  "vector": 0.7,
+  "keyword": 0.3,
+  "tag": 0.0
+ },
+ "convex_dev_mrr": 0.5802000966465612,
+ "dropped_for_missing_rerank": 0,
+ "uninformative": {
+  "vector_only": "ranks every pool exactly like full",
+  "keyword_only": "returns no candidate for any question",
+  "no_tag_branch": "ranks every pool exactly like full",
+  "no_keyword_branch": "ranks every pool exactly like full",
+  "rrf_k10": "ranks every pool exactly like full",
+  "rrf_k100": "ranks every pool exactly like full",
+  "convex_tuned": "only the vector branch returned anything, so it can differ from full only in the order of exact ties"
+ },
+ "branch_coverage": {
+  "vector": {
+   "records_with_candidates": 726,
+   "records": 726,
+   "max_per_record": 100
+  },
+  "keyword": {
+   "records_with_candidates": 0,
+   "records": 726,
+   "max_per_record": 0
+  },
+  "tag": {
+   "records_with_candidates": 0,
+   "records": 726,
+   "max_per_record": 0
+  }
+ },
+ "resamples": 10000,
+ "bootstrap_seed": 20261207,
+ "split_seed": 20261207,
+ "caveats": [
+  "Gold is the existing rag-diverse-v1 dev split (REVIEWED, verdict answered), not the older 168-question file, which is no longer in the repository. Held-out rows are never read.",
+  "Every configuration re-ranks one pool per question and scope: up to 100 candidates per branch (the indexer raises the requested pool to the result limit), not the 200 of the saved benchmark runs; the union is cut to 100 by RRF k=60. Check saved_run_check.md.",
+  "The benchmark sends no tags, so the tag branch is empty. The keyword branch requires every word of the query, so full-sentence questions may never match: see 'What the pools hold'.",
+  "Production does not serve section-level retrieval, so no_section_summaries equals full by construction. The generated section summary text is not read at answer time at all.",
+  "opening and timestamp questions carry no content words; plain retrieval cannot find them (their routing lives outside retrieval). table_content_only.csv drops them.",
+  "p-values treat questions as independent; intervals respect video clustering. Few test videos means wide intervals and low power: non-significant does not mean equal.",
+  "Models are judged by overlap with a single gold interval, so a correct nearby moment outside the interval counts as a miss. IoU is limited by chunk length."
+ ],
+ "configs": {
+  "full": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": true
+  },
+  "vector_only": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": true
+  },
+  "keyword_only": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": true
+  },
+  "no_tag_branch": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": true
+  },
+  "no_keyword_branch": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": true
+  },
+  "no_reranker": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": false
+  },
+  "no_section_summaries": {
+   "kind": "rrf",
+   "k": 60,
+   "rerank": true,
+   "identical_to": "full"
+  },
+  "rrf_k10": {
+   "kind": "rrf",
+   "k": 10,
+   "rerank": true
+  },
+  "rrf_k100": {
+   "kind": "rrf",
+   "k": 100,
+   "rerank": true
+  },
+  "convex_tuned": {
+   "kind": "convex",
+   "weights": {
+    "vector": 0.7,
+    "keyword": 0.3,
+    "tag": 0.0
+   },
+   "rerank": true
+  }
+ }
+}

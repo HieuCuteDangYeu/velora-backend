@@ -1,0 +1,82 @@
+{
+  "id": "div-92df2b10e608|reel",
+  "result": {
+    "caseId": "div-92df2b10e608",
+    "scope": "reel",
+    "fixtureId": "diverse-NNTzPbHtlRY",
+    "type": "detail",
+    "datasetSplit": "dev",
+    "durationBand": "3-10min",
+    "language": "vi",
+    "crossLingual": false,
+    "goldReelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+    "gold": {
+      "startSec": 147.519,
+      "endSec": 198.64
+    },
+    "question": "Người nói có cảm xúc gì vào lúc rời khỏi nơi này, và họ dự định quay lại để làm gì?",
+    "queryText": "Người nói có cảm xúc gì vào lúc rời khỏi nơi này, và họ dự định quay lại để làm gì?",
+    "queryFrom": "question",
+    "keywordQueryMode": "any_words",
+    "poolPerBranch": 100,
+    "resultLimit": 100,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "version": "bge-m3-tei-v1"
+    },
+    "indexVersions": [
+      "reel-index-v2"
+    ],
+    "candidates": [
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:2",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 130.25015,
+        "endTime": 174.43015,
+        "vectorRank": 2,
+        "vectorDistance": 0.45234483000000003,
+        "keywordRank": 1,
+        "keywordScore": 0.08629187,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:3",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 151.27016,
+        "endTime": 209.61,
+        "vectorRank": 1,
+        "vectorDistance": 0.42821306000000003,
+        "keywordRank": 2,
+        "keywordScore": 0.08363219,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:0",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 30,
+        "endTime": 72.58,
+        "vectorRank": 4,
+        "vectorDistance": 0.4910652,
+        "keywordRank": 3,
+        "keywordScore": 0.07924161,
+        "tagRank": null,
+        "tagScore": null
+      },
+      {
+        "id": "reel:4708ea39-5c80-411f-b52d-cea20fc394e4:chunk:1",
+        "reelId": "4708ea39-5c80-411f-b52d-cea20fc394e4",
+        "startTime": 74.62,
+        "endTime": 111.370155,
+        "vectorRank": 3,
+        "vectorDistance": 0.45266510000000004,
+        "keywordRank": 4,
+        "keywordScore": 0.06787506,
+        "tagRank": null,
+        "tagScore": null
+      }
+    ]
+  },
+  "savedAt": "2026-12-09T09:24:51.931Z"
+}

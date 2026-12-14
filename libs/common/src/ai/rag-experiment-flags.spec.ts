@@ -185,4 +185,29 @@ describe('rag experiment flags', () => {
       convexWeights: { vector: 0.5, keyword: 0.25, tag: 0.25 },
     });
   });
+
+  it('KEYWORD_QUERY_MODE defaults to all_words, is settable per request and is validated', () => {
+    expect(DEFAULT_RAG_EXPERIMENT_FLAGS.KEYWORD_QUERY_MODE).toBe('all_words');
+    expect(toIndexFusionOptions(DEFAULT_RAG_EXPERIMENT_FLAGS)).toBeUndefined();
+    const ok = resolveRagExperimentFlags({
+      env: GATE,
+      override: { KEYWORD_QUERY_MODE: 'ANY_WORDS' },
+    });
+    expect(ok.overrideError).toBeUndefined();
+    expect(ok.nonDefault).toEqual(['KEYWORD_QUERY_MODE']);
+    expect(toIndexFusionOptions(ok.flags)).toMatchObject({
+      fusionMode: 'rrf',
+      rrfK: 60,
+      keywordQueryMode: 'any_words',
+    });
+    const bad = resolveRagExperimentFlags({
+      env: GATE,
+      override: { KEYWORD_QUERY_MODE: 'some_words' },
+    });
+    expect(bad.overrideError).toMatch(/KEYWORD_QUERY_MODE must be/);
+    expect(
+      readRagExperimentFlagsFromEnv({ KEYWORD_QUERY_MODE: 'any_words' }).flags
+        .KEYWORD_QUERY_MODE,
+    ).toBe('any_words');
+  });
 });

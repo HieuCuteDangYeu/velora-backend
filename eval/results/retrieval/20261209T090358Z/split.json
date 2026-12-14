@@ -1,0 +1,30 @@
+{
+ "seed": 20261207,
+ "dev_share": 0.6,
+ "dev": [
+  "diverse-AWNWRM4nERQ",
+  "diverse-Cnnq1ShPKvQ",
+  "diverse-DU7k1j5LejA",
+  "diverse-ExLUKA7zbHI",
+  "diverse-F2VVCqq3Oac",
+  "diverse-OdbOX7HtF9A",
+  "diverse-SKGigfdYHdI",
+  "diverse-XXGSO0pySps",
+  "diverse-ZVxiZXgUVZk",
+  "diverse-_xqul0kAnCc",
+  "diverse-k4715CJ0Ii8",
+  "diverse-kW4OWlprgyk",
+  "diverse-q8eInHZD1VA"
+ ],
+ "test": [
+  "diverse-57hjyb2E5xM",
+  "diverse-8oL03cm1kMc",
+  "diverse-BX_fbdbUxsg",
+  "diverse-CYyRY3lmdJE",
+  "diverse-NNTzPbHtlRY",
+  "diverse-NjW5Ady12x0",
+  "diverse-jIZSM8XJlTw",
+  "diverse-koEDMDuAw0k",
+  "diverse-qX3I9o6SQbY"
+ ]
+}

@@ -1,2 +1,2 @@
 #!/bin/sh
-exec python3 "$(dirname "$0")/main.py" "$@"
+PYTHONDONTWRITEBYTECODE=1 exec python3 "$(dirname "$0")/main.py" "$@"

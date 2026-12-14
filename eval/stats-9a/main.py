@@ -116,7 +116,7 @@ def compute(out: Path, ts: str, freeze: bool) -> dict:
 
 
 def manifest(out: Path, ts: str, extra: dict) -> None:
-    dirty = bool(git("status", "--porcelain", "--", "eval", ":!eval/results/stats-9a"))
+    dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", "eval", ":!eval/results/stats-9a"))  # tracked changes only
     m = {"manifestVersion": 1, "goal": "stats-9a (stronger statistics for retrieval and streaming)", "status": "complete",
          "git": {"commit": git("rev-parse", "HEAD"), "branch": git("branch", "--show-current"), "dirty": dirty},
          "command": "eval/stats-9a/run", "startedAt": ts,

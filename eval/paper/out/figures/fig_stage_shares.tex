@@ -1,0 +1,18 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.16,every axis/.append style={font=\footnotesize,tick label style={font=\scriptsize},label style={font=\footnotesize},legend style={font=\scriptsize,draw=none,fill=none}}}
+\begin{document}
+\begin{tikzpicture}\begin{axis}[xbar stacked,width=3.3in,height=2.6in,xmin=0,xmax=100,xlabel={share of time to searchable (\%)},ytick={0,1,2,3,4},yticklabels={100 s clips (before),100 s clips (after),5-9 min clips (before),5-9 min clips (after),15-60 min talks (after)},y dir=reverse,bar width=7pt,legend style={at={(0.5,-0.28)},anchor=north,legend columns=2},enlarge y limits=0.12,yticklabel style={font=\tiny}]
+\addplot[xbar stacked,fill=black,draw=black,line width=0.3pt] coordinates {(19.3,0) (20.6,1) (27,2) (23.5,3) (34.7,4)}; \addlegendentry{media queue}
+\addplot[xbar stacked,fill=gray!85,draw=black,line width=0.3pt] coordinates {(3.4,0) (3.8,1) (2,2) (7.4,3) (2.5,4)}; \addlegendentry{media processing}
+\addplot[xbar stacked,fill=gray!65,draw=black,line width=0.3pt] coordinates {(15,0) (16.1,1) (11.8,2) (29,3) (14.3,4)}; \addlegendentry{wait for evidence/index}
+\addplot[xbar stacked,fill=gray!45,draw=black,line width=0.3pt] coordinates {(39.8,0) (38.4,1) (24.6,2) (25.3,3) (34.7,4)}; \addlegendentry{transcribe and frames}
+\addplot[xbar stacked,fill=gray!30,draw=black,line width=0.3pt] coordinates {(14.5,0) (14.4,1) (31.7,2) (11.7,3) (12.7,4)}; \addlegendentry{embed}
+\addplot[xbar stacked,fill=gray!18,draw=black,line width=0.3pt] coordinates {(2,0) (2.3,1) (1,2) (1,3) (0.6,4)}; \addlegendentry{persist and gate}
+\addplot[xbar stacked,fill=white,draw=black,line width=0.3pt] coordinates {(1.7,0) (2.7,1) (0.3,2) (1.2,3) (0.2,4)}; \addlegendentry{project to Qdrant}
+\addplot[xbar stacked,fill=white,pattern=north east lines,draw=black,line width=0.3pt] coordinates {(4.3,0) (1.8,1) (1.6,2) (0.9,3) (0.3,4)}; \addlegendentry{activate}
+\end{axis}\end{tikzpicture}
+\end{document}

@@ -24,7 +24,7 @@ Generated 2026-12-14T14:11:18.575455+00:00 from commit `ef399dc8`. Numbers below
 ## Limitations
 
 - Twenty cases (100 answers) from one held-out set; intervals are wide and the five configurations of a case are not independent, which is why the bootstrap resamples cases.
-- The labellers are the author and a classmate, not domain experts, and they know the system exists; they did not see the configuration or any judge score, but the answers differ visibly in style.
+- There is one labeller (A), who is the author, not a domain expert, and who knows the system exists; they did not see the configuration or any judge score, but the answers differ visibly in style. No second labeller was run, so there is no estimate of human-human agreement and the human side of every comparison is one person's judgement.
 - Claim-level and key-point agreement is measured against a re-run of the judge on the same answers; the re-run matches the frozen run's claim count on part of the answers only (see `manifest.json`).
 - The held-out questions, answers and key points are kept outside git; this folder holds ids and aggregates only.
 - Several cases can come from the same video; the bootstrap treats cases as independent.

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Transcript accuracy on the four videos with a manual caption.}
+\label{tab:t7d}
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Video (language)} & \textbf{Reference words or characters} & \textbf{Cloudflare error rate} & \textbf{Groq error rate} & \textbf{Distance between the two} \\
+\midrule
+FX3KAGdnKQk (en, word) & 245 & 0.073 & 0.073 & 0.017 \\
+OdbOX7HtF9A (en, word) & 1187 & 0.077 & 0.051 & 0.046 \\
+lnhxWA9tLTw (en, word) & 2242 & 0.089 & 0.093 & 0.049 \\
+8oL03cm1kMc (ko, char) & 18957 & 0.108 & 0.169 & 0.104 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Error rate against a manual caption (word error rate for English, character error rate for Korean). Videos with no manual caption have auto-captions only, which are themselves ASR output and are not used as a reference here. One video per row, so there is no interval. Source: transcription \texttt{transcript\_accuracy.csv}.\par}
+\end{table}

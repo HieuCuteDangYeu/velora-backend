@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\caption{Retrieval on the Groq index against the Cloudflare index, overall and in Vietnamese.}
+\label{tab:t7c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Scope, stage} & \textbf{Rows} & \textbf{MRR Cloudflare} & \textbf{MRR Groq} & \textbf{Groq minus CF [CI]} & \textbf{R@5 Cloudflare} & \textbf{R@5 Groq} & \textbf{Groq minus CF [CI]} \\
+\midrule
+one reel, rerank, all & 181 & 0.645 & 0.639 & -0.006 [-0.04, 0.03] & 0.773 & 0.762 & -0.011 [-0.06, 0.04] \\
+one reel, rerank, Vietnamese & 20 & 0.705 & 0.547 & \textbf{-0.159 [-0.30, -0.03]} & 0.850 & 0.650 & \textbf{-0.200 [-0.40, -0.05]} \\
+one reel, retrieval only, all & 181 & 0.670 & 0.660 & -0.011 [-0.05, 0.03] & 0.807 & 0.801 & -0.005 [-0.06, 0.04] \\
+one reel, retrieval only, Vietnamese & 20 & 0.704 & 0.598 & -0.106 [-0.26, 0.02] & 0.900 & 0.650 & \textbf{-0.250 [-0.45, -0.05]} \\
+four reels, rerank, all & 181 & 0.543 & 0.558 & 0.015 [-0.02, 0.05] & 0.646 & 0.652 & 0.005 [-0.04, 0.05] \\
+four reels, rerank, Vietnamese & 20 & 0.544 & 0.495 & -0.049 [-0.14, 0.04] & 0.650 & 0.550 & -0.100 [-0.25, 0.00] \\
+four reels, retrieval only, all & 181 & 0.562 & 0.560 & -0.002 [-0.04, 0.03] & 0.663 & 0.674 & 0.011 [-0.03, 0.05] \\
+four reels, retrieval only, Vietnamese & 20 & 0.549 & 0.488 & -0.061 [-0.18, 0.04] & 0.700 & 0.500 & \textbf{-0.200 [-0.40, -0.05]} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright The same 181 reviewed questions answered from two indexes built with the same pipeline from the same 17 videos, differing in the speech-to-text provider (one index per provider). Difference is Groq minus Cloudflare with a paired bootstrap 95\% interval (not Holm-adjusted); \textbf{bold}: the interval excludes 0. The Vietnamese cell is 20 questions from three videos, the one place where the arms separate. Sources: transcription \texttt{breakdown\_*.csv}.\par}
+\end{table*}

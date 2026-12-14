@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\caption{Judge noise: Judge v2 against the old judge, 100 development answers.}
+\label{tab:t4a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Condition} & \textbf{Items} & \textbf{RMS SD, old} & \textbf{RMS SD, v2} & \textbf{v2 minus old [CI]} & \textbf{Pass flips, old} & \textbf{Pass flips, v2} & \textbf{v2 minus old [CI]} \\
+\midrule
+fixed answers, 5 repeats of the judge & 100 & 0.038 & 0.005 & \textbf{-0.032 [-0.040, -0.025]} & 0.16 & 0.00 & \textbf{-0.16 [-0.23, -0.09]} \\
+control: old prompts on the v2 model, fixed answers & 100 & 0.038 & 0.041 & 0.003 [-0.007, 0.013] & 0.16 & 0.08 & -0.08 [-0.16, 0.00] \\
+identical regenerations, judge only (86 cases) & 86 & 0.036 & 0.037 & 0.001 [-0.030, 0.026] & 0.14 & 0.02 & \textbf{-0.12 [-0.20, -0.03]} \\
+regenerated at t=0, generation and judge & 100 & 0.043 & 0.047 & 0.003 [-0.023, 0.023] & 0.17 & 0.03 & \textbf{-0.14 [-0.22, -0.06]} \\
+regenerated at t=0.7, generation and judge & 100 & 0.091 & 0.102 & 0.011 [-0.018, 0.038] & 0.25 & 0.08 & \textbf{-0.17 [-0.27, -0.07]} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Per-item standard deviation of the score across repeated judgements (root mean square over items), the old judge (\texttt{claude-haiku-5-5}, default sampling) against Judge v2.4 (\texttt{claude-haiku-4-5-20251001}, temperature 0). A pass flip is an item whose pass/fail changes between repeats. Differences are paired over items with a bootstrap 95\% interval; negative means v2 is less noisy. The control row separates model from method (old prompts on the v2 model). Where generation varies as well (regenerated answers), the RMS SD difference includes 0: v2 is not shown to be less noisy there. Source: judge-v2-report \texttt{summary.json}.\par}
+\end{table*}

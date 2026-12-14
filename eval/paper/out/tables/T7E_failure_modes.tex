@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Failure modes of the two providers.}
+\label{tab:t7e}
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Video (language)} & \textbf{Groq: no-vowel word share} & \textbf{Cloudflare: no-vowel word share} & \textbf{Groq: repeated 5-gram share} & \textbf{Cloudflare: repeated 5-gram share} \\
+\midrule
+SKGigfdYHdI (vi) & 0.18 & 0.09 & 0.01 & 0.01 \\
+NNTzPbHtlRY (vi) & 0.33 & 0.00 & 0.00 & 0.88 \\
+AWNWRM4nERQ (vi) & 0.18 & 0.01 & 0.02 & 0.04 \\
+\midrule
+median of the other 14 videos & 0.06 & 0.07 & 0.01 & 0.01 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright No-vowel word share: the share of short tokens with no vowel, a count of words whose diacritics were dropped (Groq on Vietnamese). Repeated 5-gram share: the share of word 5-grams that repeat, a count of repetition loops (Cloudflare on two short Vietnamese videos). Rows: the 3 videos tagged Vietnamese in the accuracy table, then the median of the other 14. A value of 1.0 for no-vowel share on one video is a non-spaced script, not dropped diacritics. Source: transcription \texttt{transcript\_diagnostics.csv}.\par}
+\end{table}

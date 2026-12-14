@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""One command: every paper table, figure and number from the registered result runs.
+
+    eval/paper/build            rebuild eval/paper/out/ (tables, figures, numbers.json, FINDINGS.md, SOURCES.md, checks.json)
+    eval/paper/build --check    rebuild into a temporary folder and fail if it differs from the committed out/ (what a clean checkout must satisfy)
+
+Needs python3 (standard library), node (freeze check) and pdflatex with pgfplots and booktabs (figures and the table preview).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import checks  # noqa: E402
+import figures  # noqa: E402
+import findings  # noqa: E402
+import paperlib as P  # noqa: E402
+import registry  # noqa: E402
+import tables_a as TA  # noqa: E402
+import tables_b as TB  # noqa: E402
+import tables_c as TC  # noqa: E402
+from paperlib import BuildError  # noqa: E402
+
+RUN_KEYS = {
+    "retrieval_b": "retrieval/20261209T091937Z", "retrieval_a": "retrieval/20261209T090358Z",
+    "judge_report": "judge-v2-report/20261209T070528Z", "jury": "judge-v2-jury/20261208T102413Z",
+    "gen": "gen_ablation/20261209T163918Z", "human": "human-calibration/20261214T141115Z",
+    "stream_first": "streaming/20261210T025923Z", "stream_5b": "streaming/20261211T1015Z-5b",
+    "stream_5c_fault": "streaming/20261212T0924Z-5c-fault", "stream_5c_groq": "streaming/20261212T1437Z-5c-groq",
+    "stream_5c_cf": "streaming/20261212T2046Z-5c-cloudflare", "stream_5c_tr": "streaming/20261212T1000Z-5c-transcription",
+    "tr_retrieval": "transcription/20261213T0710Z-retrieval",
+}
+TABLES = [("T1_retrieval", TA.t1_retrieval), ("T2_temporal", TA.t2_temporal), ("T3_generation", TA.t3_generation),
+          ("T4A_judge_noise", TB.t4a_noise), ("T4B_judge_agreement", TB.t4b_agreement), ("T5_freshness", TB.t5_freshness),
+          ("T6A_faults", TB.t6_faults), ("T6B_probes", TB.t6_probes), ("T7A_segments", TC.t7a_segments),
+          ("T7B_freshness_by_provider", TC.t7b_freshness), ("T7C_retrieval_by_provider", TC.t7c_retrieval),
+          ("T7D_accuracy", TC.t7d_accuracy), ("T7E_failure_modes", TC.t7e_failures)]
+
+PREVIEW = r"""\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}\usepackage{booktabs}\usepackage{graphicx}\usepackage[margin=0.7in,landscape]{geometry}
+\begin{document}
+\raggedbottom
+%TABLES%
+%FIGS%
+\end{document}
+"""
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def build(out: Path, freeze: bool = True) -> dict:
+    reg_problems = registry.check()
+    if reg_problems:
+        raise BuildError("source registry check failed:\n  " + "\n  ".join(reg_problems))
+    S = registry.load()
+    regs = {**S["runs"], **{"doc:" + k: v for k, v in S["documents"].items()}}
+    reg = P.Registry(runs=regs)
+    runs = {k: P.Run(v, regs) for k, v in RUN_KEYS.items()}
+    docs = {"nov": P.Doc("docs/rag-diverse-benchmark-2026-11-19.md", regs), "env": P.Doc(".env.example", regs)}
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    tex_names, cells = [], 0
+    for name, fn in TABLES:
+        t = fn(reg, runs)
+        write(out / "tables" / f"{name}.tex", t.latex())
+        tex_names.append(name)
+        cells += t.cells
+    write(out / "tables" / "all_tables.tex", "".join(f"\\input{{tables/{n}}}\n" for n in tex_names))
+
+    meta: dict = {}
+    for f in figures.ALL:
+        f(runs, reg, out / "figures", meta)
+    fig_names = sorted(p.stem for p in (out / "figures").glob("*.pdf"))
+
+    md = findings.build_findings(reg, runs, docs)
+    write(out / "FINDINGS.md", md)
+
+    # preview: every table and figure in one compiled document (proves the LaTeX is valid)
+    prev = PREVIEW.replace("%TABLES%", "\n".join(f"\\paragraph{{{n.split('_')[0]}}}\\input{{tables/{n}}}" for n in tex_names)).replace(
+        "%FIGS%", "\n".join(f"\\begin{{figure}}[h]\\centering\\includegraphics{{figures/{n}.pdf}}\\caption{{{n.replace('_', ' ')}}}\\end{{figure}}" for n in fig_names))
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1", FORCE_SOURCE_DATE="1")
+    with tempfile.TemporaryDirectory() as td:
+        shutil.copytree(out / "tables", Path(td) / "tables"); shutil.copytree(out / "figures", Path(td) / "figures")
+        (Path(td) / "preview.tex").write_text(prev)
+        for _ in range(2):
+            p = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "preview.tex"], cwd=td, capture_output=True, text=True, env=env, timeout=300)
+            if p.returncode != 0:
+                raise BuildError("the tables do not compile:\n" + "\n".join(p.stdout.splitlines()[-25:]))
+        shutil.copy(Path(td) / "preview.pdf", out / "preview.pdf")
+
+    numbers = {"note": "Every number used in a table, figure or FINDINGS.md. 'commit' is the last commit that touched the source run or document.",
+               "numbers": dict(sorted(reg.items.items())), "figures": meta}
+    write(out / "numbers.json", json.dumps(numbers, indent=1, sort_keys=True) + "\n")
+
+    report = {"registry": "ok", "table_cells_with_source": cells, "tables": len(tex_names), "figures": len(fig_names)}
+    report.update(checks.check_numbers(reg.items))
+    report.update(checks.check_all_runs_read(runs))
+    report["heldout_scan"] = checks.scan_for_heldout(out)
+    report["freeze_check"] = checks.check_freeze() if freeze else {"passed": None, "line": "skipped (--no-freeze)"}
+    report["newer_runs_not_used"] = checks.newer_runs_not_used()
+    report["runs_without_manifest_registered_instead"] = sorted(k for k, v in S["runs"].items() if v["registry_substitute"])
+    write(out / "checks.json", json.dumps(report, indent=1, sort_keys=True) + "\n")
+    write(out / "SOURCES.md", sources_md(S, runs, report))
+    # the scan must also cover files written after it (SOURCES.md, checks.json)
+    checks.scan_for_heldout(out)
+    return report
+
+
+def sources_md(S: dict, runs: dict, report: dict) -> str:
+    L = ["# Sources\n", "Every run below is registered in `eval/paper/sources.json` with the sha256 of its whole file tree and the commit that last touched it. The build refuses a changed or unlisted run.\n",
+         "| run | role | files in run | files read | manifest | last commit |", "|---|---|---|---|---|---|"]
+    for k, r in runs.items():
+        e = S["runs"][r.rel]
+        L.append(f"| `{r.rel}` | {e['role']} | {e['files']} | {', '.join(sorted(r.used))} | {'manifest.json' if e['manifest'] else 'none (registry substitute)'} | `{e['lastCommit'][:8]}` |")
+    L.append("\n## Documents quoted\n")
+    for k, e in S["documents"].items():
+        L.append(f"- `{k}`: {e['role']} (`{e['lastCommit'][:8]}`)")
+    L.append("\n## Runs without a manifest.json\n")
+    L.append("Five runs were written by scripts that did not produce a manifest: " + ", ".join(f"`{x}`" for x in report["runs_without_manifest_registered_instead"]) +
+             ". They are pinned by tree hash in the registry instead. That proves the files have not changed since the registry was written; it does not record the build, flags or models at run time the way a manifest does (the run NOTES.md files state them).\n")
+    L.append("## Newer runs in the same families that were not used\n")
+    nr = report["newer_runs_not_used"]
+    L.append("\n".join(f"- `{fam}`: " + ", ".join(f"`{x}`" for x in v) for fam, v in sorted(nr.items())) or "none")
+    L.append("\nThese are Goal 5 re-runs and repeats without manifests or notes (three files each). They were listed and set aside; none is read.\n")
+    return "\n".join(L)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="rebuild into a temporary folder and compare with the committed out/")
+    ap.add_argument("--no-freeze", action="store_true", help="skip node eval/freeze.cjs --check (tests only)")
+    ap.add_argument("--out", default=str(HERE / "out"))
+    a = ap.parse_args(argv)
+    try:
+        if a.check:
+            with tempfile.TemporaryDirectory() as td:
+                tmp = Path(td) / "out"
+                build(tmp, not a.no_freeze)
+                res = subprocess.run(["diff", "-rq", str(tmp), a.out], capture_output=True, text=True)
+                if res.returncode != 0:
+                    print("out/ differs from a fresh build:\n" + res.stdout.replace(str(tmp), "<fresh>").replace(a.out, "<committed>"))
+                    return 1
+                print("build --check: a fresh build is byte-identical to the committed out/")
+                return 0
+        report = build(Path(a.out), not a.no_freeze)
+        print(json.dumps({k: report[k] for k in ("tables", "figures", "table_cells_with_source", "numbers", "runs_read")}, indent=1))
+        print("freeze:", report["freeze_check"]["line"]); print("held-out scan:", report["heldout_scan"]["mode"])
+        return 0
+    except BuildError as e:
+        print("BUILD FAILED: " + str(e), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

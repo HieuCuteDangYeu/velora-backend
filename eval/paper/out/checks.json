@@ -1,0 +1,216 @@
+{
+ "figures": 5,
+ "freeze_check": {
+  "line": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md",
+  "passed": true
+ },
+ "heldout_scan": {
+  "files_scanned": 21,
+  "mode": "text scan",
+  "references": [
+   {
+    "present": true,
+    "reference": "human-calibration/items.json",
+    "strings": 573
+   },
+   {
+    "present": true,
+    "reference": "eval/nuggets/dev-100.json",
+    "strings": 675
+   },
+   {
+    "present": true,
+    "reference": "eval/nuggets/dev-100.references.json",
+    "strings": 290
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 13
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 31
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 21
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": false,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 0
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 638
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 641
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 641
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 643
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 835
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 995
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 639
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 639
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 642
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 642
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 215
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 215
+   },
+   {
+    "present": true,
+    "reference": ".benchmarks/held_out.json",
+    "strings": 741
+   }
+  ]
+ },
+ "newer_runs_not_used": {},
+ "numbers": 971,
+ "registry": "ok",
+ "runs_read": 13,
+ "runs_without_manifest_registered_instead": [
+  "streaming/20261212T0924Z-5c-fault",
+  "streaming/20261212T1000Z-5c-transcription",
+  "streaming/20261212T1437Z-5c-groq",
+  "streaming/20261212T2046Z-5c-cloudflare",
+  "transcription/20261213T0710Z-retrieval"
+ ],
+ "table_cells_with_source": 597,
+ "tables": 13
+}

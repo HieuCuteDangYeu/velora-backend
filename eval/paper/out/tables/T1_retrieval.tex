@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\caption{Retrieval ablation on the test videos (run b). MRR and Recall@5 per scope.}
+\label{tab:t1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{one reel MRR} & \textbf{one reel R@5} & \textbf{four reels MRR} & \textbf{four reels R@5} & \textbf{whole index MRR} & \textbf{whole index R@5} \\
+\midrule
+full (RRF k=60 + reranker) & 0.665 [0.56, 0.78] & 0.794 [0.69, 0.91] & 0.595 [0.47, 0.70] & 0.726 [0.62, 0.83] & 0.512 [0.41, 0.61] & 0.657 [0.54, 0.77] \\
+vector only & 0.673 [0.57, 0.78] & 0.833 [0.71, 0.95] & 0.631 [0.52, 0.73] & 0.774 [0.66, 0.88] & 0.494 [0.41, 0.60] & 0.676 [0.58, 0.76] \\
+keyword only & \textbf{0.552 [0.42, 0.70]} & \textbf{0.627 [0.49, 0.79]} & \textbf{0.481 [0.34, 0.63]} & \textbf{0.529 [0.38, 0.70]} & \textbf{0.255 [0.17, 0.35]} & \textbf{0.275 [0.18, 0.38]} \\
+no keyword branch & 0.673 [0.57, 0.78] & 0.833 [0.71, 0.95] & 0.631 [0.52, 0.73] & 0.774 [0.66, 0.88] & 0.494 [0.41, 0.60] & 0.676 [0.58, 0.76] \\
+no tag branch (†) & 0.665 [0.56, 0.78] & 0.794 [0.69, 0.91] & 0.595 [0.47, 0.70] & 0.726 [0.62, 0.83] & 0.512 [0.41, 0.61] & 0.657 [0.54, 0.77] \\
+no reranker & \textbf{0.570 [0.46, 0.69]} & 0.784 [0.69, 0.89] & \textbf{0.505 [0.38, 0.64]} & 0.676 [0.56, 0.79] & 0.446 [0.32, 0.57] & 0.608 [0.50, 0.71] \\
+no section summaries (†) & 0.665 [0.56, 0.78] & 0.794 [0.69, 0.91] & 0.595 [0.47, 0.70] & 0.726 [0.62, 0.83] & 0.512 [0.41, 0.61] & 0.657 [0.54, 0.77] \\
+RRF k=10 & 0.685 [0.57, 0.79] & 0.804 [0.68, 0.93] & 0.632 [0.52, 0.73] & 0.735 [0.64, 0.83] & 0.526 [0.42, 0.63] & 0.667 [0.55, 0.77] \\
+RRF k=100 & 0.666 [0.56, 0.78] & 0.804 [0.69, 0.91] & 0.604 [0.48, 0.71] & 0.726 [0.62, 0.82] & 0.502 [0.38, 0.62] & 0.657 [0.51, 0.78] \\
+convex fusion, tuned & 0.678 [0.57, 0.79] & 0.824 [0.70, 0.94] & 0.636 [0.52, 0.74] & 0.784 [0.67, 0.89] & 0.524 [0.44, 0.62] & 0.676 [0.58, 0.76] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Test videos only (9 videos, 102 questions per scope); value [95\% CI, resampled by video]. \textbf{Bold}: significantly different from full (Holm-adjusted $p<0.05$: McNemar for R@5, sign-flip for reciprocal rank). $^\dagger$ ranks every pool exactly like full, so there is nothing to test. Run b (retrieval/20261209T091937Z) sends the whole question and runs the keyword branch in \texttt{any\_words} mode, which is not today's default (\texttt{all\_words}). In run a (retrieval/20261209T090358Z), which sends the production planner queries under \texttt{all\_words}, the keyword branch returned 0 hits in 726 records; none of the 105 production-query searches (35 queries x 3 scopes) fired it.\par}
+\end{table*}

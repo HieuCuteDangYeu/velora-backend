@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small
+\caption{Generation ablation on the held-out cases (fixture replay, Judge v2.4).}
+\label{tab:t3}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration} & \textbf{Combined} & \textbf{PPI-corrected combined} & \textbf{Nugget recall} & \textbf{Claim faithfulness} & \textbf{False abstention (68)} & \textbf{Abstention recall (24)} & \textbf{Pass@0.7 (judge threshold, see T4)} \\
+\midrule
+full & 0.843 [0.80, 0.89] & 0.828 [0.75, 0.91] & 0.762 [0.71, 0.81] & 0.953 [0.90, 0.99] & 0.029 [0.01, 0.10] & 1.000 [0.86, 1.00] & 0.853 [0.75, 0.92] \\
+naive RAG & \textbf{0.302 [0.24, 0.35]} & 0.274 [0.20, 0.35] & \textbf{0.391 [0.32, 0.46]} & \textbf{0.199 [0.12, 0.27]} & 0.000 [0.00, 0.05] & \textbf{0.000 [0.00, 0.14]} & \textbf{0.147 [0.08, 0.25]} \\
+transcript only & \textbf{0.497 [0.41, 0.60]} & 0.467 [0.35, 0.59] & \textbf{0.469 [0.38, 0.57]} & 0.990 [0.98, 1.00] & \textbf{0.471 [0.36, 0.59]} & 1.000 [0.86, 1.00] & \textbf{0.529 [0.41, 0.64]} \\
+no sufficiency check & \textbf{0.724 [0.68, 0.78]} & 0.698 [0.61, 0.79] & \textbf{0.644 [0.59, 0.70]} & 0.855 [0.79, 0.92] & 0.000 [0.00, 0.05] & \textbf{0.000 [0.00, 0.14]} & 0.735 [0.62, 0.83] \\
+no verifier & \textbf{0.778 [0.72, 0.83]} & 0.778 [0.70, 0.86] & 0.721 [0.65, 0.79] & \textbf{0.848 [0.76, 0.92]} & 0.015 [0.00, 0.08] & 1.000 [0.86, 1.00] & \textbf{0.676 [0.56, 0.78]} \\
+no evidence guardrail & 0.843 [0.80, 0.88] & \textit{not labelled} & 0.764 [0.72, 0.81] & 0.949 [0.90, 0.99] & 0.029 [0.01, 0.10] & 1.000 [0.86, 1.00] & 0.853 [0.75, 0.92] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright 68 judged held-out content cases (25 videos); 24 ABSTENTION cases for abstention recall. Value [95\% CI, resampled by video]; \textbf{bold}: significantly different from full (Holm-adjusted $p<0.05$, \texttt{comparisons.csv}). Combined is the mean of claim faithfulness and nugget recall (primary). PPI-corrected combined: the judge's mean over all 68 cases plus the mean human-minus-judge difference on the cases labelled by one labeller (the author; 20 cases per configuration, 19 for naive RAG), with the prediction-powered interval clipped to [0,1]; the evidence-guardrail configuration was not labelled. Claim faithfulness is over answered cases only (see source for n). False abstention and abstention recall: Wilson intervals computed in the build. Pass@0.7 is a threshold on the judge's score, not a human judgement; the human-corrected pass differences are in T4.\par}
+\end{table*}

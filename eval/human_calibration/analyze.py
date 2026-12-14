@@ -457,6 +457,16 @@ def juror_context_row(path: Path) -> dict | None:
     return None
 
 
+def labeller_limitation(labels: dict) -> str:
+    """The wording follows who actually labelled: one labeller is the author alone, two are the author and a classmate."""
+    blind = "they did not see the configuration or any judge score, but the answers differ visibly in style"
+    if len(labels) == 1:
+        who = next(iter(labels))
+        return (f"- There is one labeller ({who}), who is the author, not a domain expert, and who knows the system exists; {blind}. "
+                "No second labeller was run, so there is no estimate of human-human agreement and the human side of every comparison is one person's judgement.")
+    return f"- The labellers are the author and a classmate, not domain experts, and they know the system exists; {blind}."
+
+
 def notes_text(res: dict, labels: dict, manifest: dict) -> str:
     who = res["who"]
     ag = {(r["pair"], r["quantity"], r["scope"]): r for r in res["agreement"]}
@@ -509,7 +519,7 @@ def notes_text(res: dict, labels: dict, manifest: dict) -> str:
         lines.append("- No pass/fail disagreements with the judge.")
     lines += ["", "## Limitations", "",
               "- Twenty cases (100 answers) from one held-out set; intervals are wide and the five configurations of a case are not independent, which is why the bootstrap resamples cases.",
-              "- The labellers are the author and a classmate, not domain experts, and they know the system exists; they did not see the configuration or any judge score, but the answers differ visibly in style.",
+              labeller_limitation(labels),
               "- Claim-level and key-point agreement is measured against a re-run of the judge on the same answers; the re-run matches the frozen run's claim count on part of the answers only (see `manifest.json`).",
               "- The held-out questions, answers and key points are kept outside git; this folder holds ids and aggregates only.",
               "- Several cases can come from the same video; the bootstrap treats cases as independent.", ""]

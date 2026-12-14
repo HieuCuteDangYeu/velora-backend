@@ -166,7 +166,7 @@ class OneLabeller(unittest.TestCase):
             root = Path(d) / "private"; root.mkdir()
             write_study(root, study, {"A": judge_copy_labels(study, "A")})
             out = Path(d) / "out"
-            A.main(["--private-dir", str(root), "--out", str(out), "--sample", str(root / "sample.json"), "--juror-summary", str(Path(d) / "none.json")])
+            A.main(["--private-dir", str(root), "--labels-dir", str(root / "labels"), "--out", str(out), "--sample", str(root / "sample.json"), "--juror-summary", str(Path(d) / "none.json")])
             for name in ("agreement.csv", "scores_by_config.csv", "ppi.csv", "ranking.csv", "disagreements.csv", "manifest.json", "NOTES.md"):
                 self.assertTrue((out / name).exists(), name)
             self.assertIn("Human-human agreement is missing", (out / "NOTES.md").read_text())
@@ -189,6 +189,15 @@ class OneLabeller(unittest.TestCase):
             root = Path(d); (root / "labels").mkdir(); (root / "labels" / "labels-A.json").write_text(json.dumps(doc))
             with self.assertRaises(SystemExit):
                 A.load_labels(root / "labels", study["key"])
+
+
+class LabellerWording(unittest.TestCase):
+    def test_one_labeller_is_the_author_alone_and_two_are_the_author_and_a_classmate(self):
+        one = A.labeller_limitation({"A": {}})
+        self.assertIn("one labeller (A), who is the author", one)
+        self.assertNotIn("classmate", one)
+        self.assertIn("No second labeller was run", one)
+        self.assertIn("author and a classmate", A.labeller_limitation({"A": {}, "B": {}}))
 
 
 class SeveralExports(unittest.TestCase):

@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small
+\caption{Transcription providers on the same 20 audio segments: latency and word difference.}
+\label{tab:t7a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Provider} & \textbf{Requests} & \textbf{Success [Wilson]} & \textbf{Latency p50 [CI] (s)} & \textbf{Latency p95 (s)} & \textbf{Median word diff. vs Groq} & \textbf{p90 word diff.} & \textbf{Longest repeated run} \\
+\midrule
+Groq whisper-large-v3-turbo & 40 & 1.00 [0.91, 1.00] & 33.6 [28.1, 47.2] & 64.0 & \textit{reference} & \textit{reference} & 3 \\
+Cloudflare, same model & 40 & 1.00 [0.91, 1.00] & 22.1 [18.4, 25.9] & 32.9 & 0.036 & 0.087 & 3 \\
+Cloudflare, no conditioning on earlier text & 40 & 1.00 [0.91, 1.00] & 16.8 [15.7, 21.2] & 40.7 & 0.036 & 0.062 & 3 \\
+Cloudflare, voice-activity trim & 40 & 1.00 [0.91, 1.00] & 22.7 [19.0, 26.1] & 39.6 & 0.038 & 0.087 & 3 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright 20 real Opus segments from the reels (the same audio for every provider), two repeats each, 40 requests per row. Word difference is word error rate against the Groq transcript of the same segment (not against a reference, so it measures disagreement, not accuracy). Latency includes the upload. Longest repeated run: the longest run of one token repeated in a transcript. Source: streaming 5c-transcription \texttt{table\_transcription\_providers.csv}.\par}
+\end{table*}

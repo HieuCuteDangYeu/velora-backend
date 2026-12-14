@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\caption{Temporal grounding: where the retrieved or cited range lies against the gold range.}
+\label{tab:t2}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Scope} & \textbf{Overlap hit@30} & \textbf{Mean IoU} & \textbf{R@1, IoU$\geq$0.3} & \textbf{R@1, IoU$\geq$0.5} & \textbf{R@1, IoU$\geq$0.7} \\
+\midrule
+\multicolumn{6}{l}{\textit{A. Retrieval, full configuration (test videos)}} \\
+one reel & 0.961 [0.93, 1.00] & 0.284 [0.19, 0.39] & 0.422 [0.27, 0.60] & 0.304 [0.16, 0.47] & 0.167 [0.09, 0.28] \\
+four reels & 0.853 [0.76, 0.94] & 0.274 [0.17, 0.39] & 0.402 [0.23, 0.58] & 0.304 [0.16, 0.47] & 0.167 [0.09, 0.29] \\
+whole index & 0.765 [0.65, 0.86] & 0.207 [0.14, 0.30] & 0.304 [0.20, 0.44] & 0.216 [0.12, 0.34] & 0.147 [0.08, 0.26] \\
+\midrule
+\multicolumn{6}{l}{\textit{B. Answer citations on the 8 held-out questions that do not name their range: columns read gold overlap share, best-citation IoU}} \\
+full & 1.000 & 1.000 & \textit{--} & \textit{--} & \textit{--} \\
+naive RAG & 1.000 & 0.250 & \textit{--} & \textit{--} & \textit{--} \\
+transcript only & 1.000 & 1.000 & \textit{--} & \textit{--} & \textit{--} \\
+no sufficiency check & 1.000 & 1.000 & \textit{--} & \textit{--} & \textit{--} \\
+no verifier & 1.000 & 1.000 & \textit{--} & \textit{--} & \textit{--} \\
+no evidence guardrail & 1.000 & 1.000 & \textit{--} & \textit{--} & \textit{--} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Part A: full configuration on the test videos (run b); value [95\% CI, resampled by video]. Overlap hit@30: a chunk overlapping the gold interval appears in the top 30. R@1 at IoU: the top result's time range reaches that overlap with the gold interval. Part B: time ranges cited by the generated answers (held-out cases), computed in code; the 60 questions that name their own range are all $\approx$1 and are not shown. Definitions: \texttt{eval/gen\_ablation/README.md}.\par}
+\end{table*}

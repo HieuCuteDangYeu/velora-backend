@@ -1,0 +1,13 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.16,every axis/.append style={font=\footnotesize,tick label style={font=\scriptsize},label style={font=\footnotesize},legend style={font=\scriptsize,draw=none,fill=none}}}
+\begin{document}
+\begin{tikzpicture}\begin{axis}[width=3.3in,height=2.2in,xlabel={seek offset: start of the segment minus the requested time (s)},ylabel={share of 50 seeks},xmin=0,xmax=2,ymin=0,ymax=1.02,grid=both,grid style={gray!25},legend pos=south east]
+\addplot[black,thick] coordinates {(0,0) (0,0) (0,0.02) (0,0.02) (0,0.04) (0,0.04) (0,0.06) (0,0.06) (0,0.08) (0,0.08) (0,0.1) (0,0.1) (0,0.12) (0,0.12) (0,0.14) (0,0.14) (0,0.16) (0,0.16) (0,0.18) (0,0.18) (0,0.2) (0,0.2) (0,0.22) (0,0.22) (0,0.24) (0,0.24) (0,0.26) (0,0.26) (0,0.28) (0.02,0.28) (0.02,0.3) (0.06,0.3) (0.06,0.32) (0.12,0.32) (0.12,0.34) (0.28,0.34) (0.28,0.36) (0.2906,0.36) (0.2906,0.38) (0.36,0.38) (0.36,0.4) (0.44,0.4) (0.44,0.42) (0.44,0.42) (0.44,0.44) (0.44,0.44) (0.44,0.46) (0.44,0.46) (0.44,0.48) (0.44,0.48) (0.44,0.5) (0.52,0.5) (0.52,0.52) (0.64,0.52) (0.64,0.54) (0.68,0.54) (0.68,0.56) (0.7215,0.56) (0.7215,0.58) (1,0.58) (1,0.6) (1.16,0.6) (1.16,0.62) (1.16,0.62) (1.16,0.64) (1.2,0.64) (1.2,0.66) (1.2,0.66) (1.2,0.68) (1.22,0.68) (1.22,0.7) (1.24,0.7) (1.24,0.72) (1.24,0.72) (1.24,0.74) (1.283,0.74) (1.283,0.76) (1.36,0.76) (1.36,0.78) (1.42,0.78) (1.42,0.8) (1.46,0.8) (1.46,0.82) (1.48,0.82) (1.48,0.84) (1.58,0.84) (1.58,0.86) (1.6,0.86) (1.6,0.88) (1.84,0.88) (1.84,0.9) (1.88,0.9) (1.88,0.92) (1.88,0.92) (1.88,0.94) (1.92,0.94) (1.92,0.96) (1.92,0.96) (1.92,0.98) (1.94,0.98) (1.94,1)}; \addlegendentry{offset (n=50)}
+\addplot[black,dashed] coordinates {(0.480,0) (0.480,1)}; \addlegendentry{median 0.48 s}
+\addplot[black,dotted,thick] coordinates {(1.902,0) (1.902,1)}; \addlegendentry{95th percentile 1.90 s}
+\end{axis}\end{tikzpicture}
+\end{document}

@@ -1,0 +1,121 @@
+{
+  "note": "Allowed source runs. Written by registry.py --write; the build refuses anything not listed or changed.",
+  "runs": {
+    "retrieval/20261209T091937Z": {
+      "role": "retrieval ablation, run b (main): whole question, any_words keyword mode",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 1465,
+      "treeSha256": "a3f05526b0b91ae16119f37e9f69875f5703855ae50c0a2bd5a29b050169656e",
+      "lastCommit": "5fae84a999017ef387a8b388aae532b0c73a3adf"
+    },
+    "retrieval/20261209T090358Z": {
+      "role": "retrieval ablation, run a: production planner queries, all_words keyword mode",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 1466,
+      "treeSha256": "df5b10add704916c03db46e36bf608e60643c7fbec3311c1ceca822dbb42089d",
+      "lastCommit": "5fae84a999017ef387a8b388aae532b0c73a3adf"
+    },
+    "judge-v2-report/20261209T070528Z": {
+      "role": "judge noise, Judge v2 against the old judge",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 4,
+      "treeSha256": "cfac10fdbeed6a05fc9d3c1cb80fa2972173c302d81fe8267c7e2eeec6521e01",
+      "lastCommit": "b6c264ca7a3456c0360729ba5f959677963b599c"
+    },
+    "judge-v2-jury/20261208T102413Z": {
+      "role": "judge jury, Claude against GPT on the development 100",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 205,
+      "treeSha256": "1088b2b3391717c96028adf54e9fe53db27291b15debf12f197b6afb473d8926",
+      "lastCommit": "96fd13c8e04e7cf648b47403930a03cb47e4fd7a"
+    },
+    "gen_ablation/20261209T163918Z": {
+      "role": "generation ablation on the held-out cases (Goal 4b)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 16,
+      "treeSha256": "7e74772cbcb2e4bd160834b94e607f6f335249e857535f84593561b51b5c6565",
+      "lastCommit": "2e7a2a42be00ff47b338d49033ae391bd65db0bf"
+    },
+    "human-calibration/20261214T141115Z": {
+      "role": "human calibration, labeller A only",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 7,
+      "treeSha256": "6c68175ed3ba8c59da329263a9c3e40b1ce0c9377f36b421d59d42daed473667",
+      "lastCommit": "1f06cf1f26eb4b15330fdf7609c3b0af959f66a7"
+    },
+    "streaming/20261210T025923Z": {
+      "role": "streaming freshness before the fix, fault scenarios, HLS seek offsets",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 20,
+      "treeSha256": "b4f3fdbcbb487af08b2740dd9637581865820088cafbb6c47ecdabe715019ab1",
+      "lastCommit": "3b3479b92d061f58b7fd246b06e376b9a05f7d6e"
+    },
+    "streaming/20261211T1015Z-5b": {
+      "role": "streaming freshness after the fix (Goal 5b)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 13,
+      "treeSha256": "db80908c1c1d97d441285d710508897f1c331e4c64a9a5d1775558c246dea089",
+      "lastCommit": "9ba29dd3b7f63eef89de193a10b90661b2e2ec30"
+    },
+    "streaming/20261212T0924Z-5c-fault": {
+      "role": "fault scenarios re-run on the fixed build (Goal 5c)",
+      "manifest": null,
+      "registry_substitute": true,
+      "files": 5,
+      "treeSha256": "61c8ffabdd0f547b2d23da08b7dbb64c0a1e0f7cb73ad2deb84a636d0abaaf40",
+      "lastCommit": "1a01c1b85c61acde619a9d5f240a648e21b34a53"
+    },
+    "streaming/20261212T1437Z-5c-groq": {
+      "role": "freshness on the fixed build, Groq transcription (Goal 5c)",
+      "manifest": null,
+      "registry_substitute": true,
+      "files": 13,
+      "treeSha256": "8fd6c12970503250ddf8f4a3e1bd653ad85e885d096dd74ba42d34572f8d459b",
+      "lastCommit": "3e9e45c10083c656d2850bb49626ff885c4dbc1c"
+    },
+    "streaming/20261212T2046Z-5c-cloudflare": {
+      "role": "freshness on the fixed build, Cloudflare transcription (Goal 5c)",
+      "manifest": null,
+      "registry_substitute": true,
+      "files": 15,
+      "treeSha256": "a8ea81066fe90dde9f8be8c8f94f61139755f752418895a2c4ec8549949f6667",
+      "lastCommit": "3e9e45c10083c656d2850bb49626ff885c4dbc1c"
+    },
+    "streaming/20261212T1000Z-5c-transcription": {
+      "role": "Groq against Cloudflare on 20 real audio segments",
+      "manifest": null,
+      "registry_substitute": true,
+      "files": 3,
+      "treeSha256": "c0f63796ac343a4aff1dbd21a68304f40ed535866b24ee06eeb877b44f21e40e",
+      "lastCommit": "7a13c9efdfd88c8578fa13aa5b0fc7247dc42bb5"
+    },
+    "transcription/20261213T0710Z-retrieval": {
+      "role": "retrieval and transcript accuracy, Groq index against Cloudflare index",
+      "manifest": null,
+      "registry_substitute": true,
+      "files": 18,
+      "treeSha256": "dd0c2985967d4e748ec37f7fa8fc01aa7b915ace566293cdf0c17c252ec9c149",
+      "lastCommit": "1a01c1b85c61acde619a9d5f240a648e21b34a53"
+    }
+  },
+  "documents": {
+    "docs/rag-diverse-benchmark-2026-11-19.md": {
+      "role": "the November benchmark document: the 0.78 / 0.91 retrieval figures and the Whisper large-v3 against large-v3-turbo check",
+      "sha256": "ce3fac233976c510f397240a5296692bd28015289859bbaea0660de1efb2058d",
+      "lastCommit": "73ad1a45f429c5efbc3f0fca702c48d8155c8060"
+    },
+    ".env.example": {
+      "role": "default transcription model setting (AI_TRANSCRIPTION_MODEL)",
+      "sha256": "081d9dbcea5e3c5133563bb369316b2d13fd104af45eeaf96f9196efe6a08992",
+      "lastCommit": "e083e11f9e98fdaf0a68bffaa0a94aa027b6111a"
+    }
+  }
+}

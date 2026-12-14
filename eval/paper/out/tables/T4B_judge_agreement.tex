@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering\small
+\caption{Judge reliability: agreement of the judge with a human labeller and with a second LLM.}
+\label{tab:t4b}
+
+\begin{tabular}{lcc}
+\toprule
+\textbf{Comparison} & \textbf{Estimate [95\% CI]} & \textbf{Raw agreement, or the judge's own value} \\
+\midrule
+\multicolumn{3}{l}{\textit{Context: two LLM jurors on the 100 development cases}} \\
+Claude vs GPT, pass/fail $\kappa$ & 0.490 & 0.90 \\
+\midrule
+\multicolumn{3}{l}{\textit{Human A against the judge (99 answers, 20 cases)}} \\
+acceptable (yes/no) vs judge pass & 0.57 [0.38, 0.74] & 0.79 \\
+human-derived pass vs judge pass & 0.79 [0.61, 0.94] & 0.90 \\
+claim supported, 429 claims & 0.78 [0.65, 0.90] & 0.92 \\
+key point present, 692 key points & 0.85 [0.78, 0.90] & 0.88 \\
+Human A vs human B & \textit{not measured} & \textit{not measured} \\
+\midrule
+\multicolumn{3}{l}{\textit{Scores and ranking of the five configurations}} \\
+Spearman $\rho$, combined score, human vs judge & 0.92 [0.82, 0.98] & \textit{--} \\
+Kendall $\tau_b$ of the configuration ranking & 1.00 & \textit{--} \\
+Configuration pairs (of 10) with the same sign for human and judge & 10 & 10 \\
+Pass rate, full configuration, judge & 0.90 & \textit{--} \\
+Pass rate, full configuration, human A & 0.60 & \textit{--} \\
+Judge minus human pass rate, full configuration (20 cases) & \textbf{0.30 [0.05, 0.55]} & \textit{--} \\
+\midrule
+\multicolumn{3}{l}{\textit{Pass-rate difference from full, judge against human-corrected (full minus configuration)}} \\
+full minus no verifier: corrected & -0.17 [-0.42, 0.07] & 0.18 \\
+full minus no sufficiency check: corrected & -0.13 [-0.44, 0.17] & 0.12 \\
+full minus transcript only: corrected & 0.17 [-0.08, 0.43] & 0.32 \\
+full minus naive rag: corrected & \textbf{0.39 [0.06, 0.72]} & 0.71 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Labeller A (the author) labelled 99 of 100 answers (20 cases, five configurations each); the second labeller was not run, so human--human agreement is not measured. Cohen's $\kappa$ (linearly weighted for the three-level key points); intervals resample whole cases. Judge pass is combined $\geq0.7$. The Claude--GPT juror row is a different data set (the 100 development cases) and has no interval. Corrected pass difference: the judge's difference on all 68 cases plus the mean human-minus-judge difference on labelled cases (prediction-powered inference). Sources: human-calibration, judge-v2-jury.\par}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Consistency probes during the freshness runs.}
+\label{tab:t6b}
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Run (all attempts)} & \textbf{SQL probes} & \textbf{SQL violations} & \textbf{Qdrant probes} & \textbf{Qdrant violations} \\
+\midrule
+before the fix (first run) & 115587 & 0 & 0 & 0 \\
+after the fix, Goal 5b & 139500 & 0 & 26258 & 0 \\
+fixed build, Groq (5c) & 88211 & 0 & 17618 & 0 \\
+fixed build, Cloudflare (5c) & 60879 & 0 & 12182 & 0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Probes taken while reels were indexed during the freshness runs: a PostgreSQL probe every 0.2\,s per reel and a Qdrant probe inside the indexer container. A violation is a probe that saw a reel as searchable in one store but not the other, or a state the activation rules forbid. Sums over the three length groups of the 'all attempts' series; the before row uses the first run's probes (Qdrant probes were not taken then, which is why that count is 0). Sources: each run's \texttt{table\_before\_after.csv}.\par}
+\end{table}

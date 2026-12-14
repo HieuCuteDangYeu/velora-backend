@@ -44,7 +44,9 @@ def build(study: dict, labels_a: dict, out_dir: Path = PACKET_DIR) -> dict:
 
 def aggregate_description(study: dict, sample: dict, labels_a: dict) -> dict:
     """What may be committed about the draw: counts per stratum and the ids (an item id says nothing about A's label or the configuration)."""
-    return {"seed": sample["seed"], "size": len(sample["itemIds"]), "population": sample["population"], "stratification": "configuration x labeller A acceptable yes/no (largest remainder, at least one per stratum, hash order inside a stratum)",
+    by_item = {it["itemId"]: it for it in study["key"]["items"]} if study.get("key") else {}
+    cases = len({by_item[i]["caseId"] for i in sample["itemIds"] if i in by_item}) or None
+    return {"seed": sample["seed"], "size": len(sample["itemIds"]), "cases": cases, "population": sample["population"], "stratification": "configuration x labeller A acceptable yes/no (largest remainder, at least one per stratum, hash order inside a stratum)",
             "allocation": sample["allocation"], "stratumSizes": sample["stratumSizes"], "itemIds": sample["itemIds"]}
 
 

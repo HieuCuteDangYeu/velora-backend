@@ -224,7 +224,7 @@ def item4(ctx) -> str:
               "**To send it to B** (the page contains the held-out answers and evidence, so send it privately, never in git or a public link): give B the two files in `~/Documents/velora-eval-archives/stats-9b/packet-B/`, `labelling-B.html` and `LABELLER-B-GUIDE.md`. "
               "B opens the html in Chrome or Firefox, labels, presses Export JSON and returns `labels-B.json` (about 2.5 to 3 hours). Then run `eval/stats-9b/run-b <path to labels-B.json>`: it checks that the export comes from this packet, "
               "then writes Cohen's kappa for pass (acceptable), claim support and linear-weighted key-point presence with case-bootstrap intervals, and raw A-B agreement, next to A-vs-judge on the same items.", "",
-              "**Reading.** With 30 items a kappa interval will be wide (the claim and key-point kappas rest on about 127 and 206 units from about 20 cases); the packet answers whether the two people agree about as well as A agrees with the judge, not whether the agreement is high to a decimal place. "
+              f"**Reading.** With 30 items a kappa interval will be wide (the claim and key-point kappas rest on about 127 and 206 units from {p['cases']} cases); the packet answers whether the two people agree about as well as A agrees with the judge, not whether the agreement is high to a decimal place. "
               "No B labels exist yet, so no human-human number is reported here.", "",
               "**For the paper.** (Fill in after B's export.) \"A second labeller independently labelled 30 of the 99 answers; agreement with the first labeller was kappa = [..] for acceptable, [..] for claim support and [..] (linear-weighted) for key points.\"", ""]
     return "\n".join(lines)

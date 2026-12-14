@@ -162,8 +162,11 @@ class Packet(unittest.TestCase):
         key, labels = self.study()
         s = packet9b.draw(key, labels)
         d = packet9b.aggregate_description({}, s, {})
+        e = packet9b.aggregate_description({"key": key}, s, {})
+        self.assertLessEqual(e["cases"], 20)
         self.assertNotIn("acceptable", json.dumps(d["itemIds"]))
-        self.assertEqual(set(d), {"seed", "size", "population", "stratification", "allocation", "stratumSizes", "itemIds"})
+        self.assertEqual(set(d), {"seed", "size", "cases", "population", "stratification", "allocation", "stratumSizes", "itemIds"})
+        self.assertIsNone(d["cases"])  # no study key given: the case count is left out rather than guessed
 
 
 class FakeLabellers(unittest.TestCase):

@@ -64,12 +64,20 @@ def flags(ctx) -> list[dict]:
     sig_cl = cv["cluster_significant"] and cs["cluster_significant"]
     txt = (f"Holm-adjusted p for the combined score, case-level (as published): no verifier {f(cv['orig_p_holm'], 4)}, no sufficiency check {f(cs['orig_p_holm'], 4)}. "
            f"Video-level: {f(cv['cluster_p_holm'], 4)} and {f(cs['cluster_p_holm'], 4)}.")
+    verdict = "stable at the video level" if sig_cl else "NOT stable at the video level"
     if rep:
         want = {r["config"]: r for r in rep["conclusions"] if r["metric"] == "combined"}
+        diffs = {r["config"]: r for r in rep["differences"] if r["metric"] == "combined"}
         txt += " Repeated replays (the published 4b rule, run by run): " + "; ".join(
-            f"{LABEL[c]} lower in {want[c]['runs_agreeing_4b_rule']} of {rep['n_runs']} runs" for c in ("no_sufficiency_check", "no_verifier") if c in want) + "."
-    out.append({"claim": "The borderline Holm p of 0.045 for the verifier and sufficiency-check effects is stable", "verdict": "stable at the video level" if sig_cl else "NOT stable at the video level",
-                "evidence": txt})
+            f"{LABEL[c]} lower in {want[c]['runs_agreeing_4b_rule']} of {rep['n_runs']} runs (per-run difference "
+            + ", ".join(sg(diffs[c][f'run{i}_diff']) for i in range(1, rep['n_runs'] + 1)) + f"; pooled {sg(diffs[c]['pooled_diff'])} {ci(diffs[c]['two_level_lo'], diffs[c]['two_level_hi'])})"
+            for c in ("no_sufficiency_check", "no_verifier") if c in want) + "."
+        bad = [c.replace("_", "-") for c in ("no_sufficiency_check", "no_verifier") if c in want and not want[c]["holds_in_every_run_4b_rule"]]
+        if bad:
+            verdict += f", but NOT in every replay (fails for {' and '.join(bad)})"
+        else:
+            verdict += " and in every replay"
+    out.append({"claim": "The borderline Holm p of 0.045 for the verifier and sufficiency-check effects is stable", "verdict": verdict, "evidence": txt})
     return out
 
 
@@ -172,13 +180,14 @@ def item2(ctx) -> str:
     lines += [table(["config", "metric", "4b conclusion"] + [f"run {i}" for i in range(1, n + 1)] + ["holds in every run (4b rule)", "holds in every run (video-level)"], rows), ""]
     comb = [r for r in rep["conclusions"] if r["metric"] == "combined"]
     fl = {r["config"]: r for r in comb}
+    dd = {r["config"]: r for r in rep["differences"] if r["metric"] == "combined"}
     sd = [r["run_sd_of_mean"] for r in rep["per_config"]]
     isd = [r["rms_item_sd"] for r in rep["per_config"]]
     lines += [f"**Reading.** The mean combined score of a configuration moves by {f(min(sd), 3)} to {f(max(sd), 3)} (SD across {n} runs) between replays, small next to the differences between configurations, while an individual answer's score moves by about {f(min(isd), 2)} to {f(max(isd), 2)} (RMS SD across runs). "
               f"The combined-score conclusions hold in every run for " + (" and ".join(LABEL[c] for c in ("no_sufficiency_check", "no_verifier") if fl.get(c) and fl[c]["holds_in_every_run_4b_rule"]) or "neither ablation") +
               (", and fail in at least one run for " + " and ".join(LABEL[c] for c in ("no_sufficiency_check", "no_verifier") if fl.get(c) and not fl[c]["holds_in_every_run_4b_rule"]) if any(fl.get(c) and not fl[c]["holds_in_every_run_4b_rule"] for c in fl) else "") + ".", "",
-              f"**For the paper.** \"We replayed the full, no-verifier and no-sufficiency-check configurations {n} times each; the mean combined score varied by at most {f(max(r['run_range'] for r in rep['per_config']), 3)} between runs (SD of the run means {f(min(sd), 3)} to {f(max(sd), 3)}), "
-              "and the conclusions of the first run held in " + ("every run" if all(r["holds_in_every_run_4b_rule"] for r in comb) else f"{sum(1 for r in comb if r['holds_in_every_run_4b_rule'])} of {len(comb)} combined-score comparisons across all runs") + ".\"", ""]
+              f"**For the paper.** \"We replayed the full, no-verifier and no-sufficiency-check configurations {n} times each (run-to-run SD of the mean combined score {f(min(sd), 3)} to {f(max(sd), 3)}). "
+              + " ".join(f"The {LABEL[c]} configuration scored lower than full in {fl[c]['runs_agreeing_4b_rule']} of {n} runs (pooled difference {sg(dd[c]['pooled_diff'])}, two-level 95% CI {f(dd[c]['two_level_lo'], 3)} to {f(dd[c]['two_level_hi'], 3)})." for c in ("no_sufficiency_check", "no_verifier") if c in fl and c in dd) + "\"", ""]
     return "\n".join(lines)
 
 
@@ -256,5 +265,6 @@ def build(ctx) -> str:
              "- `no_reranker` is uninformative in a fixture replay (the reranker is stubbed) and stays in the tables, marked.",
              "- The replays use the hosted answer model through the Cloudflare account found in the Nov 9 production env backup, with the other production settings restored to the values 4b recorded (`production-settings.json` of each run). Langfuse tracing was off in the repeat runs. The model id comes from the settings; per-call provider records do not exist.",
              "- Runs 2 and 3 were built from the current `paper/results` source (the run 1 build fingerprint differs): the commits after run 1 are the NAIVE_RAG route fix (only with NAIVE_RAG on), `AI_METADATA_EXTRACTION_TIMEOUT_MS`, the `KEYWORD_QUERY_MODE` flag (default unchanged) and a fixture port that Goal 4b's retried items already used. The production settings are identical except the build path and Langfuse.",
-             "- The human labels come from one labeller on 20 cases; the corrected intervals reflect that sample.", ""]
+             "- With three runs, each run-to-run SD rests on two degrees of freedom: read it as a size, not a precise value.
+- The human labels come from one labeller on 20 cases; the corrected intervals reflect that sample.", ""]
     return "\n".join(head + body + notes)

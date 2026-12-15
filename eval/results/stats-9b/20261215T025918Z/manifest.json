@@ -1,0 +1,100 @@
+{
+ "manifestVersion": 1,
+ "goal": "stats-9b (stronger statistics for the generation ablation)",
+ "status": "complete",
+ "git": {
+  "commit": "66bb59d710a68ecb128c757528fcfb83d288295d",
+  "branch": "paper/stats-9b",
+  "dirty": false
+ },
+ "command": "eval/stats-9b/run",
+ "startedAt": "20261215T025918Z",
+ "seeds": {
+  "bootstrap_and_permutation": 20261207,
+  "packet_draw": 20261215
+ },
+ "resamples": {
+  "bootstrap": 10000,
+  "sign_flip": "exact up to 16 non-zero videos, 10000 Monte Carlo draws otherwise",
+  "two_level_bootstrap": 10000,
+  "ppi_video_bootstrap": 10000
+ },
+ "freeze": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md",
+ "leakCheck": {
+  "secrets": 1171,
+  "filesScanned": 13,
+  "hits": 0
+ },
+ "judge": "judge-v2.4 (claude-haiku-4-5-20251001, temperature 0), frozen",
+ "inputs": {
+  "files": {
+   "eval/results/gen_ablation/20261209T163918Z/comparisons.csv": "a48880c9fe7ee958a20ad30164ca28f7a17625f1455d25966140ac78a4f7acd4",
+   "eval/results/gen_ablation/20261209T163918Z/manifest.json": "7696494c1678616d4d9057fadabb8ed693dbea3c4361011a6fe2174d29486eb1",
+   "eval/results/human-calibration/20261214T141115Z/ppi.csv": "96bae9a6faa93ab8087fe159f8a0556a66da9751bc081ba06caa7edd02279bd5",
+   "eval/results/human-calibration/20261214T141115Z/manifest.json": "f4d95c6568e14e2a887d80a92a593fc6e1b8e9d60328ddac8b4b594179c0d044"
+  },
+  "archive_goal_4b": {
+   "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_4b_20261209T163918Z_per_item.tar.gz",
+   "sha256": "ec7b9e8aa805e971e53d0de8b7c70e299e5e50d904ee37597f5f0834f057b9d6"
+  },
+  "labeller_A": {
+   "file": "labels-A.json",
+   "sha256": "d8ed705548923b2d198992b2749399e3406f3968cae8c34f18e354f672beb15a",
+   "complete_items": 99
+  },
+  "private_study_files_sha256": {
+   "key.json": "2add606477302fce2fe703bf2e40d9152570f4b6b8771a57eb365b9f6e91e233",
+   "capture.json": "d24ee5b873b89eb6e86960aa9606ba5b31ac3c41d45d43a248d7a952185569db",
+   "judge_records.json": "f497f3510f79b1c30ff4a8dad07fa1bf06de4f8a5a3cd1f072a870c4b0423fb0",
+   "nugget_weights.json": "667154f396904b68d2ecba9caa9a10e8e581808f33c3b0085f1aa2a181f672f4",
+   "items.json": "ae1751a0da25fb649aa774b45e0fa3cd2f8edcf0fb842f63eb1768b4274d3532"
+  },
+  "repeat_inputs": {
+   "repeat-inputs.json": "66571818ace43a1ff59639cc7a33235538b91c8fa3601265323fec8cdf753d54",
+   "archive": {
+    "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_9b_repeats_per_item.tar.gz",
+    "sha256": "7c72b963d0e5686616b79cab03a200a6a6ab95a516aa73cfb4bbd35d9cbfc73f"
+   }
+  },
+  "packet_B": {
+   "sample_json_sha256": "e8098844572b824893297501f66e495cad60ebfa7aca418e218de8df71a7d50d",
+   "page_sha256": "08ad9e2b6184ab6a2b00b6e23e6b0d56cd5482120b5e7a06d6273703a3119c84",
+   "page_data_sha256": "996368ca8fdc777ea05d93e6b807e191fbdefb82d3978ca19dd9f4a21070fb53"
+  }
+ },
+ "outputs": {
+  "cluster_comparisons.csv": "cee15e7518f628b7e16342b90b83e4402930abcb962fdeec0b5ab465bcb35ede",
+  "significance_changes.csv": "fb8a8ae84587c420ef3eabc77c9012bc6023b0ef1cfaae78e4eef2bb712a04c8",
+  "icc.csv": "8571dc35c47d24319201a9264f9ccf37cac15dfddb0bdf7c2614188834e7e745",
+  "per_category.csv": "b3394f5ed00dd44896674e4149975c7b726bf6634d7c4eacc2d375c7df6aafbf",
+  "ppi_video.csv": "0b2abddfa4795b70676f5e6843e9a9076d7bef6124885c4b5cb391d37a3f7892",
+  "repeats_per_config.csv": "b76a147e4988eaa01885c489fd48cad33d26dcea7530b6ce2fad1dd4814741be",
+  "repeats_other_metrics.csv": "de49ea562faec0a127eb694003674793058f647d7ddd465dfcf44a6ae89f2c20",
+  "repeats_differences.csv": "76ea21f865218024d1041996b72b019572588c2121ca644892009341112260a3",
+  "repeats_run_verdicts.csv": "03b6fa3040407ca707f56274a2ed2b12292610ae81f2dd249b8016604e0b1784",
+  "repeats_conclusions.csv": "76ec15828b527bde559537eddd31e5870967f38ce67ee72da17a6239ea5cd143",
+  "packet_sample.json": "59024b78bd1147d5914d1c114ada9a63ff5d835f0e623a45ec73cc0766b62c09",
+  "summary.json": "e0e33d55c6df2a9146f47e16ac95c543e1045465df4aa6a3c662b3a80d8201d4",
+  "STATS-9B.md": "a274e280b0aade3b012817bf90e0895ebd5f94c71e3940a56858df887985394d"
+ },
+ "summary": {
+  "comparisons": 115,
+  "significant_published": 28,
+  "significant_video_level": 27,
+  "significance_changes": 1,
+  "flags": {
+   "The verifier's effect on the combined score is confirmed after human correction": "NOT CONFIRMED (changes the claim)",
+   "The sufficiency check's effect on the combined score is confirmed after human correction": "confirmed",
+   "Removing frame (visual) evidence lowers the combined score by about 0.36": "confirmed",
+   "The borderline Holm p of 0.045 for the verifier and sufficiency-check effects is stable": "stable at the video level, but NOT in every replay (fails for no-verifier)"
+  },
+  "headline": [
+   "28 comparisons significant as published, 27 at the video level; 1 change: pass no_verifier (significant -> not significant)",
+   "The verifier's effect on the combined score is confirmed after human correction: NOT CONFIRMED (changes the claim)",
+   "The sufficiency check's effect on the combined score is confirmed after human correction: confirmed",
+   "Removing frame (visual) evidence lowers the combined score by about 0.36: confirmed",
+   "The borderline Holm p of 0.045 for the verifier and sufficiency-check effects is stable: stable at the video level, but NOT in every replay (fails for no-verifier)"
+  ],
+  "repeat_runs": 3
+ }
+}

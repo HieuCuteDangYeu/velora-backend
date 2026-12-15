@@ -1,0 +1,9 @@
+metric,target,n_cases_all,n_videos_all,n_labelled_cases,labelled_videos,judge_mean_all,rectifier_human_minus_judge,ppi_estimate,committed_ppi_lo,committed_ppi_hi,committed_ppi_excludes_zero,video_ppi_lo,video_ppi_hi,video_ppi_excludes_zero,video_ppi_undefined_resamples,human_only_diff,human_only_lo,human_only_hi,human_only_excludes_zero,human_only_videos,judge_diff_on_labelled,judge_only_lo_video,judge_only_hi_video,conclusion_changes_video_vs_committed
+combined,full minus no_verifier,68,25,20,18,0.0650,-0.0149,0.0502,-0.0086,0.1089,False,-0.0022,0.1008,False,0,0.0910,-0.0052,0.1911,False,18,0.1058,0.0301,0.1062,False
+combined,full minus no_sufficiency_check,68,25,20,18,0.1192,0.0115,0.1307,0.0228,0.2386,True,0.0585,0.2034,True,0,0.1280,0.0269,0.2591,True,18,0.1165,0.0593,0.1771,False
+combined,full minus transcript_only,68,25,20,18,0.3466,0.0144,0.3610,0.2343,0.4877,True,0.2495,0.4711,True,0,0.3531,0.1765,0.5255,True,18,0.3387,0.2371,0.4470,False
+combined,full minus naive_rag,68,25,19,17,0.5412,0.0121,0.5533,0.4462,0.6604,True,0.4532,0.6564,True,0,0.5991,0.4799,0.7128,True,17,0.5870,0.4672,0.6207,False
+pass,full minus no_verifier,68,25,20,18,0.1765,-0.3500,-0.1735,-0.4207,0.0736,False,-0.3951,0.0487,False,0,-0.1500,-0.3158,0.0000,False,18,0.2000,0.0606,0.2958,False
+pass,full minus no_sufficiency_check,68,25,20,18,0.1176,-0.2500,-0.1324,-0.4369,0.1722,False,-0.4422,0.1335,False,0,-0.1500,-0.3636,0.0000,False,18,0.1000,0.0161,0.2131,False
+pass,full minus transcript_only,68,25,20,18,0.3235,-0.1500,0.1735,-0.0787,0.4257,False,-0.0480,0.3801,False,0,0.2000,0.0500,0.3810,True,18,0.3500,0.1972,0.4444,False
+pass,full minus naive_rag,68,25,19,17,0.7059,-0.3158,0.3901,0.0640,0.7162,True,0.0559,0.7419,True,0,0.4737,0.2632,0.7059,True,17,0.7895,0.5769,0.8382,False

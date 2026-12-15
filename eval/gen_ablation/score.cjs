@@ -2,7 +2,7 @@
 'use strict';
 /**
  * Judge v2.4 scoring of the generation-ablation answers (Claude juror only: claude-haiku-4-5-20251001, temperature 0).
- *   node eval/gen_ablation/score.cjs --gen <generation run dir> [--resume <score run dir>] [--limit N]
+ *   node eval/gen_ablation/score.cjs --gen <generation run dir> [--goal <folder under eval/results, default gen_ablation_judge>] [--resume <score run dir>] [--limit N]
  * Without --nuggets there are no nuggets, so nugget recall is not computed and the combined score is claim faithfulness.
  * With --nuggets heldout-68 (the owner-reviewed, frozen set) each judged answer also gets nugget recall, and the combined score is
  * mean(claim faithfulness, nugget recall) with the borderline rule on that mean, as on the development set.
@@ -110,7 +110,7 @@ async function main(argv, { judge = null } = {}) {
   const nuggetDoc = args.nuggets ? require('../judge_v2/nuggets.cjs').loadNuggets({ set: String(args.nuggets) }) : null; // a draft or edited file is refused
   const reuseDir = args.reuse ? path.resolve(String(args.reuse)) : null;
   const reused = new Map(reuseDir ? fs.readdirSync(path.join(reuseDir, 'items')).map((f) => JSON.parse(fs.readFileSync(path.join(reuseDir, 'items', f), 'utf8'))).map((x) => [x.id, x.result]) : []);
-  const run = harness.openRun({ goal: 'gen_ablation_judge', resumeDir: args.resume,
+  const run = harness.openRun({ goal: args.goal ?? 'gen_ablation_judge', resumeDir: args.resume,
     flags: { judgeVersion: J.SETTINGS.version, generationRun: path.basename(genDir), judgedTypes: JUDGED_TYPES,
       nuggets: nuggetDoc ? { set: args.nuggets, status: nuggetDoc.status, contentHash: nuggetDoc.contentHash } : 'none for held-out cases: recall not computed, combined = claim faithfulness',
       reusedFrom: reuseDir ? path.basename(reuseDir) : null, abstainedAnswerScore: 0, pass: J.SETTINGS.scoring.passThreshold, juror: 'claude only (Codex optional, not used)' },

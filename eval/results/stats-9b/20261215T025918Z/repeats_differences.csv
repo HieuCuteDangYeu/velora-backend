@@ -1,0 +1,9 @@
+metric,config,comparison,n_cases,n_videos,pooled_diff,two_level_lo,two_level_hi,two_level_excludes_zero,run1_diff,run1_lo,run1_hi,run1_cluster_p,run2_diff,run2_lo,run2_hi,run2_cluster_p,run3_diff,run3_lo,run3_hi,run3_cluster_p
+combined,no_sufficiency_check,no_sufficiency_check minus full,68,25,-0.1376,-0.1909,-0.0813,True,-0.1192,-0.1771,-0.0593,0.0022,-0.1426,-0.2018,-0.0793,0.0004,-0.1509,-0.2085,-0.0876,0.0009
+combined,no_verifier,no_verifier minus full,68,25,-0.0364,-0.0682,-0.0039,True,-0.0650,-0.1062,-0.0301,0.0029,-0.0143,-0.0431,0.0155,0.3609,-0.0300,-0.0499,-0.0096,0.0153
+nugget_recall,no_sufficiency_check,no_sufficiency_check minus full,68,25,-0.1342,-0.1909,-0.0777,True,-0.1180,-0.1745,-0.0684,0.0001,-0.1368,-0.1991,-0.0758,0.0001,-0.1479,-0.2157,-0.0754,0.0016
+nugget_recall,no_verifier,no_verifier minus full,68,25,-0.0446,-0.0836,-0.0015,True,-0.0409,-0.0771,-0.0040,0.0600,-0.0362,-0.0956,0.0250,0.2606,-0.0567,-0.0923,-0.0211,0.0090
+faithfulness,no_sufficiency_check,no_sufficiency_check minus full,58,25,-0.1034,-0.1795,-0.0212,True,-0.0937,-0.1712,-0.0129,0.0503,-0.1050,-0.1842,-0.0192,0.0410,-0.1115,-0.1908,-0.0260,0.0250
+faithfulness,no_verifier,no_verifier minus full,64,25,-0.0352,-0.0788,-0.0010,True,-0.1104,-0.1902,-0.0456,0.0034,0.0082,0.0006,0.0164,0.0625,-0.0035,-0.0200,0.0148,0.7188
+pass,no_sufficiency_check,no_sufficiency_check minus full,68,25,-0.1471,-0.2269,-0.0647,True,-0.1176,-0.2131,-0.0161,0.0574,-0.1471,-0.2174,-0.0806,0.0020,-0.1765,-0.2712,-0.0794,0.0054
+pass,no_verifier,no_verifier minus full,68,25,-0.1176,-0.2027,-0.0410,True,-0.1765,-0.2958,-0.0606,0.0144,-0.0882,-0.1695,-0.0143,0.0703,-0.0882,-0.1467,-0.0323,0.0312

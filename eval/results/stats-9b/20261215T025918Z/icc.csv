@@ -1,0 +1,14 @@
+quantity,config,n_cases,n_videos,mean_cases_per_video,icc,design_effect,effective_n,msb,msw
+full combined score,full,68,25,2.7200,-0.1304,1.0000,68.0000,0.0307,0.0445
+naive_rag combined score,naive_rag,68,25,2.7200,-0.2110,1.0000,68.0000,0.0582,0.1095
+"full minus naive_rag, combined difference per case",naive_rag,68,25,2.7200,-0.1373,1.0000,68.0000,0.0893,0.1323
+no_verifier combined score,no_verifier,68,25,2.7200,0.1851,1.3184,51.5758,0.0643,0.0399
+"full minus no_verifier, combined difference per case",no_verifier,68,25,2.7200,-0.1629,1.0000,68.0000,0.0322,0.0516
+no_sufficiency_check combined score,no_sufficiency_check,68,25,2.7200,-0.3014,1.0000,68.0000,0.0605,0.1608
+"full minus no_sufficiency_check, combined difference per case",no_sufficiency_check,68,25,2.7200,-0.2846,1.0000,68.0000,0.0708,0.1754
+transcript_only combined score,transcript_only,68,25,2.7200,-0.0329,1.0000,68.0000,0.2126,0.2326
+"full minus transcript_only, combined difference per case",transcript_only,68,25,2.7200,0.0679,1.1169,60.8853,0.2332,0.1949
+no_reranker combined score,no_reranker,68,25,2.7200,-0.1908,1.0000,68.0000,0.0321,0.0564
+"full minus no_reranker, combined difference per case",no_reranker,68,25,2.7200,-0.1875,1.0000,68.0000,0.0089,0.0155
+no_evidence_guardrail combined score,no_evidence_guardrail,68,25,2.7200,-0.1224,1.0000,68.0000,0.0320,0.0452
+"full minus no_evidence_guardrail, combined difference per case",no_evidence_guardrail,68,25,2.7200,-0.2184,1.0000,68.0000,0.0047,0.0092

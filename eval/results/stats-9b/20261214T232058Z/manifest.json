@@ -1,0 +1,101 @@
+{
+  "manifestVersion": 1,
+  "goal": "stats-9b",
+  "status": "complete",
+  "git": {
+    "commit": "a631f8efba3029b0e0e8f0d4c5d0cdbf459e59cc",
+    "branch": "paper/stats-9b",
+    "dirty": false
+  },
+  "flags": {
+    "judge": "judge-v2.4 (scored separately)",
+    "configs": {
+      "full": {},
+      "no_verifier": {
+        "USE_VERIFIER": false
+      },
+      "no_sufficiency_check": {
+        "USE_SUFFICIENCY_CHECK": false
+      }
+    },
+    "defaults": {
+      "USE_RERANKER": true,
+      "USE_SUFFICIENCY_CHECK": true,
+      "USE_VERIFIER": true,
+      "USE_EVIDENCE_GUARDRAIL": true,
+      "USE_SECTION_SUMMARIES": true,
+      "USE_KEYWORD_BRANCH": true,
+      "USE_TAG_BRANCH": true,
+      "USE_VECTOR_BRANCH": true,
+      "USE_FRAME_EVIDENCE": true,
+      "KEYWORD_QUERY_MODE": "all_words",
+      "FUSION_MODE": "rrf",
+      "RRF_K": 60,
+      "CONVEX_WEIGHTS": {
+        "vector": 0.6,
+        "keyword": 0.3,
+        "tag": 0.1
+      },
+      "NAIVE_RAG": false,
+      "NAIVE_TOP_K": 8
+    },
+    "retries": 2,
+    "timeoutMs": 420000,
+    "path": "fixture replay, real workflow and models",
+    "cases": 160,
+    "notRun": {
+      "no_section_summaries": "Goal 2 found section summaries are never read at answer time: USE_SECTION_SUMMARIES only switches section-level transcript search, and serving has it off, so this row would equal full."
+    },
+    "freezeTag": "paper-freeze-20261209",
+    "langfuse": false
+  },
+  "models": {
+    "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+    "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+    "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+    "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+    "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+    "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+    "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+    "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+    "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+    "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+    "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+    "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+    "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+    "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "hostedAnswer": {
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "roles": "ANSWER",
+      "jsonSchema": "true"
+    },
+    "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)"
+  },
+  "prompts": {
+    "aiServiceBuild": "c75847fc3ea7bef6",
+    "productionSettingsSha256": "acbd851d3767e042"
+  },
+  "dataset": {
+    "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/held_out.json",
+    "sha256": "41bb881d17db73c82962691f2934b5ace9ca9ec9b6438dca0907a2402c713278",
+    "rows": null,
+    "version": "v8-held-out"
+  },
+  "startedAt": "2026-12-14T23:20:58.191Z",
+  "endedAt": "2026-12-15T00:51:19.620Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-14T23:20:58.191Z",
+      "endedAt": "2026-12-15T00:51:19.620Z",
+      "commit": "a631f8efba3029b0e0e8f0d4c5d0cdbf459e59cc",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 480,
+    "done": 480,
+    "missing": 0,
+    "errorLogLines": 0
+  }
+}

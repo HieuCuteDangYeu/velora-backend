@@ -1,0 +1,9 @@
+config,metric,conclusion_4b,run1_4b_rule,run2_4b_rule,run3_4b_rule,holds_in_every_run_4b_rule,runs_agreeing_4b_rule,run1_video_level,run2_video_level,run3_video_level,holds_in_every_run_video_level,runs_agreeing_video_level
+no_sufficiency_check,combined,lower,lower,lower,lower,True,3,lower,lower,lower,True,3
+no_sufficiency_check,faithfulness,not different,not different,not different,lower,False,2,not different,not different,lower,False,2
+no_sufficiency_check,nugget_recall,lower,lower,lower,lower,True,3,lower,lower,lower,True,3
+no_sufficiency_check,pass,not different,not different,lower,lower,False,1,not different,lower,lower,False,1
+no_verifier,combined,lower,lower,not different,lower,False,2,lower,not different,lower,False,2
+no_verifier,faithfulness,lower,lower,not different,not different,False,1,lower,not different,not different,False,1
+no_verifier,nugget_recall,not different,not different,not different,lower,False,2,not different,not different,lower,False,2
+no_verifier,pass,lower,lower,not different,not different,False,1,not different,not different,not different,False,0

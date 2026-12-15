@@ -1,0 +1,20 @@
+{
+ "comparisons": 115,
+ "significant_published": 28,
+ "significant_video_level": 27,
+ "significance_changes": 1,
+ "flags": {
+  "The verifier's effect on the combined score is confirmed after human correction": "NOT CONFIRMED (changes the claim)",
+  "The sufficiency check's effect on the combined score is confirmed after human correction": "confirmed",
+  "Removing frame (visual) evidence lowers the combined score by about 0.36": "confirmed",
+  "The borderline Holm p of 0.045 for the verifier and sufficiency-check effects is stable": "stable at the video level, but NOT in every replay (fails for no-verifier)"
+ },
+ "headline": [
+  "28 comparisons significant as published, 27 at the video level; 1 change: pass no_verifier (significant -> not significant)",
+  "The verifier's effect on the combined score is confirmed after human correction: NOT CONFIRMED (changes the claim)",
+  "The sufficiency check's effect on the combined score is confirmed after human correction: confirmed",
+  "Removing frame (visual) evidence lowers the combined score by about 0.36: confirmed",
+  "The borderline Holm p of 0.045 for the verifier and sufficiency-check effects is stable: stable at the video level, but NOT in every replay (fails for no-verifier)"
+ ],
+ "repeat_runs": 3
+}

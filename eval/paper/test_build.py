@@ -128,5 +128,73 @@ class Committed(unittest.TestCase):
             self.assertTrue(v["source"] and v["run"] and v["commit"], k)
 
 
+class GoalTen(unittest.TestCase):
+    """Goals 9A and 9B folded into the build."""
+
+    def test_the_new_runs_are_registered_with_run_time_manifests(self):
+        reg = registry.load()["runs"]
+        new = [k for k in reg if k.startswith(("stats-9a/", "stats-9b/"))]
+        self.assertEqual(len(new), 6)
+        for k in new:
+            self.assertFalse(reg[k]["registry_substitute"], k)
+            self.assertTrue((registry.RESULTS / k / "manifest.json").is_file(), k)
+
+    def test_no_per_item_files_of_the_repeated_replays_are_in_the_repository(self):
+        for k in registry.load()["runs"]:
+            if k.startswith("stats-9b/"):
+                self.assertFalse((registry.RESULTS / k / "items").exists(), k)
+
+    def test_the_baseline_findings_are_the_ones_the_update_compares_with(self):
+        import hashlib
+        import update
+        self.assertEqual(hashlib.sha256(update.BASELINE.read_bytes()).hexdigest(), update.BASELINE_SHA256)
+
+    def test_the_new_tables_and_figures_are_written(self):
+        t = HERE / "out" / "tables"
+        for n in ("T1B_test_videos", "T1B_all_videos", "T3B_differences", "T3C_repeats", "T5B_paired_shifts", "T5C_paired_indexing", "T6C_zero_events", "T8A_cost_model", "T8B_power"):
+            self.assertTrue((t / f"{n}.tex").is_file(), n)
+        for n in ("fig_reranker_per_video", "fig_cost_model"):
+            self.assertTrue((HERE / "out" / "figures" / f"{n}.pdf").is_file(), n)
+
+    def test_labeller_b_is_pending_until_an_export_run_is_registered(self):
+        t4b = (HERE / "out" / "tables" / "T4B_judge_agreement.tex").read_text()
+        self.assertIn("pending", t4b)
+        self.assertNotIn("not measured", t4b)
+
+    def test_findings_no_longer_call_the_reranker_the_only_significant_component(self):
+        f = (HERE / "out" / "FINDINGS.md").read_text()
+        self.assertNotIn("is the only switchable retrieval component whose removal significantly hurts", f)
+        self.assertIn("not the only component with a significant effect", f)
+        self.assertIn("with videos as the unit", f)
+        self.assertIn("never triggered", f)
+
+    def test_the_update_lists_old_and_new_and_paste_ready_sentences(self):
+        u = (HERE / "out" / "PAPER-UPDATE.md").read_text()
+        self.assertIn("## Old -> new", u)
+        self.assertGreaterEqual(u.count("\n| "), 35)
+        for h in ("**Abstract.**", "**Limitations.**", "**Conclusion.**"):
+            self.assertIn(h, u)
+        self.assertEqual(sum(1 for ln in u.splitlines() if ln.startswith("**RQ ")), 6)
+
+    def test_human_human_rows_read_agreement_from_a_registered_export_run(self):
+        import tables_b
+        reg_ = Registry(runs={"stats-9b/ab": {"lastCommit": "abc"}})
+        rows = []
+        for q, _ in tables_b.HH_QUANTITIES:
+            rows.append({"pair": "human A vs human B", "quantity": q, "scope": "all_items", "kappa": "0.61", "kappa_lo": "0.40", "kappa_hi": "0.80", "raw_agreement": "0.82"})
+
+        class FakeRun:
+            rel = "stats-9b/ab"
+
+            def csv(self, fname):
+                return P.Rows(self, fname, rows)
+
+        t = Table("TX", "cap", ["a", "b", "c"], "lcc", reg_, "note")
+        tables_b._human_human_rows(t, {"s9b_ab": FakeRun()})
+        out = t.latex()
+        self.assertIn("0.61 [0.40, 0.80]", out)
+        self.assertNotIn("pending", out)
+
+
 if __name__ == "__main__":
     unittest.main()

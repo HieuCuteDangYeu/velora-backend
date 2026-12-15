@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering\small
+\caption{Retrieval ablation on all 22 videos: paired differences from full with video-level p-values.}
+\label{tab:t1b_all}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{MRR diff [95\% CI]} & \textbf{p, video} & \textbf{p, question} & \textbf{R@5 diff [95\% CI]} & \textbf{p, video} & \textbf{p, question} \\
+\midrule
+\multicolumn{7}{l}{\textit{one reel}} \\
+vector only & 0.008 [-0.013, 0.029] & 1.0000 & 1.0000 & 0.004 [-0.025, 0.032] & 1.0000 & 1.0000 \\
+keyword only & \textbf{-0.075 [-0.110, -0.041]} & 0.0012 & 0.0006 & \textbf{-0.112 [-0.161, -0.062]} & 0.0048 & 0.0002 \\
+no keyword branch & 0.008 [-0.013, 0.029] & 1.0000 & 1.0000 & 0.004 [-0.025, 0.032] & 1.0000 & 1.0000 \\
+no reranker & -0.026 [-0.075, 0.024] & 1.0000 & 0.8911 & -0.004 [-0.047, 0.035] & 1.0000 & 1.0000 \\
+RRF k=10 & 0.022 [0.004, 0.040] & 0.2539 & 0.0195 & 0.017 [0.000, 0.035] & 1.0000 & 1.0000 \\
+RRF k=100 & 0.001 [-0.001, 0.003] & 1.0000 & 1.0000 & 0.008 [0.000, 0.020] & 1.0000 & 1.0000 \\
+\multicolumn{7}{l}{\textit{four reels}} \\
+vector only & 0.033 [0.012, 0.051] & 0.0504 & 0.0560 & 0.045 [0.016, 0.076] & 0.1172 & 0.2164 \\
+keyword only & \textbf{-0.111 [-0.145, -0.076]} & 0.0012 & 0.0006 & \textbf{-0.169 [-0.221, -0.114]} & 0.0018 & 0.0000 \\
+no keyword branch & 0.033 [0.012, 0.051] & 0.0504 & 0.0560 & 0.045 [0.016, 0.076] & 0.1172 & 0.2164 \\
+no reranker & -0.048 [-0.089, -0.005] & 0.0816 & 0.0560 & -0.025 [-0.060, 0.012] & 0.5898 & 0.7895 \\
+RRF k=10 & \textbf{0.045 [0.023, 0.062]} & 0.0110 & 0.0025 & 0.025 [0.000, 0.052] & 0.4453 & 0.7895 \\
+RRF k=100 & 0.001 [-0.008, 0.008] & 0.9204 & 0.9203 & -0.004 [-0.016, 0.009] & 1.0000 & 1.0000 \\
+\multicolumn{7}{l}{\textit{whole index}} \\
+vector only & -0.023 [-0.064, 0.014] & 1.0000 & 0.4664 & -0.004 [-0.057, 0.047] & 1.0000 & 1.0000 \\
+keyword only & \textbf{-0.254 [-0.318, -0.194]} & 0.0006 & 0.0006 & \textbf{-0.335 [-0.412, -0.258]} & 0.0006 & 0.0000 \\
+no keyword branch & -0.023 [-0.064, 0.014] & 1.0000 & 0.4664 & -0.004 [-0.057, 0.047] & 1.0000 & 1.0000 \\
+no reranker & -0.077 [-0.134, -0.020] & 0.0985 & 0.0040 & -0.066 [-0.104, -0.025] & 0.0537 & 0.0261 \\
+RRF k=10 & 0.004 [-0.024, 0.033] & 1.0000 & 0.7320 & 0.004 [-0.024, 0.035] & 1.0000 & 1.0000 \\
+RRF k=100 & -0.008 [-0.023, 0.007] & 1.0000 & 0.5945 & -0.004 [-0.022, 0.013] & 1.0000 & 1.0000 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright 242 questions on 22 videos per scope. Paired difference, configuration minus full (RRF k=60 + reranker), with the 95\% interval resampled by video (the interval of \texttt{comparisons.csv}). \emph{p, video}: sign-flip permutation test that flips the sign of each whole video's paired difference (exact for at most 16 videos with a non-zero difference, 10\,000 Monte Carlo draws otherwise), Holm-adjusted within population, scope and metric. \emph{p, question}: the Holm-adjusted p of the original question-level test (McNemar for R@5, sign-flip for reciprocal rank), which treats questions as independent. \textbf{Bold}: significant at the video level (Holm $p<0.05$). The tuned convex fusion is not shown: its weights were chosen on 13 of these 22 videos, so it is compared on the 9 test videos only. Source: stats-9a \texttt{cluster\_comparisons.csv}.\par}
+\end{table*}

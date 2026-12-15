@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\caption{Generation ablation: differences from full, video-level tests, human correction and repeated replays.}
+\label{tab:t3b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration} & \textbf{Combined diff [95\% CI, videos]} & \textbf{Holm p, question} & \textbf{Holm p, video} & \textbf{Corrected diff (PPI) [95\% CI, videos]} & \textbf{Human-only diff [95\% CI, videos]} & \textbf{Three replays: pooled diff [two-level CI]} & \textbf{Replays (of 3) lower, 4b rule} \\
+\midrule
+naive RAG & \textbf{-0.541 [-0.621, -0.467]} & 0.0006 & 0.0006 & -0.553 [-0.656, -0.453] & -0.599 [-0.713, -0.480] & \textit{not replayed} & \textit{not replayed} \\
+transcript only & \textbf{-0.347 [-0.443, -0.236]} & 0.0006 & 0.0006 & -0.361 [-0.471, -0.249] & -0.353 [-0.525, -0.176] & \textit{not replayed} & \textit{not replayed} \\
+no sufficiency check & \textbf{-0.119 [-0.175, -0.056]} & 0.0452 & 0.0068 & -0.131 [-0.203, -0.059] & -0.128 [-0.259, -0.027] & \textbf{-0.138 [-0.191, -0.081]} & 3 \\
+no verifier & \textbf{-0.065 [-0.106, -0.030]} & 0.0452 & 0.0068 & -0.050 [-0.101, 0.002] & -0.091 [-0.191, 0.005] & \textbf{-0.036 [-0.068, -0.004]} & 2 \\
+no evidence guardrail & -0.001 [-0.018, 0.018] & 1.0000 & 1.0000 & \textit{not labelled} & \textit{not labelled} & \textit{not replayed} & \textit{not replayed} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Differences are configuration minus full, combined score, 68 held-out content cases (25 videos). Combined diff and the Holm p-values come from stats-9b \texttt{cluster\_comparisons.csv}: the interval resamples videos; \emph{Holm p, question} is the original question-level test, \emph{Holm p, video} the sign-flip test over whole videos; \textbf{bold}: significant at the video level. Corrected diff: prediction-powered estimate (the judge's difference on all 68 cases plus the mean human-minus-judge difference on the cases labelled by one labeller), with the interval from resampling the 25 videos of the population (labelled cases come with their video) instead of the normal approximation of the earlier table; the evidence-guardrail configuration was not labelled. Human-only diff: paired difference on the labelled cases alone (20 cases, 18 videos). Three replays: full, no sufficiency check and no verifier were replayed three times on the same frozen fixtures (run 1 is the Goal 4b run) and judged by Judge v2.4; the pooled difference averages the three runs and its interval resamples videos, then runs inside each drawn video. The last column counts the runs in which the case-level test of Goal 4b (Holm over six configurations) again finds the configuration lower than full. Sources: stats-9b \texttt{cluster\_comparisons.csv, ppi\_video.csv, repeats\_differences.csv, repeats\_conclusions.csv}.\par}
+\end{table*}

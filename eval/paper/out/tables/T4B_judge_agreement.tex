@@ -15,7 +15,10 @@ acceptable (yes/no) vs judge pass & 0.57 [0.38, 0.74] & 0.79 \\
 human-derived pass vs judge pass & 0.79 [0.61, 0.94] & 0.90 \\
 claim supported, 429 claims & 0.78 [0.65, 0.90] & 0.92 \\
 key point present, 692 key points & 0.85 [0.78, 0.90] & 0.88 \\
-Human A vs human B & \textit{not measured} & \textit{not measured} \\
+A vs B: acceptable (yes/no) & \textit{pending} & \textit{pending} \\
+A vs B: human-derived pass & \textit{pending} & \textit{pending} \\
+A vs B: claim supported & \textit{pending} & \textit{pending} \\
+A vs B: key point present, weighted & \textit{pending} & \textit{pending} \\
 \midrule
 \multicolumn{3}{l}{\textit{Scores and ranking of the five configurations}} \\
 Spearman $\rho$, combined score, human vs judge & 0.92 [0.82, 0.98] & \textit{--} \\
@@ -33,5 +36,5 @@ full minus naive rag: corrected & \textbf{0.39 [0.06, 0.72]} & 0.71 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-{\footnotesize\raggedright Labeller A (the author) labelled 99 of 100 answers (20 cases, five configurations each); the second labeller was not run, so human--human agreement is not measured. Cohen's $\kappa$ (linearly weighted for the three-level key points); intervals resample whole cases. Judge pass is combined $\geq0.7$. The Claude--GPT juror row is a different data set (the 100 development cases) and has no interval. Corrected pass difference: the judge's difference on all 68 cases plus the mean human-minus-judge difference on labelled cases (prediction-powered inference). Sources: human-calibration, judge-v2-jury.\par}
+{\footnotesize\raggedright Labeller A (the author) labelled 99 of 100 answers (20 cases, five configurations each). A second labeller (B) has not labelled yet: the packet of 30 of A's answers, drawn by configuration and by A's pass or fail, is built, and the A--B rows read \textit{pending} until B's export is analysed (stats-9b). Cohen's $\kappa$ (linearly weighted for the three-level key points); intervals resample whole cases. Judge pass is combined $\geq0.7$. The Claude--GPT juror row is a different data set (the 100 development cases) and has no interval. Corrected pass difference: the judge's difference on all 68 cases plus the mean human-minus-judge difference on labelled cases (prediction-powered inference). Sources: human-calibration, judge-v2-jury.\par}
 \end{table}

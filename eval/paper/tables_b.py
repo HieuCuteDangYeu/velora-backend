@@ -46,11 +46,30 @@ def t4a_noise(reg, runs) -> Table:
     return t
 
 
+HH_QUANTITIES = [("answer acceptable (yes/no)", "A vs B: acceptable (yes/no)"), ("pass derived from human scores (combined >= 0.7)", "A vs B: human-derived pass"),
+                 ("claim support (supported / not supported)", "A vs B: claim supported"), ("key point presence, linear-weighted (absent < partial < present)", "A vs B: key point present, weighted")]
+
+
+def _human_human_rows(t, runs) -> None:
+    """Human A against human B: pending until labeller B's export has been analysed (stats-9b run-b) and that run is registered."""
+    ab = runs.get("s9b_ab")
+    if ab is None:
+        pend = f"{runs['s9b'].rel}/packet_sample.json (the 30-answer packet for labeller B exists; B's export does not)"
+        runs["s9b"].json("packet_sample.json")
+        for q, label in HH_QUANTITIES:
+            t.add_row("hh" + label[7:12], [Lab(label), NA("pending", pend), NA("pending", pend)])
+    else:
+        agb = ab.csv("agreement_AB.csv")
+        for q, label in HH_QUANTITIES:
+            r = agb.one(pair="human A vs human B", quantity=q, scope="all_items")
+            t.add_row("hh" + label[7:12], [Lab(label), CI(r.n("kappa"), r.n("kappa_lo", 2), r.n("kappa_hi", 2), digits=2), r.n("raw_agreement", 2, True)])
+
+
 def t4b_agreement(reg, runs) -> Table:
     h, jury = runs["human"], runs["jury"]
     ag, sc, rk, ppi = h.csv("agreement.csv"), h.csv("scores_by_config.csv"), h.csv("ranking.csv"), h.csv("ppi.csv")
     cols = ["Comparison", "Estimate [95\\% CI]", "Raw agreement, or the judge's own value"]
-    note = (r"Labeller A (the author) labelled 99 of 100 answers (20 cases, five configurations each); the second labeller was not run, so human--human agreement is not measured. "
+    note = (r"Labeller A (the author) labelled 99 of 100 answers (20 cases, five configurations each). A second labeller (B) has not labelled yet: the packet of 30 of A's answers, drawn by configuration and by A's pass or fail, is built, and the A--B rows read \textit{pending} until B's export is analysed (stats-9b). "
             r"Cohen's $\kappa$ (linearly weighted for the three-level key points); intervals resample whole cases. Judge pass is combined $\geq0.7$. "
             r"The Claude--GPT juror row is a different data set (the 100 development cases) and has no interval. Corrected pass difference: "
             r"the judge's difference on all 68 cases plus the mean human-minus-judge difference on labelled cases (prediction-powered inference). "
@@ -69,7 +88,7 @@ def t4b_agreement(reg, runs) -> Table:
                      ("nugget presence (absent < partial < present)", "key point present, 692 key points")):
         r = ag.one(pair="human A vs judge", quantity=q, scope="all_items")
         t.add_row(label[:14], [Lab(label), CI(r.n("kappa"), r.n("kappa_lo", 2), r.n("kappa_hi", 2), digits=2), r.n("raw_agreement", 2, True)])
-    t.add_row("hh", [Lab("Human A vs human B"), NA("not measured", h.rel + "/agreement.csv has no A-B row (one labeller)"), NA("not measured", h.rel + "/agreement.csv has no A-B row")])
+    _human_human_rows(t, runs)
     t.rule()
     t.span("Scores and ranking of the five configurations")
     all_ = sc.one(human="A", config="all configs")
@@ -113,7 +132,9 @@ def t5_freshness(reg, runs) -> Table:
             r"p50 interval: bootstrap 95\% (10\,000 resamples); success rate: indexed attempts over attempts with a Wilson 95\% interval; failed attempts count and are never dropped. "
             r"'Before' is the first Goal 5 run (build before the fix); 'after' is the first attempt on the deployed fixed build (Goal 5b), one upload at a time. "
             r"Attempts per row are in the Indexed column's source; the talks group gained videos after the fix, so only the 'same videos' row is a like-for-like pair. "
-            r"Source: streaming 5b \texttt{table\_before\_after.csv} (its before rows are the first run's).")
+            r"The final-build block repeats the 'after' rows for the two 5c arms (Groq, then Cloudflare; the timing of the one reel interrupted in each arm is in the run's \texttt{excluding-interrupted-reel} tables); "
+            r"paired shifts between arms and the exact McNemar tests for indexing are in T5B and T5C. "
+            r"Source: streaming 5b, 5c-groq and 5c-cloudflare \texttt{table\_before\_after.csv} (the 5b before rows are the first run's).")
     t = Table("T5", "Time to playable and searchable, before and after the fix, by video length.", cols, "llccccc", reg, note, wide=True)
     series = [("before fix (Goal 5 first run)", "before"), ("after fix, same videos as before only", "after, same videos")]
     for g in GROUPS:
@@ -127,6 +148,23 @@ def t5_freshness(reg, runs) -> Table:
             t.add_row(f"{g[:6]}.{label[:6]}", [Lab(g), Lab(label), succ,
                                                _ci_or_na(r, "playable_p50_s", "playable_p50_ci_lo", "playable_p50_ci_hi"), r.n("playable_p95_s", 1),
                                                _ci_or_na(r, "searchable_p50_s", "searchable_p50_ci_lo", "searchable_p50_ci_hi"), sp95])
+    # final build (Goal 5c): both transcription arms, the same series as the 5b rows
+    t.rule()
+    t.span("Final build (Goal 5c), the two arms run one after the other: Groq, then Cloudflare")
+    for rk, arm in (("stream_5c_groq", "Groq"), ("stream_5c_cf", "Cloudflare")):
+        run = runs[rk]
+        ftab = run.csv("table_before_after.csv")
+        for g in GROUPS:
+            for s_, label in [("after fix, same videos as before only", f"final, {arm}, same videos")] + ([("after fix, first attempt per video", f"final, {arm}, all videos")] if g == "15-60 min talks" else []):
+                r = ftab.one(group=g, series=s_)
+                k, n = r.n("indexed", 0), r.n("attempts", 0)
+                w = wilson_interval(int(k.value), int(n.value))
+                how = f"wilson_interval({k.src}, {n.src})"
+                succ = CI(derived(k.value / n.value, how, run.rel, 2, True), derived(w["lo"], how + " lo", run.rel, 2, True), derived(w["hi"], how + " hi", run.rel, 2, True), digits=2, ci_digits=2)
+                sp95 = r.n("searchable_p95_s", 1) if r.has("searchable_p95_s") else r.na("none indexed", "searchable_p95_s")
+                t.add_row(f"{rk[-4:]}.{g[:6]}.{label[-10:]}", [Lab(g), Lab(label), succ,
+                                                           _ci_or_na(r, "playable_p50_s", "playable_p50_ci_lo", "playable_p50_ci_hi"), r.n("playable_p95_s", 1),
+                                                           _ci_or_na(r, "searchable_p50_s", "searchable_p50_ci_lo", "searchable_p50_ci_hi"), sp95])
     return t
 
 

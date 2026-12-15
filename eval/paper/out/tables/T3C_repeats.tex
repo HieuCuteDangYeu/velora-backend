@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\caption{Repeated replays: run-to-run variation of the combined score.}
+\label{tab:t3c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration} & \textbf{Run 1 (4b)} & \textbf{Run 2} & \textbf{Run 3} & \textbf{SD of run means} & \textbf{Per-item SD, mean} & \textbf{Per-item SD, RMS} & \textbf{Mean of runs [two-level 95\% CI]} \\
+\midrule
+full & 0.843 & 0.839 & 0.846 & 0.0036 & 0.056 & 0.135 & 0.843 [0.797, 0.884] \\
+no sufficiency check & 0.724 & 0.696 & 0.695 & 0.0166 & 0.042 & 0.095 & 0.705 [0.657, 0.756] \\
+no verifier & 0.778 & 0.825 & 0.816 & 0.0245 & 0.093 & 0.147 & 0.806 [0.758, 0.849] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Combined score, 68 held-out content cases, mean per run. Run 1 is the Goal 4b replay; runs 2 and 3 replay the same frozen fixtures with the same production model settings, one request at a time, and are judged by Judge v2.4 as in 4b. Run 2: 480 of 480 requests answered (complete), 480 of 480 judgements (complete). Run 3: 480 of 480 answered (complete), 480 of 480 judged (complete). SD of run means: standard deviation of the three run means (two degrees of freedom: a size, not a precise value). Per-item SD: standard deviation of an item's score across the three runs, averaged over items (mean) and as root mean square. The interval resamples the 25 videos, then the runs inside each drawn video. Sources: stats-9b \texttt{repeats\_per\_config.csv}, the run summaries and manifests of runs 2 and 3.\par}
+\end{table*}

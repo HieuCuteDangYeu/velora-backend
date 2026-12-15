@@ -162,4 +162,59 @@ def fig_hls(runs, reg, outdir: Path, meta: dict) -> None:
     meta["fig_hls_seek"] = {"source": f"{run.rel}/hls_seek.json rows[].offset, summary.offsetSeconds", "n": n, "segment_seconds": seg}
 
 
-ALL = [fig_cdf, fig_stage_shares, fig_generation, fig_judge_noise, fig_hls]
+def fig_reranker_per_video(runs, reg, outdir: Path, meta: dict) -> None:
+    run = runs["s9a"]
+    rows = run.csv("per_video_differences.csv").rows
+    per: dict[str, dict[str, float]] = {}
+    for r in rows:
+        if r["population"] == "all-pool-videos" and r["config"] == "no_reranker" and r["metric"] == "mrr" and r["counted"] == "True":
+            per.setdefault(r["video"], {})[r["scope"]] = float(r["mean_diff"])
+    scopes = [("reel", "one reel", "*", "black"), ("mixed:4", "four reels", "square", "gray!70"), ("whole", "whole index", "triangle*", "black")]
+    vids = sorted((v for v in per if all(sc in per[v] for sc, *_ in scopes)), key=lambda v: (per[v]["reel"], v))
+    if len(vids) != 22:
+        raise BuildError(f"the per-video reranker figure expects 22 videos, found {len(vids)}")
+    plots = []
+    for sc, label, mark, col in scopes:
+        pts = [(per[v][sc], i) for i, v in enumerate(vids)]
+        fill = "mark options={fill=white}," if sc == "mixed:4" else ""
+        plots.append(rf"\addplot[only marks,mark={mark},mark size=1.8pt,{col},{fill}] coordinates {{{_coords(pts)}}}; \addlegendentry{{{label}}}")
+    ytick = ",".join(str(i) for i in range(len(vids)))
+    body = rf"""\begin{{tikzpicture}}\begin{{axis}}[width={W},height=3.9in,xlabel={{MRR without the reranker minus full, per video}},ylabel={{22 videos, sorted by the one-reel effect}},ytick={{{ytick}}},yticklabels={{{",".join(str(i + 1) for i in range(len(vids)))}}},y dir=reverse,yticklabel style={{font=\tiny}},ymin=-0.8,ymax={len(vids) - 0.2},grid=both,grid style={{gray!25}},legend style={{at={{(0.5,-0.11)}},anchor=north,legend columns=3}},extra x ticks={{0}},extra x tick style={{grid=major,grid style={{black,thick}}}},extra x tick labels={{}}]
+{chr(10).join(plots)}
+\end{{axis}}\end{{tikzpicture}}"""
+    compile_tikz("fig_reranker_per_video", body, outdir)
+    meta["fig_reranker_per_video"] = {"source": f"{run.rel}/per_video_differences.csv (population all-pool-videos, config no_reranker, metric mrr, mean_diff)", "videos_in_order": vids,
+                                      "note": "negative = lower without the reranker; videos sorted by the one-reel difference, ascending"}
+
+
+def fig_cost_model(runs, reg, outdir: Path, meta: dict) -> None:
+    run = runs["s9a"]
+    res = run.csv("cost_residuals.csv").rows
+    cm = run.csv("cost_model.csv")
+    scope = "pooled (5b + both final arms)"
+    pts: dict[str, list] = {}
+    for r in res:
+        if r["metric"] == "searchable_s" and r["scope"] == scope and r["method"] == "OLS":
+            pts.setdefault(r["run"], []).append((float(r["duration_s"]) / 60.0, float(r["observed_s"])))
+    ols, ts = cm.one(metric="searchable_s", scope=scope, method="OLS"), cm.one(metric="searchable_s", scope=scope, method="Theil-Sen")
+    a, b = float(ols.raw("fixed_overhead_a_s")), float(ols.raw("seconds_per_video_minute_b"))
+    a2, b2 = float(ts.raw("fixed_overhead_a_s")), float(ts.raw("seconds_per_video_minute_b"))
+    marks = {"5b": ("o", "black", "5b (first fix build)"), "5c-groq": ("square*", "gray!60", "5c Groq"), "5c-cloudflare": ("triangle*", "black", "5c Cloudflare")}
+    plots = []
+    for k in ("5b", "5c-groq", "5c-cloudflare"):
+        if k not in pts:
+            raise BuildError(f"cost-model residuals have no run {k}")
+        m, col, label = marks[k]
+        plots.append(rf"\addplot[only marks,mark={m},mark size=1.6pt,{col}] coordinates {{{_coords(sorted(pts[k]))}}}; \addlegendentry{{{label}}}")
+    xmax = 62
+    plots.append(rf"\addplot[black,thick,domain=0:{xmax}] {{{a:.4f}+{b:.4f}*x}}; \addlegendentry{{OLS: {a:.0f} s + {b:.1f} s per minute}}")
+    plots.append(rf"\addplot[black,dashed,thick,domain=0:{xmax}] {{{a2:.4f}+{b2:.4f}*x}}; \addlegendentry{{Theil--Sen}}")
+    body = rf"""\begin{{tikzpicture}}\begin{{axis}}[width={W},height=2.6in,xlabel={{video length (minutes)}},ylabel={{seconds from upload to searchable}},xmin=0,xmax={xmax},ymin=0,grid=both,grid style={{gray!25}},legend pos=north west,legend cell align=left]
+{chr(10).join(plots)}
+\end{{axis}}\end{{tikzpicture}}"""
+    compile_tikz("fig_cost_model", body, outdir)
+    meta["fig_cost_model"] = {"source": [f"{run.rel}/cost_residuals.csv (searchable_s, pooled, OLS)", f"{run.rel}/cost_model.csv (OLS and Theil-Sen, pooled)"],
+                              "attempts": {k: len(v) for k, v in pts.items()}, "line_ols": {"a_s": a, "b_s_per_minute": b}, "line_theil_sen": {"a_s": a2, "b_s_per_minute": b2}}
+
+
+ALL = [fig_cdf, fig_stage_shares, fig_generation, fig_judge_noise, fig_hls, fig_reranker_per_video, fig_cost_model]

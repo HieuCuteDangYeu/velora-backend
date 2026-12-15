@@ -24,7 +24,8 @@ GEN_CONFIGS = [
 
 def t1_retrieval(reg: P.Registry, runs: dict) -> Table:
     b, a = runs["retrieval_b"], runs["retrieval_a"]
-    tab, cmp_ = b.csv("table.csv"), b.csv("comparisons.csv")
+    tab, cmp_ = b.csv("table.csv"), runs["s9a"].csv("cluster_comparisons.csv")
+    b.csv("comparisons.csv")  # the question-level tests; their video-level counterparts (9A) decide the bold below
     cols = ["Configuration"] + [f"{s[1]} {m}" for s in SCOPES for m in ("MRR", "R@5")]
     # the keyword-branch fact for the note comes from run a
     kw = a.json("analysis.json")["branch_coverage"]["keyword"]
@@ -38,7 +39,7 @@ def t1_retrieval(reg: P.Registry, runs: dict) -> Table:
     first = tab.one(config="full", scope="reel", population="test")
     n_q = first.n("n_questions", 0); n_v = first.n("n_videos", 0)
     note = (f"Test videos only ({use(reg, 'T1.n_videos', n_v)} videos, {use(reg, 'T1.n_questions', n_q)} questions per scope); "
-            r"value [95\% CI, resampled by video]. \textbf{Bold}: significantly different from full (Holm-adjusted $p<0.05$: McNemar for R@5, sign-flip for reciprocal rank). "
+            r"value [95\% CI, resampled by video]. \textbf{Bold}: significantly different from full with videos as the unit (video-level sign-flip test, Holm-adjusted $p<0.05$; the question-level p-values and the video-level ones for every comparison are in T1b). "
             r"$^\dagger$ ranks every pool exactly like full, so there is nothing to test. "
             rf"Run b ({esc(b.rel)}) sends the whole question and runs the keyword branch in \texttt{{{esc(mode_b)}}} mode, which is not today's default (\texttt{{{esc(mode_a)}}}). "
             rf"In run a ({esc(a.rel)}), which sends the production planner queries under \texttt{{{esc(mode_a)}}}, the keyword branch returned "
@@ -53,7 +54,7 @@ def t1_retrieval(reg: P.Registry, runs: dict) -> Table:
                 sig = False
                 if cfg != "full":
                     c = cmp_.where(population="test", scope=scope, config=cfg, metric=metric)
-                    sig = bool(c) and c[0].raw("significant") == "True"
+                    sig = bool(c) and c[0].raw("cluster_significant") == "True"
                 cells.append(row.ci(col, f"{col}_lo", f"{col}_hi", bold=sig))
         t.add_row(cfg, cells)
     return t
@@ -88,11 +89,12 @@ def t2_temporal(reg: P.Registry, runs: dict) -> Table:
 
 def t3_generation(reg: P.Registry, runs: dict) -> Table:
     g, h = runs["gen"], runs["human"]
-    tab, cmp_, ppi = g.csv("table.csv"), g.csv("comparisons.csv"), h.csv("ppi.csv")
+    tab, cmp_, ppi = g.csv("table.csv"), runs["s9b"].csv("cluster_comparisons.csv"), h.csv("ppi.csv")
+    g.csv("comparisons.csv")  # the question-level tests; the video-level ones (9B) decide the bold below
     cols = ["Configuration", "Combined", "PPI-corrected combined", "Nugget recall", "Claim faithfulness", "False abstention (68)",
             "Abstention recall (24)", "Pass@0.7 (judge threshold, see T4)"]
     note = (r"68 judged held-out content cases (25 videos); 24 ABSTENTION cases for abstention recall. Value [95\% CI, resampled by video]; \textbf{bold}: "
-            r"significantly different from full (Holm-adjusted $p<0.05$, \texttt{comparisons.csv}). Combined is the mean of claim faithfulness and nugget recall (primary). "
+            r"significantly different from full with videos as the unit (video-level sign-flip test, Holm-adjusted $p<0.05$, stats-9b \texttt{cluster\_comparisons.csv}; the question-level p-values are in T3B). Combined is the mean of claim faithfulness and nugget recall (primary). "
             r"PPI-corrected combined: the judge's mean over all 68 cases plus the mean human-minus-judge difference on the cases labelled by one labeller (the author; "
             r"20 cases per configuration, 19 for naive RAG), with the prediction-powered interval clipped to [0,1]; the evidence-guardrail configuration was not labelled. "
             r"Claim faithfulness is over answered cases only (see source for n). False abstention and abstention recall: Wilson intervals computed in the build. "
@@ -105,7 +107,7 @@ def t3_generation(reg: P.Registry, runs: dict) -> Table:
             if cfg == "full":
                 return False
             c = cmp_.where(population=pop, metric=metric, config=cfg)
-            return bool(c) and c[0].raw("significant") == "True"
+            return bool(c) and c[0].raw("cluster_significant") == "True"
 
         def wil(kcol, ncol):
             k, n = r.n(kcol, 0), r.n(ncol, 0)

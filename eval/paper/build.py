@@ -28,6 +28,8 @@ import registry  # noqa: E402
 import tables_a as TA  # noqa: E402
 import tables_b as TB  # noqa: E402
 import tables_c as TC  # noqa: E402
+import tables_d as TD  # noqa: E402
+import update  # noqa: E402
 from paperlib import BuildError  # noqa: E402
 
 RUN_KEYS = {
@@ -38,12 +40,17 @@ RUN_KEYS = {
     "stream_5c_fault": "streaming/20261212T0924Z-5c-fault", "stream_5c_groq": "streaming/20261212T1437Z-5c-groq",
     "stream_5c_cf": "streaming/20261212T2046Z-5c-cloudflare", "stream_5c_tr": "streaming/20261212T1000Z-5c-transcription",
     "tr_retrieval": "transcription/20261213T0710Z-retrieval",
+    "s9a": "stats-9a/20261214T224126Z", "s9b": "stats-9b/20261215T025918Z",
+    "s9b_g2": "stats-9b/20261214T232058Z", "s9b_g3": "stats-9b/20261215T005125Z",
+    "s9b_s2": "stats-9b/20261215T005154Z", "s9b_s3": "stats-9b/20261215T021611Z",
 }
-TABLES = [("T1_retrieval", TA.t1_retrieval), ("T2_temporal", TA.t2_temporal), ("T3_generation", TA.t3_generation),
+TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), ("T1B_all_videos", TD.t1b_all), ("T2_temporal", TA.t2_temporal),
+          ("T3_generation", TA.t3_generation), ("T3B_differences", TD.t3b_differences), ("T3C_repeats", TD.t3c_repeats),
           ("T4A_judge_noise", TB.t4a_noise), ("T4B_judge_agreement", TB.t4b_agreement), ("T5_freshness", TB.t5_freshness),
-          ("T6A_faults", TB.t6_faults), ("T6B_probes", TB.t6_probes), ("T7A_segments", TC.t7a_segments),
+          ("T5B_paired_shifts", TD.t5b_paired_shifts), ("T5C_paired_indexing", TD.t5c_mcnemar),
+          ("T6A_faults", TB.t6_faults), ("T6B_probes", TB.t6_probes), ("T6C_zero_events", TD.t6c_zero_events), ("T7A_segments", TC.t7a_segments),
           ("T7B_freshness_by_provider", TC.t7b_freshness), ("T7C_retrieval_by_provider", TC.t7c_retrieval),
-          ("T7D_accuracy", TC.t7d_accuracy), ("T7E_failure_modes", TC.t7e_failures)]
+          ("T7D_accuracy", TC.t7d_accuracy), ("T7E_failure_modes", TC.t7e_failures), ("T8A_cost_model", TD.t8a_cost), ("T8B_power", TD.t8b_power)]
 
 PREVIEW = r"""\documentclass[10pt]{article}
 \usepackage[T1]{fontenc}\usepackage{booktabs}\usepackage{graphicx}\usepackage[margin=0.7in,landscape]{geometry}
@@ -68,6 +75,10 @@ def build(out: Path, freeze: bool = True) -> dict:
     regs = {**S["runs"], **{"doc:" + k: v for k, v in S["documents"].items()}}
     reg = P.Registry(runs=regs)
     runs = {k: P.Run(v, regs) for k, v in RUN_KEYS.items()}
+    # an A-B agreement run (stats-9b run-b) is read only if one is registered; until labeller B has exported, T4B says "pending"
+    ab = sorted(k for k in S["runs"] if k.startswith("stats-9b/") and (registry.RESULTS / k / "agreement_AB.csv").is_file())
+    if ab:
+        runs["s9b_ab"] = P.Run(ab[-1], regs)
     docs = {"nov": P.Doc("docs/rag-diverse-benchmark-2026-11-19.md", regs), "env": P.Doc(".env.example", regs)}
     if out.exists():
         shutil.rmtree(out)
@@ -88,6 +99,7 @@ def build(out: Path, freeze: bool = True) -> dict:
 
     md = findings.build_findings(reg, runs, docs)
     write(out / "FINDINGS.md", md)
+    write(out / "PAPER-UPDATE.md", update.build_update(reg, runs, docs))
 
     # preview: every table and figure in one compiled document (proves the LaTeX is valid)
     prev = PREVIEW.replace("%TABLES%", "\n".join(f"\\paragraph{{{n.split('_')[0]}}}\\input{{tables/{n}}}" for n in tex_names)).replace(

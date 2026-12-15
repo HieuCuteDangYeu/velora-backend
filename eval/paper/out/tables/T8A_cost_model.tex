@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering\small
+\caption{Cost model for time to playable and searchable: fixed overhead and seconds per video minute.}
+\label{tab:t8a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Time} & \textbf{Fit on} & \textbf{Method} & \textbf{Attempts} & \textbf{Fixed overhead $a$ (s) [95\% CI]} & \textbf{Seconds per video minute $b$ [95\% CI]} & \textbf{$R^2$ [95\% CI]} \\
+\midrule
+searchable & pooled (5b + both final arms) & OLS & 92 & 91.7 [27.7, 158.8] & 27.6 [20.2, 34.4] & 0.75 [0.63, 0.88] \\
+searchable & pooled (5b + both final arms) & Theil-Sen & 92 & 104.8 [75.7, 141.0] & 27.8 [16.5, 32.5] & 0.75 [0.58, 0.87] \\
+searchable & 5b & OLS & 31 & 88.5 [5.2, 191.3] & 34.9 [25.5, 42.5] & 0.83 [0.67, 0.95] \\
+searchable & 5b & Theil-Sen & 31 & 90.5 [47.4, 117.9] & 31.4 [24.6, 41.8] & 0.82 [0.64, 0.94] \\
+searchable & 5c-groq & OLS & 32 & 109.1 [42.4, 183.9] & 23.9 [15.5, 30.7] & 0.75 [0.62, 0.91] \\
+searchable & 5c-groq & Theil-Sen & 32 & 107.5 [77.2, 183.9] & 27.3 [12.5, 32.3] & 0.72 [0.49, 0.91] \\
+searchable & 5c-cloudflare & OLS & 29 & 101.5 [42.3, 147.8] & 22.2 [14.9, 30.5] & 0.76 [0.68, 0.92] \\
+searchable & 5c-cloudflare & Theil-Sen & 29 & 126.7 [52.8, 148.5] & 18.8 [14.6, 30.5] & 0.74 [0.59, 0.91] \\
+playable & pooled (5b + both final arms) & OLS & 92 & -4.9 [-54.0, 46.8] & 13.6 [6.9, 19.7] & 0.58 [0.35, 0.85] \\
+playable & pooled (5b + both final arms) & Theil-Sen & 92 & 8.9 [-17.3, 35.3] & 15.4 [3.8, 19.4] & 0.55 [0.12, 0.84] \\
+playable & 5b & OLS & 31 & -11.7 [-68.6, 54.4] & 14.8 [6.2, 21.7] & 0.61 [0.35, 0.91] \\
+playable & 5b & Theil-Sen & 31 & -2.5 [-18.6, 34.7] & 17.3 [4.5, 19.8] & 0.58 [-0.00, 0.89] \\
+playable & 5c-groq & OLS & 32 & -4.6 [-57.7, 55.5] & 13.9 [6.7, 19.8] & 0.59 [0.32, 0.86] \\
+playable & 5c-groq & Theil-Sen & 32 & 4.9 [-16.9, 37.8] & 17.5 [3.8, 19.9] & 0.50 [0.06, 0.86] \\
+playable & 5c-cloudflare & OLS & 29 & 12.6 [-36.9, 51.6] & 11.1 [4.4, 18.7] & 0.51 [0.31, 0.87] \\
+playable & 5c-cloudflare & Theil-Sen & 29 & 12.3 [-18.4, 33.1] & 13.7 [3.4, 18.7] & 0.46 [-0.15, 0.85] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Model: time from upload $= a + b \times$ video length in minutes, one row per attempt of the final-build runs. \emph{Searchable}: first probe tick at which readers see the reel; \emph{playable}: media-completion event. Pooled: 5b and both 5c arms (92 attempts of 33 videos). OLS and Theil--Sen fits; intervals bootstrap over videos (10\,000 resamples). The fit on all lengths is dominated by the long talks, so $b$ describes the whole range and says little about a single 100 s clip. Source: stats-9a \texttt{cost\_model.csv}.\par}
+\end{table*}

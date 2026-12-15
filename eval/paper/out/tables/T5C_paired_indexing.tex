@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering\small
+\caption{Paired indexing success between arms (exact McNemar).}
+\label{tab:t5c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Comparison} & \textbf{Videos} & \textbf{Indexed, first arm} & \textbf{Indexed, second arm} & \textbf{Only in first} & \textbf{Only in second} & \textbf{Exact McNemar p} \\
+\midrule
+first vs 5b & all videos & 17 & 28 & 0 & 11 & 0.0010 \\
+first vs 5b & 100 s clips & 10 & 10 & 0 & 0 & 1.0000 \\
+first vs 5b & 5-9 min clips & 7 & 10 & 0 & 3 & 0.2500 \\
+first vs 5b & 15-60 min talks & 0 & 8 & 0 & 8 & 0.0078 \\
+first vs 5c-groq & all videos & 17 & 30 & 0 & 13 & 0.0002 \\
+first vs 5c-groq & 100 s clips & 10 & 10 & 0 & 0 & 1.0000 \\
+first vs 5c-groq & 5-9 min clips & 7 & 10 & 0 & 3 & 0.2500 \\
+first vs 5c-groq & 15-60 min talks & 0 & 10 & 0 & 10 & 0.0020 \\
+first vs 5c-cloudflare & all videos & 17 & 30 & 0 & 13 & 0.0002 \\
+first vs 5c-cloudflare & 100 s clips & 10 & 10 & 0 & 0 & 1.0000 \\
+first vs 5c-cloudflare & 5-9 min clips & 7 & 10 & 0 & 3 & 0.2500 \\
+first vs 5c-cloudflare & 15-60 min talks & 0 & 10 & 0 & 10 & 0.0020 \\
+5c-groq vs 5c-cloudflare & all videos & 30 & 30 & 0 & 0 & 1.0000 \\
+5c-groq vs 5c-cloudflare & 100 s clips & 10 & 10 & 0 & 0 & 1.0000 \\
+5c-groq vs 5c-cloudflare & 5-9 min clips & 10 & 10 & 0 & 0 & 1.0000 \\
+5c-groq vs 5c-cloudflare & 15-60 min talks & 10 & 10 & 0 & 0 & 1.0000 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Whether each video indexed at all, paired by video: exact McNemar test on the discordant videos (indexed in only one of the two arms). A reel interrupted by a harness fault (Groq \texttt{099b9161}, Cloudflare \texttt{3be4da1b}; the reel itself was indexed, only its timing is unreliable) is counted as indexed. Source: stats-9a \texttt{freshness\_mcnemar.csv}.\par}
+\end{table*}

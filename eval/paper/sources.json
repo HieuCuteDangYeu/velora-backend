@@ -47,7 +47,7 @@
       "registry_substitute": false,
       "files": 7,
       "treeSha256": "6c68175ed3ba8c59da329263a9c3e40b1ce0c9377f36b421d59d42daed473667",
-      "lastCommit": "1f06cf1f26eb4b15330fdf7609c3b0af959f66a7"
+      "lastCommit": "88d86bb9073093b720359340daa778b6f018a134"
     },
     "streaming/20261210T025923Z": {
       "role": "streaming freshness before the fix, fault scenarios, HLS seek offsets",
@@ -104,6 +104,54 @@
       "files": 18,
       "treeSha256": "dd0c2985967d4e748ec37f7fa8fc01aa7b915ace566293cdf0c17c252ec9c149",
       "lastCommit": "1a01c1b85c61acde619a9d5f240a648e21b34a53"
+    },
+    "stats-9a/20261214T224126Z": {
+      "role": "video-level statistics for retrieval and streaming (Goal 9A): cluster tests, per-video consistency, paired freshness tests, bounds, cost model, power",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 17,
+      "treeSha256": "8349d39512bf525c1d9fe00d33389f37da4c62e2ee6dc37a6150fb50857135db",
+      "lastCommit": "67d798b86420feed170807bcd0930e1453637507"
+    },
+    "stats-9b/20261215T025918Z": {
+      "role": "video-level and repeated-run statistics for the generation ablation (Goal 9B): cluster tests, PPI with video bootstrap, repeat-run summary, labeller B packet",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 14,
+      "treeSha256": "119547aeeff5bb464a9240549fba5659202fbfe4430a0eb568f00428eebf225c",
+      "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
+    },
+    "stats-9b/20261214T232058Z": {
+      "role": "Goal 9B repeated replay, run 2 (generation of full, no_sufficiency_check, no_verifier; per-item files archived outside the repository)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 3,
+      "treeSha256": "caf6224f473ad71e5f0ae732f6653583f32d9caf6ed20290fce01ac0c83e4a4d",
+      "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
+    },
+    "stats-9b/20261215T005125Z": {
+      "role": "Goal 9B repeated replay, run 3 (generation; per-item files archived outside the repository)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 3,
+      "treeSha256": "a31c00af317778ad291c921f747aceee6ec7c0ba9eb042a54493d9bc0bb7ee5f",
+      "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
+    },
+    "stats-9b/20261215T005154Z": {
+      "role": "Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 2,
+      "treeSha256": "1fab4f4bf9c6781ce3269941030b175b0ad57e996f9c8a53e5d1642f581c49ab",
+      "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
+    },
+    "stats-9b/20261215T021611Z": {
+      "role": "Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 2,
+      "treeSha256": "5e56c3585c631dd8ca33ffc738d9bfac43ae373a88b8bfcbdbeb61d93bc5c4f7",
+      "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
     }
   },
   "documents": {

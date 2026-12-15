@@ -12,7 +12,8 @@ Needs `python3` (standard library only), `node` (the freeze check) and `pdflatex
 ## What is read
 
 Only the runs listed in `registry.py` (`RUNS`) and recorded in `sources.json` with the sha256 of each run's whole file tree and the last commit that touched it. The build fails if
-a listed run changed, a run is read that is not listed, or a listed run is never read. Five runs have no `manifest.json` (the 5c streaming runs and the transcription comparison);
+a listed run changed, a run is read that is not listed, or a listed run is never read. Six more runs come from Goals 9A and 9B (`stats-9a/...`, `stats-9b/...`: the video-level statistics, the repeated-replay summaries and the scoring and generation folders of the two extra replays); all have run-time manifests, and the per-item files of the replays are archived outside the repository (their sha256 is in `eval/stats-9b/repeat-inputs.json`).
+Five runs have no `manifest.json` (the 5c streaming runs and the transcription comparison);
 they are pinned by tree hash instead, which proves the files did not change but does not record the run-time build, flags and models: the run `NOTES.md` files do. `out/SOURCES.md` lists this and the newer runs that were set aside.
 To add or replace a run: edit `RUNS`, run `python3 eval/paper/registry.py --write`, review the diff, commit.
 
@@ -24,7 +25,8 @@ To add or replace a run: edit `RUNS`, run `python3 eval/paper/registry.py --writ
 | `figures/*.pdf` and `.tex` | single-column, grayscale-safe figures (TikZ/pgfplots) and their sources |
 | `preview.pdf` | all tables and figures in one document; it is the compile check |
 | `numbers.json` | every number used in a table, figure or `FINDINGS.md`, with its source file and selector, the run and the last commit of the run |
-| `FINDINGS.md` | ten headline numbers, claims the data do not support, differences from the November report, limitations |
+| `FINDINGS.md` | ten headline numbers, statistics with videos as the unit (section 1b), claims the data do not support, differences from the November report, limitations |
+| `PAPER-UPDATE.md` | every number or claim that differs from the Goal 8 build (`baseline/goal8-FINDINGS.md`), old -> new with its source files, and paste-ready sentences for the abstract, the research-question topics, the limitations and the conclusion |
 | `SOURCES.md`, `checks.json` | runs and files read; the checks and their results |
 
 ## Checks that stop the build
@@ -37,5 +39,8 @@ To add or replace a run: edit `RUNS`, run `python3 eval/paper/registry.py --writ
 - a table that does not compile; a freeze check that fails.
 
 ## Reading the tables
+
+Bold in T1 and T3 marks significance with videos as the unit (Goals 9A and 9B); T1b and T3B print the video-level and the question-level Holm p side by side. T1b: retrieval differences from full on the 9 test videos and on all 22 videos; T3B: generation differences with human correction and the three replays; T3C: the replays; T5B, T5C: paired freshness and indexing tests; T6C: zero-event upper bounds; T8A, T8B: cost model and power.
+T4B shows human A against human B as *pending*. When labeller B has exported, run `eval/stats-9b/run-b <labels-B.json>`, commit its output folder under `eval/results/stats-9b/`, add it to `RUNS` in `registry.py`, run `registry.py --write` and rebuild: the A-B rows then read the new `agreement_AB.csv`.
 
 T1 retrieval (run b, `any_words` keyword mode, which is not today's default) and T2 temporal grounding; T3 generation; T4A/T4B judge noise and agreement; T5 freshness; T6A/T6B faults and probes; T7A to T7E transcription.

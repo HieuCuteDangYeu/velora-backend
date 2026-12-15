@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering\small
+\caption{Power: smallest MRR difference detectable with 9, 22, 40 and 60 videos, and videos needed for 0.03 and 0.02.}
+\label{tab:t8b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Videos in sd} & \textbf{Scope} & \textbf{Configuration} & \textbf{SD between videos} & \textbf{MDE, 9 videos} & \textbf{MDE, 22} & \textbf{MDE, 40} & \textbf{MDE, 60} & \textbf{Videos for MDE 0.03} & \textbf{Videos for MDE 0.02} \\
+\midrule
+9 test videos & one reel & no keyword branch & 0.047 & 0.051 & 0.030 & 0.022 & 0.017 & 22 & 47 \\
+9 test videos & one reel & no reranker & 0.088 & 0.094 & 0.055 & 0.040 & 0.033 & 71 & 156 \\
+9 test videos & one reel & RRF k=10 & 0.043 & 0.046 & 0.027 & 0.020 & 0.016 & 19 & 39 \\
+9 test videos & four reels & no keyword branch & 0.054 & 0.057 & 0.034 & 0.024 & 0.020 & 28 & 59 \\
+9 test videos & four reels & no reranker & 0.157 & 0.168 & 0.099 & 0.071 & 0.058 & 218 & 488 \\
+9 test videos & four reels & RRF k=10 & 0.047 & 0.050 & 0.030 & 0.022 & 0.017 & 22 & 47 \\
+9 test videos & whole index & no keyword branch & 0.087 & 0.093 & 0.055 & 0.040 & 0.032 & 69 & 152 \\
+9 test videos & whole index & no reranker & 0.168 & 0.179 & 0.105 & 0.076 & 0.062 & 248 & 554 \\
+9 test videos & whole index & RRF k=10 & 0.063 & 0.068 & 0.040 & 0.029 & 0.023 & 38 & 81 \\
+22 videos & one reel & no keyword branch & 0.050 & 0.054 & 0.031 & 0.023 & 0.018 & 25 & 52 \\
+22 videos & one reel & no reranker & 0.114 & 0.122 & 0.072 & 0.052 & 0.042 & 117 & 260 \\
+22 videos & one reel & RRF k=10 & 0.035 & 0.037 & 0.022 & 0.016 & 0.013 & 13 & 26 \\
+22 videos & four reels & no keyword branch & 0.043 & 0.045 & 0.027 & 0.019 & 0.016 & 18 & 38 \\
+22 videos & four reels & no reranker & 0.123 & 0.131 & 0.077 & 0.056 & 0.045 & 135 & 300 \\
+22 videos & four reels & RRF k=10 & 0.044 & 0.047 & 0.027 & 0.020 & 0.016 & 19 & 40 \\
+22 videos & whole index & no keyword branch & 0.084 & 0.089 & 0.052 & 0.038 & 0.031 & 63 & 140 \\
+22 videos & whole index & no reranker & 0.152 & 0.162 & 0.095 & 0.069 & 0.056 & 204 & 456 \\
+22 videos & whole index & RRF k=10 & 0.065 & 0.069 & 0.040 & 0.029 & 0.024 & 39 & 84 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Minimum detectable difference in MRR (two-sided $\alpha=0.05$, 80\% power) for a paired comparison over $k$ videos: $(t_{0.975,k-1}+t_{0.80,k-1})\,sd/\sqrt{k}$, with $sd$ the standard deviation of the per-video mean differences (configuration minus full) estimated on the 9 test videos or on all 22 videos. Normal-theory approximation, slightly optimistic for a permutation test at small $k$. Source: stats-9a \texttt{power.csv}.\par}
+\end{table*}

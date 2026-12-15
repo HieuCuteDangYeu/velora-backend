@@ -34,6 +34,12 @@ RUNS = {
     "streaming/20261212T2046Z-5c-cloudflare": "freshness on the fixed build, Cloudflare transcription (Goal 5c)",
     "streaming/20261212T1000Z-5c-transcription": "Groq against Cloudflare on 20 real audio segments",
     "transcription/20261213T0710Z-retrieval": "retrieval and transcript accuracy, Groq index against Cloudflare index",
+    "stats-9a/20261214T224126Z": "video-level statistics for retrieval and streaming (Goal 9A): cluster tests, per-video consistency, paired freshness tests, bounds, cost model, power",
+    "stats-9b/20261215T025918Z": "video-level and repeated-run statistics for the generation ablation (Goal 9B): cluster tests, PPI with video bootstrap, repeat-run summary, labeller B packet",
+    "stats-9b/20261214T232058Z": "Goal 9B repeated replay, run 2 (generation of full, no_sufficiency_check, no_verifier; per-item files archived outside the repository)",
+    "stats-9b/20261215T005125Z": "Goal 9B repeated replay, run 3 (generation; per-item files archived outside the repository)",
+    "stats-9b/20261215T005154Z": "Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository)",
+    "stats-9b/20261215T021611Z": "Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository)",
 }
 # repository documents the findings quote (not runs); hashed and pinned the same way
 DOCUMENTS = {

@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\caption{Paired freshness comparisons: time to searchable, shift between arms.}
+\label{tab:t5b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Comparison (second minus first)} & \textbf{Videos} & \textbf{Pairs} & \textbf{Hodges-Lehmann shift, s [95\% CI]} & \textbf{Exact Wilcoxon p} & \textbf{Holm p (3 groups)} \\
+\midrule
+5b minus first & 100 s clips & 10 & -9.4 [-24.4, 10.3] & 0.492 & 0.594 \\
+5b minus first & 5-9 min clips & 7 & -36.0 [-400.0, 285.5] & 0.297 & 0.594 \\
+5b minus first & 15-60 min talks & 0 & \textit{no video indexed in both} & \textit{no video indexed in both} & \textit{no video indexed in both} \\
+5c-cloudflare minus 5c-groq & 100 s clips & 9 & -5.1 [-30.0, 23.3] & 0.984 & 0.984 \\
+5c-cloudflare minus 5c-groq & 5-9 min clips & 9 & \textbf{-64.6 [-97.0, -44.7]} & 0.008 & 0.023 \\
+5c-cloudflare minus 5c-groq & 15-60 min talks & 10 & 31.7 [-12.8, 67.0] & 0.160 & 0.320 \\
+5c-groq minus first & 100 s clips & 9 & 0.5 [-14.2, 11.9] & 1.000 & 1.000 \\
+5c-groq minus first & 5-9 min clips & 7 & -58.0 [-407.6, 1.3] & 0.109 & 0.219 \\
+5c-groq minus first & 15-60 min talks & 0 & \textit{no video indexed in both} & \textit{no video indexed in both} & \textit{no video indexed in both} \\
+5c-cloudflare minus first & 100 s clips & 10 & -9.5 [-27.6, 11.0] & 0.432 & 0.432 \\
+5c-cloudflare minus first & 5-9 min clips & 7 & \textbf{-107.9 [-456.9, -48.3]} & 0.016 & 0.031 \\
+5c-cloudflare minus first & 15-60 min talks & 0 & \textit{no video indexed in both} & \textit{no video indexed in both} & \textit{no video indexed in both} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Time to searchable in seconds, paired by video: the shift is the Hodges--Lehmann estimate of the median paired difference (second arm minus first), its interval a bootstrap over the paired videos (10\,000 resamples); the p-value is the exact Wilcoxon signed-rank test. Only videos that indexed in both arms form a pair, so rows that compare with the first run are comparisons of the clips that indexed before the fix (a survivor comparison); the 15--60 minute talks never indexed in the first run and have no pairs. The final-build arms ran one after the other, Groq first, so provider and time are confounded. Source: stats-9a \texttt{freshness\_wilcoxon.csv}.\par}
+\end{table*}

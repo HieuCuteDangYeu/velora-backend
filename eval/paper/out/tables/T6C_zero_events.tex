@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering\small
+\caption{Zero-event upper bounds: how large a failure rate the monitored trials can rule out.}
+\label{tab:t6c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Scope} & \textbf{Basis} & \textbf{Trials} & \textbf{Events} & \textbf{Upper bound, one-sided 95\%} \\
+\midrule
+attempts monitored: first & all-attempts series of the run's table & 30 & 0 & 0.095 \\
+attempts monitored: 5b & all-attempts series of the run's table & 38 & 0 & 0.076 \\
+attempts monitored: 5c-groq & all-attempts series of the run's table & 33 & 0 & 0.087 \\
+attempts monitored: 5c-cloudflare & all-attempts series of the run's table & 30 & 0 & 0.095 \\
+attempts monitored: all four runs & all-attempts series & 131 & 0 & 0.023 \\
+attempts monitored: after the fixes (5b + 5c-groq + 5c-cloudflare) & all-attempts series & 101 & 0 & 0.029 \\
+attempts monitored: all four runs & reels in the listed runs' freshness.jsonl only & 126 & 0 & 0.023 \\
+attempts monitored: after the fixes & reels in the listed runs' freshness.jsonl only & 96 & 0 & 0.031 \\
+fault trials: build before the fix (first run) & trials counted by fault\_scenarios.csv, baseline and control excluded & 32 & 0 & 0.089 \\
+fault trials: fixed build (5c-fault) & trials counted by fault\_scenarios.csv, baseline and control excluded & 20 & 0 & 0.139 \\
+fault trials: both builds & trials counted by fault\_scenarios.csv & 52 & 0 & 0.056 \\
+fault trials: build before the fix, including the duplicate trials the harness left out & adds the 5 first-pass duplicate trials (2 did not settle in the 120 s window) & 37 & 2 & 0.161 \\
+index failures: 5c-groq, the 30 videos of the first run & indexed = not failed in freshness.jsonl (interrupted reels count as indexed) & 30 & 0 & 0.095 \\
+index failures: 5c-cloudflare, the 30 videos of the first run & indexed = not failed in freshness.jsonl (interrupted reels count as indexed) & 30 & 0 & 0.095 \\
+index failures: both final arms together, first-run videos & 60 attempts & 60 & 0 & 0.049 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Clopper--Pearson one-sided 95\% upper bound on the per-trial rate of an event when none was seen (with zero events: $1-0.05^{1/n}$). Attempts monitored: freshness attempts with consistency probes (violations counted over the SQL and Qdrant probes); fault trials: kill, mid-persist kill, Qdrant restart and duplicate delivery; index failures: reels of the 30 videos of the first run that did not index in a final-build arm. Rows that pool runs add the trials. The pooled counts of the freshness tables (131 attempts over all four runs, 101 after the fixes) include 5 repeat attempts of the 5b run that come from a repeat run which is not registered; counting only the reels of the registered runs' \texttt{freshness.jsonl} gives 126 and 96 attempts (bounds in the last rows of each pair). Source: stats-9a \texttt{zero\_event\_bounds.csv}, \texttt{attempts\_monitored.csv}.\par}
+\end{table*}

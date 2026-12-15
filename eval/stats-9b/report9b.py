@@ -255,5 +255,6 @@ def build(ctx) -> str:
              "- Holm families are the original ones: population and metric, across configurations. Significance needs Holm p < 0.05 and a 95% interval over videos that excludes 0.",
              "- `no_reranker` is uninformative in a fixture replay (the reranker is stubbed) and stays in the tables, marked.",
              "- The replays use the hosted answer model through the Cloudflare account found in the Nov 9 production env backup, with the other production settings restored to the values 4b recorded (`production-settings.json` of each run). Langfuse tracing was off in the repeat runs. The model id comes from the settings; per-call provider records do not exist.",
+             "- Runs 2 and 3 were built from the current `paper/results` source (the run 1 build fingerprint differs): the commits after run 1 are the NAIVE_RAG route fix (only with NAIVE_RAG on), `AI_METADATA_EXTRACTION_TIMEOUT_MS`, the `KEYWORD_QUERY_MODE` flag (default unchanged) and a fixture port that Goal 4b's retried items already used. The production settings are identical except the build path and Langfuse.",
              "- The human labels come from one labeller on 20 cases; the corrected intervals reflect that sample.", ""]
     return "\n".join(head + body + notes)

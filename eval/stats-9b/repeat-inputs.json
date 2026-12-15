@@ -1,0 +1,19 @@
+{
+ "note": "Per-item files (answers, judge records) of the two repeated replays; held-out data, kept outside the repo and not committed. Run 1 of the repeats is Goal 4b.",
+ "archive": {
+  "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_9b_repeats_per_item.tar.gz",
+  "sha256": "7c72b963d0e5686616b79cab03a200a6a6ab95a516aa73cfb4bbd35d9cbfc73f"
+ },
+ "runs": [
+  {
+   "run": 2,
+   "generation": "20261214T232058Z",
+   "score": "20261215T005154Z"
+  },
+  {
+   "run": 3,
+   "generation": "20261215T005125Z",
+   "score": "20261215T021611Z"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+scope,basis,n,events,upper_95_one_sided,upper_95_percent
+attempts monitored: first,all-attempts series of the run's table,30,0,0.09503385285530419,9.5
+attempts monitored: 5b,all-attempts series of the run's table,38,0,0.07580765168296455,7.6
+attempts monitored: 5c-groq,all-attempts series of the run's table,33,0,0.08678118929147494,8.7
+attempts monitored: 5c-cloudflare,all-attempts series of the run's table,30,0,0.09503385285530419,9.5
+attempts monitored: all four runs,all-attempts series,131,0,0.022608690169639956,2.3
+attempts monitored: after the fixes (5b + 5c-groq + 5c-cloudflare),all-attempts series,101,0,0.029225153539039095,2.9
+attempts monitored: all four runs,reels in the listed runs' freshness.jsonl only,126,0,0.023495238866670043,2.3
+attempts monitored: after the fixes,reels in the listed runs' freshness.jsonl only,96,0,0.03072367683353283,3.1
+fault trials: build before the fix (first run),"trials counted by fault_scenarios.csv, baseline and control excluded",32,0,0.0893681989862648,8.9
+fault trials: fixed build (5c-fault),"trials counted by fault_scenarios.csv, baseline and control excluded",20,0,0.13910834066826516,13.9
+fault trials: both builds,trials counted by fault_scenarios.csv,52,0,0.05598218012623557,5.6
+"fault trials: build before the fix, including the duplicate trials the harness left out",adds the 5 first-pass duplicate trials (2 did not settle in the 120 s window),37,2,0.16054216738744514,16.1
+"index failures: 5c-groq, the 30 videos of the first run",indexed = not failed in freshness.jsonl (interrupted reels count as indexed),30,0,0.09503385285530419,9.5
+"index failures: 5c-cloudflare, the 30 videos of the first run",indexed = not failed in freshness.jsonl (interrupted reels count as indexed),30,0,0.09503385285530419,9.5
+"index failures: both final arms together, first-run videos",60 attempts,60,0,0.04870291331009746,4.9

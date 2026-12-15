@@ -1,0 +1,5 @@
+claim,claimed_n,computed_n,claimed_upper_percent,computed_upper_percent,events,status,where
+attempts monitored (all four runs),131,131,2.3,2.3,0,confirmed,all-attempts series of each run's table_before_after.csv
+attempts monitored after the fixes,101,101,2.9,2.9,0,confirmed,5b + 5c-groq + 5c-cloudflare all-attempts series
+"fault trials, both builds, baseline and control excluded",52,52,5.6,5.6,0,confirmed,fault_scenarios.csv counting
+fault trials of the fixed build,20,20,13.9,13.9,0,confirmed,5c-fault fault_scenarios.csv

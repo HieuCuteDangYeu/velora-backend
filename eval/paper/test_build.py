@@ -217,12 +217,13 @@ class GoalEleven(unittest.TestCase):
     def test_a_t9_cell_is_the_csv_median_in_seconds(self):
         import csv
         run = registry.RESULTS / self.RUN
-        row = next(r for r in csv.DictReader(open(run / "seek_summary.csv"))
-                   if (r["variant"], r["lane"], r["segmentSeconds"], r["profile"], r["mode"], r["metric"]) == ("low", "short", "2", "c3", "exact", "seekToFrameMs"))
+        with open(run / "seek_summary.csv", newline="") as f:
+            row = next(r for r in csv.DictReader(f)
+                       if (r["variant"], r["lane"], r["segmentSeconds"], r["profile"], r["mode"], r["metric"]) == ("low", "short", "2", "c3", "exact", "seekToFrameMs"))
         printed = f"{float(row['median']) / 1000:.2f}"
         self.assertIn(printed, (HERE / "out" / "tables" / "T9_seeking.tex").read_text())
         nums = json.loads((HERE / "out" / "numbers.json").read_text())["numbers"]
-        hits = [k for k, v in nums.items() if k.startswith("T9.") and "seek_summary.csv" in v["source"] and "variant=low,lane=short,segmentSeconds=2,profile=c3,mode=exact,metric=seekToFrameMs" in v["source"] and v["source"].endswith(" median")]
+        hits = [k for k, v in nums.items() if k.startswith("T9.") and "seek_summary.csv" in v["source"] and "variant=low,lane=short,segmentSeconds=2,profile=c3,mode=exact,metric=seekToFrameMs" in v["source"] and v["source"].endswith(" median / 1000")]
         self.assertTrue(hits)
 
     def test_the_update_has_an_hls_section_with_the_three_additions(self):

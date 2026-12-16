@@ -23,6 +23,7 @@ Every run below is registered in `eval/paper/sources.json` with the sha256 of it
 | `stats-9b/20261215T005125Z` | Goal 9B repeated replay, run 3 (generation; per-item files archived outside the repository) | 3 | generation-summary.json, manifest.json | manifest.json | `4e13abb5` |
 | `stats-9b/20261215T005154Z` | Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository) | 2 | manifest.json | manifest.json | `4e13abb5` |
 | `stats-9b/20261215T021611Z` | Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository) | 2 | manifest.json | manifest.json | `4e13abb5` |
+| `hls/20261216T1745Z` | HLS experiments (Goal 11): citation seeking, segment length trade-off and adaptive bitrate quality of experience on copies of the 30 freshness videos; session logs, packaging log, analysis tables, validation on an Android emulator | 27 | abr_summary.csv, abr_tests.csv, manifest.json, packaging_retime.csv, packaging_summary.csv, seek_summary.csv, segment_tests.csv, start_summary.csv, validation_gap.csv, validation_segments.csv | manifest.json | `76d7d2bc` |
 
 ## Documents quoted
 

@@ -75,3 +75,31 @@ Tables that change: T1 and T3 (bold now marks video-level significance), T4B (A-
 **Conclusion.** "Four results survive the video-level tests, and human correction where it applies: the sufficiency check and frame evidence help answer quality, RRF k=10 helps retrieval in the four-reel scope, and the fixes let long videos index. Two earlier claims do not: the reranker's effect is consistent in direction but not significant with videos as the unit, and the verifier's combined-score gain is not confirmed after human correction."
 
 Intervals are 95%; "Holm p" is the video-level sign-flip p unless it says question level; differences are configuration minus full unless the sentence says a drop.
+
+## HLS experiments (Goal 11): what to add
+
+Source run `hls/20261216T1745Z` (manifest, session logs, analysis tables and the Android validation; tables T9 to T11W and the figure `fig_seek_vs_segment` in `out/`). Every number below is in `numbers.json` under `U.hls.*`.
+
+### Section 3.1 (system description): add
+
+"Every reel is encoded to an H.264 ladder of up to three renditions (360p, 540p and 720p at 750, 1400 and 2400 kbps, AAC audio), a rendition being produced only if the source is at least that large, and packaged as MPEG-TS HLS with a forced keyframe at every segment boundary: 2 s segments for videos up to 180 s (the short lane) and 4 s segments above that (the long lane). The master playlist lists the highest rendition first. The mobile client opens a citation with an exact-time seek to the cited start (ExoPlayer `seekTo` on Android, AVPlayer with zero tolerance on iOS), not a jump to a segment boundary."
+
+### New subsection: RQ5, how long should a segment be and what does adaptive bitrate buy?
+
+**Citation seeking (T9).** "Opening a citation takes a median of 0.98 s in the short lane and 2.81 s in the long lane at 3 Mbps when the player starts on the lowest rendition (1.73 s and 3.98 s when it starts on the highest, as hls.js and AVPlayer do by default); the 95th percentiles are 2.24 and 4.38 s. The first frame shown is within 260 ms of the cited moment on every constant network (hls.js proxy, 100 citations mapped onto 30 videos)."
+
+**Segment length on the proxy (T10, T10B, figure).** "On the hls.js proxy, shortening the segment from 4 s to 2 s reduced the time to the cited frame by 1.17 s on average at 3 Mbps when the player starts low (95% CI 0.95 to 1.40 s; video-level sign-flip test, Holm p 0.0008), and by 1.77 s with the default start; from 2 s to 1 s the gains were 0.55 and 0.86 s. A client that seeked to the start of the segment instead of the exact time would have shown a frame a median of 0.61 s early at 2 s segments and 1.33 s early at 4 s."
+
+**Cost of shorter segments (T10C).** "Halving the segment length doubles the objects per minute of video (72 at 2 s, 142 at 1 s) and adds 3.2% to the encoded size from 4 s to 2 s, with no measurable change in packaging time (about 57 CPU seconds and 12 s of wall time per minute of video at every length, six videos packaged one at a time on an idle machine)."
+
+**Validation on a real player (T11V, T11W).** "On an Android emulator, ExoPlayer (Media3 1.8.0) showed the cited frame 1.9, 2.2, 2.6 and 3.2 s after the tap at 1, 2, 4 and 6 s segments (3 Mbps, 100 ms; 20 citations on 18 videos, two repetitions). The hls.js proxy started on the highest rendition was 1.39 times slower overall and the more so for long segments; started on the lowest rendition it was 0.89 times ExoPlayer's time. On ExoPlayer, 2 s segments were faster than 4 s by 0.51 s (95% CI 0.27 to 0.74; Holm p 0.006), but 1 s segments were not faster than 2 s (+0.17 s, CI -0.39 to +1.01). The proxy therefore reproduces the direction of the segment effect but over-states its size."
+
+**Adaptive bitrate (T11, T11B, T11C).** "On the three-rung ladder (931, 1,663 and 2,781 kbps advertised), adaptive bitrate selection removed the stalls of a fixed top rung on a sustained 1.5 Mbps link (4.8 stalls and 31% rebuffering per 60 s in the long lane against none; over the 20 HD videos 5.2 fewer stalls, Holm p 0.0006) by playing the lowest rung (1069 kbps against 931 for the fixed lowest), averaged 1742 kbps at 3 Mbps (mostly the middle rung), and on a 20 s dip with a 12 s buffer lowered the mean bitrate by 18% to avoid 0.15 stalls per minute. Started on the top rung, as hls.js does by default, it also doubled the time to the first frame on slow links compared with starting on the lowest."
+
+### Limitations: add
+
+"The segment-length and adaptive-bitrate results come from hls.js in headless Chrome with network shaped by DevTools throttling, on synthetic constant and step traces, with the origin on the same machine (no CDN, no TLS, no loss or jitter). The proxy was validated against ExoPlayer on one Android emulator at one network profile (3 Mbps, 100 ms) on 20 citations; it reproduced the direction of the segment-length effect but over-stated its size, and iOS (AVPlayer) was not measured. The 100 citations are the start times of saved answers mapped onto 30 freshness videos of the matching lane, 19 of the 50 short-lane citations start at 0 s, long videos were cut to their first 10 minutes, and the unit of every test is the video (10 short lane, 20 long lane)."
+
+### Tables and figure to add
+
+T9 (citation seeking by lane and network profile), T10 and T10B (segment length: medians and paired tests), T10C (cost of shorter segments), T11, T11B and T11C (adaptive bitrate: 30 s buffer, 12 s buffer, paired tests), T11V and T11W (validation on ExoPlayer) and the figure `fig_seek_vs_segment` (time to the cited frame against segment length, one line per network profile).

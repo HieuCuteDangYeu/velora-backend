@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\caption{Citation seeking: time from the seek to the cited frame, by lane and network profile.}
+\label{tab:t9}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Lane, network} & \textbf{Default start: median [95\% CI]} & \textbf{p95} & \textbf{max} & \textbf{Start low: median [95\% CI]} & \textbf{p95} & \textbf{max} & \textbf{KB per seek, default (median)} & \textbf{KB per seek, start low} & \textbf{Largest $|$offset$|$ (ms)} \\
+\midrule
+\multicolumn{10}{l}{\textit{short lane (2 s segments, 10 videos)}} \\
+1.5 Mbps, 150 ms & 2.93 [1.94, 4.09] & 5.27 & 5.37 & 1.74 [1.16, 2.26] & 2.88 & 2.96 & 461 & 255 & 80 \\
+3 Mbps, 100 ms & 1.73 [1.13, 2.34] & 3.40 & 3.48 & 0.98 [0.66, 1.28] & 2.24 & 3.40 & 209 & 143 & 80 \\
+8 Mbps, 50 ms & 0.61 [0.39, 1.05] & 1.57 & 1.60 & 0.40 [0.20, 0.75] & 1.21 & 1.51 & 185 & 175 & 260 \\
+8, 1.5, 8 Mbps & 0.04 [0.02, 0.09] & 2.83 & 3.07 & 0.03 [0.02, 0.07] & 2.72 & 3.31 & 0 & 0 & 80 \\
+\multicolumn{10}{l}{\textit{long lane (4 s segments, 20 videos)}} \\
+1.5 Mbps, 150 ms & 7.53 [4.90, 9.29] & 11.75 & 12.15 & 4.24 [3.31, 5.13] & 6.18 & 7.38 & 1308 & 720 & 30 \\
+3 Mbps, 100 ms & 3.98 [3.05, 5.42] & 7.11 & 7.42 & 2.81 [2.09, 3.43] & 4.38 & 4.57 & 1092 & 904 & 30 \\
+8 Mbps, 50 ms & 1.70 [1.17, 2.66] & 3.26 & 3.51 & 1.19 [0.81, 1.87] & 2.37 & 2.52 & 554 & 554 & 30 \\
+8, 1.5, 8 Mbps & 3.17 [1.77, 4.75] & 5.45 & 5.72 & 3.16 [1.61, 4.74] & 5.31 & 5.51 & 554 & 551 & 30 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Time in seconds from the seek call to the first frame shown at the cited moment, for an exact seek (the app sets \texttt{player.currentTime} to the cited start). 50 short-lane and 50 long-lane citations from saved answers, each mapped onto a freshness video of its lane and opened at the lane's production segment length, once per network profile (two repeats, averaged). Median, 95th percentile and maximum of the per-citation values; the interval resamples whole videos (2\,000 resamples). \emph{Default start}: hls.js starts on the first rendition the master lists, which production writes highest first (AVPlayer does the same); \emph{start low}: starts on the lowest rendition, which matched ExoPlayer on the emulator (Table~\ref{tab:t11v}). Bytes per seek: bytes of the requests the seek caused that finished before the frame. The last column is the largest distance between the shown frame and the cited moment (one frame is 40 ms). The step trace drops from 8 to 1.5 Mbps 10 s into the session and the citation is tapped 1 s later, in a session that has been playing since 0 s: most short-lane seeks then land inside the forward buffer (0 KB), so the short-lane step rows are close to zero for reasons unrelated to the network. Network shaped with Chrome DevTools throttling; hls.js is a proxy for the app's player. Sessions that never showed the frame within 60 s: 0. Source: hls \texttt{seek\_summary.csv}.\par}
+\end{table*}

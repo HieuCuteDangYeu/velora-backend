@@ -40,6 +40,7 @@ RUNS = {
     "stats-9b/20261215T005125Z": "Goal 9B repeated replay, run 3 (generation; per-item files archived outside the repository)",
     "stats-9b/20261215T005154Z": "Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository)",
     "stats-9b/20261215T021611Z": "Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository)",
+    "hls/20261216T1745Z": "HLS experiments (Goal 11): citation seeking, segment length trade-off and adaptive bitrate quality of experience on copies of the 30 freshness videos; session logs, packaging log, analysis tables, validation on an Android emulator",
 }
 # repository documents the findings quote (not runs); hashed and pinned the same way
 DOCUMENTS = {

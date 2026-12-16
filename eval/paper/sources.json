@@ -152,6 +152,14 @@
       "files": 2,
       "treeSha256": "5e56c3585c631dd8ca33ffc738d9bfac43ae373a88b8bfcbdbeb61d93bc5c4f7",
       "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
+    },
+    "hls/20261216T1745Z": {
+      "role": "HLS experiments (Goal 11): citation seeking, segment length trade-off and adaptive bitrate quality of experience on copies of the 30 freshness videos; session logs, packaging log, analysis tables, validation on an Android emulator",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 27,
+      "treeSha256": "f123bdce5fdb974afc1e03488c03cbe397cce803e77f77f06f22fcfa8480c22d",
+      "lastCommit": "76d7d2bcfd404f0504aab69f2f289dfbeb53f958"
     }
   },
   "documents": {

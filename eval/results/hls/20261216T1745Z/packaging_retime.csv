@@ -1,0 +1,17 @@
+segmentSeconds,metric,measured,videos,mean,mean_lo,mean_hi,median
+1,packagingCpuSPerMin,idle,6,55.9902,48.6593,64.4815,52.8311
+1,packagingCpuSPerMin,main run,6,66.073,55.1764,79.0228,64.1503
+1,packagingWallSPerMin,idle,6,12.1814,11.3209,13.1675,11.8761
+1,packagingWallSPerMin,main run,6,15.0177,12.8439,17.3506,14.9057
+2,packagingCpuSPerMin,idle,6,55.3681,48.2425,62.8161,53.2367
+2,packagingCpuSPerMin,main run,6,66.8003,56.9639,76.636,66.7076
+2,packagingWallSPerMin,idle,6,11.9834,11.1573,12.8403,11.7811
+2,packagingWallSPerMin,main run,6,15.5027,13.0965,17.9888,15.6557
+4,packagingCpuSPerMin,idle,6,57.2767,49.2401,66.3803,54.4316
+4,packagingCpuSPerMin,main run,6,76.3671,66.4929,88.133,72.7497
+4,packagingWallSPerMin,idle,6,12.3799,11.3634,13.5511,12.0457
+4,packagingWallSPerMin,main run,6,18.1312,16.7565,19.6621,17.8659
+6,packagingCpuSPerMin,idle,6,57.5084,49.4807,66.6665,54.6036
+6,packagingCpuSPerMin,main run,6,73.9898,64.3828,84.1413,70.6366
+6,packagingWallSPerMin,idle,6,12.381,11.3735,13.5462,11.9718
+6,packagingWallSPerMin,main run,6,17.316,16.2067,18.5041,16.8562

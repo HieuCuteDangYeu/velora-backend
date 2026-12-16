@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>hls proxy player</title>
+<video id="v" muted playsinline width="360" height="640"></video>
+<script src="/frame_rule.js"></script>
+<script src="/vendor/hls.js"></script>
+<script>
+// One playback session. Every timestamp is milliseconds since the tap (t0 = the moment the player is created,
+// which is when the app creates its player after a citation is tapped), plus the epoch time of t0 so the driver
+// can line these events up with the browser's network log.
+window.runSession = function (spec) {
+  return new Promise((resolve) => {
+    const v = document.getElementById('v');
+    const t0 = performance.now();
+    const epoch0 = performance.timeOrigin + t0;
+    const events = [];
+    const samples = [];
+    const frames = [];
+    const now = () => Math.round((performance.now() - t0) * 10) / 10;
+    const ev = (type, data) => events.push({ t: now(), type, ...(data || {}) });
+    const bufAhead = () => {
+      const b = v.buffered, ct = v.currentTime;
+      for (let i = 0; i < b.length; i++) if (b.start(i) - 0.1 <= ct && ct <= b.end(i)) return Math.max(0, b.end(i) - ct);
+      return 0;
+    };
+    const hls = new Hls({ startLevel: spec.level === 'auto' ? undefined : spec.fixedLevelIndex, ...(spec.hlsConfig || {}) });
+    let seekIssuedAt = null, seekTarget = null, firstFrameAt = null, firstFrameMedia = null, seeking = false, done = false;
+    let started = false, levelLoadedAt = null, finishTimer = null;
+    const finish = (reason) => {
+      if (done) return;
+      done = true;
+      clearInterval(sampler);
+      ev('finish', { reason });
+      const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : {};
+      resolve({ epoch0, events, samples, frames, seekIssuedAt, seekTarget, firstFrameAt, firstFrameMedia, levels: (hls.levels || []).map((l) => ({ bitrate: l.bitrate, width: l.width, height: l.height })),
+        duration: v.duration, droppedFrames: q.droppedVideoFrames, totalFrames: q.totalVideoFrames, reason });
+      hls.destroy();
+    };
+    const frameCb = (_n, md) => {
+      if (done) return;
+      const frame = { t: now(), mediaTime: md.mediaTime, presented: md.presentedFrames };
+      if (!started) {
+        started = true; ev('firstFrame', { mediaTime: md.mediaTime });
+        if (spec.stopAfterFirstFrameMs !== undefined && !spec.seek) finishTimer = setTimeout(() => finish('firstFrame'), spec.stopAfterFirstFrameMs);
+      }
+      // which frame counts as the frame at the cited moment: see frame_rule.js (tested in frame_rule.test.cjs)
+      if (seekTarget !== null && firstFrameAt === null && window.frameRule.isTargetFrame(md.mediaTime, seekTarget, seeking)) {
+        firstFrameAt = frame.t; firstFrameMedia = md.mediaTime;
+        ev('firstFrameAtTarget', { mediaTime: md.mediaTime });
+        if (spec.stopAfterSeekFrameMs !== undefined) finishTimer = setTimeout(() => finish('seekFrame'), spec.stopAfterSeekFrameMs);
+      }
+      if (frames.length < 4000 && (firstFrameAt === null || frame.t - firstFrameAt < 1500 || frame.presented % 25 === 0)) frames.push(frame);
+      v.requestVideoFrameCallback(frameCb);
+    };
+    v.requestVideoFrameCallback(frameCb);
+    const sampler = setInterval(() => {
+      samples.push({ t: now(), ct: Math.round(v.currentTime * 1000) / 1000, buf: Math.round(bufAhead() * 100) / 100, rs: v.readyState, paused: v.paused, seeking: v.seeking,
+        level: hls.currentLevel, bw: Math.round(hls.bandwidthEstimate || 0) });
+    }, spec.sampleMs || 100);
+    ['loadedmetadata', 'loadeddata', 'canplay', 'playing', 'waiting', 'stalled', 'pause', 'ended', 'error'].forEach((n) => v.addEventListener(n, () => ev('video.' + n, { ct: v.currentTime, rs: v.readyState })));
+    v.addEventListener('seeking', () => { seeking = true; ev('video.seeking', { ct: v.currentTime }); });
+    v.addEventListener('seeked', () => ev('video.seeked', { ct: v.currentTime }));
+    const E = Hls.Events;
+    hls.on(E.MANIFEST_LOADING, () => ev('hls.manifestLoading'));
+    hls.on(E.MANIFEST_PARSED, (_e, d) => {
+      ev('hls.manifestParsed', { levels: d.levels.map((l) => l.bitrate) });
+      if (spec.level !== 'auto') hls.currentLevel = spec.fixedLevelIndex;
+    });
+    hls.on(E.LEVEL_LOADED, (_e, d) => {
+      if (levelLoadedAt === null) levelLoadedAt = now();
+      ev('hls.levelLoaded', { level: d.level, totalduration: d.details.totalduration });
+      if (spec.seek && seekIssuedAt === null) {
+        const wait = Math.max(0, (spec.seek.delayMs ?? 240) - now());
+        setTimeout(() => {
+          if (done || seekIssuedAt !== null) return;
+          let target = spec.seek.target;
+          if (spec.seek.mode === 'segstart') {
+            const fr = d.details.fragments;
+            // the last fragment that starts at or before the cited moment, else the first one. (hls.js re-times fragments once they are parsed, so in a session that has
+            // been playing for a while a citation at 0 s can fall before the first fragment's start; a lookup that falls through to the last fragment sent such sessions to the end of the video.)
+            let f = fr[0];
+            for (const x of fr) { if (x.start <= target + 1e-6) f = x; else break; }
+            target = f.start;
+          }
+          seekTarget = target; seekIssuedAt = now();
+          ev('seekIssued', { target, cited: spec.seek.target, mode: spec.seek.mode });
+          v.currentTime = target;
+          if (v.paused) v.play().catch(() => {});
+        }, wait);
+      }
+    });
+    hls.on(E.FRAG_LOADING, (_e, d) => ev('hls.fragLoading', { sn: d.frag.sn, level: d.frag.level, start: d.frag.start }));
+    hls.on(E.FRAG_LOADED, (_e, d) => {
+      const s = d.frag.stats;
+      ev('hls.fragLoaded', { sn: d.frag.sn, level: d.frag.level, start: d.frag.start, dur: d.frag.duration, bytes: s.total, loadMs: Math.round(s.loading.end - s.loading.start), ttfbMs: Math.round(s.loading.first - s.loading.start) });
+    });
+    hls.on(E.FRAG_LOAD_EMERGENCY_ABORTED, (_e, d) => ev('hls.fragAborted', { sn: d.frag.sn, level: d.frag.level }));
+    hls.on(E.LEVEL_SWITCHING, (_e, d) => ev('hls.levelSwitching', { level: d.level }));
+    hls.on(E.LEVEL_SWITCHED, (_e, d) => ev('hls.levelSwitched', { level: d.level }));
+    hls.on(E.ERROR, (_e, d) => { ev('hls.error', { type: d.type, details: d.details, fatal: d.fatal }); if (d.fatal) finish('fatal:' + d.details); });
+    hls.attachMedia(v);
+    hls.loadSource(spec.src);
+    v.play().catch(() => {});
+    if (spec.maxMs) setTimeout(() => finish('timeout'), spec.maxMs);
+    window.__finishSession = finish;
+  });
+};
+</script>

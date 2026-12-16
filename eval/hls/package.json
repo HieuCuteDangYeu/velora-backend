@@ -1,0 +1,10 @@
+{
+  "name": "velora-hls-experiments",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless-browser harness for the HLS citation-seeking and ABR experiments (Goal 11). Not part of the app.",
+  "dependencies": {
+    "hls.js": "1.7.5",
+    "playwright-core": "1.57.0"
+  }
+}

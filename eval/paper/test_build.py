@@ -196,5 +196,52 @@ class GoalTen(unittest.TestCase):
         self.assertNotIn("pending", out)
 
 
+class GoalEleven(unittest.TestCase):
+    """HLS tables, figure, validation and the registered run (Goal 11)."""
+    RUN = "hls/20261216T1745Z"
+
+    def test_the_hls_run_is_registered_with_a_manifest_and_the_test_copies_are_gone(self):
+        self.assertIn(self.RUN, registry.load()["runs"])
+        m = json.loads((registry.RESULTS / self.RUN / "manifest.json").read_text())
+        for k in ("commit", "tools", "ladder", "networkProfiles", "seeds", "players"):
+            self.assertIn(k, m)
+        self.assertTrue(m["videos"]["testCopiesDeleted"])
+        self.assertEqual(m["segmentLengthsSeconds"], [1, 2, 4, 6])
+
+    def test_the_tables_and_the_figure_are_written(self):
+        t = HERE / "out" / "tables"
+        for n in ("T9_seeking", "T10_segment_tradeoff", "T10B_segment_tests", "T10C_segment_cost", "T11_abr", "T11B_abr_app_buffer", "T11C_abr_tests", "T11V_validation", "T11W_validation_segments"):
+            self.assertTrue((t / f"{n}.tex").is_file(), n)
+        self.assertTrue((HERE / "out" / "figures" / "fig_seek_vs_segment.pdf").is_file())
+
+    def test_a_t9_cell_is_the_csv_median_in_seconds(self):
+        import csv
+        run = registry.RESULTS / self.RUN
+        row = next(r for r in csv.DictReader(open(run / "seek_summary.csv"))
+                   if (r["variant"], r["lane"], r["segmentSeconds"], r["profile"], r["mode"], r["metric"]) == ("low", "short", "2", "c3", "exact", "seekToFrameMs"))
+        printed = f"{float(row['median']) / 1000:.2f}"
+        self.assertIn(printed, (HERE / "out" / "tables" / "T9_seeking.tex").read_text())
+        nums = json.loads((HERE / "out" / "numbers.json").read_text())["numbers"]
+        hits = [k for k, v in nums.items() if k.startswith("T9.") and "seek_summary.csv" in v["source"] and "variant=low,lane=short,segmentSeconds=2,profile=c3,mode=exact,metric=seekToFrameMs" in v["source"] and v["source"].endswith(" median")]
+        self.assertTrue(hits)
+
+    def test_the_update_has_an_hls_section_with_the_three_additions(self):
+        u = (HERE / "out" / "PAPER-UPDATE.md").read_text()
+        self.assertIn("## HLS experiments (Goal 11): what to add", u)
+        for h in ("### Section 3.1 (system description): add", "### New subsection: RQ5", "### Limitations: add"):
+            self.assertIn(h, u)
+
+    def test_hls_sentences_state_that_the_proxy_overstates_the_effect(self):
+        u = (HERE / "out" / "PAPER-UPDATE.md").read_text()
+        self.assertIn("over-states its size", u)
+        self.assertIn("iOS (AVPlayer) was not measured", u)
+
+    def test_the_session_logs_are_committed_compressed_and_without_plain_copies(self):
+        run = registry.RESULTS / self.RUN
+        for k in ("seek", "start", "abr"):
+            self.assertTrue((run / f"sessions-{k}.jsonl.gz").is_file())
+            self.assertFalse((run / f"sessions-{k}.jsonl").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

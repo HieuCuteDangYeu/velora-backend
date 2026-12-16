@@ -1,0 +1,10 @@
+{
+  "note": "Network profiles. kbps is the download rate Chrome DevTools throttling allows, rttMs the added latency per request. atMs is relative to the tap (player creation). RTT follows the rate: the slower the link, the longer the round trip.",
+  "profiles": {
+    "c1.5": { "label": "1.5 Mbps, 150 ms", "steps": [{ "atMs": 0, "kbps": 1500, "rttMs": 150 }] },
+    "c3":   { "label": "3 Mbps, 100 ms",   "steps": [{ "atMs": 0, "kbps": 3000, "rttMs": 100 }] },
+    "c8":   { "label": "8 Mbps, 50 ms",    "steps": [{ "atMs": 0, "kbps": 8000, "rttMs": 50 }] },
+    "step": { "label": "8, 1.5, 8 Mbps (20 s each)", "steps": [{ "atMs": 0, "kbps": 8000, "rttMs": 50 }, { "atMs": 20000, "kbps": 1500, "rttMs": 150 }, { "atMs": 40000, "kbps": 8000, "rttMs": 50 }],
+              "seekSteps": [{ "atMs": 0, "kbps": 8000, "rttMs": 50 }, { "atMs": 10000, "kbps": 1500, "rttMs": 150 }], "seekAtMs": 11000 }
+  }
+}

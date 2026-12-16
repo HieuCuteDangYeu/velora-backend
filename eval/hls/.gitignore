@@ -1,0 +1,5 @@
+node_modules/
+android-validator/.gradle/
+android-validator/build/
+android-validator/app/build/
+android-validator/local.properties

@@ -15,13 +15,14 @@ Only the runs listed in `registry.py` (`RUNS`) and recorded in `sources.json` wi
 a listed run changed, a run is read that is not listed, or a listed run is never read. Six more runs come from Goals 9A and 9B (`stats-9a/...`, `stats-9b/...`: the video-level statistics, the repeated-replay summaries and the scoring and generation folders of the two extra replays); all have run-time manifests, and the per-item files of the replays are archived outside the repository (their sha256 is in `eval/stats-9b/repeat-inputs.json`).
 Five runs have no `manifest.json` (the 5c streaming runs and the transcription comparison);
 they are pinned by tree hash instead, which proves the files did not change but does not record the run-time build, flags and models: the run `NOTES.md` files do. `out/SOURCES.md` lists this and the newer runs that were set aside.
+Goal 11 adds one run, `hls/20261216T1745Z` (the HLS experiments of `eval/hls`: session logs as `.jsonl.gz`, the csv files that `eval/hls/analyze.py` writes from them, the Android validation and a `manifest.json`), read by `tables_e.py` (T9, T10, T10B, T10C, T11, T11B, T11C, T11V, T11W), the figure `fig_seek_vs_segment` and the HLS section of `PAPER-UPDATE.md` (`update_e.py`). The build reads only the csv files and the manifest; `python3 -B eval/hls/analyze.py <run>` regenerates the csv files from the logs.
 To add or replace a run: edit `RUNS`, run `python3 eval/paper/registry.py --write`, review the diff, commit.
 
 ## What it writes (`out/`)
 
 | file | content |
 |---|---|
-| `tables/T1..T7*.tex` | booktabs tables; value [95% CI] with rates clipped to [0,1]; bold = significant against the full configuration after Holm; a footnote with n and source |
+| `tables/T1..T11*.tex` | booktabs tables; value [95% CI] with rates clipped to [0,1]; bold = significant against the full configuration after Holm; a footnote with n and source |
 | `figures/*.pdf` and `.tex` | single-column, grayscale-safe figures (TikZ/pgfplots) and their sources |
 | `preview.pdf` | all tables and figures in one document; it is the compile check |
 | `numbers.json` | every number used in a table, figure or `FINDINGS.md`, with its source file and selector, the run and the last commit of the run |

@@ -29,6 +29,7 @@ import tables_a as TA  # noqa: E402
 import tables_b as TB  # noqa: E402
 import tables_c as TC  # noqa: E402
 import tables_d as TD  # noqa: E402
+import tables_e as TE  # noqa: E402
 import update  # noqa: E402
 from paperlib import BuildError  # noqa: E402
 
@@ -43,6 +44,7 @@ RUN_KEYS = {
     "s9a": "stats-9a/20261214T224126Z", "s9b": "stats-9b/20261215T025918Z",
     "s9b_g2": "stats-9b/20261214T232058Z", "s9b_g3": "stats-9b/20261215T005125Z",
     "s9b_s2": "stats-9b/20261215T005154Z", "s9b_s3": "stats-9b/20261215T021611Z",
+    "hls": "hls/20261216T1745Z",
 }
 TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), ("T1B_all_videos", TD.t1b_all), ("T2_temporal", TA.t2_temporal),
           ("T3_generation", TA.t3_generation), ("T3B_differences", TD.t3b_differences), ("T3C_repeats", TD.t3c_repeats),
@@ -50,7 +52,9 @@ TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), (
           ("T5B_paired_shifts", TD.t5b_paired_shifts), ("T5C_paired_indexing", TD.t5c_mcnemar),
           ("T6A_faults", TB.t6_faults), ("T6B_probes", TB.t6_probes), ("T6C_zero_events", TD.t6c_zero_events), ("T7A_segments", TC.t7a_segments),
           ("T7B_freshness_by_provider", TC.t7b_freshness), ("T7C_retrieval_by_provider", TC.t7c_retrieval),
-          ("T7D_accuracy", TC.t7d_accuracy), ("T7E_failure_modes", TC.t7e_failures), ("T8A_cost_model", TD.t8a_cost), ("T8B_power", TD.t8b_power)]
+          ("T7D_accuracy", TC.t7d_accuracy), ("T7E_failure_modes", TC.t7e_failures), ("T8A_cost_model", TD.t8a_cost), ("T8B_power", TD.t8b_power),
+          ("T9_seeking", TE.t9_seeking), ("T10_segment_tradeoff", TE.t10_segment_tradeoff), ("T10B_segment_tests", TE.t10b_tests), ("T10C_segment_cost", TE.t10c_cost),
+          ("T11_abr", TE.t11_abr), ("T11B_abr_app_buffer", TE.t11b_abr_app_buffer), ("T11C_abr_tests", TE.t11c_abr_tests), ("T11V_validation", TE.t11v_validation), ("T11W_validation_segments", TE.t11w_validation_segments)]
 
 PREVIEW = r"""\documentclass[10pt]{article}
 \usepackage[T1]{fontenc}\usepackage{booktabs}\usepackage{graphicx}\usepackage[margin=0.7in,landscape]{geometry}

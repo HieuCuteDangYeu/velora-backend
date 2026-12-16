@@ -35,12 +35,15 @@ def main() -> None:
     prof = json.loads((HERE / "profiles.json").read_text())
     hd = json.loads(sh("node", str(HERE / "prod_profile.cjs"), json.dumps({"width": 1920, "height": 1080, "fps": 25, "hasAudio": True, "durationMs": 100_000})))["profile"]
     sd = json.loads(sh("node", str(HERE / "prod_profile.cjs"), json.dumps({"width": 720, "height": 576, "fps": 25, "hasAudio": True, "durationMs": 2_000_000})))["profile"]
-    x264 = re.search(r"x264 - core \d+[^\n]*", sh("ffmpeg", "-hide_banner", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=0.1", "-c:v", "libx264", "-f", "null", "-"))
+    seg0 = Path(a.bucket) / "hls" / "seg2" / "shortLane-06928e7a" / "0" / "segment_000000.ts"
+    x264 = re.search(rb"x264 - core (\d+) (r\d+) ([0-9a-f]+)", seg0.read_bytes()) if seg0.exists() else None  # the encoder writes its version into the stream
     pk = [json.loads(x) for x in (run / "packaging.jsonl").read_text().splitlines()]
     master = Path(a.bucket) / "hls" / "seg2" / "shortLane-06928e7a" / "master.m3u8"
     adv = [int(x) for x in re.findall(r"BANDWIDTH=(\d+)", master.read_text())] if master.exists() else (json.loads((run / "manifest.json").read_text())["ladder"]["advertisedBandwidthBps"] if (run / "manifest.json").exists() else None)
     files = {n: sha(run / n) for n in ("citations.json", "packaging.jsonl", "profiles.json") if (run / n).exists()}
     files |= {p.name: sha(p) for p in sorted(run.glob("sessions-*.jsonl.gz"))}
+    files |= {n: sha(run / n) for n in ("packaging_retime.jsonl", "android-info.json", "repeatability.json") if (run / n).exists()}
+    files |= {f"validation/{p.name}": sha(p) for p in sorted((run / "validation").glob("*.jsonl"))}
     manifest = {
         "run": "hls", "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "note": a.note,
         "commit": sh("git", "rev-parse", "HEAD", cwd=ROOT), "branch": sh("git", "rev-parse", "--abbrev-ref", "HEAD", cwd=ROOT),
@@ -48,7 +51,7 @@ def main() -> None:
         "productionEncoderSources": {p: sha(ROOT / p) for p in ("apps/media-processing-service/src/application/use-cases/select-reel-encoding-profile.use-case.ts",
                                                               "apps/media-processing-service/src/infrastructure/services/ffmpeg-arguments.ts",
                                                               "apps/media-processing-service/src/infrastructure/services/hls-master-playlist.ts")},
-        "tools": {"ffmpeg": sh("ffmpeg", "-version").splitlines()[0], "x264": x264.group(0) if x264 else None, "node": sh("node", "-v"),
+        "tools": {"ffmpeg": sh("ffmpeg", "-version").splitlines()[0], "x264": " ".join(["x264 core"] + [g.decode() for g in x264.groups()]) if x264 else (json.loads((run / "manifest.json").read_text())["tools"]["x264"] if (run / "manifest.json").exists() else None), "node": sh("node", "-v"),
                   "python": platform.python_version(), "chrome": sh("google-chrome", "--version"),
                   "hlsjs": json.loads((HERE / "node_modules/hls.js/package.json").read_text())["version"],
                   "playwrightCore": json.loads((HERE / "node_modules/playwright-core/package.json").read_text())["version"]},

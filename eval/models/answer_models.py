@@ -95,8 +95,9 @@ def load_rows(run: Path) -> list[dict]:
     for r in rows:
         for k in ("combined", "pass", "faithfulness", "nuggetRecall", "abstained", "degraded", "latencyMs", "draftMs"):
             r[k] = num(r[k])
-        for k in ("judged", "hostedCalls", "promptTokens", "completionTokens", "neurons", "fallbacks", "emptyContent"):
+        for k in ("judged", "hostedCalls", "promptTokens", "completionTokens", "fallbacks", "emptyContent"):
             r[k] = int(r[k] or 0)
+        r["neurons"] = float(r["neurons"] or 0)
     return rows
 
 

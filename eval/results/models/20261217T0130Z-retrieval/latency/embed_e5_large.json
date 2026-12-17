@@ -1,0 +1,9 @@
+{
+ "name": "e5_large",
+ "kind": "embed",
+ "requests": 100,
+ "p50Ms": 84.3,
+ "p95Ms": 121.1,
+ "meanMs": 84.5,
+ "perRequest": "one query"
+}

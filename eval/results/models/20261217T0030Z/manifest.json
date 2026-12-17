@@ -1,0 +1,107 @@
+{
+ "goal": "models-audit",
+ "inputs": {
+  "diverse-e2e-10-muse": {
+   "items": 32,
+   "sha256": "6df85a8be07bdcee9b164427f8bd149179004e411ed55a6e135b6aeb53d6c82e",
+   "startedAt": "2026-11-23T08:07:10.472Z"
+  },
+  "diverse-e2e-17-full": {
+   "items": 138,
+   "sha256": "f6ce9b57673c3775b9794d4a3afde584be7bad0ae992aac01b81ce454e229003",
+   "startedAt": "2026-11-24T12:12:52.447Z"
+  },
+  "diverse-e2e-21-budget90": {
+   "items": 32,
+   "sha256": "7792980ccefcabd0b5b8f77691eeb8ef1d05d0258321af585c51736cf14b4547",
+   "startedAt": "2026-11-24T15:17:33.859Z"
+  },
+  "diverse-e2e-22-final": {
+   "items": 138,
+   "sha256": "9b768c4eff6925e0c311b4663188427db00e7d12125d4fa909c290760dca67e5",
+   "startedAt": "2026-11-24T15:48:12.265Z"
+  },
+  "diverse-e2e-26-cfscout": {
+   "items": 32,
+   "sha256": "17d9c7968622dd6552f31b84b1692ec658d89fdd99973fa21944515b1eacbdcf",
+   "startedAt": "2026-11-24T19:39:13.434Z"
+  },
+  "diverse-e2e-28-cfanswer": {
+   "items": 32,
+   "sha256": "31d01179c4acd923c6e3f4bc69d4c62731b5201ead18ff36a837a008e78e2a98",
+   "startedAt": "2026-11-25T05:48:34.954Z"
+  },
+  "diverse-e2e-29-cfwide": {
+   "items": 138,
+   "sha256": "48cc8fc97e9e6250001dc3523bc95ee3e37750647e768910413a36d831b2fe2c",
+   "startedAt": "2026-11-25T06:19:40.438Z"
+  },
+  "diverse-e2e-32-retryfix": {
+   "items": 32,
+   "sha256": "17676482f4e7570e3433beaae43df93be507b11e58ac62ca68255b4b6d3f4d75",
+   "startedAt": "2026-11-25T09:59:37.575Z"
+  },
+  "diverse-e2e-33-jsonschema": {
+   "items": 32,
+   "sha256": "273e8ba7eb4020253ac876f93c1e68dec45d2cce2a862e2ccb129dbe2faffa3a",
+   "startedAt": "2026-11-25T11:12:53.294Z"
+  },
+  "diverse-e2e-34-jsonschema-b": {
+   "items": 32,
+   "sha256": "b74e5edf75e823ec0feb615c104347c3c715744f22ea76361395c45633cc75ec",
+   "startedAt": "2026-11-25T11:40:20.609Z"
+  },
+  "diverse-e2e-5-bare-fixed": {
+   "items": 143,
+   "sha256": "ed7feded75658ab37ccc4f157390f214172eba91609efe9684864f8ab7bc5ae0",
+   "startedAt": "2026-11-22T10:03:58.455Z"
+  },
+  "diverse-e2e-77-reason-ranges": {
+   "items": 32,
+   "sha256": "f82602a7c39b2928d57700c65fcf2b175ca87c87820f862e414acce07abb88ec",
+   "startedAt": "2026-11-27T08:57:17.528Z"
+  },
+  "diverse-e2e-78-repeat-chapters": {
+   "items": 48,
+   "sha256": "24a85b6c7d49ea016a6e487df33b30f65233e9c5cffb9b29ef21a91075f00fe6",
+   "startedAt": "2026-11-27T09:31:56.216Z"
+  },
+  "diverse-e2e-79-repeat-ranges": {
+   "items": 32,
+   "sha256": "0edef0a41c91801ac319569fd5cecd3f89a0ab64a7880f7e7162dc875ad15bbc",
+   "startedAt": "2026-11-27T10:20:20.547Z"
+  },
+  "diverse-e2e-80-llama-3.3-70b-chapters": {
+   "items": 48,
+   "sha256": "c47204a9ddb5082d05b184d8bcbe04491dc201bc83b157d0596a359991e95b0d",
+   "startedAt": "2026-11-27T12:10:59.143Z"
+  },
+  "diverse-e2e-81-llama-3.3-70b-ranges": {
+   "items": 48,
+   "sha256": "a11ed344d99d1fa88f308396136e400b3d425b66fda1172bd07fd4e4a8219f20",
+   "startedAt": "2026-11-27T12:47:36.613Z"
+  },
+  "diverse-e2e-82-gpt-oss-120b-chapters": {
+   "items": 48,
+   "sha256": "eb4dd35053035df57bcf8317d65cee331cd4e99f0a48552f75b339ff3fcd68cb",
+   "startedAt": "2026-11-27T13:46:49.524Z"
+  },
+  "diverse-e2e-83-gpt-oss-120b-ranges": {
+   "items": 48,
+   "sha256": "e62366c80ab1d960db29e1e31b855483416796685b7aab5fe78388a2ea741233",
+   "startedAt": "2026-11-27T14:37:31.535Z"
+  }
+ },
+ "manifestVersion": 1,
+ "noModelCalls": true,
+ "note": "per-row files are the git-ignored .benchmarks/*.json of the development runs; rows/*.csv keep scores, ids and the judge name only (no question, answer or evidence text)",
+ "purpose": "audit of the development model comparisons (docs/rag-diverse-benchmark-2026-11-19.md): scores only, recomputed with video-level statistics",
+ "settings": {
+  "bootstrapResamples": 2000,
+  "correctThreshold": 0.7,
+  "halfThreshold": 0.5,
+  "holm": "within each comparison",
+  "seed": 20261217,
+  "signFlipResamples": 10000
+ }
+}

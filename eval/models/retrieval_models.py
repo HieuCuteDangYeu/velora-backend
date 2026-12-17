@@ -207,7 +207,7 @@ def cmd_rerank(run: Path, name: str, url: str, base: str, store: Path, text_pref
     (run / "rerank_scores").mkdir(exist_ok=True)
     gz_write(run / "rerank_scores" / f"{name}.jsonl.gz", [{"caseId": c, "scores": s} for c, s in sorted(scores.items())])
     out = [{"caseId": r["caseId"], "scope": r["scope"], "ids": R.rerank_head(r["ids"], scores[r["caseId"]])[:30]} for r in dense]
-    gz_write(run / "rankings" / f"{base}__{name}.jsonl.gz", out)
+    gz_write(run / "rankings" / f"dense_{base}__{name}.jsonl.gz", out)
     meta = {"name": name, "base": base, "requests": len(need), "texts": sum(len(v) for v in need.values()), "seconds": round(seconds, 1)}
     json.dump(meta, open(run / f"rerank_{name}.meta.json", "w"), indent=1)
     print("\n" + json.dumps(meta))

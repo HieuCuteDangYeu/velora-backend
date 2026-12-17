@@ -1,0 +1,33 @@
+{
+ "name": "bge_m3",
+ "chunks": 4625,
+ "embeddedThisRun": 4625,
+ "dimensions": 1024,
+ "indexSeconds": 3013.3,
+ "chunksPerSecond": 1.53,
+ "querySeconds": 34.0,
+ "passagePrefix": "",
+ "queryPrefix": "",
+ "tei": {
+  "model_id": "BAAI/bge-m3",
+  "model_sha": null,
+  "model_dtype": "float32",
+  "served_model_name": "BAAI/bge-m3",
+  "model_type": {
+   "embedding": {
+    "pooling": "cls"
+   }
+  },
+  "max_concurrent_requests": 8,
+  "max_input_length": 4096,
+  "max_batch_tokens": 4096,
+  "max_batch_requests": 8,
+  "max_client_batch_size": 32,
+  "auto_truncate": true,
+  "tokenization_workers": 3,
+  "version": "1.10.0",
+  "sha": "96053ddb5bb25d48283d0593597cf3b4a12e7bc5",
+  "docker_label": "sha-96053dd"
+ },
+ "vectorBytes": 18944000
+}

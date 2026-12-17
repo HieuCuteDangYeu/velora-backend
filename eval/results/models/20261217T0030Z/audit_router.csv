@@ -1,0 +1,3 @@
+comparison,off_topic_rows,caught_a,caught_b,arm_a,arm_b,feasible_b_only_range,p_min,p_max
+router json_schema: local e2b vs Scout,79,76,64,local gemma4 e2b,Llama 4 Scout,0-3,0.000488,0.007538
+router prompt-only: local e2b vs Scout,79,76,49,local gemma4 e2b,Llama 4 Scout,0-3,0.000000,0.000001

@@ -1,0 +1,172 @@
+cmp,contrast,label,subset,metric,n,videos,mean_a,mean_b,diff,lo,hi,p_flip,p_exact,p_holm,a_only,b_only,p_mcnemar
+a,a1,Muse vs the local run the document used (11-22 build),all,factual,31,8,0.507419,0.424516,0.082903,0.004514,0.181497,0.156250,True,0.625000,,,
+a,a1,Muse vs the local run the document used (11-22 build),all,correct,31,8,0.387097,0.290323,0.096774,0.029412,0.193548,0.250000,True,1.000000,4,1,0.375000
+a,a1,Muse vs the local run the document used (11-22 build),all,half,31,8,0.516129,0.483871,0.032258,-0.068966,0.133333,1.000000,True,1.000000,6,5,1.000000
+a,a1,Muse vs the local run the document used (11-22 build),detail,factual,16,8,0.665625,0.556875,0.108750,-0.065094,0.305641,0.343750,True,1.000000,,,
+a,a1,Muse vs the local run the document used (11-22 build),detail,correct,16,8,0.625000,0.500000,0.125000,-0.125000,0.375000,0.625000,True,1.000000,3,1,0.625000
+a,a1,Muse vs the local run the document used (11-22 build),detail,half,16,8,0.750000,0.625000,0.125000,-0.125000,0.375000,0.625000,True,1.000000,4,2,0.687500
+a,a1,Muse vs the local run the document used (11-22 build),chapter,factual,7,5,0.347143,0.324286,0.022857,-0.120000,0.151429,0.875000,True,1.000000,,,
+a,a1,Muse vs the local run the document used (11-22 build),chapter,correct,7,5,0.142857,0.142857,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+a,a1,Muse vs the local run the document used (11-22 build),chapter,half,7,5,0.285714,0.285714,0.000000,-0.500000,0.333333,1.000000,True,1.000000,1,1,1.000000
+a,a1,Muse vs the local run the document used (11-22 build),timestamp,factual,8,6,0.331250,0.247500,0.083750,-0.056667,0.354286,0.687500,True,1.000000,,,
+a,a1,Muse vs the local run the document used (11-22 build),timestamp,correct,8,6,0.125000,0.000000,0.125000,0.000000,0.428571,1.000000,True,1.000000,1,0,1.000000
+a,a1,Muse vs the local run the document used (11-22 build),timestamp,half,8,6,0.250000,0.375000,-0.125000,-0.500000,0.333333,1.000000,True,1.000000,1,2,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),all,factual,32,8,0.493125,0.507812,-0.014687,-0.130330,0.098936,0.835938,True,1.000000,,,
+a,a2,Muse vs the local run made next day (11-24 12:12),all,correct,32,8,0.375000,0.343750,0.031250,-0.100000,0.172414,1.000000,True,1.000000,4,3,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),all,half,32,8,0.500000,0.593750,-0.093750,-0.233382,0.042014,0.500000,True,1.000000,4,7,0.548828
+a,a2,Muse vs the local run made next day (11-24 12:12),detail,factual,16,8,0.665625,0.673125,-0.007500,-0.261906,0.238750,0.945312,True,1.000000,,,
+a,a2,Muse vs the local run made next day (11-24 12:12),detail,correct,16,8,0.625000,0.625000,0.000000,-0.375000,0.312500,1.000000,True,1.000000,3,3,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),detail,half,16,8,0.750000,0.750000,0.000000,-0.375000,0.312500,1.000000,True,1.000000,3,3,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),chapter,factual,8,5,0.310000,0.341250,-0.031250,-0.191667,0.095125,0.750000,True,1.000000,,,
+a,a2,Muse vs the local run made next day (11-24 12:12),chapter,correct,8,5,0.125000,0.125000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),chapter,half,8,5,0.250000,0.375000,-0.125000,-0.625000,0.250000,1.000000,True,1.000000,1,2,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),timestamp,factual,8,6,0.331250,0.343750,-0.012500,-0.071429,0.075000,0.875000,True,1.000000,,,
+a,a2,Muse vs the local run made next day (11-24 12:12),timestamp,correct,8,6,0.125000,0.000000,0.125000,0.000000,0.428571,1.000000,True,1.000000,1,0,1.000000
+a,a2,Muse vs the local run made next day (11-24 12:12),timestamp,half,8,6,0.250000,0.500000,-0.250000,-0.500000,0.000000,0.500000,True,1.000000,0,2,0.500000
+a,a3,Muse vs the local final run (11-24 15:48),all,factual,32,8,0.493125,0.523750,-0.030625,-0.115460,0.071755,0.562500,True,1.000000,,,
+a,a3,Muse vs the local final run (11-24 15:48),all,correct,32,8,0.375000,0.406250,-0.031250,-0.176471,0.137931,1.000000,True,1.000000,4,5,1.000000
+a,a3,Muse vs the local final run (11-24 15:48),all,half,32,8,0.500000,0.593750,-0.093750,-0.187542,0.033333,0.375000,True,1.000000,4,7,0.548828
+a,a3,Muse vs the local final run (11-24 15:48),detail,factual,16,8,0.665625,0.631875,0.033750,-0.191281,0.252516,0.796875,True,1.000000,,,
+a,a3,Muse vs the local final run (11-24 15:48),detail,correct,16,8,0.625000,0.625000,0.000000,-0.375000,0.312500,1.000000,True,1.000000,3,3,1.000000
+a,a3,Muse vs the local final run (11-24 15:48),detail,half,16,8,0.750000,0.687500,0.062500,-0.187500,0.312500,1.000000,True,1.000000,3,2,1.000000
+a,a3,Muse vs the local final run (11-24 15:48),chapter,factual,8,5,0.310000,0.277500,0.032500,-0.059025,0.137143,0.562500,True,1.000000,,,
+a,a3,Muse vs the local final run (11-24 15:48),chapter,correct,8,5,0.125000,0.125000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+a,a3,Muse vs the local final run (11-24 15:48),chapter,half,8,5,0.250000,0.250000,0.000000,-0.333333,0.333333,1.000000,True,1.000000,1,1,1.000000
+a,a3,Muse vs the local final run (11-24 15:48),timestamp,factual,8,6,0.331250,0.553750,-0.222500,-0.470036,-0.003750,0.187500,True,0.750000,,,
+a,a3,Muse vs the local final run (11-24 15:48),timestamp,correct,8,6,0.125000,0.250000,-0.125000,-0.500000,0.333333,1.000000,True,1.000000,1,2,1.000000
+a,a3,Muse vs the local final run (11-24 15:48),timestamp,half,8,6,0.250000,0.750000,-0.500000,-0.857143,-0.200000,0.125000,True,0.500000,0,4,0.125000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",all,factual,32,8,0.423437,0.523750,-0.100313,-0.246424,0.051002,0.312500,True,0.796875,,,
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",all,correct,32,8,0.375000,0.406250,-0.031250,-0.250000,0.200147,1.000000,True,1.000000,4,5,1.000000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",all,half,32,8,0.468750,0.593750,-0.125000,-0.285714,0.035714,0.375000,True,1.000000,4,8,0.387695
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",detail,factual,16,8,0.735000,0.631875,0.103125,-0.085672,0.281250,0.265625,True,0.796875,,,
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",detail,correct,16,8,0.687500,0.625000,0.062500,-0.187500,0.312500,1.000000,True,1.000000,3,2,1.000000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",detail,half,16,8,0.812500,0.687500,0.125000,-0.125000,0.375000,0.625000,True,1.000000,3,1,0.625000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",chapter,factual,8,5,0.205000,0.277500,-0.072500,-0.400000,0.200000,0.625000,True,0.796875,,,
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",chapter,correct,8,5,0.125000,0.125000,0.000000,-0.428571,0.333333,1.000000,True,1.000000,1,1,1.000000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",chapter,half,8,5,0.250000,0.250000,0.000000,-0.428571,0.428571,1.000000,True,1.000000,1,1,1.000000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",timestamp,factual,8,6,0.018750,0.553750,-0.535000,-0.745714,-0.294444,0.031250,True,0.125000,,,
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",timestamp,correct,8,6,0.000000,0.250000,-0.250000,-0.571429,0.000000,0.500000,True,1.000000,0,2,0.500000
+b,b1,"Scout ANSWER+SUFFICIENCY vs local, 32 rows",timestamp,half,8,6,0.000000,0.750000,-0.750000,-1.000000,-0.333333,0.062500,True,0.250000,0,6,0.031250
+b,b2,"Scout ANSWER only vs local, 31 rows",all,factual,31,8,0.600000,0.511613,0.088387,0.012581,0.172359,0.070312,True,0.281250,,,
+b,b2,"Scout ANSWER only vs local, 31 rows",all,correct,31,8,0.483871,0.387097,0.096774,-0.041667,0.258065,0.500000,True,1.000000,5,2,0.453125
+b,b2,"Scout ANSWER only vs local, 31 rows",all,half,31,8,0.677419,0.580645,0.096774,0.023214,0.206897,0.250000,True,1.000000,4,1,0.375000
+b,b2,"Scout ANSWER only vs local, 31 rows",detail,factual,15,8,0.728000,0.614000,0.114000,0.005609,0.256192,0.132812,True,0.398438,,,
+b,b2,"Scout ANSWER only vs local, 31 rows",detail,correct,15,8,0.666667,0.600000,0.066667,-0.133333,0.333333,1.000000,True,1.000000,3,2,1.000000
+b,b2,"Scout ANSWER only vs local, 31 rows",detail,half,15,8,0.800000,0.666667,0.133333,0.000000,0.357143,0.500000,True,1.000000,3,1,0.625000
+b,b2,"Scout ANSWER only vs local, 31 rows",chapter,factual,8,5,0.297500,0.277500,0.020000,-0.060000,0.071429,0.625000,True,0.687500,,,
+b,b2,"Scout ANSWER only vs local, 31 rows",chapter,correct,8,5,0.125000,0.125000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+b,b2,"Scout ANSWER only vs local, 31 rows",chapter,half,8,5,0.250000,0.250000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+b,b2,"Scout ANSWER only vs local, 31 rows",timestamp,factual,8,6,0.662500,0.553750,0.108750,-0.018571,0.242857,0.343750,True,0.687500,,,
+b,b2,"Scout ANSWER only vs local, 31 rows",timestamp,correct,8,6,0.500000,0.250000,0.250000,0.000000,0.571429,0.500000,True,1.000000,2,0,0.500000
+b,b2,"Scout ANSWER only vs local, 31 rows",timestamp,half,8,6,0.875000,0.750000,0.125000,0.000000,0.333333,1.000000,True,1.000000,1,0,1.000000
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,all,factual,31,8,0.600000,0.407419,0.192581,0.086332,0.298571,0.015625,True,0.062500,,,
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,all,correct,31,8,0.483871,0.354839,0.129032,-0.035714,0.294118,0.375000,True,1.000000,6,2,0.289062
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,all,half,31,8,0.677419,0.451613,0.225806,0.107050,0.343750,0.062500,True,0.187500,10,3,0.092285
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,detail,factual,15,8,0.728000,0.722667,0.005333,-0.123417,0.118136,0.968750,True,1.000000,,,
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,detail,correct,15,8,0.666667,0.666667,0.000000,-0.187500,0.187500,1.000000,True,1.000000,1,1,1.000000
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,detail,half,15,8,0.800000,0.800000,0.000000,-0.187500,0.187500,1.000000,True,1.000000,2,2,1.000000
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,chapter,factual,8,5,0.297500,0.205000,0.092500,-0.250000,0.446667,0.625000,True,1.000000,,,
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,chapter,correct,8,5,0.125000,0.125000,0.000000,-0.333333,0.428571,1.000000,True,1.000000,1,1,1.000000
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,chapter,half,8,5,0.250000,0.250000,0.000000,-0.428571,0.428571,1.000000,True,1.000000,1,1,1.000000
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,timestamp,factual,8,6,0.662500,0.018750,0.643750,0.498871,0.792857,0.031250,True,0.093750,,,
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,timestamp,correct,8,6,0.500000,0.000000,0.500000,0.111111,0.888889,0.250000,True,1.000000,4,0,0.125000
+b,b2x,Scout ANSWER only vs Scout ANSWER+SUFFICIENCY,timestamp,half,8,6,0.875000,0.000000,0.875000,0.666667,1.000000,0.031250,True,0.125000,7,0,0.015625
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",all,factual,134,27,0.607687,0.550896,0.056791,0.008870,0.108984,0.043896,False,0.175582,,,
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",all,correct,134,27,0.514925,0.440299,0.074627,0.007632,0.142857,0.086548,True,0.346191,18,8,0.075519
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",all,half,134,27,0.679104,0.664179,0.014925,-0.067177,0.103181,0.873047,True,1.000000,13,11,0.838820
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",detail,factual,52,26,0.721538,0.594038,0.127500,0.043635,0.215966,0.009699,False,0.048495,,,
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",detail,correct,52,26,0.730769,0.576923,0.153846,0.019231,0.288462,0.055664,True,0.278320,11,3,0.057373
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",detail,half,52,26,0.807692,0.673077,0.134615,0.019231,0.269231,0.091797,True,0.458984,10,3,0.092285
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",chapter,factual,25,14,0.303600,0.318000,-0.014400,-0.128087,0.079177,0.826904,True,1.000000,,,
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",chapter,correct,25,14,0.080000,0.120000,-0.040000,-0.227360,0.115385,1.000000,True,1.000000,2,3,1.000000
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",chapter,half,25,14,0.280000,0.360000,-0.080000,-0.230769,0.080000,0.625000,True,1.000000,1,3,0.625000
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",timestamp,factual,33,23,0.613333,0.606970,0.006364,-0.029492,0.048115,0.767023,False,1.000000,,,
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",timestamp,correct,33,23,0.363636,0.333333,0.030303,-0.062500,0.137955,1.000000,True,1.000000,2,1,1.000000
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",timestamp,half,33,23,0.757576,0.848485,-0.090909,-0.228571,0.000000,0.500000,True,1.000000,0,3,0.250000
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",opening,factual,24,24,0.670000,0.622917,0.047083,-0.071250,0.182500,0.445355,False,1.000000,,,
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",opening,correct,24,24,0.708333,0.625000,0.083333,-0.083333,0.250000,0.625000,True,1.000000,3,1,0.625000
+b,b3,"Scout ANSWER only vs local, wide check (134 rows)",opening,half,24,24,0.708333,0.708333,0.000000,-0.166667,0.166667,1.000000,True,1.000000,2,2,1.000000
+d,d1,json_schema run A vs run B (same configuration),all,factual,31,8,0.573871,0.620000,-0.046129,-0.123460,0.005806,0.242188,True,0.968750,,,
+d,d1,json_schema run A vs run B (same configuration),all,correct,31,8,0.419355,0.548387,-0.129032,-0.250000,-0.026299,0.250000,True,1.000000,0,4,0.125000
+d,d1,json_schema run A vs run B (same configuration),all,half,31,8,0.612903,0.677419,-0.064516,-0.206897,0.000000,1.000000,True,1.000000,0,2,0.500000
+d,d1,json_schema run A vs run B (same configuration),detail,factual,16,8,0.720000,0.770625,-0.050625,-0.125016,0.004375,0.250000,True,0.968750,,,
+d,d1,json_schema run A vs run B (same configuration),detail,correct,16,8,0.687500,0.812500,-0.125000,-0.250000,0.000000,0.500000,True,1.000000,0,2,0.500000
+d,d1,json_schema run A vs run B (same configuration),detail,half,16,8,0.812500,0.875000,-0.062500,-0.187500,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d1,json_schema run A vs run B (same configuration),chapter,factual,7,4,0.207143,0.254286,-0.047143,-0.218750,0.106667,0.875000,True,0.968750,,,
+d,d1,json_schema run A vs run B (same configuration),chapter,correct,7,4,0.000000,0.142857,-0.142857,-0.375000,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d1,json_schema run A vs run B (same configuration),chapter,half,7,4,0.000000,0.142857,-0.142857,-0.375000,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d1,json_schema run A vs run B (same configuration),timestamp,factual,8,6,0.602500,0.638750,-0.036250,-0.130000,0.022222,0.437500,True,0.968750,,,
+d,d1,json_schema run A vs run B (same configuration),timestamp,correct,8,6,0.250000,0.375000,-0.125000,-0.428571,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d1,json_schema run A vs run B (same configuration),timestamp,half,8,6,0.750000,0.750000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+d,d2,json_schema run A vs retry fix only,all,factual,32,8,0.583438,0.617500,-0.034063,-0.080626,0.000341,0.156250,True,0.500000,,,
+d,d2,json_schema run A vs retry fix only,all,correct,32,8,0.437500,0.468750,-0.031250,-0.100000,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d2,json_schema run A vs retry fix only,all,half,32,8,0.625000,0.656250,-0.031250,-0.125101,0.068966,1.000000,True,1.000000,1,2,1.000000
+d,d2,json_schema run A vs retry fix only,detail,factual,16,8,0.720000,0.758125,-0.038125,-0.098125,0.003766,0.281250,True,0.562500,,,
+d,d2,json_schema run A vs retry fix only,detail,correct,16,8,0.687500,0.750000,-0.062500,-0.187500,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d2,json_schema run A vs retry fix only,detail,half,16,8,0.812500,0.875000,-0.062500,-0.187500,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d2,json_schema run A vs retry fix only,chapter,factual,8,5,0.291250,0.353750,-0.062500,-0.097778,-0.028333,0.125000,True,0.500000,,,
+d,d2,json_schema run A vs retry fix only,chapter,correct,8,5,0.125000,0.125000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+d,d2,json_schema run A vs retry fix only,chapter,half,8,5,0.125000,0.250000,-0.125000,-0.333333,0.000000,1.000000,True,1.000000,0,1,1.000000
+d,d2,json_schema run A vs retry fix only,timestamp,factual,8,6,0.602500,0.600000,0.002500,-0.028571,0.031429,1.000000,True,1.000000,,,
+d,d2,json_schema run A vs retry fix only,timestamp,correct,8,6,0.250000,0.250000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+d,d2,json_schema run A vs retry fix only,timestamp,half,8,6,0.750000,0.625000,0.125000,0.000000,0.428571,1.000000,True,1.000000,1,0,1.000000
+d,d3,json_schema run B vs retry fix only,all,factual,31,8,0.620000,0.607419,0.012581,-0.013941,0.046546,0.546875,True,1.000000,,,
+d,d3,json_schema run B vs retry fix only,all,correct,31,8,0.548387,0.451613,0.096774,0.025641,0.172414,0.250000,True,1.000000,3,0,0.250000
+d,d3,json_schema run B vs retry fix only,all,half,31,8,0.677419,0.645161,0.032258,-0.071429,0.137931,1.000000,True,1.000000,2,1,1.000000
+d,d3,json_schema run B vs retry fix only,detail,factual,16,8,0.770625,0.758125,0.012500,-0.007500,0.033141,0.375000,True,1.000000,,,
+d,d3,json_schema run B vs retry fix only,detail,correct,16,8,0.812500,0.750000,0.062500,0.000000,0.187500,1.000000,True,1.000000,1,0,1.000000
+d,d3,json_schema run B vs retry fix only,detail,half,16,8,0.875000,0.875000,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,1.000000
+d,d3,json_schema run B vs retry fix only,chapter,factual,7,4,0.254286,0.271429,-0.017143,-0.146667,0.114286,0.750000,True,1.000000,,,
+d,d3,json_schema run B vs retry fix only,chapter,correct,7,4,0.142857,0.000000,0.142857,0.000000,0.375000,1.000000,True,1.000000,1,0,1.000000
+d,d3,json_schema run B vs retry fix only,chapter,half,7,4,0.142857,0.142857,0.000000,-0.375000,0.375000,1.000000,True,1.000000,1,1,1.000000
+d,d3,json_schema run B vs retry fix only,timestamp,factual,8,6,0.638750,0.600000,0.038750,-0.016364,0.125018,0.375000,True,1.000000,,,
+d,d3,json_schema run B vs retry fix only,timestamp,correct,8,6,0.375000,0.250000,0.125000,0.000000,0.428571,1.000000,True,1.000000,1,0,1.000000
+d,d3,json_schema run B vs retry fix only,timestamp,half,8,6,0.750000,0.625000,0.125000,0.000000,0.428571,1.000000,True,1.000000,1,0,1.000000
+e,e1c,chapters: Llama 3.3 70B vs Scout,all,factual,47,18,0.681277,0.677872,0.003404,-0.092005,0.075862,0.963804,False,0.963804,,,
+e,e1c,chapters: Llama 3.3 70B vs Scout,all,correct,47,18,0.531915,0.574468,-0.042553,-0.228571,0.102941,0.835938,True,1.000000,4,6,0.753906
+e,e1c,chapters: Llama 3.3 70B vs Scout,all,half,47,18,0.893617,0.765957,0.127660,-0.030327,0.245918,0.343750,True,0.625000,8,2,0.109375
+e,e1c,chapters: Llama 3.3 70B vs Scout,all,summary_correct,47,18,0.659574,0.659574,0.000000,-0.166667,0.136364,1.000000,True,1.000000,6,6,1.000000
+e,e1c,chapters: Llama 3.3 70B vs Scout,chapter,factual,47,18,0.681277,0.677872,0.003404,-0.092005,0.075862,0.963804,False,,,,
+e,e1c,chapters: Llama 3.3 70B vs Scout,chapter,correct,47,18,0.531915,0.574468,-0.042553,-0.228571,0.102941,0.835938,True,,4,6,0.753906
+e,e1c,chapters: Llama 3.3 70B vs Scout,chapter,half,47,18,0.893617,0.765957,0.127660,-0.030327,0.245918,0.343750,True,,8,2,0.109375
+e,e1c,chapters: Llama 3.3 70B vs Scout,chapter,summary_correct,47,18,0.659574,0.659574,0.000000,-0.166667,0.136364,1.000000,True,,6,6,1.000000
+e,e2c,chapters: gpt-oss-120b vs Scout,all,factual,47,18,0.554255,0.677872,-0.123617,-0.204729,-0.039268,0.031297,False,0.093891,,,
+e,e2c,chapters: gpt-oss-120b vs Scout,all,correct,47,18,0.382979,0.574468,-0.191489,-0.333333,-0.027027,0.125000,True,0.375000,4,13,0.049042
+e,e2c,chapters: gpt-oss-120b vs Scout,all,half,47,18,0.659574,0.765957,-0.106383,-0.236873,0.051282,0.312500,True,0.625000,5,10,0.301758
+e,e2c,chapters: gpt-oss-120b vs Scout,all,summary_correct,47,18,0.489362,0.659574,-0.170213,-0.295455,-0.039197,0.078125,True,0.234375,3,11,0.057373
+e,e2c,chapters: gpt-oss-120b vs Scout,chapter,factual,47,18,0.554255,0.677872,-0.123617,-0.204729,-0.039268,0.031297,False,,,,
+e,e2c,chapters: gpt-oss-120b vs Scout,chapter,correct,47,18,0.382979,0.574468,-0.191489,-0.333333,-0.027027,0.125000,True,,4,13,0.049042
+e,e2c,chapters: gpt-oss-120b vs Scout,chapter,half,47,18,0.659574,0.765957,-0.106383,-0.236873,0.051282,0.312500,True,,5,10,0.301758
+e,e2c,chapters: gpt-oss-120b vs Scout,chapter,summary_correct,47,18,0.489362,0.659574,-0.170213,-0.295455,-0.039197,0.078125,True,,3,11,0.057373
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,all,factual,48,18,0.555208,0.675417,-0.120208,-0.216667,0.012024,0.152785,False,0.305569,,,
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,all,correct,48,18,0.375000,0.520833,-0.145833,-0.369247,0.131579,0.601562,True,1.000000,8,15,0.210040
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,all,half,48,18,0.666667,0.875000,-0.208333,-0.361135,0.000000,0.179688,True,0.539062,3,13,0.021271
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,all,summary_correct,48,18,0.479167,0.666667,-0.187500,-0.342940,0.000000,0.113281,True,0.234375,3,12,0.035156
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,chapter,factual,48,18,0.555208,0.675417,-0.120208,-0.216667,0.012024,0.152785,False,,,,
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,chapter,correct,48,18,0.375000,0.520833,-0.145833,-0.369247,0.131579,0.601562,True,,8,15,0.210040
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,chapter,half,48,18,0.666667,0.875000,-0.208333,-0.361135,0.000000,0.179688,True,,3,13,0.021271
+e,e3c,chapters: gpt-oss-120b vs Llama 3.3 70B,chapter,summary_correct,48,18,0.479167,0.666667,-0.187500,-0.342940,0.000000,0.113281,True,,3,12,0.035156
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),all,factual,32,18,0.618437,0.637500,-0.019062,-0.093008,0.054532,0.651235,False,1.000000,,,
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),all,correct,32,18,0.437500,0.562500,-0.125000,-0.354839,0.069384,0.398438,True,1.000000,3,7,0.343750
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),all,half,32,18,0.718750,0.781250,-0.062500,-0.233333,0.096774,0.750000,True,1.000000,2,4,0.687500
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),all,summary_correct,32,18,0.625000,0.437500,0.187500,-0.030303,0.363636,0.148438,True,0.445312,8,2,0.109375
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),chapter,factual,32,18,0.618437,0.637500,-0.019062,-0.093008,0.054532,0.651235,False,,,,
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),chapter,correct,32,18,0.437500,0.562500,-0.125000,-0.354839,0.069384,0.398438,True,,3,7,0.343750
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),chapter,half,32,18,0.718750,0.781250,-0.062500,-0.233333,0.096774,0.750000,True,,2,4,0.687500
+e,e1r,ranges: Llama 3.3 70B vs Scout (the 32 rows both saw),chapter,summary_correct,32,18,0.625000,0.437500,0.187500,-0.030303,0.363636,0.148438,True,,8,2,0.109375
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),all,factual,32,18,0.654687,0.637500,0.017188,-0.038388,0.084261,0.684814,True,1.000000,,,
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),all,correct,32,18,0.625000,0.562500,0.062500,-0.093750,0.207027,0.687500,True,1.000000,5,3,0.726562
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),all,half,32,18,0.812500,0.781250,0.031250,-0.066667,0.133333,1.000000,True,1.000000,3,2,1.000000
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),all,summary_correct,32,18,0.593750,0.437500,0.156250,-0.028592,0.312500,0.179688,True,0.445312,8,3,0.226562
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),chapter,factual,32,18,0.654687,0.637500,0.017188,-0.038388,0.084261,0.684814,True,,,,
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),chapter,correct,32,18,0.625000,0.562500,0.062500,-0.093750,0.207027,0.687500,True,,5,3,0.726562
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),chapter,half,32,18,0.812500,0.781250,0.031250,-0.066667,0.133333,1.000000,True,,3,2,1.000000
+e,e2r,ranges: gpt-oss-120b vs Scout (the 32 rows both saw),chapter,summary_correct,32,18,0.593750,0.437500,0.156250,-0.028592,0.312500,0.179688,True,,8,3,0.226562
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),all,factual,48,18,0.597292,0.634583,-0.037292,-0.101783,0.054400,0.507849,False,1.000000,,,
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),all,correct,48,18,0.500000,0.437500,0.062500,-0.083363,0.300058,0.636719,True,1.000000,10,7,0.629059
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),all,half,48,18,0.750000,0.770833,-0.020833,-0.142857,0.139535,1.000000,True,1.000000,6,7,1.000000
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),all,summary_correct,48,18,0.437500,0.562500,-0.125000,-0.260048,0.051282,0.246094,True,0.445312,7,13,0.263176
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),chapter,factual,48,18,0.597292,0.634583,-0.037292,-0.101783,0.054400,0.507849,False,,,,
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),chapter,correct,48,18,0.500000,0.437500,0.062500,-0.083363,0.300058,0.636719,True,,10,7,0.629059
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),chapter,half,48,18,0.750000,0.770833,-0.020833,-0.142857,0.139535,1.000000,True,,6,7,1.000000
+e,e3r,ranges: gpt-oss-120b vs Llama 3.3 70B (48 rows),chapter,summary_correct,48,18,0.437500,0.562500,-0.125000,-0.260048,0.051282,0.246094,True,,7,13,0.263176

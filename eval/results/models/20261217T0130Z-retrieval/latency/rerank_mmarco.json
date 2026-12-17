@@ -1,0 +1,9 @@
+{
+ "name": "mmarco",
+ "kind": "rerank",
+ "requests": 100,
+ "p50Ms": 434.9,
+ "p95Ms": 546.9,
+ "meanMs": 446.6,
+ "perRequest": "12 passages"
+}

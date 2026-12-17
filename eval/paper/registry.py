@@ -41,6 +41,9 @@ RUNS = {
     "stats-9b/20261215T005154Z": "Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository)",
     "stats-9b/20261215T021611Z": "Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository)",
     "hls/20261216T1745Z": "HLS experiments (Goal 11): citation seeking, segment length trade-off and adaptive bitrate quality of experience on copies of the 30 freshness videos; session logs, packaging log, analysis tables, validation on an Android emulator",
+    "models/20261217T0030Z": "audit of the development model comparisons (Goal 12): scores-only extracts of the saved development runs, recomputed with video-level statistics",
+    "models/20261217T0130Z-retrieval": "embedding and reranker models on the retrieval-ablation protocol, side indexes only (Goal 12)",
+    "models/20261217T0430Z-answers": "answer models in the fixture replay: Llama 3.3 70B, Llama 4 Scout, gpt-oss-120b and local Gemma 4 E2B, scores only (Goal 12); per-item files archived outside the repository",
 }
 # repository documents the findings quote (not runs); hashed and pinned the same way
 DOCUMENTS = {

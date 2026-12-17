@@ -1,0 +1,9 @@
+{
+ "name": "bge_reranker",
+ "kind": "rerank",
+ "requests": 100,
+ "p50Ms": 7778.6,
+ "p95Ms": 8548.7,
+ "meanMs": 7824.3,
+ "perRequest": "12 passages"
+}

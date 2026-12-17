@@ -99,7 +99,7 @@ def section_seeking(d: Data) -> str:
     z = lambda lane, seg: float(d.seek("first", lane, seg, "step", "bytesPerSeek")["median"])
     assert z("short", 2) == 0
     out.append(f"**Step trace (8 -> 1.5 -> 8 Mbps).** The citation is tapped 1 s after the drop to 1.5 Mbps, in a session that has been playing for 11 s with a 30 s forward buffer. In the short lane the median seek downloads no bytes at all "
-               "(the cited position is already buffered), so the step rows of the short lane measure a seek inside the buffer and are close to zero for most citations, with a few seconds for the rest; the long lane, whose citations are further into the video, shows a real wait (median {f2(sec(d.seek('first', 'long', 4, 'step')))} s at 4 s segments). "
+               f"(the cited position is already buffered), so the step rows of the short lane measure a seek inside the buffer and are close to zero for most citations, with a few seconds for the rest; the long lane, whose citations are further into the video, shows a real wait (median {f2(sec(d.seek('first', 'long', 4, 'step')))} s at 4 s segments). "
                "Read the step rows as a warm-session case, not as a replacement for the constant rows; NOTES.md has the share of seeks that were inside the buffer.\n")
     return "\n".join(out)
 

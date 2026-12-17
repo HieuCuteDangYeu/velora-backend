@@ -98,3 +98,28 @@ test('nugget mode: combined is the mean of faithfulness and nugget recall; an ab
   const other = S.recordWithNuggets({ ...c, answerType: 'ACCESS_DENIAL', referenceAnswer: null }, item, null);
   assert.equal(other.judgedType, false); assert.equal(other.combined, undefined);
 });
+
+test('case selection: the answer-model comparison covers the 68 content and 24 abstention cases, nothing else', () => {
+  const L = require('./lib.cjs');
+  const cases = [['SEMANTIC_FACTS', 3], ['QUOTE', 2], ['ABSTENTION', 4], ['ACCESS_DENIAL', 5], ['NORMAL_CHAT', 1]].flatMap(([answerType, n]) => Array.from({ length: n }, (_, i) => ({ id: `${answerType}${i}`, answerType })));
+  assert.equal(L.selectCases(cases, 'answer-models').length, 9);
+  assert.equal(L.selectCases(cases, 'content').length, 5);
+  assert.equal(L.selectCases(cases, 'ABSTENTION,QUOTE').length, 6);
+  assert.equal(L.selectCases(cases, undefined).length, cases.length);
+});
+
+test('env overrides: non-secret AI settings only, applied to the worker environment and nowhere else', () => {
+  const L = require('./lib.cjs');
+  const env = { AI_CLOUDFLARE_LLM_MODEL: 'a' };
+  L.applyOverrides(env, { AI_CLOUDFLARE_LLM_MODEL: 'b', AI_CLOUDFLARE_LLM_EXTRA_BODY: '{"reasoning_effort":"low"}', AI_CLOUDFLARE_LLM_ENABLED: false });
+  assert.deepEqual(env, { AI_CLOUDFLARE_LLM_MODEL: 'b', AI_CLOUDFLARE_LLM_EXTRA_BODY: '{"reasoning_effort":"low"}', AI_CLOUDFLARE_LLM_ENABLED: 'false' });
+  for (const bad of ['CLOUDFLARE_API_TOKEN', 'DATABASE_URL', 'AI_SOME_API_KEY', 'PATH', 'OLLAMA_BASE_URL']) assert.throws(() => L.applyOverrides({}, { [bad]: 'x' }), /not allowed/, bad);
+});
+
+test('worker client: hosted usage lines and fallback warnings are collected per request, never mixed into the log text', () => {
+  const L = require('./lib.cjs');
+  const c = new L.WorkerClient({ env: {}, logFile: '/dev/null' });
+  assert.equal(c.noteLine('__CFUSAGE__{"model":"m","status":200,"promptTokens":10,"completionTokens":5,"neurons":1.5}'), true);
+  assert.equal(c.noteLine('[Nest] WARN Cloudflare failed for ANSWER; falling back to Ollama: HTTP 429'), false);
+  assert.equal(c.hosted.length, 1); assert.deepEqual(c.fallbacks, ['ANSWER']);
+});

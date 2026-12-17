@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -82,6 +83,33 @@ def compute(run: Path) -> dict:
     return {"contrasts": out_rows, "arms": arms}
 
 
+# Comparison c has aggregates only (the jest spec prints counts, no per-row file). What the counts do fix: with off-topic rows N,
+# arm A catching a and arm B catching b (a > b), the number of rows only B caught, c, can be 0..min(N - a, b) and A-only is then
+# a - b + c. The exact two-sided McNemar p is computed for every feasible c and the extremes are reported as a bound.
+ROUTER = [  # (label, N off-topic rows, A caught, B caught, A, B)
+    ("router json_schema: local e2b vs Scout", 79, 76, 64, "local gemma4 e2b", "Llama 4 Scout"),
+    ("router prompt-only: local e2b vs Scout", 79, 76, 49, "local gemma4 e2b", "Llama 4 Scout"),
+]
+
+
+def mcnemar_exact(a_only: int, b_only: int) -> float:
+    n, k = a_only + b_only, min(a_only, b_only)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def router_bounds() -> list[dict]:
+    rows = []
+    for label, n, ca, cb, a, b in ROUTER:
+        ps = {c: mcnemar_exact(ca - cb + c, c) for c in range(0, min(n - ca, cb) + 1)}
+        rows.append({"comparison": label, "off_topic_rows": n, "caught_a": ca, "caught_b": cb, "arm_a": a, "arm_b": b,
+                     "p_min": min(ps.values()), "p_max": max(ps.values()), "feasible_b_only_range": f"0-{min(n - ca, cb)}"})
+    return rows
+
+
+ROUTER_FIELDS = ["comparison", "off_topic_rows", "caught_a", "caught_b", "arm_a", "arm_b", "feasible_b_only_range", "p_min", "p_max"]
+
 FIELDS = ["cmp", "contrast", "label", "subset", "metric", "n", "videos", "mean_a", "mean_b", "diff", "lo", "hi", "p_flip", "p_exact", "p_holm", "a_only", "b_only", "p_mcnemar"]
 
 
@@ -109,6 +137,7 @@ def cmd_analyze(run: Path, check: bool) -> None:
                      "videos": len({r["video"] for r in rows.values()}), "mean_factual": sum(r["factual"] for r in vals) / len(vals),
                      "correct": sum(1 for r in vals if r["factual"] >= CORRECT - 1e-9), "half": sum(1 for r in vals if r["factual"] >= HALF - 1e-9),
                      "refused": sum(r["refused"] for r in rows.values()), "judge": ";".join(sorted({r["judge_model"] or "none" for r in rows.values()}))})
+    outputs["audit_router.csv"] = (router_bounds(), ROUTER_FIELDS)
     outputs["audit_arms.csv"] = (desc, ["run", "rows", "judged", "unjudged", "dev", "heldout", "videos", "mean_factual", "correct", "half", "refused", "judge"])
     if check:
         bad = []

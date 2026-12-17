@@ -196,8 +196,11 @@ def cmd_rerank(run: Path, name: str, url: str, base: str, store: Path, text_pref
     t0 = time.time()
     for k, (cid, idset) in enumerate(sorted(need.items())):
         ids = sorted(idset)
-        res = post(f"{url}/rerank", {"query": questions[cid], "texts": [text_prefix + texts[i] for i in ids], "raw_scores": False, "truncate": True})
-        scores[cid] = {ids[x["index"]]: x["score"] for x in res}
+        scores[cid] = {}
+        for off in range(0, len(ids), 16):  # the server accepts at most 32 texts per request; each pair is scored independently
+            part = ids[off:off + 16]
+            res = post(f"{url}/rerank", {"query": questions[cid], "texts": [text_prefix + texts[i] for i in part], "raw_scores": False, "truncate": True})
+            scores[cid].update({part[x["index"]]: x["score"] for x in res})
         if k % 40 == 0:
             print(f"\r{k}/{len(need)}", end="", file=sys.stderr, flush=True)
     seconds = time.time() - t0

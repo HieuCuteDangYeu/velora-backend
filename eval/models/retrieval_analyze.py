@@ -90,6 +90,28 @@ def tables(rows: list[dict]):
     return arms, contrasts
 
 
+MODEL_FIELDS = ["name", "kind", "model_id", "passage_prefix", "query_prefix", "chunks", "dimensions", "index_mb", "index_seconds", "chunks_per_second", "requests", "p50_ms", "p95_ms", "per_request"]
+MODEL_IDS = {"bge_m3": ("embedding", "BAAI/bge-m3"), "e5_large": ("embedding", "intfloat/multilingual-e5-large"),
+             "mmarco": ("reranker", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"), "bge_reranker": ("reranker", "BAAI/bge-reranker-v2-m3")}
+
+
+def model_table(run: Path) -> list[dict]:
+    """One row per model: size of the side index (embedding models), indexing speed and single-request latency, from files in the run folder."""
+    rows = []
+    for name, (kind, mid) in MODEL_IDS.items():
+        meta_f = run / "index_meta" / f"{name}.meta.json"
+        lat_f = run / "latency" / f"{'embed' if kind == 'embedding' else 'rerank'}_{name}.json"
+        if not lat_f.exists():
+            continue
+        meta = json.load(open(meta_f)) if meta_f.exists() else {}
+        lat = json.load(open(lat_f))
+        rows.append({"name": name, "kind": kind, "model_id": mid, "passage_prefix": meta.get("passagePrefix", ""), "query_prefix": meta.get("queryPrefix", ""),
+                     "chunks": meta.get("chunks"), "dimensions": meta.get("dimensions"), "index_mb": meta["vectorBytes"] / 2 ** 20 if meta else None,
+                     "index_seconds": meta.get("indexSeconds"), "chunks_per_second": meta.get("chunksPerSecond"), "requests": lat["requests"],
+                     "p50_ms": lat["p50Ms"], "p95_ms": lat["p95Ms"], "per_request": lat["perRequest"]})
+    return rows
+
+
 ARM_FIELDS = ["ranking", "scope", "metric", "n", "videos", "mean", "lo", "hi"]
 CON_FIELDS = ["group", "contrast", "scope", "metric", "n", "videos", "diff", "lo", "hi", "p_flip", "p_exact", "p_holm", "significant", "a_only", "b_only", "p_mcnemar", "mde", "a", "b"]
 SCORE_FIELDS = ["ranking", "scope", "caseId", "video", "split", "type", "rr", "r1", "r5", "iou", "hit30", "pool_has_relevant"]
@@ -123,7 +145,7 @@ def results_md(run: Path, arms: list[dict], contrasts: list[dict]) -> str:
 def cmd_analyze(run: Path, check: bool) -> None:
     rows = score_all(run)
     arms, contrasts = tables(rows)
-    outputs = {"scores.csv": (rows, SCORE_FIELDS), "arms.csv": (arms, ARM_FIELDS), "contrasts.csv": (contrasts, CON_FIELDS)}
+    outputs = {"scores.csv": (rows, SCORE_FIELDS), "arms.csv": (arms, ARM_FIELDS), "contrasts.csv": (contrasts, CON_FIELDS), "models.csv": (model_table(run), MODEL_FIELDS)}
     if check:  # rerun must reproduce the saved files exactly
         bad = []
         for fname, (data, fields) in outputs.items():

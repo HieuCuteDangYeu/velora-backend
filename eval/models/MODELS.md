@@ -203,6 +203,8 @@ Size, speed and request latency (idle machine, four CPU cores, one request at a 
 
 ## 3. Reproduce
 
+One command from the saved files: `eval/models/reproduce` (the three analyses with `--check`, then `eval/paper/build --check`). The steps it runs:
+
 ```
 # audit (needs .benchmarks, only for the extract step): scores-only extracts are committed
 python3 -B eval/models/audit.py analyze eval/results/models/20261217T0030Z --check

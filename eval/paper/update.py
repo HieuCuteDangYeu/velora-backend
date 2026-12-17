@@ -65,6 +65,16 @@ def build_update(reg: P.Registry, runs: dict, docs: dict) -> str:
     zeb = s9a.csv("zero_event_bounds.csv")
     ccg, ppv, rdf, rcn, rpc = (s9b.csv(f) for f in ("cluster_comparisons.csv", "ppi_video.csv", "repeats_differences.csv", "repeats_conclusions.csv", "repeats_per_config.csv"))
     ppi_old = hum.csv("ppi.csv")
+    hag, abg = hum.csv("agreement.csv"), runs["s9b_ab"].csv("agreement_AB.csv")
+    q_acc, q_clm = "answer acceptable (yes/no)", "claim support (supported / not supported)"
+    ab_acc, ab_clm = abg.one(pair="human A vs human B", quantity=q_acc, scope="all_items"), abg.one(pair="human A vs human B", quantity=q_clm, scope="all_items")
+    ab_key = abg.one(pair="human A vs human B", quantity="key point presence, linear-weighted (absent < partial < present)", scope="all_items")
+    ja_acc = hag.one(pair="human A vs judge", quantity="answer acceptable (human yes/no) vs judge pass", scope="all_items")
+    jb_acc = hag.one(pair="human B vs judge", quantity="answer acceptable (human yes/no) vs judge pass", scope="all_items")
+    jb_clm = hag.one(pair="human B vs judge", quantity=q_clm, scope="all_items")
+    must(float(ab_acc.raw("kappa")) > max(float(ja_acc.raw("kappa")), float(jb_acc.raw("kappa"))), "the two humans do not agree more with each other than with the judge on acceptable")
+    must(float(ab_clm.raw("kappa")) > float(jb_clm.raw("kappa")), "the judge agrees with B on claims as well as the humans agree with each other")
+    must(float(ab_clm.raw("kappa")) >= 0.8 and float(ab_key.raw("kappa")) >= 0.8, "A-B agreement on claims or key points is below 0.8")
     rows: list[tuple[str, str, str, str, list[str]]] = []
 
     def entry(topic: str, item: str, old: str, new: str) -> None:
@@ -148,7 +158,9 @@ def build_update(reg: P.Registry, runs: dict, docs: dict) -> str:
     entry("Generation", "Claim: the combined-score differences are borderline (Holm p about 0.045) and described as probable", "Goal 8 FINDINGS, section 2, claim 4",
           f"sufficiency check: established (video-level Holm {C.v('g13.s', c_s.n('cluster_p_holm', 4), 4)}, corrected interval excludes zero, 3 of 3 replays); verifier: not confirmed after human correction, lower in {C.v('g13.k', k_v.n('runs_agreeing_4b_rule', 0), 0)} of 3 replays")
     # ---------------------------------------------------------------------------------------------------------------- judge and human
-    entry("Judge and human", "Second labeller", "none was run, so human-human agreement is not measured", "pending: the packet of 30 of A's answers (drawn by configuration and by A's pass/fail) is built; T4B shows the A-B rows as pending until B's export is analysed")
+    entry("Judge and human", "Second labeller", "none was run, so human-human agreement is not measured",
+          f"labeller B (a classmate) labelled all 100 answers; A-B kappa {C.ci('hh.acc', ab_acc, 'kappa', 'kappa_lo', 'kappa_hi', 2, signed=False)} for acceptable, {C.ci('hh.clm', ab_clm, 'kappa', 'kappa_lo', 'kappa_hi', 2, signed=False)} for claim support, "
+          f"{C.ci('hh.key', ab_key, 'kappa', 'kappa_lo', 'kappa_hi', 2, signed=False)} for key points (linear-weighted); T4B shows the A-B and B-judge rows")
     # ---------------------------------------------------------------------------------------------------------------- streaming
     fg_all, fc_all = fmn.one(comparison="first vs 5c-groq", group="all videos"), fmn.one(comparison="first vs 5c-cloudflare", group="all videos")
     m5b = fmn.one(comparison="first vs 5b", group="all videos")
@@ -208,7 +220,9 @@ def build_update(reg: P.Registry, runs: dict, docs: dict) -> str:
         f"but the human-corrected effect ({S.ci('q2.vc', q_v, 'ppi_estimate', 'video_ppi_lo', 'video_ppi_hi', neg=True)}) includes zero and the drop appears in {S.v('q2.vk', k_v.n('runs_agreeing_4b_rule', 0), 0)} of 3 replays; its claim-faithfulness gain "
         f"({S.ci('q2.vf', c_f, 'diff_vs_full', 'cluster_ci_lo', 'cluster_ci_hi', neg=True)}, Holm p = {S.v('q2.vfp', c_f.n('cluster_p_holm', 3), 3)}) rests on the judge's scores alone and appears in {S.v('q2.vfk', rcn.one(metric='faithfulness', config='no_verifier').n('runs_agreeing_4b_rule', 0), 0)} of 3 replays.")
     sent["RQ judge reliability (can the judge be trusted?)"] = (
-        "Judge v2.4 agrees with one human labeller on claim support and less on whether an answer passes; the labeller is the author, and a second labeller (B) has a packet of 30 of the first labeller's answers but has not labelled, so human-human agreement is pending. "
+        f"Two human labellers (the author and a classmate) agree with each other on claim support (kappa {S.ci('j.hc', ab_clm, 'kappa', 'kappa_lo', 'kappa_hi', 2, signed=False)}) and on whether an answer is acceptable (kappa {S.ci('j.ha', ab_acc, 'kappa', 'kappa_lo', 'kappa_hi', 2, signed=False)}); "
+        f"Judge v2.4 agrees with the human labellers less than they agree with each other: on claim support with labeller B at kappa {S.ci('j.bc', jb_clm, 'kappa', 'kappa_lo', 'kappa_hi', 2, signed=False)}, and on acceptability at {S.v('j.aa', ja_acc.n('kappa', 2), 2)} (A) and {S.v('j.ba', jb_acc.n('kappa', 2), 2)} (B), "
+        "so it is a good proxy for claim-level checks and a noisier one for the overall pass decision. "
         f"Human correction matters for conclusions: the verifier's combined-score effect, borderline on the judge's scores, is not confirmed after correction ({S.ci('q3.v', q_v, 'ppi_estimate', 'video_ppi_lo', 'video_ppi_hi', neg=True)}).")
     sent["RQ freshness (how soon is a new reel searchable?)"] = (
         f"Time to searchable is about {S.v('q4.a', cm.n('fixed_overhead_a_s', 0), 0)} s plus {S.v('q4.b', cm.n('seconds_per_video_minute_b', 1), 1)} s per minute of video (R squared {S.v('q4.r', cm.n('r2', 2), 2)}). "
@@ -223,7 +237,7 @@ def build_update(reg: P.Registry, runs: dict, docs: dict) -> str:
         "the arms ran one after the other, so provider and time of day are confounded.")
     sent["Limitations"] = (
         "Retrieval conclusions rest on nine test videos (22 for the untuned settings), and with nine videos Holm cannot reject in a family of seven unless some comparison has all nine videos agreeing; "
-        "the human labels come from one labeller who is the author on 20 of 68 cases, and a second labeller is pending; the repeated replays number three per configuration, so run-to-run SDs rest on two degrees of freedom, and runs 2 and 3 were built from a later source commit than run 1; "
+        "the human labels cover 20 of 68 cases and come from two labellers, the author and a classmate, who are not domain experts, and the human-corrected differences use the author's labels only; the repeated replays number three per configuration, so run-to-run SDs rest on two degrees of freedom, and runs 2 and 3 were built from a later source commit than run 1; "
         "the freshness arms ran sequentially; per-category tables are exploratory.")
     sent["Conclusion"] = (
         "Four results survive the video-level tests, and human correction where it applies: the sufficiency check and frame evidence help answer quality, RRF k=10 helps retrieval in the four-reel scope, and the fixes let long videos index. "
@@ -252,7 +266,7 @@ def build_update(reg: P.Registry, runs: dict, docs: dict) -> str:
         short = "; ".join(s.replace("stats-9a/20261214T224126Z", "stats-9a").replace("stats-9b/20261215T025918Z", "stats-9b").replace("retrieval/20261209T091937Z", "retrieval-b").replace("gen_ablation/20261209T163918Z", "gen-ablation").replace("human-calibration/20261214T141115Z", "human-cal") for s in srcs)
         L.append(f"| {i} | {topic} | {item} | {old} | {new} | {short} |")
     L.append("")
-    L.append("Tables that change: T1 and T3 (bold now marks video-level significance), T4B (A-B rows read pending), T5 (final-build rows). New: T1b (two tables), T3B, T3C, T5B, T5C, T6C, T8A, T8B and the figures `fig_reranker_per_video` and `fig_cost_model`.\n")
+    L.append("Tables that change: T1 and T3 (bold now marks video-level significance), T4B (B-judge and A-B rows added), T5 (final-build rows). New: T1b (two tables), T3B, T3C, T5B, T5C, T6C, T8A, T8B and the figures `fig_reranker_per_video` and `fig_cost_model`.\n")
     L.append("## Paste-ready sentences\n")
     for k, v in sent.items():
         L.append(f"**{k}.** \"{v}\"\n")

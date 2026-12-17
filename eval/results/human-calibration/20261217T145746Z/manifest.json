@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-17T14:57:54.006843+00:00",
+  "git": {
+    "commit": "7247faa6caa098814c278b15ba78b41edfc3994a",
+    "branch": "paper/results-v2",
+    "dirty": false
+  },
+  "freezeTag": "paper-freeze-20261209",
+  "judge": {
+    "version": "judge-v2.4",
+    "model": "claude-haiku-4-5-20251001",
+    "temperature": 0,
+    "passThreshold": 0.7
+  },
+  "seed": 20261214,
+  "cases": 20,
+  "sceneCases": 5,
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261214,
+    "unit": "case (20 clusters)",
+    "interval": "95% percentile"
+  },
+  "labellers": {
+    "A": {
+      "file": "labels-A.json",
+      "sha256": "d8ed705548923b2d198992b2749399e3406f3968cae8c34f18e354f672beb15a",
+      "completeItems": 99,
+      "items": 100,
+      "olderExportsIgnored": []
+    },
+    "B": {
+      "file": "labels-B.json",
+      "sha256": "f1363506dbf47f9629dcd2a943c5d0c6841f0f647f9017b96c8b84d9a168d9a0",
+      "completeItems": 100,
+      "items": 100,
+      "olderExportsIgnored": []
+    }
+  },
+  "freezeCheck": {
+    "passed": true,
+    "last_line": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md"
+  },
+  "humanHumanAgreement": "present",
+  "files": {
+    "sample.json": "06323aa17c327cc24a23d0f54bc3427a9b9a01e4044380f7ad852161961a497c",
+    "key.json": "2add606477302fce2fe703bf2e40d9152570f4b6b8771a57eb365b9f6e91e233",
+    "capture.json": "d24ee5b873b89eb6e86960aa9606ba5b31ac3c41d45d43a248d7a952185569db",
+    "judge_records.json": "f497f3510f79b1c30ff4a8dad07fa1bf06de4f8a5a3cd1f072a870c4b0423fb0",
+    "analyze.py": "891831534b881d0ad9809445287c549930df43cadc87466f8358ff76fe060226",
+    "page": "58ad01650d055c0c90439187ed84beddb7aa21367da41f4545c4e8228393c4fe"
+  },
+  "judgeReRun": {
+    "items": 100,
+    "answered": 91,
+    "claimCountSame": 45,
+    "claimCountComparable": 66,
+    "nuggetTallySame": 65,
+    "faithfulnessWithin005": 71,
+    "faithfulnessComparable": 89
+  },
+  "judgeRunFrozen": "20261209T211238Z"
+}

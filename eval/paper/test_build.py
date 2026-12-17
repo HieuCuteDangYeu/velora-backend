@@ -156,10 +156,11 @@ class GoalTen(unittest.TestCase):
         for n in ("fig_reranker_per_video", "fig_cost_model"):
             self.assertTrue((HERE / "out" / "figures" / f"{n}.pdf").is_file(), n)
 
-    def test_labeller_b_is_pending_until_an_export_run_is_registered(self):
+    def test_labeller_b_rows_are_in_t4b(self):
         t4b = (HERE / "out" / "tables" / "T4B_judge_agreement.tex").read_text()
-        self.assertIn("pending", t4b)
-        self.assertNotIn("not measured", t4b)
+        self.assertNotIn("pending", t4b)
+        self.assertIn("Human A against human B", t4b)
+        self.assertIn("Human B against the judge", t4b)
 
     def test_findings_no_longer_call_the_reranker_the_only_significant_component(self):
         f = (HERE / "out" / "FINDINGS.md").read_text()

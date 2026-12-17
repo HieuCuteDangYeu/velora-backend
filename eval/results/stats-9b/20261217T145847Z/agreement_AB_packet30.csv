@@ -1,0 +1,13 @@
+pair,quantity,scope,kind,n_units,n_cases,kappa,kappa_lo,kappa_hi,kappa_undefined_resamples,raw_agreement,raw_lo,raw_hi
+human A vs human B,answer acceptable (yes/no),all_items,cohen,30,17,0.7333,0.4516,1.0000,0,0.8667,0.7222,1.0000
+human A vs human B,pass derived from human scores (combined >= 0.7),all_items,cohen,30,17,0.9327,0.8000,1.0000,0,0.9667,0.9032,1.0000
+human A vs human B,claim support (supported / not supported),all_items,cohen,127,16,0.9023,0.7481,1.0000,0,0.9606,0.9237,1.0000
+human A vs human B,"key point presence, linear-weighted (absent < partial < present)",all_items,linear-weighted,206,17,0.9101,0.8677,0.9450,0,0.9223,0.8853,0.9577
+human A vs judge (same items),answer acceptable (human yes/no) vs judge pass,all_items,cohen,30,17,0.4000,0.0928,0.7049,0,0.7000,0.5455,0.8621
+human B vs judge (same items),answer acceptable (human yes/no) vs judge pass,all_items,cohen,30,17,0.6479,0.3819,0.8681,0,0.8333,0.7188,0.9394
+human A vs human B,answer acceptable (yes/no),answered_items,cohen,29,16,0.7212,0.4314,1.0000,0,0.8621,0.7097,1.0000
+human A vs human B,pass derived from human scores (combined >= 0.7),answered_items,cohen,29,16,0.9298,0.7862,1.0000,0,0.9655,0.8966,1.0000
+human A vs human B,claim support (supported / not supported),answered_items,cohen,127,16,0.9023,0.7481,1.0000,0,0.9606,0.9237,1.0000
+human A vs human B,"key point presence, linear-weighted (absent < partial < present)",answered_items,linear-weighted,197,16,0.9025,0.8594,0.9348,0,0.9188,0.8796,0.9550
+human A vs judge (same items),answer acceptable (human yes/no) vs judge pass,answered_items,cohen,29,16,0.3741,0.0569,0.6842,0,0.6897,0.5200,0.8519
+human B vs judge (same items),answer acceptable (human yes/no) vs judge pass,answered_items,cohen,29,16,0.6272,0.3450,0.8565,0,0.8276,0.7059,0.9355

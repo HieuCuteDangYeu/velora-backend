@@ -1,0 +1,74 @@
+{
+ "manifestVersion": 1,
+ "goal": "stats-9b (stronger statistics for the generation ablation)",
+ "status": "complete",
+ "git": {
+  "commit": "7247faa6caa098814c278b15ba78b41edfc3994a",
+  "branch": "paper/results-v2",
+  "dirty": true
+ },
+ "command": "eval/stats-9b/run-b labels-B.json",
+ "startedAt": "20261217T145847Z",
+ "seeds": {
+  "bootstrap_and_permutation": 20261207,
+  "packet_draw": 20261215
+ },
+ "resamples": {
+  "bootstrap": 10000,
+  "sign_flip": "exact up to 16 non-zero videos, 10000 Monte Carlo draws otherwise",
+  "two_level_bootstrap": 10000,
+  "ppi_video_bootstrap": 10000
+ },
+ "freeze": "not run (agreement only)",
+ "leakCheck": {
+  "secrets": 1171,
+  "filesScanned": 3,
+  "hits": 0
+ },
+ "judge": "judge-v2.4 (claude-haiku-4-5-20251001, temperature 0), frozen",
+ "inputs": {
+  "files": {
+   "eval/results/gen_ablation/20261209T163918Z/comparisons.csv": "a48880c9fe7ee958a20ad30164ca28f7a17625f1455d25966140ac78a4f7acd4",
+   "eval/results/gen_ablation/20261209T163918Z/manifest.json": "7696494c1678616d4d9057fadabb8ed693dbea3c4361011a6fe2174d29486eb1",
+   "eval/results/human-calibration/20261214T141115Z/ppi.csv": "96bae9a6faa93ab8087fe159f8a0556a66da9751bc081ba06caa7edd02279bd5",
+   "eval/results/human-calibration/20261214T141115Z/manifest.json": "f4d95c6568e14e2a887d80a92a593fc6e1b8e9d60328ddac8b4b594179c0d044"
+  },
+  "archive_goal_4b": {
+   "path": "/home/hieucutedangyeu/Documents/velora-eval-archives/gen_ablation_4b_20261209T163918Z_per_item.tar.gz",
+   "sha256": "ec7b9e8aa805e971e53d0de8b7c70e299e5e50d904ee37597f5f0834f057b9d6"
+  },
+  "labeller_A": {
+   "file": "labels-A.json",
+   "sha256": "d8ed705548923b2d198992b2749399e3406f3968cae8c34f18e354f672beb15a",
+   "complete_items": 99
+  },
+  "private_study_files_sha256": {
+   "key.json": "2add606477302fce2fe703bf2e40d9152570f4b6b8771a57eb365b9f6e91e233",
+   "capture.json": "d24ee5b873b89eb6e86960aa9606ba5b31ac3c41d45d43a248d7a952185569db",
+   "judge_records.json": "f497f3510f79b1c30ff4a8dad07fa1bf06de4f8a5a3cd1f072a870c4b0423fb0",
+   "nugget_weights.json": "667154f396904b68d2ecba9caa9a10e8e581808f33c3b0085f1aa2a181f672f4",
+   "items.json": "ae1751a0da25fb649aa774b45e0fa3cd2f8edcf0fb842f63eb1768b4274d3532"
+  },
+  "packet_B": {
+   "sample_json_sha256": "e8098844572b824893297501f66e495cad60ebfa7aca418e218de8df71a7d50d",
+   "page_sha256": "08ad9e2b6184ab6a2b00b6e23e6b0d56cd5482120b5e7a06d6273703a3119c84",
+   "page_data_sha256": "996368ca8fdc777ea05d93e6b807e191fbdefb82d3978ca19dd9f4a21070fb53"
+  }
+ },
+ "outputs": {
+  "agreement_AB.csv": "f60f039f6d8a9f4fa03174e6eb7e28109cb62fd1449a32b41cbf50cd249f4be6",
+  "agreement_AB_packet30.csv": "f40f4f48f92a252f9d68556858e57909e07aac86af51883bd227acd60b670ab9",
+  "NOTES-B.md": "bd6f14e2dbb440156514eb320f701387d7fcb90b844e6e19026eec81ddc497fd"
+ },
+ "summary": {
+  "items_both_finished": 99,
+  "packet_items_both_finished": 30,
+  "b_page": "full"
+ },
+ "labeller_B_export": {
+  "file": "labels-B.json",
+  "sha256": "f1363506dbf47f9629dcd2a943c5d0c6841f0f647f9017b96c8b84d9a168d9a0",
+  "complete": 100,
+  "page": "full"
+ }
+}

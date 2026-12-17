@@ -35,7 +35,7 @@ from paperlib import BuildError  # noqa: E402
 RUN_KEYS = {
     "retrieval_b": "retrieval/20261209T091937Z", "retrieval_a": "retrieval/20261209T090358Z",
     "judge_report": "judge-v2-report/20261209T070528Z", "jury": "judge-v2-jury/20261208T102413Z",
-    "gen": "gen_ablation/20261209T163918Z", "human": "human-calibration/20261214T141115Z",
+    "gen": "gen_ablation/20261209T163918Z", "human": "human-calibration/20261217T145746Z",
     "stream_first": "streaming/20261210T025923Z", "stream_5b": "streaming/20261211T1015Z-5b",
     "stream_5c_fault": "streaming/20261212T0924Z-5c-fault", "stream_5c_groq": "streaming/20261212T1437Z-5c-groq",
     "stream_5c_cf": "streaming/20261212T2046Z-5c-cloudflare", "stream_5c_tr": "streaming/20261212T1000Z-5c-transcription",
@@ -75,7 +75,7 @@ def build(out: Path, freeze: bool = True) -> dict:
     regs = {**S["runs"], **{"doc:" + k: v for k, v in S["documents"].items()}}
     reg = P.Registry(runs=regs)
     runs = {k: P.Run(v, regs) for k, v in RUN_KEYS.items()}
-    # an A-B agreement run (stats-9b run-b) is read only if one is registered; until labeller B has exported, T4B says "pending"
+    # an A-B agreement run (stats-9b run-b) is read only if one is registered; T4B reads it once labeller B's export has been analysed
     ab = sorted(k for k in S["runs"] if k.startswith("stats-9b/") and (registry.RESULTS / k / "agreement_AB.csv").is_file())
     if ab:
         runs["s9b_ab"] = P.Run(ab[-1], regs)

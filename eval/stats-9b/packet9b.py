@@ -53,14 +53,19 @@ def aggregate_description(study: dict, sample: dict, labels_a: dict) -> dict:
 # ------------------------------------------------------------------ analysis once B's export exists
 
 
-def load_b(path: Path, packet_key: dict) -> dict:
+def load_b(path: Path, packet_key: dict, main_key: dict | None = None) -> dict:
+    """B's export. It may come from the 30-item packet page (`page` = "packet") or from the full labelling page that A used (`page` = "full", all 100 items)."""
     doc = load_json(path)
     if doc.get("format") != "velora-human-calibration-labels-v1" or doc.get("labeller") != "B":
         raise InputMismatch(f"{path.name} is not an export of labeller B from the labelling page")
-    if doc.get("pageDataSha256") != packet_key["pageDataSha256"]:
-        raise InputMismatch(f"{path.name} was exported from a different page than the B packet (pageDataSha256 differs)")
+    if doc.get("pageDataSha256") == packet_key["pageDataSha256"]:
+        page = "packet"
+    elif main_key is not None and doc.get("pageDataSha256") == main_key.get("pageDataSha256"):
+        page = "full"
+    else:
+        raise InputMismatch(f"{path.name} was exported from a different page than the B packet or the full labelling page (pageDataSha256 differs)")
     done = {x["itemId"]: x for x in doc["labels"] if x.get("complete")}
-    return {"file": path.name, "sha256": sha256_file(path), "labels": done, "complete": len(done), "items": len(doc["labels"])}
+    return {"file": path.name, "sha256": sha256_file(path), "labels": done, "complete": len(done), "items": len(doc["labels"]), "page": page}
 
 
 def agreement_ab(study: dict, labels_a: dict[str, dict], labels_b: dict[str, dict], *, resamples: int = RESAMPLES_AB) -> list[dict]:

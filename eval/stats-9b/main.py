@@ -32,7 +32,7 @@ SEED = C.SEED
 OUT_ROOT = REPO / "eval/results/stats-9b"
 OUTPUT_FILES = ["cluster_comparisons.csv", "significance_changes.csv", "icc.csv", "per_category.csv", "ppi_video.csv", "repeats_per_config.csv", "repeats_other_metrics.csv",
                 "repeats_differences.csv", "repeats_run_verdicts.csv", "repeats_conclusions.csv", "packet_sample.json", "summary.json", "STATS-9B.md"]
-B_OUTPUT_FILES = ["agreement_AB.csv", "NOTES-B.md"]
+B_OUTPUT_FILES = ["agreement_AB.csv", "agreement_AB_packet30.csv", "NOTES-B.md"]
 
 
 def leak_secrets() -> list[str]:
@@ -187,28 +187,36 @@ def run_b(a) -> int:
     ts = a.ts or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     study, labels, _ = ppi9b.load_labeller_a()
     key = C.load_json(packet9b.PACKET_DIR / "key.json")
-    b = packet9b.load_b(Path(a.labels_b), key)
-    ids = [i for i in key["itemIds"] if i in b["labels"] and i in labels["A"]["labels"]]
+    b = packet9b.load_b(Path(a.labels_b), key, study["key"])
+    both = [i for i in sorted(labels["A"]["labels"]) if i in b["labels"]]
+    # a packet export covers the 30 packet items only; an export from the full page covers every item (labeller B then labelled all of A's items)
+    ids = both if b["page"] == "full" else [i for i in key["itemIds"] if i in both]
     if len(ids) < 5:
-        raise SystemExit(f"only {len(ids)} of the {len(key['itemIds'])} packet items are finished in {a.labels_b}: label more items first")
+        raise SystemExit(f"only {len(ids)} items are finished by both labellers in {a.labels_b}: label more items first")
+    sub = [i for i in key["itemIds"] if i in both]
     rows = packet9b.agreement_ab(study, {i: labels["A"]["labels"][i] for i in ids}, {i: b["labels"][i] for i in ids}, resamples=RESAMPLES)
+    rows30 = packet9b.agreement_ab(study, {i: labels["A"]["labels"][i] for i in sub}, {i: b["labels"][i] for i in sub}, resamples=RESAMPLES)
     out = Path(a.out_root) / ts
     if out.exists():
         raise SystemExit(f"{out} exists; results are never overwritten")
     out.mkdir(parents=True)
     C.write_csv(out / "agreement_AB.csv", rows, packet9b.AGREE_COLS)
-    ab = [r for r in rows if r["pair"] == "human A vs human B" and r["scope"] == "all_items"]
+    C.write_csv(out / "agreement_AB_packet30.csv", rows30, packet9b.AGREE_COLS)
     fm = lambda r: f"{r['quantity']}: kappa {report9b.f(r['kappa'], 2)} [{report9b.f(r['kappa_lo'], 2)}, {report9b.f(r['kappa_hi'], 2)}], raw agreement {report9b.f(r['raw_agreement'], 2)} [{report9b.f(r['raw_lo'], 2)}, {report9b.f(r['raw_hi'], 2)}] ({r['n_units']} units, {r['n_cases']} cases)"  # noqa: E731
+    ab, ab30 = [r for r in rows if r["pair"] == "human A vs human B" and r["scope"] == "all_items"], [r for r in rows30 if r["pair"] == "human A vs human B" and r["scope"] == "all_items"]
     jd = [r for r in rows if r["pair"].endswith("vs judge (same items)") and r["scope"] == "all_items"]
-    notes = ["# Human-human agreement (labeller A vs labeller B)", "", f"{len(ids)} of the {len(key['itemIds'])} packet items were finished by both labellers (B's export `{b['file']}`, sha256 `{b['sha256']}`). Case-bootstrap intervals, 10,000 resamples, seed 20261214.", "",
+    where = ("labeller B labelled the full set on the same page as A (not the 30-item packet page), so every item that both finished is used" if b["page"] == "full"
+             else "labeller B labelled the 30-item packet page")
+    notes = ["# Human-human agreement (labeller A vs labeller B)", "", f"{len(ids)} items were finished by both labellers (B's export `{b['file']}`, sha256 `{b['sha256']}`; {where}). Case-bootstrap intervals, 10,000 resamples, seed 20261214.", "",
              "## A vs B", ""] + [f"- {fm(r)}" for r in ab] + ["", "## Each labeller against the judge on the same items", ""] + [f"- {r['pair']}: {fm(r)}" for r in jd] + ["",
-             "Read kappa with the width of the interval: 30 items from about 20 cases cannot settle a kappa to a decimal place.", ""]
+             f"## The 30 packet items only ({len(sub)} finished by both; the draw planned before B labelled)", ""] + [f"- {fm(r)}" for r in ab30] + ["",
+             "The 30-item subset is a consistency check on the planned design; the full set is the estimate to cite. Read kappa with the width of the interval.", ""]
     (out / "NOTES-B.md").write_text("\n".join(notes))
     leak = leak_check([out])
-    info = {"summary": {"items_both_finished": len(ids)}, "archive": C.ensure_archive_4b(), "labels": labels, "repeats": None}
+    info = {"summary": {"items_both_finished": len(ids), "packet_items_both_finished": len(sub), "b_page": b["page"]}, "archive": C.ensure_archive_4b(), "labels": labels, "repeats": None}
     write_manifest(out, ts, {**info, "repeats": None}, B_OUTPUT_FILES, f"eval/stats-9b/run-b {Path(a.labels_b).name}", leak, "not run (agreement only)")
     m = json.loads((out / "manifest.json").read_text())
-    m["labeller_B_export"] = {"file": b["file"], "sha256": b["sha256"], "complete": b["complete"]}
+    m["labeller_B_export"] = {"file": b["file"], "sha256": b["sha256"], "complete": b["complete"], "page": b["page"]}
     (out / "manifest.json").write_text(json.dumps(m, indent=1) + "\n")
     print(f"wrote {out}\n" + "\n".join(fm(r) for r in ab))
     return 0

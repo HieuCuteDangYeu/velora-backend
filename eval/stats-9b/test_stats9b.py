@@ -222,6 +222,12 @@ class FakeLabellers(unittest.TestCase):
             f.write_text(json.dumps({"format": "velora-human-calibration-labels-v1", "labeller": "B", "pageDataSha256": "mine", "labels": [{"itemId": "HC-001", "complete": True}, {"itemId": "HC-002", "complete": False}]}))
             b = packet9b.load_b(f, {"pageDataSha256": "mine"})
             self.assertEqual(list(b["labels"]), ["HC-001"])
+            self.assertEqual(b["page"], "packet")
+            # an export from the full labelling page (the page A used) is accepted when its hash is the main key's, and marked "full"
+            f.write_text(json.dumps({"format": "velora-human-calibration-labels-v1", "labeller": "B", "pageDataSha256": "full-page", "labels": [{"itemId": "HC-001", "complete": True}]}))
+            self.assertEqual(packet9b.load_b(f, {"pageDataSha256": "mine"}, {"pageDataSha256": "full-page"})["page"], "full")
+            with self.assertRaises(C.InputMismatch):
+                packet9b.load_b(f, {"pageDataSha256": "mine"}, {"pageDataSha256": "something else"})
 
 
 class Report(unittest.TestCase):

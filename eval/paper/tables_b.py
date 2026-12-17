@@ -51,7 +51,7 @@ HH_QUANTITIES = [("answer acceptable (yes/no)", "A vs B: acceptable (yes/no)"), 
 
 
 def _human_human_rows(t, runs) -> None:
-    """Human A against human B: pending until labeller B's export has been analysed (stats-9b run-b) and that run is registered."""
+    """Human A against human B (stats-9b run-b); reads "pending" only when no such run is registered."""
     ab = runs.get("s9b_ab")
     if ab is None:
         pend = f"{runs['s9b'].rel}/packet_sample.json (the 30-answer packet for labeller B exists; B's export does not)"
@@ -69,11 +69,11 @@ def t4b_agreement(reg, runs) -> Table:
     h, jury = runs["human"], runs["jury"]
     ag, sc, rk, ppi = h.csv("agreement.csv"), h.csv("scores_by_config.csv"), h.csv("ranking.csv"), h.csv("ppi.csv")
     cols = ["Comparison", "Estimate [95\\% CI]", "Raw agreement, or the judge's own value"]
-    note = (r"Labeller A (the author) labelled 99 of 100 answers (20 cases, five configurations each). A second labeller (B) has not labelled yet: the packet of 30 of A's answers, drawn by configuration and by A's pass or fail, is built, and the A--B rows read \textit{pending} until B's export is analysed (stats-9b). "
+    note = (r"Labeller A (the author) labelled 99 of 100 answers and a second labeller (B, a classmate) all 100 (20 cases, five configurations each); the A--B rows use the 99 answers both finished. "
             r"Cohen's $\kappa$ (linearly weighted for the three-level key points); intervals resample whole cases. Judge pass is combined $\geq0.7$. "
             r"The Claude--GPT juror row is a different data set (the 100 development cases) and has no interval. Corrected pass difference: "
-            r"the judge's difference on all 68 cases plus the mean human-minus-judge difference on labelled cases (prediction-powered inference). "
-            r"Sources: human-calibration, judge-v2-jury.")
+            r"the judge's difference on all 68 cases plus the mean human-minus-judge difference on labelled cases (prediction-powered inference), with labeller A's labels. "
+            r"Sources: human-calibration, judge-v2-jury, stats-9b.")
     t = Table("T4B", "Judge reliability: agreement of the judge with a human labeller and with a second LLM.", cols, "lcc", reg, note, wide=False)
     j = jury.json("summary.json")["agreement"][0]
     t.span("Context: two LLM jurors on the 100 development cases")
@@ -88,6 +88,15 @@ def t4b_agreement(reg, runs) -> Table:
                      ("nugget presence (absent < partial < present)", "key point present, 692 key points")):
         r = ag.one(pair="human A vs judge", quantity=q, scope="all_items")
         t.add_row(label[:14], [Lab(label), CI(r.n("kappa"), r.n("kappa_lo", 2), r.n("kappa_hi", 2), digits=2), r.n("raw_agreement", 2, True)])
+    t.rule()
+    t.span("Human B against the judge (100 answers, 20 cases)")
+    for q, label in (("answer acceptable (human yes/no) vs judge pass", "B: acceptable (yes/no) vs judge pass"),
+                     ("claim support (supported / not supported)", "B: claim supported"),
+                     ("nugget presence (absent < partial < present)", "B: key point present")):
+        r = ag.one(pair="human B vs judge", quantity=q, scope="all_items")
+        t.add_row("b" + label[3:9], [Lab(label), CI(r.n("kappa"), r.n("kappa_lo", 2), r.n("kappa_hi", 2), digits=2), r.n("raw_agreement", 2, True)])
+    t.rule()
+    t.span("Human A against human B (99 answers both finished)")
     _human_human_rows(t, runs)
     t.rule()
     t.span("Scores and ranking of the five configurations")

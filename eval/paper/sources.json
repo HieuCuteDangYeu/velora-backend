@@ -41,13 +41,21 @@
       "treeSha256": "7e74772cbcb2e4bd160834b94e607f6f335249e857535f84593561b51b5c6565",
       "lastCommit": "2e7a2a42be00ff47b338d49033ae391bd65db0bf"
     },
-    "human-calibration/20261214T141115Z": {
-      "role": "human calibration, labeller A only",
+    "human-calibration/20261217T145746Z": {
+      "role": "human calibration, labellers A and B (B labelled the full set)",
       "manifest": "manifest.json",
       "registry_substitute": false,
       "files": 7,
-      "treeSha256": "6c68175ed3ba8c59da329263a9c3e40b1ce0c9377f36b421d59d42daed473667",
-      "lastCommit": "88d86bb9073093b720359340daa778b6f018a134"
+      "treeSha256": "e3073bd79c683f75ae8c2f41c398eccebfd29917d99dd570c84752fdaee64e87",
+      "lastCommit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd"
+    },
+    "stats-9b/20261217T145847Z": {
+      "role": "Goal 9B item 4: human A against human B agreement (B's export of the full labelling page; the 30 packet items as a subset)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 4,
+      "treeSha256": "05eb5862a9b358a8b84c1f1039956b50515b18216d49e0679f86410033650a5b",
+      "lastCommit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd"
     },
     "streaming/20261210T025923Z": {
       "role": "streaming freshness before the fix, fault scenarios, HLS seek offsets",

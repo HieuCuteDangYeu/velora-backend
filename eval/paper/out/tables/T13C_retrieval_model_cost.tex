@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small
+\caption{Embedding and reranker models: index size, speed and request latency.}
+\label{tab:t13c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Role} & \textbf{Index size (MB)} & \textbf{Dimensions} & \textbf{Indexing speed (chunks/s)} & \textbf{Request p50 (ms)} & \textbf{p95 (ms)} \\
+\midrule
+BGE-M3 & embedding & 18.1 & 1024 & 1.53 & 80 & 127 \\
+multilingual-e5-large & embedding & 18.1 & 1024 & 1.56 & 84 & 121 \\
+mMARCO MiniLM-L12 & reranker & \textit{none} & \textit{none} & \textit{none} & 435 & 547 \\
+bge-reranker-v2-m3 & reranker & \textit{none} & \textit{none} & \textit{none} & 7779 & 8549 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Size of the vectors of the 4,625-chunk side index (float32, no compression), indexing speed on four CPU cores of the laptop, and the latency of one request on an otherwise idle machine after five warm-up requests: one query for an embedding model, one query with 12 passages for a reranker. The laptop is not the production host (an arm64 homelab), so only the ratios between models carry over. Source: models retrieval \texttt{models.csv}.\par}
+\end{table*}

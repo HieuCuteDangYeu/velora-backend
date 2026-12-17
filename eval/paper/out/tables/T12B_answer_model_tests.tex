@@ -1,0 +1,50 @@
+\begin{table*}[t]
+\centering\small
+\caption{Answer models against Llama 3.3 70B: paired tests by video.}
+\label{tab:t12b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Contrast} & \textbf{Metric} & \textbf{Cases} & \textbf{Videos} & \textbf{Difference [95\% CI]} & \textbf{p (sign-flip / McNemar)} & \textbf{Holm p} & \textbf{MDE} \\
+\midrule
+\multicolumn{8}{l}{\textit{Llama 4 Scout 17B-16E against Llama 3.3 70B, full}} \\
+scout & combined & 68 & 25 & 0.004 [-0.02, 0.03] & 0.7499 & 0.7499 & 0.034 \\
+scout & nugget recall & 68 & 25 & 0.029 [-0.00, 0.06] & 0.0876 & 0.0876 & 0.048 \\
+scout & faithfulness & 66 & 25 & -0.007 [-0.03, 0.01] & 0.5039 & 1.0000 & 0.048 \\
+scout & false abstention & 68 & 25 & 0.015 [0.00, 0.04] & 1.0000 & 1.0000 & 0.019 \\
+scout & abstention recall & 24 & 24 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+\multicolumn{8}{l}{\textit{gpt-oss-120b (reasoning effort low) against Llama 3.3 70B, full}} \\
+gpt\_oss\_120b & combined & 68 & 25 & 0.042 [0.01, 0.07] & 0.0277 & 0.0831 & 0.079 \\
+gpt\_oss\_120b & nugget recall & 68 & 25 & \textbf{0.110 [0.07, 0.15]} & 0.0001 & 0.0003 & 0.060 \\
+gpt\_oss\_120b & faithfulness & 67 & 25 & -0.026 [-0.08, 0.01] & 0.4395 & 1.0000 & 0.133 \\
+gpt\_oss\_120b & false abstention & 68 & 25 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+gpt\_oss\_120b & abstention recall & 24 & 24 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+\multicolumn{8}{l}{\textit{Gemma 4 E2B, local against Llama 3.3 70B, full}} \\
+gemma\_e2b & combined & 68 & 25 & 0.025 [-0.00, 0.05] & 0.0634 & 0.1268 & 0.041 \\
+gemma\_e2b & nugget recall & 68 & 25 & \textbf{0.062 [0.04, 0.09]} & 0.0004 & 0.0008 & 0.041 \\
+gemma\_e2b & faithfulness & 67 & 25 & -0.012 [-0.05, 0.02] & 0.5859 & 1.0000 & 0.064 \\
+gemma\_e2b & false abstention & 68 & 25 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+gemma\_e2b & abstention recall & 24 & 24 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+\multicolumn{8}{l}{\textit{Llama 4 Scout 17B-16E against Llama 3.3 70B, no sufficiency check}} \\
+scout & combined & 68 & 25 & \textbf{0.159 [0.09, 0.21]} & 0.0005 & 0.0010 & 0.092 \\
+scout & nugget recall & 68 & 25 & \textbf{0.169 [0.12, 0.22]} & 0.0001 & 0.0003 & 0.078 \\
+scout & faithfulness & 60 & 25 & 0.072 [0.01, 0.13] & 0.0503 & 0.1055 & 0.078 \\
+scout & false abstention & 68 & 25 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+scout & abstention recall & 24 & 24 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+\multicolumn{8}{l}{\textit{gpt-oss-120b (reasoning effort low) against Llama 3.3 70B, no sufficiency check}} \\
+gpt\_oss\_120b & combined & 68 & 25 & \textbf{0.215 [0.15, 0.27]} & 0.0002 & 0.0006 & 0.121 \\
+gpt\_oss\_120b & nugget recall & 68 & 25 & \textbf{0.262 [0.20, 0.31]} & 0.0001 & 0.0003 & 0.095 \\
+gpt\_oss\_120b & faithfulness & 61 & 25 & 0.075 [0.00, 0.14] & 0.0576 & 0.1055 & 0.142 \\
+gpt\_oss\_120b & false abstention & 68 & 25 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+gpt\_oss\_120b & abstention recall & 24 & 24 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+\multicolumn{8}{l}{\textit{Gemma 4 E2B, local against Llama 3.3 70B, no sufficiency check}} \\
+gemma\_e2b & combined & 68 & 25 & \textbf{0.137 [0.08, 0.20]} & 0.0007 & 0.0010 & 0.093 \\
+gemma\_e2b & nugget recall & 68 & 25 & \textbf{0.148 [0.09, 0.21]} & 0.0004 & 0.0004 & 0.098 \\
+gemma\_e2b & faithfulness & 58 & 25 & 0.078 [0.01, 0.14] & 0.0352 & 0.1055 & 0.071 \\
+gemma\_e2b & false abstention & 68 & 25 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+gemma\_e2b & abstention recall & 24 & 24 & 0.000 [0.00, 0.00] & 1.0000 & 1.0000 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Paired differences on the cases both arms have a value for (model minus Llama 3.3 70B), same configuration. Interval: bootstrap resampling whole videos; $p$: video-level sign-flip test for the three scores, exact McNemar for the two refusal rates (cases as units); Holm over the three models within a configuration and metric; MDE: smallest difference detectable at 80\% power from the spread of per-video differences. Bold: Holm $p<0.05$ and the interval excludes 0. Source: models answers \texttt{answer\_contrasts.csv}.\par}
+\end{table*}

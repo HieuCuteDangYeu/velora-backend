@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\caption{Development model comparisons, recomputed.}
+\label{tab:t12d}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccl}
+\toprule
+\textbf{Development comparison} & \textbf{Videos} & \textbf{Difference in factual score [95\% CI]} & \textbf{Sign-flip $p$} & \textbf{Holm $p$} & \textbf{Verdict of the audit} \\
+\midrule
+Muse against the contemporaneous local run (32 rows) & 8 & -0.031 [-0.12, 0.07] & 0.562 & 1.000 & invalid as a model comparison \\
+Llama 4 Scout against local, answer and sufficiency (32 rows) & 8 & -0.100 [-0.25, 0.05] & 0.312 & 0.797 & development history only \\
+Llama 4 Scout against local, answer only (31 rows) & 8 & 0.088 [0.01, 0.17] & 0.070 & 0.281 & development history only \\
+Llama 4 Scout against local, wide check (134 rows) & 27 & 0.057 [0.01, 0.11] & 0.044 & 0.176 & development history only \\
+json\_schema run A against run B, same configuration (31 rows) & 8 & -0.046 [-0.12, 0.01] & 0.242 & 0.969 & valid as a noise illustration only \\
+chapters: Llama 3.3 70B against Scout (47 rows) & 18 & 0.003 [-0.09, 0.08] & 0.964 & 0.964 & development history only \\
+chapters: gpt-oss-120b against Scout (47 rows) & 18 & -0.124 [-0.20, -0.04] & 0.031 & 0.094 & development history only \\
+ranges: gpt-oss-120b against Llama 3.3 70B (48 rows) & 18 & -0.037 [-0.10, 0.05] & 0.508 & 1.000 & development history only \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright The model comparisons made during development (November 2026), recomputed from their saved per-row files with the video-level bootstrap and sign-flip test of this paper. Factual score is the development judge's (claude-haiku-5-5, not Judge v2.4); the rows are the 24 development and 8 held-out questions of the diverse benchmark (or its 134-row and 48-row sets), on which the answer, sufficiency and verifier prompts were tuned for the local model; every arm ran at a different time and on a different build. Holm is applied within each comparison over its strata (all rows, detail, chapter, timestamp, opening) for a to d, and over the three pairwise model contrasts for e. Source: models audit \texttt{audit\_contrasts.csv}.\par}
+\end{table*}

@@ -16,7 +16,8 @@ MIN_LEN = 25
 
 def _strings(obj, out: set[str]) -> None:
     if isinstance(obj, str):
-        if len(obj.strip()) >= MIN_LEN:
+        # natural-language text only: identifiers such as a judge model ID or a hash are metadata, not held-out content
+        if len(obj.strip()) >= MIN_LEN and " " in obj.strip():
             out.add(obj.strip())
     elif isinstance(obj, dict):
         for v in obj.values():

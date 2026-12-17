@@ -24,6 +24,9 @@ Every run below is registered in `eval/paper/sources.json` with the sha256 of it
 | `stats-9b/20261215T005154Z` | Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository) | 2 | manifest.json | manifest.json | `4e13abb5` |
 | `stats-9b/20261215T021611Z` | Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository) | 2 | manifest.json | manifest.json | `4e13abb5` |
 | `hls/20261216T1745Z` | HLS experiments (Goal 11): citation seeking, segment length trade-off and adaptive bitrate quality of experience on copies of the 30 freshness videos; session logs, packaging log, analysis tables, validation on an Android emulator | 27 | abr_summary.csv, abr_tests.csv, manifest.json, packaging_retime.csv, packaging_summary.csv, seek_summary.csv, segment_tests.csv, start_summary.csv, validation_gap.csv, validation_segments.csv | manifest.json | `fc9a78c9` |
+| `models/20261217T0030Z` | audit of the development model comparisons (Goal 12): scores-only extracts of the saved development runs, recomputed with video-level statistics | 23 | audit_contrasts.csv | manifest.json | `10953e07` |
+| `models/20261217T0430Z-answers` | answer models in the fixture replay: Llama 3.3 70B, Llama 4 Scout, gpt-oss-120b and local Gemma 4 E2B, scores only (Goal 12); per-item files archived outside the repository | 7 | answer_cells.csv, answer_contrasts.csv | manifest.json | `83a42b2e` |
+| `models/20261217T0130Z-retrieval` | embedding and reranker models on the retrieval-ablation protocol, side indexes only (Goal 12) | 24 | arms.csv, contrasts.csv, models.csv | manifest.json | `10953e07` |
 
 ## Documents quoted
 

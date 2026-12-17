@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\caption{Answer models in the fixture replay: quality, refusals, latency and cost.}
+\label{tab:t12}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+\textbf{Answer model} & \textbf{Sufficiency check} & \textbf{Combined} & \textbf{Nugget recall} & \textbf{Faithfulness} & \textbf{False abstention} & \textbf{Abstention recall} & \textbf{Refusal rate} & \textbf{Answer length (chars)} & \textbf{Latency p50 (s)} & \textbf{p95 (s)} & \textbf{USD per 1,000 drafted answers} \\
+\midrule
+\multicolumn{12}{l}{\textit{Llama 3.3 70B (production)}} \\
+Llama 3.3 70B & full & 0.858 [0.82, 0.89] & 0.759 [0.70, 0.82] & 0.971 [0.93, 0.99] & 0.015 & 1.000 & 0.272 & 296 & 15.5 & 28.9 & 2.19 \\
+Llama 3.3 70B & no sufficiency check & 0.701 [0.65, 0.75] & 0.621 [0.56, 0.68] & 0.870 [0.81, 0.93] & 0.000 & 0.000 & 0.000 & 228 & 16.8 & 30.1 & 1.79 \\
+\multicolumn{12}{l}{\textit{Llama 4 Scout 17B-16E}} \\
+Llama 4 Scout 17B-16E & full & 0.862 [0.82, 0.90] & 0.789 [0.73, 0.85] & 0.964 [0.92, 0.99] & 0.029 & 1.000 & 0.283 & 325 & 16.1 & 30.9 & 1.27 \\
+Llama 4 Scout 17B-16E & no sufficiency check & 0.860 [0.80, 0.91] & 0.790 [0.72, 0.85] & 0.944 [0.89, 0.98] & 0.000 & 0.000 & 0.000 & 334 & 18.9 & 44.3 & 1.15 \\
+\multicolumn{12}{l}{\textit{gpt-oss-120b (reasoning effort low)}} \\
+gpt-oss-120b & full & 0.900 [0.85, 0.94] & 0.869 [0.81, 0.92] & 0.945 [0.88, 0.99] & 0.015 & 1.000 & 0.272 & 484 & 14.6 & 51.0 & 2.19 \\
+gpt-oss-120b & no sufficiency check & 0.916 [0.87, 0.95] & 0.883 [0.82, 0.93] & 0.949 [0.88, 0.99] & 0.000 & 0.000 & 0.000 & 508 & 16.0 & 41.0 & 1.90 \\
+\multicolumn{12}{l}{\textit{Gemma 4 E2B, local}} \\
+Gemma 4 E2B, local & full & 0.883 [0.84, 0.92] & 0.822 [0.77, 0.87] & 0.959 [0.91, 1.00] & 0.015 & 1.000 & 0.272 & 422 & 11.7 & 22.5 & \textit{no per-call price} \\
+Gemma 4 E2B, local & no sufficiency check & 0.838 [0.79, 0.89] & 0.769 [0.70, 0.84] & 0.948 [0.90, 0.99] & 0.000 & 0.000 & 0.000 & 350 & 11.1 & 29.9 & \textit{no per-call price} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Fixture replay of the production answer workflow on the held-out cases: 68 content questions and 24 questions with no answer in the video, both configurations run for each model. Only the model that drafts the answer changes (the role the hosted model serves in production); sufficiency, verifier, citation and routing steps all run on the local Gemma 4 E2B. Judge v2.4 (claude-haiku-4-5-20251001, temperature 0) with the frozen nuggets. Combined, nugget recall and faithfulness (answered cases) are means with a 95\% interval that resamples whole videos. False abstention is the share of content questions refused; abstention recall the share of no-answer questions refused; refusal rate the share of all cases refused; answer length the median number of characters of the answers to content questions (nugget recall rewards longer answers). Latency is the case's wall time in the replay (hosted models: Cloudflare Workers AI; the arms ran one after another and partly while a CPU embedding job ran on the same machine, so latency compares orders of magnitude only). Cost: the host's list prices (Cloudflare Workers AI pricing page, read 2026-12-17) times the tokens each arm used, divided by the number of cases that reached the hosted answer call (the neuron totals the host returned give the same figure to within 1\%); the local model has no per-call price. Without the sufficiency check, content questions that ended in the workflow's fixed fallback reply (the draft failed the evidence contract twice): Llama 3.3 70B 12, Scout 1, gpt-oss-120b 0, Gemma 3 (with the check on, none). Calls that fell back to the local model: 0. In the full configuration the 18 quote and multi-source questions are answered without the drafting model, so the models differ on 50 of the 68. Source: models answers \texttt{answer\_cells.csv}.\par}
+\end{table*}

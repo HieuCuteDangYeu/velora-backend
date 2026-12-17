@@ -103,3 +103,41 @@ Source run `hls/20261216T1745Z` (manifest, session logs, analysis tables and the
 ### Tables and figure to add
 
 T9 (citation seeking by lane and network profile), T10 and T10B (segment length: medians and paired tests), T10C (cost of shorter segments), T11, T11B and T11C (adaptive bitrate: 30 s buffer, 12 s buffer, paired tests), T11V and T11W (validation on ExoPlayer) and the figure `fig_seek_vs_segment` (time to the cited frame against segment length, one line per network profile).
+
+## Model choices (Goal 12): what to add
+
+Source runs `models/20261217T0030Z` (audit of the development comparisons), `models/20261217T0430Z-answers` (answer models in the fixture replay) and `models/20261217T0130Z-retrieval` (embedding and reranker models); tables T12, T12B, T12C, T12D, T13, T13B and T13C in `out/`. Every number below is in `numbers.json` under `U.models.*`. The full audit, with the reason for every verdict, is `eval/models/MODELS.md`.
+
+### Corrections to the report and the paper
+
+1. **Local model concurrency.** The report (chapters 1, 3, 6a, 7 and the full evaluation chapter) says the local model serves one request at a time. In production `OLLAMA_NUM_PARALLEL=2` (live container, server log, `scripts/deploy/model-host-ollama`, `docs/model-host.md`; in place since 2026-11-26), so the model serves two requests at once. Replace "one request at a time" by "two requests at once"; the "roughly 15 chat turns a minute" figure was derived under the single-slot assumption and has to be re-derived or dropped. The same sentence in a comment in `in-process-chat-admission.adapter.ts` is stale.
+
+2. **Which model drafts answers.** In production, and in the generation ablation (4b), the ANSWER role runs on Cloudflare Workers AI (Llama 3.3 70B, fp8), not on the local Gemma; the local Gemma 4 E2B runs the router, planner, sufficiency check, verifier and citation steps. The per-case fingerprint that confirms it for 4b is in `models/20261217T0430Z-answers/step0_4b_answer_model.csv`.
+
+3. **Table 3.7 (model choices).** Of the five model choices only some were measured: the embedding model (BGE-M3) and the reranker (mMARCO MiniLM) were desk choices until the comparison in T13; the transcription host (Groq against Cloudflare) was measured in Goal 5c, the choice of Whisper over a local tiny or base model was not; the vision model was measured on development data with Haiku as judge; the answer model had only development comparisons (T12D). Mark each cell "measured" or "desk" and cite T12 and T13.
+
+### Answer models (T12, T12B, T12C)
+
+**Answer model (T12, T12B).** "We replayed the production answer workflow on 68 held-out content questions and 24 questions that have no answer in the video, changing only the model that drafts the answer. Llama 3.3 70B, the production model, scored 0.858 combined and 0.759 nugget recall. Llama 4 Scout was indistinguishable from it (combined +0.004 [-0.022, +0.026], Holm p 0.75) at 1.27 dollars per 1,000 drafted answers against 2.19. gpt-oss-120b (reasoning effort low) had higher nugget recall (+0.110 [+0.074, +0.148], Holm p below 0.001) and a combined score +0.042 [+0.007, +0.071] above the 70B (Holm p 0.08) at 2.19 dollars per 1,000. With the sufficiency check on, all four models refused every one of the 24 unanswerable questions (24 of 24)."
+
+**Sufficiency check (T12C).** "Switching the sufficiency check off lowered the combined score of Llama 3.3 70B by 0.157 (Holm p 0.001), as in the generation ablation, because 12 content questions (all the multimodal ones) ended in the workflow's fixed fallback reply after its drafts failed the evidence contract; Scout (1 such question), gpt-oss-120b (0) and Gemma (3) did not lose quality (Scout -0.002 [-0.048, +0.042], gpt-oss-120b +0.016 [-0.035, +0.065], Gemma -0.045 [-0.095, +0.003]). In every model the check is what produces the refusals: without it abstention recall fell by 1.00, from all 24 to none."
+
+**Local Gemma 4 E2B as the answer model (T12, T12B).** "Drafting the answer on the local Gemma 4 E2B, which is free to call, was not worse than the 70B in this replay: combined 0.883 against 0.858 (difference +0.025 [-0.000, +0.049], Holm p 0.13), faithfulness 0.959 against 0.971 (-0.012 [-0.053, +0.021]), the same refusals, and a median case latency of 11.7 s against 15.5 s. Its nugget recall was higher (+0.062 [+0.035, +0.090], Holm p 0.001), but its answers are longer (median 422 against 296 characters) and nugget recall rewards length. The replay holds retrieval fixed and uses the generation ablation's held-out questions (25 videos); it does not cover the long-range chapter and range questions on which the development runs found the larger models ahead (T12D), so it does not show that the local model suffices there."
+
+### Embedding and reranker models (T13, T13B, T13C)
+
+**Embedding model (T13, T13B).** "On the retrieval protocol with only the embedding model changed (side indexes over the 4,625 chunks of the 315 indexed reels, dense ranking), multilingual-e5-large did not beat BGE-M3, the production model: MRR -0.018 [-0.064, +0.026] within one reel and -0.036 [-0.083, +0.010] over the whole library, Recall@5 -0.074 [-0.128, -0.025] over the whole library (Holm p 0.070); no embedding contrast is significant after Holm correction."
+
+**Reranker (T13, T13B, T13C).** "Re-ranking the top 12 BGE-M3 candidates with the production reranker (mMARCO MiniLM) did not improve ranking over the dense order: the MRR difference was +0.022 [-0.010, +0.053] within a reel, +0.010 [-0.023, +0.043] in mixed scope and -0.002 [-0.038, +0.028] over the whole library, none significant. bge-reranker-v2-m3 raised MRR by +0.090 [+0.062, +0.118], +0.090 [+0.060, +0.119] and +0.095 [+0.067, +0.123] (Holm p at most 0.002), at a median 7.8 s for the 12 passages of one question on four CPU cores of a laptop, against 0.43 s for mMARCO."
+
+### The development comparisons (T12D)
+
+**One sentence for the text.** "Earlier in the project the answer model was compared by hand-run experiments in November 2026 (a hosted gateway, Llama 4 Scout, Llama 3.3 70B and gpt-oss-120b against the local Gemma); each arm was run once, at a different time and on a different build, scored by a different judge on questions on which the local model's prompts had been tuned, so we treat them as development history and base the model choice on the replay in Table T12, which changes only the model."
+
+Recomputed with video-level statistics (T12D) the gateway's claimed gain disappears against contemporaneous local runs (-0.031, p 0.56), and the Scout, gpt-oss and router results are kept as history because their arms were not concurrent and the router has no per-row data.
+
+### Limitations to state
+
+- Answer models: one replay per arm and configuration (the 70B repeat of 4b and the 9B runs show the run-to-run spread); the replay holds retrieval fixed, so it measures drafting, not search. Latency figures compare hosted calls made at different times and, for part of the run, while a CPU job ran on the same machine.
+- gpt-oss-120b was run at reasoning effort low only; Scout and the 70B use the production JSON-schema setting. The prices are the host's list prices on 2026-12-17 and exclude the free daily allocation.
+- Retrieval models: dense ranking only (the keyword branch never fired on these questions, so it is left out, which differs from run b's fused ranking); the models ran on a laptop CPU, so latency ratios, not absolute times, carry over to the homelab; the 242 questions come from 22 videos, so differences below the MDE in T13B are not detectable.

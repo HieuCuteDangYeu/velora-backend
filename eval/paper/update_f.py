@@ -54,7 +54,7 @@ def build_models_update(reg: P.Registry, runs: dict) -> str:
     sc_c, sc_n = mc("scout", "full", "combined"), mc("scout", "full", "nugget recall")
     go_c, go_n = mc("gpt_oss_120b", "full", "combined"), mc("gpt_oss_120b", "full", "nugget recall")
     must(sc_c.raw("significant") == "0", "Scout differs from the 70B on combined")
-    must(go_n.raw("significant") == "1" and float(go_n.raw("diff")) > 0, "gpt-oss recall is not significantly above the 70B")
+    must(go_n.raw("significant") == "1" and float(go_n.raw("diff")) > 0 and float(go_n.raw("p_holm")) < 0.001, "gpt-oss recall is not significantly above the 70B (Holm p below 0.001)")
     for a in ("llama33_70b", "scout", "gpt_oss_120b", "gemma_e2b"):
         must(int(cell(a, "full").raw("abstention_hits")) == int(cell(a, "full").raw("abstention_cases")), f"{a} does not refuse all abstention cases with the sufficiency check on")
     ab = {a: cell(a, "full").n("abstention_hits", 0) for a in ("llama33_70b", "scout", "gpt_oss_120b", "gemma_e2b")}
@@ -62,7 +62,7 @@ def build_models_update(reg: P.Registry, runs: dict) -> str:
     p70 = cell("llama33_70b", "full")
     L.append(f"**Answer model (T12, T12B).** \"We replayed the production answer workflow on {n_c} held-out content questions and {n_a} questions that have no answer in the video, changing only the model that drafts the answer. "
              f"Llama 3.3 70B, the production model, scored {v('p70.c', p70.n('combined'))} combined and {v('p70.n', p70.n('nugget_recall'))} nugget recall. Llama 4 Scout was indistinguishable from it (combined {ci('sc.c', sc_c)}, Holm p {v('sc.c.p', sc_c.n('p_holm'), 2)}) "
-             f"at {v('sc.cost', cost['scout'], 2)} dollars per 1,000 drafted answers against {v('p70.cost', cost['llama33_70b'], 2)}. gpt-oss-120b (reasoning effort low) had higher nugget recall ({ci('go.n', go_n)}, Holm p {v('go.n.p', go_n.n('p_holm'), 3)}) and a combined score "
+             f"at {v('sc.cost', cost['scout'], 2)} dollars per 1,000 drafted answers against {v('p70.cost', cost['llama33_70b'], 2)}. gpt-oss-120b (reasoning effort low) had higher nugget recall ({ci('go.n', go_n)}, Holm p below 0.001) and a combined score "
              f"{ci('go.c', go_c)} above the 70B (Holm p {v('go.c.p', go_c.n('p_holm'), 2)}) at {v('go.cost', cost['gpt_oss_120b'], 2)} dollars per 1,000. "
              f"With the sufficiency check on, all four models refused every one of the {n_a} unanswerable questions ({v('ab.all', ab['llama33_70b'], 0)} of {n_a}).\"\n")
 

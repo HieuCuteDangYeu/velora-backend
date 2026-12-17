@@ -54,6 +54,8 @@ def answers(run: Path, arms: list[str], archive: str | None) -> None:
                 "notes": ["The 70B arm is a rerun; the 4b run (gen_ablation/20261209T163918Z) and the 9B repeats are the cross-check and noise reference.",
                           "The aiService build differs from 4b's (c75847fc3ea7bef6 against ba0553d1c5226a62): the only source changes in between are the NAIVE_RAG route fix and the KEYWORD_QUERY_MODE flag (default unchanged).",
                           "Arms ran one after another, partly while a CPU embedding job (retrieval supplement) ran on the same machine; latency is indicative.",
+                          "Judge scoring stopped twice on the Claude usage limit (Scout: 1 item, Gemma: 2 items, logged as scoring errors) and was resumed with --resume until 184 of 184 were scored; no item was scored twice.",
+                          "Overlap with other work on the machine: the Llama 3.3 70B arm ran while the BGE-M3 side index was being built (from about 00:52 UTC, 4 CPUs); the Scout arm while BGE-M3 and then multilingual-e5-large were embedded (3 CPUs); the gpt-oss arm and the first part of the Gemma arm while the bge-reranker ran (3 to 8 CPUs).",
                           "Per-item generation and score files hold held-out text and are archived outside the repository." + (f" Archive: {archive}" if archive else "")]})
 
 

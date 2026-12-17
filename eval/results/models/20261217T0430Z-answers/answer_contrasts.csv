@@ -1,0 +1,51 @@
+group,contrast,config,metric,n,videos,diff,lo,hi,p_flip,p_exact,p_holm,significant,a_only,b_only,p_mcnemar,mde,a,b
+model,scout vs llama33_70b,full,combined,68,25,0.004192,-0.021599,0.026339,0.749925,False,0.749925,0,,,,0.033512,scout,llama33_70b
+model,scout vs llama33_70b,full,nugget recall,68,25,0.029440,-0.001055,0.059369,0.087591,False,0.087591,0,,,,0.047783,scout,llama33_70b
+model,scout vs llama33_70b,full,faithfulness,66,25,-0.006542,-0.026247,0.010126,0.503906,True,1.000000,0,,,,0.047795,scout,llama33_70b
+model,scout vs llama33_70b,full,false abstention,68,25,0.014706,0.000000,0.043478,1.000000,True,1.000000,0,1,0,1.000000,0.019472,scout,llama33_70b
+model,scout vs llama33_70b,full,abstention recall,24,24,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,scout,llama33_70b
+model,gpt_oss_120b vs llama33_70b,full,combined,68,25,0.042268,0.007100,0.071080,0.027697,False,0.083092,0,,,,0.079276,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,full,nugget recall,68,25,0.109881,0.073882,0.147988,0.000100,False,0.000300,1,,,,0.059699,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,full,faithfulness,67,25,-0.025723,-0.080441,0.010254,0.439453,True,1.000000,0,,,,0.132604,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,full,false abstention,68,25,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,full,abstention recall,24,24,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gpt_oss_120b,llama33_70b
+model,gemma_e2b vs llama33_70b,full,combined,68,25,0.025254,-0.000022,0.048994,0.063394,False,0.126787,0,,,,0.041078,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,full,nugget recall,68,25,0.062369,0.035499,0.090357,0.000400,False,0.000800,1,,,,0.040862,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,full,faithfulness,67,25,-0.012038,-0.053348,0.020704,0.585938,True,1.000000,0,,,,0.063763,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,full,false abstention,68,25,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,full,abstention recall,24,24,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gemma_e2b,llama33_70b
+model,scout vs llama33_70b,no_sufficiency_check,combined,68,25,0.159350,0.094247,0.214442,0.000500,False,0.001000,1,,,,0.091629,scout,llama33_70b
+model,scout vs llama33_70b,no_sufficiency_check,nugget recall,68,25,0.169054,0.116143,0.219436,0.000100,False,0.000300,1,,,,0.078322,scout,llama33_70b
+model,scout vs llama33_70b,no_sufficiency_check,faithfulness,60,25,0.071980,0.007224,0.130049,0.050293,True,0.105469,0,,,,0.078440,scout,llama33_70b
+model,scout vs llama33_70b,no_sufficiency_check,false abstention,68,25,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,scout,llama33_70b
+model,scout vs llama33_70b,no_sufficiency_check,abstention recall,24,24,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,scout,llama33_70b
+model,gpt_oss_120b vs llama33_70b,no_sufficiency_check,combined,68,25,0.214796,0.149522,0.267015,0.000200,False,0.000600,1,,,,0.120513,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,no_sufficiency_check,nugget recall,68,25,0.261587,0.200081,0.313072,0.000100,False,0.000300,1,,,,0.095175,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,no_sufficiency_check,faithfulness,61,25,0.075132,0.002831,0.137307,0.057617,True,0.105469,0,,,,0.142309,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,no_sufficiency_check,false abstention,68,25,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gpt_oss_120b,llama33_70b
+model,gpt_oss_120b vs llama33_70b,no_sufficiency_check,abstention recall,24,24,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gpt_oss_120b,llama33_70b
+model,gemma_e2b vs llama33_70b,no_sufficiency_check,combined,68,25,0.136926,0.077804,0.200136,0.000700,False,0.001000,1,,,,0.093291,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,no_sufficiency_check,nugget recall,68,25,0.148381,0.085255,0.211134,0.000400,False,0.000400,1,,,,0.098423,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,no_sufficiency_check,faithfulness,58,25,0.078138,0.011989,0.138483,0.035156,True,0.105469,0,,,,0.071198,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,no_sufficiency_check,false abstention,68,25,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gemma_e2b,llama33_70b
+model,gemma_e2b vs llama33_70b,no_sufficiency_check,abstention recall,24,24,0.000000,0.000000,0.000000,1.000000,True,1.000000,0,0,0,1.000000,0.000000,gemma_e2b,llama33_70b
+sufficiency,llama33_70b: no_sufficiency_check vs full,no_sufficiency_check vs full,combined,68,25,-0.156968,-0.207040,-0.101957,0.000200,False,0.000800,1,,,,0.086415,llama33_70b,llama33_70b
+sufficiency,llama33_70b: no_sufficiency_check vs full,no_sufficiency_check vs full,nugget recall,68,25,-0.138106,-0.187182,-0.083644,0.000200,False,0.000800,1,,,,0.077502,llama33_70b,llama33_70b
+sufficiency,llama33_70b: no_sufficiency_check vs full,no_sufficiency_check vs full,faithfulness,60,25,-0.102052,-0.159541,-0.040507,0.007812,True,0.031250,1,,,,0.083700,llama33_70b,llama33_70b
+sufficiency,llama33_70b: no_sufficiency_check vs full,no_sufficiency_check vs full,false abstention,68,25,-0.014706,-0.047073,0.000000,1.000000,True,1.000000,0,0,1,1.000000,0.029208,llama33_70b,llama33_70b
+sufficiency,llama33_70b: no_sufficiency_check vs full,no_sufficiency_check vs full,abstention recall,24,24,-1.000000,-1.000000,-1.000000,0.000100,False,0.000400,1,0,24,0.000000,0.000000,llama33_70b,llama33_70b
+sufficiency,scout: no_sufficiency_check vs full,no_sufficiency_check vs full,combined,68,25,-0.001811,-0.048112,0.042341,0.929407,False,1.000000,0,,,,0.075762,scout,scout
+sufficiency,scout: no_sufficiency_check vs full,no_sufficiency_check vs full,nugget recall,68,25,0.001508,-0.041263,0.048767,0.953805,False,1.000000,0,,,,0.070910,scout,scout
+sufficiency,scout: no_sufficiency_check vs full,no_sufficiency_check vs full,faithfulness,65,25,-0.020751,-0.072163,0.014831,0.390625,True,1.000000,0,,,,0.087710,scout,scout
+sufficiency,scout: no_sufficiency_check vs full,no_sufficiency_check vs full,false abstention,68,25,-0.029412,-0.068517,0.000000,0.500000,True,1.000000,0,0,2,0.500000,0.034421,scout,scout
+sufficiency,scout: no_sufficiency_check vs full,no_sufficiency_check vs full,abstention recall,24,24,-1.000000,-1.000000,-1.000000,0.000100,False,0.000400,1,0,24,0.000000,0.000000,scout,scout
+sufficiency,gpt_oss_120b: no_sufficiency_check vs full,no_sufficiency_check vs full,combined,68,25,0.015560,-0.034896,0.064587,0.556144,False,1.000000,0,,,,0.085656,gpt_oss_120b,gpt_oss_120b
+sufficiency,gpt_oss_120b: no_sufficiency_check vs full,no_sufficiency_check vs full,nugget recall,68,25,0.013600,-0.040665,0.063076,0.613239,False,1.000000,0,,,,0.081768,gpt_oss_120b,gpt_oss_120b
+sufficiency,gpt_oss_120b: no_sufficiency_check vs full,no_sufficiency_check vs full,faithfulness,67,25,0.002855,-0.050609,0.051233,0.789062,True,1.000000,0,,,,0.096077,gpt_oss_120b,gpt_oss_120b
+sufficiency,gpt_oss_120b: no_sufficiency_check vs full,no_sufficiency_check vs full,false abstention,68,25,-0.014706,-0.047073,0.000000,1.000000,True,1.000000,0,0,1,1.000000,0.029208,gpt_oss_120b,gpt_oss_120b
+sufficiency,gpt_oss_120b: no_sufficiency_check vs full,no_sufficiency_check vs full,abstention recall,24,24,-1.000000,-1.000000,-1.000000,0.000100,False,0.000400,1,0,24,0.000000,0.000000,gpt_oss_120b,gpt_oss_120b
+sufficiency,gemma_e2b: no_sufficiency_check vs full,no_sufficiency_check vs full,combined,68,25,-0.045296,-0.094773,0.003472,0.121088,False,0.363264,0,,,,0.076751,gemma_e2b,gemma_e2b
+sufficiency,gemma_e2b: no_sufficiency_check vs full,no_sufficiency_check vs full,nugget recall,68,25,-0.052094,-0.106696,0.002967,0.098145,True,0.294434,0,,,,0.077005,gemma_e2b,gemma_e2b
+sufficiency,gemma_e2b: no_sufficiency_check vs full,no_sufficiency_check vs full,faithfulness,64,25,-0.009655,-0.059073,0.037057,0.593750,True,1.000000,0,,,,0.086238,gemma_e2b,gemma_e2b
+sufficiency,gemma_e2b: no_sufficiency_check vs full,no_sufficiency_check vs full,false abstention,68,25,-0.014706,-0.047073,0.000000,1.000000,True,1.000000,0,0,1,1.000000,0.029208,gemma_e2b,gemma_e2b
+sufficiency,gemma_e2b: no_sufficiency_check vs full,no_sufficiency_check vs full,abstention recall,24,24,-1.000000,-1.000000,-1.000000,0.000100,False,0.000400,1,0,24,0.000000,0.000000,gemma_e2b,gemma_e2b

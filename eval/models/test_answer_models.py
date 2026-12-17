@@ -9,7 +9,7 @@ import answer_models as A  # noqa: E402
 
 def row(arm, cid, cluster, combined, abstained=0, config="full", atype="SEMANTIC_FACTS", judged=1, lat=1000.0):
     return {"arm": arm, "config": config, "caseId": cid, "cluster": cluster, "answerType": atype, "bucket": "TRANSCRIPT", "status": "ok", "judged": judged, "combined": combined,
-            "pass": None, "faithfulness": 1.0, "nuggetRecall": combined, "abstained": abstained, "degraded": 0, "latencyMs": lat, "draftMs": 0.0, "hostedCalls": 0,
+            "pass": None, "faithfulness": 1.0, "nuggetRecall": combined, "abstained": abstained, "degraded": 0, "latencyMs": lat, "draftMs": 0.0, "answerChars": 300, "hostedCalls": 0,
             "promptTokens": 0, "completionTokens": 0, "neurons": 0, "fallbacks": 0, "emptyContent": 0}
 
 
@@ -25,6 +25,18 @@ class Cost(unittest.TestCase):
         self.assertAlmostEqual(neurons / 1000 * A.USD_PER_1000_NEURONS, A.cost_usd("@cf/meta/llama-3.3-70b-instruct-fp8-fast", 1e6, 1e6), places=2)
 
 
+class ArmCost(unittest.TestCase):
+    def test_per_case_and_per_drafted_answer(self):
+        a = row("x", "c1", "v1", 1.0)
+        a.update(hostedCalls=2, promptTokens=1_000_000, completionTokens=1_000_000, neurons=231473.0)
+        b = row("x", "c2", "v1", 0.0, abstained=1)  # refused: no hosted call, no tokens
+        c = A.arm_cost([a, b], "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+        self.assertEqual(c["drafted_answers"], 1)
+        self.assertAlmostEqual(c["usd_per_1000_answers_by_tokens"], 2.546 * 1000)  # one drafted answer costs 2.546 USD of tokens
+        self.assertAlmostEqual(c["usd_per_1000_by_tokens"], 2.546 * 1000 / 2)  # spread over both cases
+        self.assertAlmostEqual(c["usd_per_1000_answers_by_neurons"], 231473.0 / 1000 * 0.011 * 1000)
+
+
 class Metrics(unittest.TestCase):
     def test_cell_metrics_known_answer(self):
         rows = [row("a", "c1", "v1", 1.0), row("a", "c2", "v1", 0.5), row("a", "c3", "v2", 0.0, abstained=1),
@@ -35,6 +47,7 @@ class Metrics(unittest.TestCase):
         self.assertAlmostEqual(m["abstention_recall"], 0.5)
         self.assertAlmostEqual(m["refusal_rate"], 2 / 5)
         self.assertEqual((m["content_cases"], m["abstention_cases"]), (3, 2))
+        self.assertEqual(m["answer_chars_p50"], 300)
 
     def test_quantile_interpolates(self):
         self.assertAlmostEqual(A.quantile([1, 2, 3, 4], 0.5), 2.5)

@@ -1,0 +1,6 @@
+arm,matched_cases,draft_ms_p50,draft_ms_mean,answer_chars_p50,answer_length_corr_with_4b
+4b_replay,50,14123,12829,294,1.0
+llama33_70b,50,15236,13114,301,0.958
+scout,50,10409,13435,335,0.688
+gpt_oss_120b,50,9939,16390,497,0.644
+gemma_e2b,50,6990,7334,435,0.673

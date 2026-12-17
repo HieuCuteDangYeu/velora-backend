@@ -24,17 +24,18 @@ def _dci(row, digits=3, ci_digits=2) -> CI:
 def t12_answer_models(reg, runs) -> Table:
     run = runs["models_answers"]
     cells = run.csv("answer_cells.csv")
-    cols = ["Answer model", "Sufficiency check", "Combined", "Nugget recall", "Faithfulness", "False abstention", "Abstention recall", "Refusal rate", "Latency p50 (s)", "p95 (s)", "USD per 1,000 answers"]
+    cols = ["Answer model", "Sufficiency check", "Combined", "Nugget recall", "Faithfulness", "False abstention", "Abstention recall", "Refusal rate", "Answer length (chars)", "Latency p50 (s)", "p95 (s)", "USD per 1,000 drafted answers"]
     first = cells.one(arm="llama33_70b", config="full")
     nc = use(reg, "T12.n.content", first.n("content_cases", 0), 0)
     na = use(reg, "T12.n.abst", first.n("abstention_cases", 0), 0)
+    fr = {a: use(reg, f"T12.fallback.{a}", cells.one(arm=a, config="no_sufficiency_check").n("fallback_replies_content", 0), 0) for a, _ in ANSWER_MODELS}
     fb = use(reg, "T12.fallbacks", derived(sum(float(r["hosted_fallbacks"]) for r in cells.rows), f"{run.rel}/answer_cells.csv sum of hosted_fallbacks", run.rel, 0), 0)
     note = (rf"Fixture replay of the production answer workflow on the held-out cases: {nc} content questions and {na} questions with no answer in the video, both configurations run for each model. Only the model that drafts the answer changes "
             r"(the role the hosted model serves in production); sufficiency, verifier, citation and routing steps all run on the local Gemma 4 E2B. Judge v2.4 (claude-haiku-4-5-20251001, temperature 0) with the frozen nuggets. "
             r"Combined, nugget recall and faithfulness (answered cases) are means with a 95\% interval that resamples whole videos. False abstention is the share of content questions refused; abstention recall the share of no-answer questions refused; "
-            r"refusal rate the share of all cases refused. Latency is the case's wall time in the replay (hosted models: Cloudflare Workers AI; the arms ran one after another and partly while a CPU embedding job ran on the same machine, so latency compares orders of magnitude only). "
-            rf"Cost uses the host's list prices (Cloudflare Workers AI pricing page, read 2026-12-17) times the tokens each arm used; the local model has no per-call price. Calls that fell back to the local model: {fb}. Source: models answers \texttt{{answer\_cells.csv}}.")
-    t = Table("T12", "Answer models in the fixture replay: quality, refusals, latency and cost.", cols, "llccccccccc", reg, note, wide=True)
+            r"refusal rate the share of all cases refused; answer length the median number of characters of the answers to content questions (nugget recall rewards longer answers). Latency is the case's wall time in the replay (hosted models: Cloudflare Workers AI; the arms ran one after another and partly while a CPU embedding job ran on the same machine, so latency compares orders of magnitude only). "
+            rf"Cost: the host's list prices (Cloudflare Workers AI pricing page, read 2026-12-17) times the tokens each arm used, divided by the number of cases that reached the hosted answer call (the neuron totals the host returned give the same figure to within 1\%); the local model has no per-call price. Without the sufficiency check, content questions that ended in the workflow's fixed fallback reply (the draft failed the evidence contract twice): Llama 3.3 70B {fr['llama33_70b']}, Scout {fr['scout']}, gpt-oss-120b {fr['gpt_oss_120b']}, Gemma {fr['gemma_e2b']} (with the check on, none). Calls that fell back to the local model: {fb}. In the full configuration the 18 quote and multi-source questions are answered without the drafting model, so the models differ on 50 of the 68. Source: models answers \texttt{{answer\_cells.csv}}.")
+    t = Table("T12", "Answer models in the fixture replay: quality, refusals, latency and cost.", cols, "llcccccccccc", reg, note, wide=True)
     for arm, label in ANSWER_MODELS:
         t.span(label)
         for cfg, clabel in CONFIGS:
@@ -42,14 +43,14 @@ def t12_answer_models(reg, runs) -> Table:
             usd = _cost(r)
             t.add_row(f"{arm}.{cfg}", [Lab(label.split(" (")[0]), Lab(clabel), _ci(r, "combined", "combined_lo", "combined_hi"), _ci(r, "nugget_recall", "nugget_recall_lo", "nugget_recall_hi"),
                                        _ci(r, "faithfulness", "faithfulness_lo", "faithfulness_hi"), r.n("false_abstention", 3, True), r.n("abstention_recall", 3, True), r.n("refusal_rate", 3, True),
-                                       r.n("latency_p50_s", 1), r.n("latency_p95_s", 1), usd])
+                                       r.n("answer_chars_p50", 0), r.n("latency_p50_s", 1), r.n("latency_p95_s", 1), usd])
     return t
 
 
 def _cost(r):
     if r.raw("hosted_model").startswith("local"):
         return r.na("no per-call price", "hosted_model")
-    return r.n("usd_per_1000_by_tokens", 2)
+    return r.n("usd_per_1000_answers_by_tokens", 2)
 
 
 def _contrast_table(reg, runs, tid, caption, note, rows_spec, group) -> Table:

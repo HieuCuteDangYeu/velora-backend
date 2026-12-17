@@ -34,7 +34,7 @@ USD_PER_1000_NEURONS = 0.011
 ARM_ORDER = ["llama33_70b", "scout", "gpt_oss_120b", "gemma_e2b"]
 CONFIGS = ["full", "no_sufficiency_check"]
 ROW_FIELDS = ["arm", "config", "caseId", "cluster", "answerType", "bucket", "status", "judged", "combined", "pass", "faithfulness", "nuggetRecall", "abstained",
-              "degraded", "latencyMs", "draftMs", "hostedCalls", "promptTokens", "completionTokens", "neurons", "fallbacks", "emptyContent"]
+              "degraded", "latencyMs", "draftMs", "answerChars", "hostedCalls", "promptTokens", "completionTokens", "neurons", "fallbacks", "emptyContent"]
 
 
 def read_items(d: Path) -> list[dict]:
@@ -60,7 +60,7 @@ def collect_arm(arm: str, gen_dir: Path, score_dir: Path) -> tuple[list[dict], d
                      "status": g["status"], "judged": int(bool(s.get("judgedType"))), "combined": s.get("combined"), "pass": None if s.get("pass") is None else int(bool(s["pass"])),
                      "faithfulness": s.get("faithfulness"), "nuggetRecall": s.get("nuggetRecall"), "abstained": None if "abstained" not in s else int(bool(s["abstained"])),
                      "degraded": None if "degraded" not in s else int(bool(s["degraded"])), "latencyMs": g.get("wallMs"),
-                     "draftMs": (t.get("nodeTimings") or {}).get("draftAnswerNode"), "hostedCalls": len(calls),
+                     "draftMs": (t.get("nodeTimings") or {}).get("draftAnswerNode"), "answerChars": len(g.get("answer") or ""), "hostedCalls": len(calls),
                      "promptTokens": sum(c.get("promptTokens") or 0 for c in calls), "completionTokens": sum(c.get("completionTokens") or 0 for c in calls),
                      "neurons": sum(c.get("neurons") or 0 for c in calls), "fallbacks": len(g.get("hostedFallbacks") or []), "emptyContent": sum(1 for c in calls if c.get("emptyContent"))})
     man = json.load(open(gen_dir / "manifest.json"))
@@ -93,7 +93,7 @@ def load_rows(run: Path) -> list[dict]:
     with open(run / "answer_rows.csv", newline="") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
-        for k in ("combined", "pass", "faithfulness", "nuggetRecall", "abstained", "degraded", "latencyMs", "draftMs"):
+        for k in ("combined", "pass", "faithfulness", "nuggetRecall", "abstained", "degraded", "latencyMs", "draftMs", "answerChars"):
             r[k] = num(r[k])
         for k in ("judged", "hostedCalls", "promptTokens", "completionTokens", "fallbacks", "emptyContent"):
             r[k] = int(r[k] or 0)
@@ -130,6 +130,10 @@ def cell_metrics(rows: list[dict]) -> dict:
     lat = [r["latencyMs"] for r in rows if r["latencyMs"] is not None and r["status"] == "ok"]
     out["latency_p50_s"] = quantile(lat, 0.5) / 1000 if lat else None
     out["latency_p95_s"] = quantile(lat, 0.95) / 1000 if lat else None
+    # content questions that ended in the workflow's fixed fallback reply (the draft failed the contract twice), not a refusal
+    out["fallback_replies_content"] = sum(1 for r in content if r["degraded"])
+    lens = [r["answerChars"] for r in content if r["answerChars"]]
+    out["answer_chars_p50"] = quantile(lens, 0.5) if lens else None
     out["not_ok"] = sum(1 for r in rows if r["status"] != "ok")
     out["hosted_fallbacks"] = sum(r["fallbacks"] for r in rows)
     out["empty_content_calls"] = sum(r["emptyContent"] for r in rows)
@@ -139,11 +143,14 @@ def cell_metrics(rows: list[dict]) -> dict:
 
 
 def arm_cost(arm_rows: list[dict], model: str | None) -> dict:
+    """List-price cost of an arm. Per 1,000 cases (what the mix of 92 costs) and per 1,000 drafted answers (cases that reached the hosted answer call)."""
     n = len(arm_rows)
+    drafted = sum(1 for r in arm_rows if r["hostedCalls"] > 0)
     pt, ct = sum(r["promptTokens"] for r in arm_rows), sum(r["completionTokens"] for r in arm_rows)
     neurons = sum(r["neurons"] for r in arm_rows)
-    return {"usd_per_1000_by_tokens": cost_usd(model, pt, ct) / n * 1000 if n else None,
-            "usd_per_1000_by_neurons": neurons / n * 1000 / 1000 * USD_PER_1000_NEURONS if n else None}
+    usd_tokens, usd_neurons = cost_usd(model, pt, ct), neurons / 1000 * USD_PER_1000_NEURONS
+    return {"drafted_answers": drafted, "usd_per_1000_by_tokens": usd_tokens / n * 1000 if n else None, "usd_per_1000_by_neurons": usd_neurons / n * 1000 if n else None,
+            "usd_per_1000_answers_by_tokens": usd_tokens / drafted * 1000 if drafted else None, "usd_per_1000_answers_by_neurons": usd_neurons / drafted * 1000 if drafted else None}
 
 
 METRIC_SPECS = (  # (label, field, binary, population)
@@ -202,7 +209,7 @@ def compute(run: Path) -> dict:
 
 CELL_FIELDS = ["arm", "config", "hosted_model", "cases", "content_cases", "abstention_cases", "not_ok", "combined", "combined_lo", "combined_hi", "nugget_recall", "nugget_recall_lo", "nugget_recall_hi",
                "faithfulness", "faithfulness_lo", "faithfulness_hi", "faithfulness_n", "false_abstention", "false_abstentions", "abstention_recall", "abstention_hits", "refusal_rate",
-               "latency_p50_s", "latency_p95_s", "hosted_fallbacks", "empty_content_calls", "prompt_tokens_per_case", "completion_tokens_per_case", "usd_per_1000_by_tokens", "usd_per_1000_by_neurons"]
+               "answer_chars_p50", "fallback_replies_content", "latency_p50_s", "latency_p95_s", "hosted_fallbacks", "empty_content_calls", "prompt_tokens_per_case", "completion_tokens_per_case", "drafted_answers", "usd_per_1000_by_tokens", "usd_per_1000_by_neurons", "usd_per_1000_answers_by_tokens", "usd_per_1000_answers_by_neurons"]
 CON_FIELDS = ["group", "contrast", "config", "metric", "n", "videos", "diff", "lo", "hi", "p_flip", "p_exact", "p_holm", "significant", "a_only", "b_only", "p_mcnemar", "mde", "a", "b"]
 
 

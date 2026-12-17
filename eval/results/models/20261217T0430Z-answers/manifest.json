@@ -1,0 +1,208 @@
+{
+ "arms": [
+  {
+   "answerModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "arm": "llama33_70b",
+   "envOverrides": {},
+   "generation": {
+    "aiServiceBuild": "c75847fc3ea7bef6",
+    "commit": "6a4b4afd5f23e276dbf06da5093b189846bc315d",
+    "counts": {
+     "done": 184,
+     "errorLogLines": 0,
+     "expected": 184,
+     "missing": 0
+    },
+    "endedAt": "2026-12-17T01:28:16.901Z",
+    "run": "20261217T004032Z",
+    "startedAt": "2026-12-17T00:40:32.796Z"
+   },
+   "quantisation": "fp8 (stated in the model ID)",
+   "scoring": {
+    "counts": {
+     "done": 184,
+     "errorLogLines": 0,
+     "expected": 184,
+     "missing": 0
+    },
+    "run": "20261217T012940Z",
+    "status": "complete"
+   }
+  },
+  {
+   "answerModel": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "arm": "scout",
+   "envOverrides": {
+    "AI_CLOUDFLARE_LLM_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   },
+   "generation": {
+    "aiServiceBuild": "c75847fc3ea7bef6",
+    "commit": "9a7bc78c84f985312e3a1ee092c29ccf52ba91d8",
+    "counts": {
+     "done": 184,
+     "errorLogLines": 0,
+     "expected": 184,
+     "missing": 0
+    },
+    "endedAt": "2026-12-17T02:24:52.518Z",
+    "run": "20261217T012857Z",
+    "startedAt": "2026-12-17T01:28:57.308Z"
+   },
+   "quantisation": "not stated by the host",
+   "scoring": {
+    "counts": {
+     "done": 184,
+     "errorLogLines": 1,
+     "expected": 184,
+     "missing": 0
+    },
+    "run": "20261217T023332Z",
+    "status": "complete"
+   }
+  },
+  {
+   "answerModel": "@cf/openai/gpt-oss-120b",
+   "arm": "gpt_oss_120b",
+   "envOverrides": {
+    "AI_CLOUDFLARE_LLM_EXTRA_BODY": "{\"reasoning_effort\":\"low\"}",
+    "AI_CLOUDFLARE_LLM_MODEL": "@cf/openai/gpt-oss-120b"
+   },
+   "generation": {
+    "aiServiceBuild": "c75847fc3ea7bef6",
+    "commit": "da3b3c7d7e4ad82dd7ec32ea74da7db1cfe020eb",
+    "counts": {
+     "done": 184,
+     "errorLogLines": 0,
+     "expected": 184,
+     "missing": 0
+    },
+    "endedAt": "2026-12-17T03:28:14.360Z",
+    "run": "20261217T023340Z",
+    "startedAt": "2026-12-17T02:33:40.440Z"
+   },
+   "quantisation": "not stated by the host (MXFP4 weights in the open release)",
+   "scoring": {
+    "counts": {
+     "done": 184,
+     "errorLogLines": 0,
+     "expected": 184,
+     "missing": 0
+    },
+    "run": "20261217T041359Z",
+    "status": "complete"
+   }
+  },
+  {
+   "answerModel": "gemma4:e2b-it-qat (local, Ollama)",
+   "arm": "gemma_e2b",
+   "envOverrides": {
+    "AI_CLOUDFLARE_LLM_ENABLED": "false"
+   },
+   "generation": {
+    "aiServiceBuild": "c75847fc3ea7bef6",
+    "commit": "da3b3c7d7e4ad82dd7ec32ea74da7db1cfe020eb",
+    "counts": {
+     "done": 184,
+     "errorLogLines": 0,
+     "expected": 184,
+     "missing": 0
+    },
+    "endedAt": "2026-12-17T04:06:11.760Z",
+    "run": "20261217T032814Z",
+    "startedAt": "2026-12-17T03:28:14.591Z"
+   },
+   "quantisation": "Q4_0 (quantisation-aware trained)",
+   "scoring": {
+    "counts": {
+     "done": 184,
+     "errorLogLines": 2,
+     "expected": 184,
+     "missing": 0
+    },
+    "run": "20261217T041741Z",
+    "status": "complete"
+   }
+  }
+ ],
+ "cases": {
+  "abstention": 24,
+  "content": 68,
+  "dataset": {
+   "path": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01/held_out.json",
+   "rows": null,
+   "sha256": "41bb881d17db73c82962691f2934b5ace9ca9ec9b6438dca0907a2402c713278",
+   "version": "v8-held-out"
+  },
+  "total": 92
+ },
+ "configs": [
+  "full",
+  "no_sufficiency_check"
+ ],
+ "goal": "models-answers",
+ "hosts": {
+  "hosted": "Cloudflare Workers AI (api.cloudflare.com chat/completions, paid account)",
+  "local": {
+   "OLLAMA_KEEP_ALIVE": -1,
+   "OLLAMA_MAX_LOADED_MODELS": 1,
+   "OLLAMA_NUM_PARALLEL": 2,
+   "container": "velora-gemma4",
+   "digest": "07ea59a474013479",
+   "image": "sha256:46d2fa8707cc254faa5ccdb16ac2b4e6d5cb38cd079035a24174a5141f087297",
+   "machine": {
+    "cpu": "12th Gen Intel Core i7-12650H (16 threads)",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (4 GB)",
+    "os": "Linux 7.0.0-44-generic",
+    "ram_gb": 15
+   },
+   "model": "gemma4:e2b-it-qat",
+   "ollamaVersion": "0.40.13",
+   "parameters": "4.6B",
+   "quantisation": "Q4_0 (quantisation-aware trained)"
+  }
+ },
+ "judge": {
+  "model": "claude-haiku-4-5-20251001",
+  "nuggets": "heldout-68 (frozen, git-ignored)",
+  "temperature": 0,
+  "version": "v2.4"
+ },
+ "manifestVersion": 1,
+ "notes": [
+  "The 70B arm is a rerun; the 4b run (gen_ablation/20261209T163918Z) and the 9B repeats are the cross-check and noise reference.",
+  "The aiService build differs from 4b's (c75847fc3ea7bef6 against ba0553d1c5226a62): the only source changes in between are the NAIVE_RAG route fix and the KEYWORD_QUERY_MODE flag (default unchanged).",
+  "Arms ran one after another, partly while a CPU embedding job (retrieval supplement) ran on the same machine; latency is indicative.",
+  "Judge scoring stopped twice on the Claude usage limit (Scout: 1 item, Gemma: 2 items, logged as scoring errors) and was resumed with --resume until 184 of 184 were scored; no item was scored twice.",
+  "Overlap with other work on the machine: the Llama 3.3 70B arm ran while the BGE-M3 side index was being built (from about 00:52 UTC, 4 CPUs); the Scout arm while BGE-M3 and then multilingual-e5-large were embedded (3 CPUs); the gpt-oss arm and the first part of the Gemma arm while the bge-reranker ran (3 to 8 CPUs).",
+  "Per-item generation and score files hold held-out text and are archived outside the repository. Archive: ~/Documents/velora-eval-archives/models_goal12_per_item.tar.gz (sha256 in ARCHIVE.sha256)"
+ ],
+ "pricing": {
+  "page": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "readOn": "2026-12-17",
+  "usdPer1000Neurons": 0.011,
+  "usdPerMillionTokens(in,out)": {
+   "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [
+    0.293,
+    2.253
+   ],
+   "@cf/meta/llama-4-scout-17b-16e-instruct": [
+    0.27,
+    0.85
+   ],
+   "@cf/openai/gpt-oss-120b": [
+    0.35,
+    0.75
+   ]
+  }
+ },
+ "purpose": "answer-model comparison in the fixture replay of Goal 4b: only the model that drafts the answer changes",
+ "settings": {
+  "freezeTag": "paper-freeze-20261209",
+  "hostedRoles": "ANSWER",
+  "jsonSchema": true,
+  "otherRolesModel": "gemma4:e2b-it-qat",
+  "productionSettingsSha256": "635d2846f5c61163",
+  "retries": 2,
+  "timeoutMs": 420000
+ }
+}

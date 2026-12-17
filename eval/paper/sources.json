@@ -160,6 +160,30 @@
       "files": 27,
       "treeSha256": "7ae81ca845e5976cef223544aeff590d1ce5e842958d479de2907162e3b5d0fb",
       "lastCommit": "fc9a78c9ec4b16a7db6892f879a2025c073a4381"
+    },
+    "models/20261217T0030Z": {
+      "role": "audit of the development model comparisons (Goal 12): scores-only extracts of the saved development runs, recomputed with video-level statistics",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 23,
+      "treeSha256": "c9f297c2c9d861c6dfa8db397688916fe163403dbfa868d04a05fc0b4f2108a8",
+      "lastCommit": "10953e0730d875d6ef27099db43541fd5441a1eb"
+    },
+    "models/20261217T0130Z-retrieval": {
+      "role": "embedding and reranker models on the retrieval-ablation protocol, side indexes only (Goal 12)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 24,
+      "treeSha256": "5259daa9c62427c643769d993f89fabff89ba4e699e4a55f25f8da21be366421",
+      "lastCommit": "10953e0730d875d6ef27099db43541fd5441a1eb"
+    },
+    "models/20261217T0430Z-answers": {
+      "role": "answer models in the fixture replay: Llama 3.3 70B, Llama 4 Scout, gpt-oss-120b and local Gemma 4 E2B, scores only (Goal 12); per-item files archived outside the repository",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 7,
+      "treeSha256": "cc53d36bbc1aea2a8552d3e403f68a9c72f603ca888a8ae2acc4a0bd5b028c5f",
+      "lastCommit": "83a42b2e8eeb67fe03b3d8673bcb6cef90068d8b"
     }
   },
   "documents": {

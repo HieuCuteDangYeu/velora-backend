@@ -33,7 +33,7 @@
    ],
    "source": [
     "gen_ablation/20261209T163918Z/table.csv",
-    "human-calibration/20261214T141115Z/ppi.csv"
+    "human-calibration/20261217T145746Z/ppi.csv"
    ]
   },
   "fig_hls_seek": {
@@ -1328,27 +1328,27 @@
    "value": 0.4968
   },
   "F.h4.judge": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] judge_mean_all",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] judge_mean_all",
    "value": 0.8434
   },
   "F.h4.ppi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] ppi_estimate",
    "value": 0.8284
   },
   "F.h4.ppi.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] ppi_hi",
    "value": 0.9101
   },
   "F.h4.ppi.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] ppi_lo",
    "value": 0.7466
   },
   "F.h5.fn": {
@@ -1376,51 +1376,51 @@
    "value": 0.03791935887878088
   },
   "F.h6.acc": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
    "value": 0.5707
   },
   "F.h6.acc.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_hi",
    "value": 0.7406
   },
   "F.h6.acc.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_lo",
    "value": 0.3801
   },
   "F.h6.claim": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa",
    "value": 0.7843
   },
   "F.h6.claim.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
    "value": 0.895
   },
   "F.h6.claim.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
    "value": 0.65
   },
   "F.h6.hp": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] human_pass",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] human_pass",
    "value": 0.6
   },
   "F.h6.jp": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] judge_pass",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] judge_pass",
    "value": 0.9
   },
   "F.h6.jury": {
@@ -1826,39 +1826,39 @@
    "value": 0.0473
   },
   "F.u4.ps": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_estimate",
    "value": -0.1324
   },
   "F.u4.ps.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_hi",
    "value": 0.1722
   },
   "F.u4.ps.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_lo",
    "value": -0.4369
   },
   "F.u4.pv": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_estimate",
    "value": -0.1735
   },
   "F.u4.pv.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_hi",
    "value": 0.0736
   },
   "F.u4.pv.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_lo",
    "value": -0.4207
   },
   "F.u4.rn": {
@@ -5768,21 +5768,21 @@
    "value": 0.7964
   },
   "T3.r0.full.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] ppi_estimate",
    "value": 0.8284
   },
   "T3.r0.full.2.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] ppi_hi",
    "value": 0.9101
   },
   "T3.r0.full.2.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=full] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=full] ppi_lo",
    "value": 0.7466
   },
   "T3.r0.full.3": {
@@ -5894,21 +5894,21 @@
    "value": 0.241
   },
   "T3.r1.naive_rag.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=naive_rag] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=naive_rag] ppi_estimate",
    "value": 0.2743
   },
   "T3.r1.naive_rag.2.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=naive_rag] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=naive_rag] ppi_hi",
    "value": 0.3488
   },
   "T3.r1.naive_rag.2.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=naive_rag] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=naive_rag] ppi_lo",
    "value": 0.1998
   },
   "T3.r1.naive_rag.3": {
@@ -6020,21 +6020,21 @@
    "value": 0.4086
   },
   "T3.r2.transcript_only.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=transcript_only] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=transcript_only] ppi_estimate",
    "value": 0.4674
   },
   "T3.r2.transcript_only.2.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=transcript_only] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=transcript_only] ppi_hi",
    "value": 0.5869
   },
   "T3.r2.transcript_only.2.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=transcript_only] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=transcript_only] ppi_lo",
    "value": 0.3479
   },
   "T3.r2.transcript_only.3": {
@@ -6146,21 +6146,21 @@
    "value": 0.6751
   },
   "T3.r3.no_sufficiency_check.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=no_sufficiency_check] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=no_sufficiency_check] ppi_estimate",
    "value": 0.6976
   },
   "T3.r3.no_sufficiency_check.2.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=no_sufficiency_check] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=no_sufficiency_check] ppi_hi",
    "value": 0.7892
   },
   "T3.r3.no_sufficiency_check.2.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=no_sufficiency_check] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=no_sufficiency_check] ppi_lo",
    "value": 0.6061
   },
   "T3.r3.no_sufficiency_check.3": {
@@ -6272,21 +6272,21 @@
    "value": 0.7195
   },
   "T3.r4.no_verifier.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=no_verifier] ppi_estimate",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=no_verifier] ppi_estimate",
    "value": 0.7782
   },
   "T3.r4.no_verifier.2.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=no_verifier] ppi_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=no_verifier] ppi_hi",
    "value": 0.8561
   },
   "T3.r4.no_verifier.2.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=combined,target=no_verifier] ppi_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=combined,target=no_verifier] ppi_lo",
    "value": 0.7003
   },
   "T3.r4.no_verifier.3": {
@@ -7381,262 +7381,430 @@
    "source": "judge-v2-jury/20261208T102413Z/summary.json agreement[0].kappa.observed",
    "value": 0.9
   },
-  "T4B.r14.spearman.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=all configs] spearman_combined",
+  "T4B.r10.baccept.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
+   "value": 0.6539
+  },
+  "T4B.r10.baccept.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_hi",
+   "value": 0.8334
+  },
+  "T4B.r10.baccept.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_lo",
+   "value": 0.4741
+  },
+  "T4B.r10.baccept.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] raw_agreement",
+   "value": 0.83
+  },
+  "T4B.r11.bclaim .1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "value": 0.7917
+  },
+  "T4B.r11.bclaim .1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "value": 0.9061
+  },
+  "T4B.r11.bclaim .1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "value": 0.6633
+  },
+  "T4B.r11.bclaim .2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] raw_agreement",
+   "value": 0.9256
+  },
+  "T4B.r12.bkey po.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa",
+   "value": 0.8248
+  },
+  "T4B.r12.bkey po.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa_hi",
+   "value": 0.8904
+  },
+  "T4B.r12.bkey po.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa_lo",
+   "value": 0.7484
+  },
+  "T4B.r12.bkey po.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] raw_agreement",
+   "value": 0.86
+  },
+  "T4B.r15.hh acce.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa",
+   "value": 0.7565
+  },
+  "T4B.r15.hh acce.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa_hi",
+   "value": 0.9168
+  },
+  "T4B.r15.hh acce.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa_lo",
+   "value": 0.5568
+  },
+  "T4B.r15.hh acce.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] raw_agreement",
+   "value": 0.8788
+  },
+  "T4B.r16.hh huma.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=pass derived from human scores (combined >= 0.7),scope=all_items] kappa",
+   "value": 0.8371
+  },
+  "T4B.r16.hh huma.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=pass derived from human scores (combined >= 0.7),scope=all_items] kappa_hi",
+   "value": 0.9393
+  },
+  "T4B.r16.hh huma.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=pass derived from human scores (combined >= 0.7),scope=all_items] kappa_lo",
+   "value": 0.7097
+  },
+  "T4B.r16.hh huma.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=pass derived from human scores (combined >= 0.7),scope=all_items] raw_agreement",
+   "value": 0.9192
+  },
+  "T4B.r17.hh clai.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "value": 0.8925
+  },
+  "T4B.r17.hh clai.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "value": 0.9735
+  },
+  "T4B.r17.hh clai.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "value": 0.7868
+  },
+  "T4B.r17.hh clai.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] raw_agreement",
+   "value": 0.9604
+  },
+  "T4B.r18.hh key .1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] kappa",
+   "value": 0.917
+  },
+  "T4B.r18.hh key .1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] kappa_hi",
+   "value": 0.9557
+  },
+  "T4B.r18.hh key .1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] kappa_lo",
+   "value": 0.8713
+  },
+  "T4B.r18.hh key .2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] raw_agreement",
+   "value": 0.9249
+  },
+  "T4B.r21.spearman.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=all configs] spearman_combined",
    "value": 0.915
   },
-  "T4B.r14.spearman.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=all configs] spearman_hi",
+  "T4B.r21.spearman.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=all configs] spearman_hi",
    "value": 0.9753
   },
-  "T4B.r14.spearman.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=all configs] spearman_lo",
+  "T4B.r21.spearman.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=all configs] spearman_lo",
    "value": 0.8186
   },
-  "T4B.r15.tau.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ranking.csv [human=A,kind=kendall_tau_b] tau",
+  "T4B.r22.tau.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ranking.csv [human=A,kind=kendall_tau_b] tau",
    "value": 1.0
   },
-  "T4B.r16.pairs.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ranking.csv [human=A,kind=pairs_same_sign] same_sign_pairs",
+  "T4B.r23.pairs.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ranking.csv [human=A,kind=pairs_same_sign] same_sign_pairs",
    "value": 10
   },
-  "T4B.r16.pairs.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ranking.csv [human=A,kind=pairs_same_sign] pairs",
+  "T4B.r23.pairs.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ranking.csv [human=A,kind=pairs_same_sign] pairs",
    "value": 10
   },
-  "T4B.r17.passj.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] judge_pass",
+  "T4B.r24.passj.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] judge_pass",
    "value": 0.9
   },
-  "T4B.r18.passh.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] human_pass",
+  "T4B.r25.passh.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] human_pass",
    "value": 0.6
   },
-  "T4B.r19.passgap.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] bias_pass",
+  "T4B.r26.passgap.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] bias_pass",
    "value": 0.3
   },
-  "T4B.r19.passgap.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] bias_pass_hi",
+  "T4B.r26.passgap.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] bias_pass_hi",
    "value": 0.55
   },
-  "T4B.r19.passgap.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/scores_by_config.csv [human=A,config=full] bias_pass_lo",
+  "T4B.r26.passgap.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/scores_by_config.csv [human=A,config=full] bias_pass_lo",
    "value": 0.05
   },
-  "T4B.r22.pd_no_verifier.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_estimate",
+  "T4B.r29.pd_no_verifier.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_estimate",
    "value": -0.1735
   },
-  "T4B.r22.pd_no_verifier.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_hi",
+  "T4B.r29.pd_no_verifier.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_hi",
    "value": 0.0736
   },
-  "T4B.r22.pd_no_verifier.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_lo",
+  "T4B.r29.pd_no_verifier.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] ppi_lo",
    "value": -0.4207
   },
-  "T4B.r22.pd_no_verifier.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] judge_mean_all",
+  "T4B.r29.pd_no_verifier.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_verifier] judge_mean_all",
    "value": 0.1765
   },
-  "T4B.r23.pd_no_sufficiency_check.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_estimate",
+  "T4B.r30.pd_no_sufficiency_check.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_estimate",
    "value": -0.1324
   },
-  "T4B.r23.pd_no_sufficiency_check.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_hi",
+  "T4B.r30.pd_no_sufficiency_check.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_hi",
    "value": 0.1722
   },
-  "T4B.r23.pd_no_sufficiency_check.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_lo",
+  "T4B.r30.pd_no_sufficiency_check.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] ppi_lo",
    "value": -0.4369
   },
-  "T4B.r23.pd_no_sufficiency_check.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] judge_mean_all",
+  "T4B.r30.pd_no_sufficiency_check.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus no_sufficiency_check] judge_mean_all",
    "value": 0.1176
   },
-  "T4B.r24.pd_transcript_only.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] ppi_estimate",
+  "T4B.r31.pd_transcript_only.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] ppi_estimate",
    "value": 0.1735
   },
-  "T4B.r24.pd_transcript_only.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] ppi_hi",
+  "T4B.r31.pd_transcript_only.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] ppi_hi",
    "value": 0.4257
   },
-  "T4B.r24.pd_transcript_only.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] ppi_lo",
+  "T4B.r31.pd_transcript_only.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] ppi_lo",
    "value": -0.0787
   },
-  "T4B.r24.pd_transcript_only.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] judge_mean_all",
+  "T4B.r31.pd_transcript_only.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus transcript_only] judge_mean_all",
    "value": 0.3235
   },
-  "T4B.r25.pd_naive_rag.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] ppi_estimate",
+  "T4B.r32.pd_naive_rag.1": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] ppi_estimate",
    "value": 0.3901
   },
-  "T4B.r25.pd_naive_rag.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] ppi_hi",
+  "T4B.r32.pd_naive_rag.1.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] ppi_hi",
    "value": 0.7162
   },
-  "T4B.r25.pd_naive_rag.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] ppi_lo",
+  "T4B.r32.pd_naive_rag.1.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] ppi_lo",
    "value": 0.064
   },
-  "T4B.r25.pd_naive_rag.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] judge_mean_all",
+  "T4B.r32.pd_naive_rag.2": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/ppi.csv [human=A,metric=pass,target=full minus naive_rag] judge_mean_all",
    "value": 0.7059
   },
   "T4B.r4.acceptable (ye.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
    "value": 0.5707
   },
   "T4B.r4.acceptable (ye.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_hi",
    "value": 0.7406
   },
   "T4B.r4.acceptable (ye.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa_lo",
    "value": 0.3801
   },
   "T4B.r4.acceptable (ye.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] raw_agreement",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] raw_agreement",
    "value": 0.7879
   },
   "T4B.r5.human-derived .1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] kappa",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] kappa",
    "value": 0.7926
   },
   "T4B.r5.human-derived .1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] kappa_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] kappa_hi",
    "value": 0.9392
   },
   "T4B.r5.human-derived .1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] kappa_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] kappa_lo",
    "value": 0.6056
   },
   "T4B.r5.human-derived .2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] raw_agreement",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=pass derived from human scores (combined >= 0.7) vs judge pass,scope=all_items] raw_agreement",
    "value": 0.899
   },
   "T4B.r6.claim supporte.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa",
    "value": 0.7843
   },
   "T4B.r6.claim supporte.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
    "value": 0.895
   },
   "T4B.r6.claim supporte.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
    "value": 0.65
   },
   "T4B.r6.claim supporte.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] raw_agreement",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=claim support (supported / not supported),scope=all_items] raw_agreement",
    "value": 0.9231
   },
   "T4B.r7.key point pres.1": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa",
    "value": 0.8461
   },
   "T4B.r7.key point pres.1.hi": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa_hi",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa_hi",
    "value": 0.9001
   },
   "T4B.r7.key point pres.1.lo": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa_lo",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] kappa_lo",
    "value": 0.7816
   },
   "T4B.r7.key point pres.2": {
-   "commit": "88d86bb9073093b720359340daa778b6f018a134",
-   "run": "human-calibration/20261214T141115Z",
-   "source": "human-calibration/20261214T141115Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] raw_agreement",
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=nugget presence (absent < partial < present),scope=all_items] raw_agreement",
    "value": 0.8757
   },
   "T5.r0.100 s .before.2": {
@@ -13896,6 +14064,126 @@
    "run": "stats-9b/20261215T025918Z",
    "source": "derived in build: negation of stats-9b/20261215T025918Z/ppi_video.csv [metric=combined,target=full minus transcript_only] committed_ppi_hi",
    "value": -0.4877
+  },
+  "U.hh.acc": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa",
+   "value": 0.7565
+  },
+  "U.hh.acc.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa_hi",
+   "value": 0.9168
+  },
+  "U.hh.acc.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa_lo",
+   "value": 0.5568
+  },
+  "U.hh.clm": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "value": 0.8925
+  },
+  "U.hh.clm.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "value": 0.9735
+  },
+  "U.hh.clm.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "value": 0.7868
+  },
+  "U.hh.key": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] kappa",
+   "value": 0.917
+  },
+  "U.hh.key.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] kappa_hi",
+   "value": 0.9557
+  },
+  "U.hh.key.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=key point presence, linear-weighted (absent < partial < present),scope=all_items] kappa_lo",
+   "value": 0.8713
+  },
+  "U.j.aa": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human A vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
+   "value": 0.5707
+  },
+  "U.j.ba": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=answer acceptable (human yes/no) vs judge pass,scope=all_items] kappa",
+   "value": 0.6539
+  },
+  "U.j.bc": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "value": 0.7917
+  },
+  "U.j.bc.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "value": 0.9061
+  },
+  "U.j.bc.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "human-calibration/20261217T145746Z",
+   "source": "human-calibration/20261217T145746Z/agreement.csv [pair=human B vs judge,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "value": 0.6633
+  },
+  "U.j.ha": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa",
+   "value": 0.7565
+  },
+  "U.j.ha.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa_hi",
+   "value": 0.9168
+  },
+  "U.j.ha.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=answer acceptable (yes/no),scope=all_items] kappa_lo",
+   "value": 0.5568
+  },
+  "U.j.hc": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa",
+   "value": 0.8925
+  },
+  "U.j.hc.hi": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa_hi",
+   "value": 0.9735
+  },
+  "U.j.hc.lo": {
+   "commit": "aa7dca55de70bfc7e4e35610430d1065fd4e74cd",
+   "run": "stats-9b/20261217T145847Z",
+   "source": "stats-9b/20261217T145847Z/agreement_AB.csv [pair=human A vs human B,quantity=claim support (supported / not supported),scope=all_items] kappa_lo",
+   "value": 0.7868
   },
   "U.p.f": {
    "commit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef",

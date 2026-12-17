@@ -134,7 +134,7 @@ class GoalTen(unittest.TestCase):
     def test_the_new_runs_are_registered_with_run_time_manifests(self):
         reg = registry.load()["runs"]
         new = [k for k in reg if k.startswith(("stats-9a/", "stats-9b/"))]
-        self.assertEqual(len(new), 6)
+        self.assertEqual(len(new), 7)  # six from Goals 9A and 9B plus the labeller B agreement run
         for k in new:
             self.assertFalse(reg[k]["registry_substitute"], k)
             self.assertTrue((registry.RESULTS / k / "manifest.json").is_file(), k)

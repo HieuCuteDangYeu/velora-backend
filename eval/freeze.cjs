@@ -123,10 +123,13 @@ function main() {
     if (!args.out && !args.config) for (const l of LATER) if (fs.existsSync(path.join(ROOT, l.out))) targets.push({ out: path.join(ROOT, l.out), data: collect(loadConfig(l.config)) });
     let bad = false;
     for (const t of targets) {
-      // Held-out data lives in the git-ignored .benchmarks/ and is absent from a clone: say so, never call it verified. A present file must match.
-      const privateAbsent = Object.entries(t.data.datasets).filter(([k, v]) => k.startsWith('.benchmarks/') && v === 'MISSING').map(([k]) => k);
-      const problems = diff(readFrozen(t.out), t.data).filter((p) => !privateAbsent.some((k) => p === `datasets: ${k} CHANGED`));
-      if (privateAbsent.length) console.log(`NOTE: ${privateAbsent.length} private held-out file(s) of ${path.relative(ROOT, t.out)} are not in this checkout and were not verified`);
+      // Held-out data lives in the git-ignored .benchmarks/. A checkout without that folder cannot verify it: say so, never call it verified.
+      // With the folder present, every file must match.
+      const noPrivate = !fs.existsSync(path.join(ROOT, '.benchmarks'));
+      const isPrivate = (p) => /^datasets: \.benchmarks\//.test(p);
+      const all = diff(readFrozen(t.out), t.data);
+      const problems = noPrivate ? all.filter((p) => !isPrivate(p)) : all;
+      if (noPrivate && all.length !== problems.length) console.log(`NOTE: ${path.relative(ROOT, t.out)} has private held-out files (.benchmarks/) that are not in this checkout; ${all.length - problems.length} entries not verified`);
       if (problems.length) { bad = true; console.error(`DRIFT since the freeze (${path.relative(ROOT, t.out)}):\n  ${problems.join('\n  ')}`); continue; }
       console.log(`OK: ${Object.keys(t.data.prompts).length} prompt files, ${Object.keys(t.data.datasets).length} dataset files, judge ids match ${path.relative(ROOT, t.out)}`);
     }

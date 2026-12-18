@@ -58,3 +58,14 @@ test('--dry-run changes nothing', () => {
   assert.equal(r.status, 0);
   assert.equal(gitC('tag', '--list'), before);
 });
+
+test('a later freeze uses its own config, file and tag prefix and leaves the first valid', () => {
+  fs.writeFileSync(path.join(clone, 'eval/later.config.json'), JSON.stringify({ extends: 'eval/freeze.config.json', datasets: [{ name: 'x', dir: 'eval/rag/datasets', only: ['rag-diverse-sources-v3.json'] }] }));
+  const first = fs.readFileSync(path.join(clone, 'eval/FROZEN.md'), 'utf8');
+  const r = run('--config', 'eval/later.config.json', '--out', 'eval/FROZEN-later.md', '--tag-prefix', 'paper-freeze-later-', '--date', '20300102', '--allow-dirty');
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(gitC('tag', '--list', 'paper-freeze-later-20300102'), 'paper-freeze-later-20300102');
+  assert.equal(run('--config', 'eval/later.config.json', '--out', 'eval/FROZEN-later.md', '--check').status, 0);
+  assert.equal(fs.readFileSync(path.join(clone, 'eval/FROZEN.md'), 'utf8'), first, 'the first freeze file is untouched');
+  assert.equal(gitC('tag', '--list', 'paper-freeze-20300101'), 'paper-freeze-20300101', 'the first tag is still there');
+});

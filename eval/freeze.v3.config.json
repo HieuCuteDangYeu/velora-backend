@@ -1,0 +1,9 @@
+{
+  "extends": "eval/freeze.config.json",
+  "datasets": [
+    { "name": "Goal 13A sources (public ids, tracked)", "dir": "eval/rag/datasets", "only": ["rag-diverse-sources-v3.json"] },
+    { "name": "Goal 13A held-out datasets (git-ignored, in .benchmarks)", "dir": ".benchmarks/dataset-v2", "only": ["rag-diverse-v3.jsonl"] },
+    { "name": "Goal 13A answer cases (git-ignored)", "dir": ".benchmarks/dataset-v2/answer-v3", "only": ["held_out.json", "held_out-fixtures.json", "manifest.json"] },
+    { "name": "Goal 13A nugget hashes (tracked)", "dir": "eval/nuggets", "only": ["heldout-v3.sha256.json"] }
+  ]
+}

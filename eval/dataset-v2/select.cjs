@@ -252,9 +252,19 @@ function choose() {
   console.log(`chosen ${chosen.length}; dropped ${JSON.stringify(dropCounts)}; shortfalls ${shortfalls.length}`);
 }
 
+function survivors() {
+  const known = new Set(read(path.join(WORK, 'known-ids.json')).ids);
+  for (const cell of CELLS) {
+    const log = []; const n = candidatesOf(cell, known, log).length;
+    const why = {}; for (const l of log) why[l.dropped] = (why[l.dropped] || 0) + 1;
+    console.log(`${n < 10 ? 'LOW ' : 'ok  '}${cell.id.padEnd(20)} survivors ${String(n).padStart(3)} (needs ${cell.n})  dropped ${JSON.stringify(why)}`);
+  }
+}
+
 const cmd = process.argv[2];
 if (cmd === 'plan-check') planCheck();
 else if (cmd === 'known-ids') knownIds();
 else if (cmd === 'pool') pool(process.argv.includes('--reserve'), (process.argv.find((a) => a.startsWith('--cells=')) || '').slice(8).split(',').filter(Boolean).join(',') ? process.argv.find((a) => a.startsWith('--cells=')).slice(8).split(',') : null);
+else if (cmd === 'survivors') survivors();
 else if (cmd === 'choose') choose();
 else { console.error('plan-check | known-ids | pool [--reserve] | choose'); process.exit(2); }

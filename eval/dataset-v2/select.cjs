@@ -158,7 +158,8 @@ function knownIds() {
 }
 
 // ---------------------------------------------------------------- pool
-const ytdlp = (args, opts = {}) => spawnSync('yt-dlp', ['--no-warnings', ...args], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 180000, ...opts });
+const YTDLP = process.env.YT_DLP || path.join(process.env.HOME, '.venvs/yt-dlp/bin/yt-dlp'); // the distro yt-dlp (2024.04) can no longer read YouTube formats or licences
+const ytdlp = (args, opts = {}) => spawnSync(fs.existsSync(YTDLP) ? YTDLP : 'yt-dlp', ['--no-warnings', ...args], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 180000, ...opts });
 const poolFile = (cell, q, sp) => path.join(WORK, 'pool', `${cell.id}__${sha(q).slice(0, 8)}__${sp}.json`);
 function pool(reserve, only) {
   for (const cell of CELLS) {

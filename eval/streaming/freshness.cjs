@@ -30,9 +30,15 @@ const utc = (s) => (s ? Date.parse(`${String(s).replace(' ', 'T').replace(/[+-]\
 // ---- API ----
 let cookie = '';
 async function login() {
-  const r = await fetch(`${BASE}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: process.env.VELORA_TEST_EMAIL, password: process.env.VELORA_TEST_PASSWORD }) });
-  if (!r.ok) throw new Error(`login ${r.status}`);
-  cookie = r.headers.getSetCookie().map((c) => c.split(';', 1)[0]).join('; ');
+  // 2026-12-18 (Goal 13A): a 429 from the login limiter used to be retried once a second by the status poll, which kept the limiter full for
+  // 17 minutes; now a 429 waits for the retryAfterSeconds the gateway gives, then tries again.
+  for (let attempt = 0; ; attempt += 1) {
+    const r = await fetch(`${BASE}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: process.env.VELORA_TEST_EMAIL, password: process.env.VELORA_TEST_PASSWORD }) });
+    if (r.status === 429 && attempt < 10) { const body = await r.json().catch(() => ({})); await sleep(((Number(body.retryAfterSeconds) || 30) + 2) * 1000); continue; }
+    if (!r.ok) throw new Error(`login ${r.status}`);
+    cookie = r.headers.getSetCookie().map((c) => c.split(';', 1)[0]).join('; ');
+    return;
+  }
 }
 async function api(route, options = {}, retry = true) {
   const r = await fetch(`${BASE}${route}`, { ...options, headers: { ...(options.headers || {}), Cookie: cookie } });
@@ -182,5 +188,5 @@ async function main() {
     } catch (e) { rec.error = String(e.message).slice(0, 300); fs.writeFileSync(inflightFile, JSON.stringify(rec)); console.error(`stopped on ${v.guid.slice(0, 8)}: ${rec.error}`); process.exit(2); }
   }
 }
-module.exports = { judgeProbe, utc, stages, TITLE_PREFIX };
+module.exports = { judgeProbe, judgeQdrantProbe, utc, stages, TITLE_PREFIX };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

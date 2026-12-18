@@ -13,6 +13,7 @@
  *   node eval/freeze.cjs --config eval/freeze.v3.config.json --out eval/FROZEN-v3.md --tag-prefix paper-freeze-v3- --date 20261218
  * A config may `extends` another (its prompt files and judge entries are reused) and a dataset entry may `exclude` names that belong to a later freeze.
  * `--check` without --out verifies eval/FROZEN.md and, when it exists, eval/FROZEN-v3.md.
+ * A dataset file under .benchmarks/ (private held-out data) that is absent from the checkout is reported as not verified, not as drift; if present it must match.
  *
  * It refuses to freeze with uncommitted changes to tracked files (the tag would not describe what ran),
  * and refuses to re-use an existing tag. Commit FROZEN.md after freezing. What is recorded:
@@ -122,7 +123,10 @@ function main() {
     if (!args.out && !args.config) for (const l of LATER) if (fs.existsSync(path.join(ROOT, l.out))) targets.push({ out: path.join(ROOT, l.out), data: collect(loadConfig(l.config)) });
     let bad = false;
     for (const t of targets) {
-      const problems = diff(readFrozen(t.out), t.data);
+      // Held-out data lives in the git-ignored .benchmarks/ and is absent from a clone: say so, never call it verified. A present file must match.
+      const privateAbsent = Object.entries(t.data.datasets).filter(([k, v]) => k.startsWith('.benchmarks/') && v === 'MISSING').map(([k]) => k);
+      const problems = diff(readFrozen(t.out), t.data).filter((p) => !privateAbsent.some((k) => p === `datasets: ${k} CHANGED`));
+      if (privateAbsent.length) console.log(`NOTE: ${privateAbsent.length} private held-out file(s) of ${path.relative(ROOT, t.out)} are not in this checkout and were not verified`);
       if (problems.length) { bad = true; console.error(`DRIFT since the freeze (${path.relative(ROOT, t.out)}):\n  ${problems.join('\n  ')}`); continue; }
       console.log(`OK: ${Object.keys(t.data.prompts).length} prompt files, ${Object.keys(t.data.datasets).length} dataset files, judge ids match ${path.relative(ROOT, t.out)}`);
     }

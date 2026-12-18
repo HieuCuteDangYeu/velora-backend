@@ -1,0 +1,42 @@
+{
+  "note": "Goal 13A ingestion run: 60 new videos uploaded one at a time through production with eval/streaming/freshness.cjs. Held-out text is not in this folder.",
+  "run": "20261218T0942Z",
+  "harnessCommit": "6db0388c76909c75e35142b15a236bd5c0305ca0",
+  "branchHead": "9cdeedebd611ed8b5d27f4711f25b3a340839c81",
+  "videos": 60,
+  "failed": 0,
+  "minGapSeconds": 190,
+  "target": "production (homelab) via the public gateway, admin test account, private [paper-test] reels",
+  "sourcesFile": "eval/rag/datasets/rag-diverse-sources-v3.json",
+  "sourcesSha256": "20f20cfa730ff83880a52cff481b91aa8f269d925e374d2c4831dfa7f7b5ac4c",
+  "videosJsonSha256": "1711e57223a5ebbcff9bf391ebc8b7dfdc02b76b7e8807ec2e343eecb66ddda9",
+  "videosTotalBytes": 0,
+  "files": {
+    "freshness.jsonl": "bc8211a5e3b16ff5314407a15158c09cc97af1df273e5e1013c8824befb0230d",
+    "playable.json": "d8e0815734026b8c16ae0bfedee1d1b83f1f6eee76a51f5f698cfaec6da820cb",
+    "t1_summary.json": "213c7d3daa96378a09327cd638bdbe682ec98afe85b7d362e6239f15003f5593",
+    "t1_per_video.csv": "e19f3fe7087ee8998693c4c10cfc2b0ca8911622c03b8d4520ff4c07208a5694"
+  },
+  "rawLogsArchive": {
+    "file": "freshness-v2-20261218T0942Z-logs.tar.gz",
+    "sha256": "13599d8661145957dd5ae723e38b46dde4510b19da48f9e75f24ee0a22b970f6",
+    "where": "outside git (~/Documents/velora-eval-archives)",
+    "contents": "per-reel probe streams, qdrant probe streams, SQL rows, harness logs"
+  },
+  "incidents": [
+    {
+      "video": "aXMZKIRg50Y",
+      "incident": "login_outage_harness_stopped"
+    },
+    {
+      "video": "Kn_FXt7Q1Ww",
+      "incident": "service_crash_loop,login_outage_harness_stopped"
+    }
+  ],
+  "targets": {
+    "allPlayable": true,
+    "shortMedianPlayableLe60": true,
+    "shortP90SearchableLe300": true,
+    "zeroViolations": true
+  }
+}

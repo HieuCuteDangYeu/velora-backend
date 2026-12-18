@@ -1,0 +1,80 @@
+{
+  "run": "20261218T0942Z",
+  "videos": 60,
+  "failed": 0,
+  "short": {
+    "toPlayableS": {
+      "n": 30,
+      "median": 34.4,
+      "p90": 68.6,
+      "max": 96.0
+    },
+    "toPlayableUncorrectedS": {
+      "n": 30,
+      "median": 52.2,
+      "p90": 93.3,
+      "max": 118.2
+    },
+    "toSearchableS": {
+      "n": 30,
+      "median": 134.7,
+      "p90": 186.7,
+      "max": 1189.4
+    }
+  },
+  "shortWithoutIncidentVideos": {
+    "toPlayableS": {
+      "n": 28,
+      "median": 32.8,
+      "p90": 64.7,
+      "max": 96.0
+    },
+    "toSearchableS": {
+      "n": 28,
+      "median": 130.0,
+      "p90": 184.0,
+      "max": 211.8
+    },
+    "excluded": [
+      "aXMZKIRg50Y",
+      "Kn_FXt7Q1Ww"
+    ]
+  },
+  "long": {
+    "toPlayableS": {
+      "n": 30,
+      "median": 474.2,
+      "p90": 2052.2,
+      "max": 2455.0
+    },
+    "toSearchableS": {
+      "n": 30,
+      "median": 997.6,
+      "p90": 2511.8,
+      "max": 3149.1
+    }
+  },
+  "probeTicks": 190573,
+  "readerVisibleViolations": 0,
+  "qdrantViolations": 0,
+  "videosWithMoreThanOneAttempt": [],
+  "videosWithMetadataDegradedAttempt": [
+    "XY9sny7RC7E"
+  ],
+  "incidentFlagged": [
+    {
+      "video": "aXMZKIRg50Y",
+      "incident": "login_outage_harness_stopped"
+    },
+    {
+      "video": "Kn_FXt7Q1Ww",
+      "incident": "service_crash_loop,login_outage_harness_stopped"
+    }
+  ],
+  "targets": {
+    "allPlayable": true,
+    "shortMedianPlayableLe60": true,
+    "shortP90SearchableLe300": true,
+    "zeroViolations": true
+  }
+}

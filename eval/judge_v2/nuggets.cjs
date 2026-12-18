@@ -20,6 +20,8 @@ const DIR = path.join(REPO_ROOT, 'eval', 'nuggets');
 const SETS = {
   'dev-100': { file: 'dev-100.json', csv: 'dev-100.review.csv' },
   'heldout-68': { file: 'heldout-68.json', csv: 'heldout-68.review.csv', references: 'heldout-68.references.json' },
+  // Goal 13A: the content cases made for the new videos (eval/dataset-v2/answer_cases.cjs); same git-ignore rule as heldout-68
+  'heldout-v3': { file: 'heldout-v3.json', csv: 'heldout-v3.review.csv', references: 'heldout-v3.references.json' },
 };
 const where = (set = 'dev-100') => {
   if (!SETS[set]) throw new Error(`unknown nugget set "${set}" (${Object.keys(SETS).join(', ')})`);
@@ -63,12 +65,23 @@ function heldOutCases() {
   return G.loadHeldOut().filter((c) => JUDGED_TYPES.includes(c.answerType) && c.referenceAnswer && c.fixture);
 }
 
+/** The content cases of the Goal 13A answer set (git-ignored, in .benchmarks/dataset-v2/answer-v3). */
+function heldOutCasesV3() {
+  const { JUDGED_TYPES } = require('../gen_ablation/score.cjs');
+  const dir = path.join(REPO_ROOT, '.benchmarks/dataset-v2/answer-v3');
+  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'held_out.json'), 'utf8'));
+  const fixtures = JSON.parse(fs.readFileSync(path.join(dir, 'held_out-fixtures.json'), 'utf8'));
+  return rows.map((r) => ({ id: r.id, row: r, fixture: fixtures[r.id], bucket: r.metadata.bucket, answerType: r.metadata.answerType, question: r.input.question,
+    referenceAnswer: r.expectedOutput.referenceAnswer ?? null, relevantEvidenceIds: r.expectedOutput.relevantEvidenceIds ?? [] }))
+    .filter((c) => JUDGED_TYPES.includes(c.answerType) && c.referenceAnswer && c.fixture).sort((a, b) => a.id.localeCompare(b.id));
+}
+
 async function extract({ concurrency = 6, count = 100, model = J.SETTINGS.judge.model, set = 'dev-100' } = {}) {
   const { file: FILE, csv: CSV, references } = where(set);
   if (fs.existsSync(FILE) && JSON.parse(fs.readFileSync(FILE, 'utf8')).status !== 'draft') throw new Error('nuggets are already reviewed or frozen; refusing to overwrite');
   const judge = L.makeClaudeJudge({ model });
-  const heldOut = set === 'heldout-68';
-  const selected = heldOut ? heldOutCases() : D.selectCases(D.loadDevCases(), { count }).selected;
+  const heldOut = set.startsWith('heldout-');
+  const selected = set === 'heldout-v3' ? heldOutCasesV3() : heldOut ? heldOutCases() : D.selectCases(D.loadDevCases(), { count }).selected;
   const prior = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')).cases : {};
   const cases = { ...prior };
   let failed = 0;
@@ -149,8 +162,8 @@ if (require.main === module) {
   const set = at >= 0 ? argv.splice(at, 2)[1] : 'dev-100';
   const cmd = argv[0];
   const run = { extract: () => extract({ set }), import: () => importCsv(argv[1], set), freeze: async () => freeze(set) }[cmd];
-  if (!run) { console.error('usage: nuggets.cjs [--set dev-100|heldout-68] extract|import [csv]|freeze'); process.exit(2); }
+  if (!run) { console.error('usage: nuggets.cjs [--set dev-100|heldout-68|heldout-v3] extract|import [csv]|freeze'); process.exit(2); }
   Promise.resolve(run()).then((r) => console.log(JSON.stringify(r, null, 2))).catch((e) => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { extract, importCsv, freeze, loadNuggets, parseCsv, where, heldOutCases, FILE, CSV, HEADER };
+module.exports = { extract, importCsv, freeze, loadNuggets, parseCsv, where, heldOutCases, heldOutCasesV3, FILE, CSV, HEADER };

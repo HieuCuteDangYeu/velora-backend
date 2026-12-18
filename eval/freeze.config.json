@@ -30,7 +30,7 @@
     { "name": "Judge v2 nugget content hash (present only after the nugget freeze)", "file": "eval/nuggets/dev-100.json", "pattern": "\"contentHash\": \"([^\"]+)\"" }
   ],
   "datasets": [
-    { "name": "eval/rag datasets (all tracked fixtures)", "dir": "eval/rag/datasets" },
+    { "name": "eval/rag datasets (all tracked fixtures)", "dir": "eval/rag/datasets", "exclude": ["rag-diverse-sources-v3.json"] },
     { "name": "Judge v2 nuggets", "dir": "eval/nuggets", "only": ["dev-100.json"] },
     { "name": "answer benchmark v8 (400 cases; untracked, in .benchmarks)", "dir": ".benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01", "only": ["development.json", "held_out.json", "operational.json", "manifest.json"] },
     { "name": "diverse retrieval raw runs used by saved-run analyses", "dir": ".benchmarks", "only": ["diverse-run6-reel.json", "diverse-run6-whole.json"] }

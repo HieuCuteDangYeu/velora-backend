@@ -8,6 +8,11 @@
  *   node eval/freeze.cjs --check              exit 1 if any prompt file, judge id or dataset differs from FROZEN.md
  *
  * Options: --date YYYYMMDD (default: today, UTC)  --allow-dirty  --out <path>
+ *          --config <path> (default eval/freeze.config.json)  --tag-prefix <text> (default paper-freeze-)
+ * A later freeze of new datasets (Goal 13A) uses its own config and file, and leaves the first one valid:
+ *   node eval/freeze.cjs --config eval/freeze.v3.config.json --out eval/FROZEN-v3.md --tag-prefix paper-freeze-v3- --date 20261218
+ * A config may `extends` another (its prompt files and judge entries are reused) and a dataset entry may `exclude` names that belong to a later freeze.
+ * `--check` without --out verifies eval/FROZEN.md and, when it exists, eval/FROZEN-v3.md.
  *
  * It refuses to freeze with uncommitted changes to tracked files (the tag would not describe what ran),
  * and refuses to re-use an existing tag. Commit FROZEN.md after freezing. What is recorded:
@@ -21,7 +26,8 @@ const { execFileSync } = require('node:child_process');
 const h = require('./lib/run-harness.cjs');
 
 const ROOT = h.REPO_ROOT;
-const CONFIG = path.join(ROOT, 'eval', 'freeze.config.json');
+const DEFAULT_CONFIG = 'eval/freeze.config.json';
+const LATER = [{ config: 'eval/freeze.v3.config.json', out: 'eval/FROZEN-v3.md' }];
 const BEGIN = '<!-- freeze-data:begin -->';
 const END = '<!-- freeze-data:end -->';
 
@@ -34,6 +40,13 @@ const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' })
 const hashFile = (rel) => (fs.existsSync(path.join(ROOT, rel)) ? h.sha256(fs.readFileSync(path.join(ROOT, rel))) : 'MISSING');
 
 /** Everything that is frozen, as plain data. */
+function loadConfig(rel) {
+  const c = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  if (!c.extends) return c;
+  const base = loadConfig(c.extends);
+  return { ...base, ...c, promptFiles: c.promptFiles || base.promptFiles, judge: c.judge || base.judge };
+}
+
 function collect(config) {
   const prompts = Object.fromEntries(config.promptFiles.map((f) => [f, hashFile(f)]));
   const judge = {};
@@ -45,7 +58,7 @@ function collect(config) {
   const datasets = {};
   for (const d of config.datasets) {
     const dir = path.join(ROOT, d.dir);
-    const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => fs.statSync(path.join(dir, n)).isFile() && (!d.only || d.only.includes(n))).sort() : [];
+    const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => fs.statSync(path.join(dir, n)).isFile() && (!d.only || d.only.includes(n)) && !(d.exclude || []).includes(n)).sort() : [];
     if (!names.length) datasets[`${d.dir}/ (${d.name})`] = 'MISSING';
     for (const n of names) datasets[path.posix.join(d.dir, n)] = hashFile(path.posix.join(d.dir, n));
   }
@@ -100,20 +113,26 @@ function diff(frozen, now) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+  const config = loadConfig(args.config || DEFAULT_CONFIG);
   const out = path.resolve(ROOT, args.out || 'eval/FROZEN.md');
   const data = collect(config);
 
   if (args.check) {
-    const problems = diff(readFrozen(out), data);
-    if (problems.length) { console.error(`DRIFT since the freeze:\n  ${problems.join('\n  ')}`); process.exit(1); }
-    console.log(`OK: ${Object.keys(data.prompts).length} prompt files, ${Object.keys(data.datasets).length} dataset files, judge ids match ${path.relative(ROOT, out)}`);
+    const targets = [{ out, data }];
+    if (!args.out && !args.config) for (const l of LATER) if (fs.existsSync(path.join(ROOT, l.out))) targets.push({ out: path.join(ROOT, l.out), data: collect(loadConfig(l.config)) });
+    let bad = false;
+    for (const t of targets) {
+      const problems = diff(readFrozen(t.out), t.data);
+      if (problems.length) { bad = true; console.error(`DRIFT since the freeze (${path.relative(ROOT, t.out)}):\n  ${problems.join('\n  ')}`); continue; }
+      console.log(`OK: ${Object.keys(t.data.prompts).length} prompt files, ${Object.keys(t.data.datasets).length} dataset files, judge ids match ${path.relative(ROOT, t.out)}`);
+    }
+    if (bad) process.exit(1);
     return;
   }
 
   const date = args.date || new Date().toISOString().slice(0, 10).replace(/-/g, '');
   if (!/^\d{8}$/.test(date)) throw new Error('--date must be YYYYMMDD');
-  const tag = `paper-freeze-${date}`;
+  const tag = `${args['tag-prefix'] || 'paper-freeze-'}${date}`;
   const missing = [...Object.entries(data.prompts).filter(([, v]) => v === 'MISSING').map(([k]) => k), ...Object.entries(data.judge).filter(([, v]) => v.value === 'NOT FOUND').map(([k]) => k)];
   if (missing.length) throw new Error(`cannot freeze, missing: ${missing.join(', ')}`);
 
@@ -127,7 +146,7 @@ function main() {
   }
   if (dirty && !args['allow-dirty']) throw new Error('tracked files have uncommitted changes; commit them first (or --allow-dirty, which makes the tag misleading)');
   if (git(['tag', '--list', tag])) throw new Error(`tag ${tag} already exists; a freeze is never overwritten`);
-  git(['tag', '-a', tag, '-m', `Paper freeze ${date}: prompts, judge and datasets frozen (see eval/FROZEN.md)`]);
+  git(['tag', '-a', tag, '-m', `Paper freeze ${date}: prompts, judge and datasets frozen (see ${path.relative(ROOT, out)})`]);
   fs.writeFileSync(out, text);
   console.log(`tagged ${tag} at ${commit.slice(0, 8)}; wrote ${path.relative(ROOT, out)}. Commit it, then run --check before each final run.`);
 }

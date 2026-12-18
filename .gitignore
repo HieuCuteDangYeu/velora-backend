@@ -112,3 +112,6 @@ infra/qdrant/private/
 eval/nuggets/heldout-68.json
 eval/nuggets/heldout-68.review.csv
 eval/nuggets/heldout-68.references.json
+eval/nuggets/heldout-v3.json
+eval/nuggets/heldout-v3.review.csv
+eval/nuggets/heldout-v3.references.json

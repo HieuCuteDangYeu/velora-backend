@@ -13,7 +13,8 @@ const sem = require('./semantic-live-eval-lib.cjs');
 const TYPES = ['detail', 'opening', 'timestamp', 'chapter'];
 const SPLITS = ['dev', 'heldout'];
 const STATUSES = ['CANDIDATE', 'REVIEWED', 'REJECTED'];
-const CAPTION_TIERS = ['manual', 'auto-caption'];
+// 'indexed': no caption exists; the gold interval and text come from the indexed transcript segments (Goal 13A, reported apart)
+const CAPTION_TIERS = ['manual', 'auto-caption', 'indexed'];
 
 const sha = (text, n = 12) =>
   crypto.createHash('sha1').update(String(text)).digest('hex').slice(0, n);

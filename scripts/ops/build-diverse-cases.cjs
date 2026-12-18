@@ -162,7 +162,9 @@ async function main() {
   const dir = path.resolve(args['fixtures-dir'] || FIXTURES);
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
   const only = args.only ? new Set(String(args.only).split(',')) : null;
-  const eligible = manifest.fixtures.filter((f) => ['manual', 'auto-caption'].includes(f.stratum.referenceTier));
+  // --tiers manual,auto-caption,indexed: Goal 13A also asks questions of videos without captions, with the gold read from the indexed transcript
+  const tiers = String(args.tiers || 'manual,auto-caption').split(',');
+  const eligible = manifest.fixtures.filter((f) => tiers.includes(f.stratum.referenceTier));
   const picked = eligible.filter((f) => !only || only.has(f.id) || only.has(f.stratum.youtubeId));
   const splits = lib.assignVideoSplits(eligible, {
     seed: String(args['split-seed'] ?? 'v1'), heldoutPercent: Number(args['heldout-percent'] ?? 40),

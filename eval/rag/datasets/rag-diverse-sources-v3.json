@@ -12,11 +12,24 @@
    "children-title": 61,
    "children-text": 1,
    "known-id": 6,
-   "live": 27
+   "live": 27,
+   "excluded": 2
   },
   "candidateFilesRead": 221,
   "selectScriptCommit": "b3088630 (plan) + survivors report; yt-dlp 2026.12.12 for metadata",
-  "poolSearchedAt": "2026-12-18"
+  "poolSearchedAt": "2026-12-18",
+  "replacedBeforeUpload": [
+   {
+    "youtubeId": "_TrmIyPyWQ4",
+    "cell": "S-en-podcast",
+    "reason": "download failed three times with HTTP 403"
+   },
+   {
+    "youtubeId": "8td23Z4vipg",
+    "cell": "L-nature-nospeech",
+    "reason": "download failed three times with HTTP 403"
+   }
+  ]
  },
  "sources": [
   {
@@ -33,7 +46,7 @@
    "channelId": "UCAUE-uYpbcsajxtmhERPL5g",
    "url": "https://www.youtube.com/watch?v=Kn_FXt7Q1Ww",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:17.124Z",
+   "licenseReadAt": "2026-12-18T06:46:29.439Z",
    "uploadDate": "20210514",
    "hashRank": "02e57ae50651"
   },
@@ -51,7 +64,7 @@
    "channelId": "UCEH3rQtCMqW0XybXCX05IOg",
    "url": "https://www.youtube.com/watch?v=tV_eM_x5JiY",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:18.465Z",
+   "licenseReadAt": "2026-12-18T06:46:29.629Z",
    "uploadDate": "20161130",
    "hashRank": "0687e2c6c9db"
   },
@@ -69,7 +82,7 @@
    "channelId": "UCqR-2C2p6wsK_CE5llJEqEA",
    "url": "https://www.youtube.com/watch?v=aXMZKIRg50Y",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:21.272Z",
+   "licenseReadAt": "2026-12-18T06:46:30.011Z",
    "uploadDate": "20250118",
    "hashRank": "02c0fbb5bf1b"
   },
@@ -87,7 +100,7 @@
    "channelId": "UCrJl--KMAcAZVIm0sH-ljGg",
    "url": "https://www.youtube.com/watch?v=HZITRlxnxcI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:22.659Z",
+   "licenseReadAt": "2026-12-18T06:46:30.205Z",
    "uploadDate": "20260924",
    "hashRank": "013c01dd0b33"
   },
@@ -105,7 +118,7 @@
    "channelId": "UClfksLSVah2cU8ghGa7CXjA",
    "url": "https://www.youtube.com/watch?v=hWwK3_QHL4Y",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:24.077Z",
+   "licenseReadAt": "2026-12-18T06:46:30.467Z",
    "uploadDate": "20190829",
    "hashRank": "00ed651ba55b"
   },
@@ -123,7 +136,7 @@
    "channelId": "UCgYVh2nh8nfC0wHEdkWLLZg",
    "url": "https://www.youtube.com/watch?v=goJSq_gpDyU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:25.468Z",
+   "licenseReadAt": "2026-12-18T06:46:30.664Z",
    "uploadDate": "20190102",
    "hashRank": "03505dc8127c"
   },
@@ -141,7 +154,7 @@
    "channelId": "UCyKDVZG3yM15l7xibrISMvQ",
    "url": "https://www.youtube.com/watch?v=yzDtZBwecD0",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:26.808Z",
+   "licenseReadAt": "2026-12-18T06:46:30.863Z",
    "uploadDate": "20200510",
    "hashRank": "0439647a9efa"
   },
@@ -159,7 +172,7 @@
    "channelId": "UCh2E_hWPJP-Vv26FSKMAPCg",
    "url": "https://www.youtube.com/watch?v=tT2e-iFCzEk",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:28.311Z",
+   "licenseReadAt": "2026-12-18T06:46:31.074Z",
    "uploadDate": "20261213",
    "hashRank": "04e3827f66a2"
   },
@@ -177,7 +190,7 @@
    "channelId": "UCKm4gRs4OaHxpthOllR-9Qw",
    "url": "https://www.youtube.com/watch?v=7p_8wD8pNTA",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:29.703Z",
+   "licenseReadAt": "2026-12-18T06:46:31.274Z",
    "uploadDate": "20250911",
    "hashRank": "043f17112d82"
   },
@@ -195,7 +208,7 @@
    "channelId": "UClV7E0_JM-rgJGpNqCEhNMQ",
    "url": "https://www.youtube.com/watch?v=wspbgTzbrwI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:31.201Z",
+   "licenseReadAt": "2026-12-18T06:46:31.535Z",
    "uploadDate": "20220911",
    "hashRank": "09362df5c44d"
   },
@@ -213,7 +226,7 @@
    "channelId": "UC5K7QcN9KC2pR7qDIe0sbtQ",
    "url": "https://www.youtube.com/watch?v=XvdXKK8xjvM",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:32.577Z",
+   "licenseReadAt": "2026-12-18T06:46:31.724Z",
    "uploadDate": "20260527",
    "hashRank": "0d297c14de91"
   },
@@ -231,7 +244,7 @@
    "channelId": "UCMqs5kTfE0AOuch7-FcBMYQ",
    "url": "https://www.youtube.com/watch?v=vNf0ZoByiGc",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:33.955Z",
+   "licenseReadAt": "2026-12-18T06:46:31.910Z",
    "uploadDate": "20261217",
    "hashRank": "069a1cfb13ec"
   },
@@ -249,7 +262,7 @@
    "channelId": "UCxOahresT9J8qOYMYATh5QA",
    "url": "https://www.youtube.com/watch?v=qbcC1bErfuI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:36.789Z",
+   "licenseReadAt": "2026-12-18T06:46:32.097Z",
    "uploadDate": "20260901",
    "hashRank": "028f9ef5f63f"
   },
@@ -267,7 +280,7 @@
    "channelId": "UCM1O4aXhbQ053DNgbUpk9cg",
    "url": "https://www.youtube.com/watch?v=8yrUPJltnxc",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:38.254Z",
+   "licenseReadAt": "2026-12-18T06:46:32.282Z",
    "uploadDate": "20160725",
    "hashRank": "023edf9f019a"
   },
@@ -285,7 +298,7 @@
    "channelId": "UC6qpCBNVtSOUDOcmZrWFBgQ",
    "url": "https://www.youtube.com/watch?v=XwNeQ3rr6KM",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:39.736Z",
+   "licenseReadAt": "2026-12-18T06:46:32.481Z",
    "uploadDate": "20250908",
    "hashRank": "0007ac1c4ac1"
   },
@@ -303,7 +316,7 @@
    "channelId": "UCgt4dmQsRPYumjxmio_TxSA",
    "url": "https://www.youtube.com/watch?v=_20US068pzk",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:42.046Z",
+   "licenseReadAt": "2026-12-18T06:46:32.676Z",
    "uploadDate": "20221021",
    "hashRank": "003b97fb740a"
   },
@@ -321,7 +334,7 @@
    "channelId": "UCX1vVivxBfUdEKx8F-MNdNQ",
    "url": "https://www.youtube.com/watch?v=O20WXgYP6nU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:43.580Z",
+   "licenseReadAt": "2026-12-18T06:46:32.873Z",
    "uploadDate": "20200818",
    "hashRank": "074f6790a1e2"
   },
@@ -339,7 +352,7 @@
    "channelId": "UCH7nv1A9xIrAifZJNvt7cgA",
    "url": "https://www.youtube.com/watch?v=IC5ayxhlPHU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:45.050Z",
+   "licenseReadAt": "2026-12-18T06:46:33.146Z",
    "uploadDate": "20261212",
    "hashRank": "0110f3cac513"
   },
@@ -357,7 +370,7 @@
    "channelId": "UC5sQS5PtqiYtQkyv62gz45g",
    "url": "https://www.youtube.com/watch?v=4B7DewKR5s0",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:46.457Z",
+   "licenseReadAt": "2026-12-18T06:46:33.328Z",
    "uploadDate": "20170325",
    "hashRank": "022c0792c120"
   },
@@ -375,7 +388,7 @@
    "channelId": "UCbyy_m5VkUpdpXejjb5APWw",
    "url": "https://www.youtube.com/watch?v=P9b38_royz4",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:47.927Z",
+   "licenseReadAt": "2026-12-18T06:46:33.516Z",
    "uploadDate": "20240909",
    "hashRank": "010960e1cd8b"
   },
@@ -393,7 +406,7 @@
    "channelId": "UC2U5mRfclG1Rrr1ztNkpGKA",
    "url": "https://www.youtube.com/watch?v=GU1T3nS6YOQ",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:50.597Z",
+   "licenseReadAt": "2026-12-18T06:46:33.702Z",
    "uploadDate": "20250513",
    "hashRank": "01c9eded44b6"
   },
@@ -411,7 +424,7 @@
    "channelId": "UCFLMBCPTRsG-bMwc6iP7XxA",
    "url": "https://www.youtube.com/watch?v=3ylnMyo_ku4",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:52.198Z",
+   "licenseReadAt": "2026-12-18T06:46:33.890Z",
    "uploadDate": "20250504",
    "hashRank": "015e9a70fba8"
   },
@@ -429,7 +442,7 @@
    "channelId": "UCO4t_axeOoQvV0WDwPBCZCA",
    "url": "https://www.youtube.com/watch?v=A2P8isdxv9o",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:53.795Z",
+   "licenseReadAt": "2026-12-18T06:46:34.075Z",
    "uploadDate": "20260318",
    "hashRank": "02ac18e89558"
   },
@@ -447,7 +460,7 @@
    "channelId": "UCJ66sM5nUrrGaIsCrgDGg7g",
    "url": "https://www.youtube.com/watch?v=vrveUHhflgk",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:55.227Z",
+   "licenseReadAt": "2026-12-18T06:46:34.263Z",
    "uploadDate": "20220912",
    "hashRank": "05281057125b"
   },
@@ -465,7 +478,7 @@
    "channelId": "UCrEpjpIJ6fZpkKb7-I3C4Tw",
    "url": "https://www.youtube.com/watch?v=J_sd-nYFPBU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:56.844Z",
+   "licenseReadAt": "2026-12-18T06:46:34.545Z",
    "uploadDate": "20130505",
    "hashRank": "0594f3ab77a7"
   },
@@ -483,7 +496,7 @@
    "channelId": "UCWV3obpZVGgJ3j9FVhEjF2Q",
    "url": "https://www.youtube.com/watch?v=Ae3RwEo0RUg",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:20:58.486Z",
+   "licenseReadAt": "2026-12-18T06:46:34.728Z",
    "uploadDate": "20170317",
    "hashRank": "03cfc45a3a8c"
   },
@@ -501,27 +514,27 @@
    "channelId": "UCp852cSZAIrA0ko0YnGABuA",
    "url": "https://www.youtube.com/watch?v=iDOV52lwcDA",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:00.091Z",
+   "licenseReadAt": "2026-12-18T06:46:34.921Z",
    "uploadDate": "20261120",
    "hashRank": "04fca072a01f"
   },
   {
-   "youtubeId": "_TrmIyPyWQ4",
+   "youtubeId": "_ukJfquRBk0",
    "genre": "podcast",
    "language": "en",
    "audioCondition": "clean-speech",
    "visualType": "talking-head",
    "cell": "S-en-podcast",
    "lengthClass": "short",
-   "durationSec": 85,
-   "title": "EPISODE# 2 EXCERPT -THE AUDACITY OF TRUTH PODCAST",
-   "uploader": "MalikTheSheik",
-   "channelId": "UCwJB8ZlMt0VMgAQc4VJuJag",
-   "url": "https://www.youtube.com/watch?v=_TrmIyPyWQ4",
+   "durationSec": 100,
+   "title": "A Community is a Web - Excerpt from Michael Carberry of Whole Life Learning Center S1E6 P9",
+   "uploader": "Don Berg",
+   "channelId": "UCQUDDTKHS4LnetcVQcswNZw",
+   "url": "https://www.youtube.com/watch?v=_ukJfquRBk0",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:01.639Z",
-   "uploadDate": "20240806",
-   "hashRank": "0594af64bb45"
+   "licenseReadAt": "2026-12-18T06:46:36.826Z",
+   "uploadDate": "20231104",
+   "hashRank": "08fd9ef88121"
   },
   {
    "youtubeId": "s9LnrrWKP1Y",
@@ -537,7 +550,7 @@
    "channelId": "UCwekQo7LvUrOdGTLWD6dQkg",
    "url": "https://www.youtube.com/watch?v=s9LnrrWKP1Y",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:03.357Z",
+   "licenseReadAt": "2026-12-18T06:46:37.027Z",
    "uploadDate": "20180917",
    "hashRank": "06e1690fbe1b"
   },
@@ -555,7 +568,7 @@
    "channelId": "UCtEuFj1SMLiuRoucD1hv8dA",
    "url": "https://www.youtube.com/watch?v=4uFai7_goBM",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:04.999Z",
+   "licenseReadAt": "2026-12-18T06:46:37.230Z",
    "uploadDate": "20160917",
    "hashRank": "03487f1eff92"
   },
@@ -573,7 +586,7 @@
    "channelId": "UCRsd_L7wBGdHLhfacuy3QVw",
    "url": "https://www.youtube.com/watch?v=12jKScAmwjo",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:06.753Z",
+   "licenseReadAt": "2026-12-18T06:46:37.430Z",
    "uploadDate": "20260421",
    "hashRank": "0106f606582e"
   },
@@ -591,7 +604,7 @@
    "channelId": "UCGFYoAZldHxBUpInc-XuVUA",
    "url": "https://www.youtube.com/watch?v=vv1NpIK6tiM",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:08.344Z",
+   "licenseReadAt": "2026-12-18T06:46:37.621Z",
    "uploadDate": "20260401",
    "hashRank": "02c468e4e5c0"
   },
@@ -609,7 +622,7 @@
    "channelId": "UCjTuKkXZ1VNLUnNN4YX0AYQ",
    "url": "https://www.youtube.com/watch?v=KgCEznbfheQ",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:09.963Z",
+   "licenseReadAt": "2026-12-18T06:46:37.911Z",
    "uploadDate": "20251212",
    "hashRank": "02e26db77d10"
   },
@@ -627,7 +640,7 @@
    "channelId": "UCIzprx1DFohVV9qf7Go8aow",
    "url": "https://www.youtube.com/watch?v=gJSB5U708fU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:11.520Z",
+   "licenseReadAt": "2026-12-18T06:46:38.107Z",
    "uploadDate": "20260611",
    "hashRank": "00d8f8fa063b"
   },
@@ -645,7 +658,7 @@
    "channelId": "UCwHsswGDpVWHPAC-ssScIwQ",
    "url": "https://www.youtube.com/watch?v=3PF4_ARjz4c",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:13.156Z",
+   "licenseReadAt": "2026-12-18T06:46:38.292Z",
    "uploadDate": "20260604",
    "hashRank": "00256d8db88c"
   },
@@ -663,7 +676,7 @@
    "channelId": "UCw0p1KuL6KRjhqcSp2EdGsg",
    "url": "https://www.youtube.com/watch?v=GV0WdlHZsLI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:14.810Z",
+   "licenseReadAt": "2026-12-18T06:46:38.481Z",
    "uploadDate": "20261111",
    "hashRank": "045242ccf5da"
   },
@@ -681,7 +694,7 @@
    "channelId": "UCI8HW08rOSlvweOjJ9Gp2Ng",
    "url": "https://www.youtube.com/watch?v=XY9sny7RC7E",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:16.428Z",
+   "licenseReadAt": "2026-12-18T06:46:38.680Z",
    "uploadDate": "20251010",
    "hashRank": "01f8bce8bfb5"
   },
@@ -699,7 +712,7 @@
    "channelId": "UCAk-SBMZp79a4k2CAqqoDLQ",
    "url": "https://www.youtube.com/watch?v=qvfwY1XneqI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:18.365Z",
+   "licenseReadAt": "2026-12-18T06:46:38.883Z",
    "uploadDate": "20200611",
    "hashRank": "00c9e1fa2d12"
   },
@@ -717,7 +730,7 @@
    "channelId": "UCora73FsjH9ZuIjCvJ0J0iA",
    "url": "https://www.youtube.com/watch?v=WwSkx-BIj9s",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:20.132Z",
+   "licenseReadAt": "2026-12-18T06:46:39.084Z",
    "uploadDate": "20251017",
    "hashRank": "00ea85b90bc9"
   },
@@ -735,27 +748,27 @@
    "channelId": "UCNZGbtMB_hT-2XDkcXw8D-Q",
    "url": "https://www.youtube.com/watch?v=2uryvhHQ9Ak",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:21.589Z",
+   "licenseReadAt": "2026-12-18T06:46:39.354Z",
    "uploadDate": "20210108",
    "hashRank": "03a20bd63a4e"
   },
   {
-   "youtubeId": "8td23Z4vipg",
+   "youtubeId": "EJPakSmIKQ0",
    "genre": "documentary-nature",
    "language": "none",
    "audioCondition": "no-speech",
    "visualType": "scene-heavy",
    "cell": "L-nature-nospeech",
    "lengthClass": "long",
-   "durationSec": 689,
-   "title": "🔴4K Beautiful Fish Swimming Slowly – A Relaxing Aquarium Experience",
+   "durationSec": 688,
+   "title": "🔴4K The Most Beautiful Aquarium Fish Swimming Together in Crystal Clear Water",
    "uploader": " Enjoy with fishes ",
    "channelId": "UC7aVncnDdH_nehjkwmIlKSA",
-   "url": "https://www.youtube.com/watch?v=8td23Z4vipg",
+   "url": "https://www.youtube.com/watch?v=EJPakSmIKQ0",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:23.062Z",
-   "uploadDate": "20261207",
-   "hashRank": "00809ee55caa"
+   "licenseReadAt": "2026-12-18T06:46:40.975Z",
+   "uploadDate": "20261127",
+   "hashRank": "04d53d4f56e0"
   },
   {
    "youtubeId": "sWgapAB5mlU",
@@ -771,7 +784,7 @@
    "channelId": "UCSMOQeBJ2RAnuFungnQOxLg",
    "url": "https://www.youtube.com/watch?v=sWgapAB5mlU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:24.841Z",
+   "licenseReadAt": "2026-12-18T06:46:41.177Z",
    "uploadDate": "20191024",
    "hashRank": "008cee9a5840"
   },
@@ -789,7 +802,7 @@
    "channelId": "UC2R19XLbm7JAB8w2q8d219A",
    "url": "https://www.youtube.com/watch?v=opvpn9a09DU",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:26.424Z",
+   "licenseReadAt": "2026-12-18T06:46:41.384Z",
    "uploadDate": "20220314",
    "hashRank": "010eb055333f"
   },
@@ -807,7 +820,7 @@
    "channelId": "UCICfrQ9eNA28gtIoCd9UxVw",
    "url": "https://www.youtube.com/watch?v=NDP2CGsHKEw",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:27.986Z",
+   "licenseReadAt": "2026-12-18T06:46:41.590Z",
    "uploadDate": "20261207",
    "hashRank": "00a16a0d980b"
   },
@@ -825,7 +838,7 @@
    "channelId": "UCwme88y9plKcNvREmKGW0HA",
    "url": "https://www.youtube.com/watch?v=Fgv7wT7_nWs",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:29.782Z",
+   "licenseReadAt": "2026-12-18T06:46:41.794Z",
    "uploadDate": "20230110",
    "hashRank": "00c98255b945"
   },
@@ -843,7 +856,7 @@
    "channelId": "UCdS_nIy3ZCa1RGk9qyzUMIg",
    "url": "https://www.youtube.com/watch?v=oIpE1IvBbj8",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:31.542Z",
+   "licenseReadAt": "2026-12-18T06:46:41.998Z",
    "uploadDate": "20211105",
    "hashRank": "03694a33f1b6"
   },
@@ -861,7 +874,7 @@
    "channelId": "UClB4KPy5LkJj1t3SgYVtMOQ",
    "url": "https://www.youtube.com/watch?v=UEAMfLPZZhE",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:33.248Z",
+   "licenseReadAt": "2026-12-18T06:46:42.193Z",
    "uploadDate": "20201028",
    "hashRank": "072cbc0b4809"
   },
@@ -879,7 +892,7 @@
    "channelId": "UCaMpov1PPVXGcKYgwHjXB3g",
    "url": "https://www.youtube.com/watch?v=bzz1pFWAtMo",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:34.953Z",
+   "licenseReadAt": "2026-12-18T06:46:42.469Z",
    "uploadDate": "20140731",
    "hashRank": "07a0ec762f22"
   },
@@ -897,7 +910,7 @@
    "channelId": "UCIXcpwAsd6uO6PQ7VaMbXpg",
    "url": "https://www.youtube.com/watch?v=IUpV3NB0TUA",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:36.781Z",
+   "licenseReadAt": "2026-12-18T06:46:42.654Z",
    "uploadDate": "20231017",
    "hashRank": "005a695917c0"
   },
@@ -915,7 +928,7 @@
    "channelId": "UCx9PhpO4_b6lUVy0x_SN6XA",
    "url": "https://www.youtube.com/watch?v=hliYeXyDJTE",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:38.605Z",
+   "licenseReadAt": "2026-12-18T06:46:42.844Z",
    "uploadDate": "20210415",
    "hashRank": "00672dd423d0"
   },
@@ -933,7 +946,7 @@
    "channelId": "UCWaxzmMG0w8AmKaUYIxcx5Q",
    "url": "https://www.youtube.com/watch?v=sFCO4du5IZk",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:40.285Z",
+   "licenseReadAt": "2026-12-18T06:46:43.038Z",
    "uploadDate": "20250904",
    "hashRank": "00303d7a08f2"
   },
@@ -951,7 +964,7 @@
    "channelId": "UC7cs8q-gJRlGwj4A8OmCmXg",
    "url": "https://www.youtube.com/watch?v=ppsCxnNm-JI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:41.932Z",
+   "licenseReadAt": "2026-12-18T06:46:43.226Z",
    "uploadDate": "20221101",
    "hashRank": "033690283727"
   },
@@ -969,7 +982,7 @@
    "channelId": "UC_LSS7sR0X_ZkJHFnO_SDxQ",
    "url": "https://www.youtube.com/watch?v=EV0yKqSaUbY",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:43.863Z",
+   "licenseReadAt": "2026-12-18T06:46:43.419Z",
    "uploadDate": "20250322",
    "hashRank": "034a9b506f2b"
   },
@@ -987,7 +1000,7 @@
    "channelId": "UCb-_w7mNRGkng2tE-j_LSTQ",
    "url": "https://www.youtube.com/watch?v=o3E0RRGVXCw",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:45.708Z",
+   "licenseReadAt": "2026-12-18T06:46:43.613Z",
    "uploadDate": "20250117",
    "hashRank": "00938511c4bb"
   },
@@ -1005,7 +1018,7 @@
    "channelId": "UC5ixCksJP9zT4mBM6H4WQcQ",
    "url": "https://www.youtube.com/watch?v=eM9ru1g6epc",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:47.293Z",
+   "licenseReadAt": "2026-12-18T06:46:43.882Z",
    "uploadDate": "20140225",
    "hashRank": "01a33c6aaefb"
   },
@@ -1023,7 +1036,7 @@
    "channelId": "UCV4doMD4ljewi5s-jTkbI7g",
    "url": "https://www.youtube.com/watch?v=qw-woNQfHlM",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:48.934Z",
+   "licenseReadAt": "2026-12-18T06:46:44.093Z",
    "uploadDate": "20260930",
    "hashRank": "00861529ed9f"
   },
@@ -1041,7 +1054,7 @@
    "channelId": "UCoaopJYNhTqrrcIsTy5aErQ",
    "url": "https://www.youtube.com/watch?v=W3tXmqX2SP8",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:50.489Z",
+   "licenseReadAt": "2026-12-18T06:46:44.284Z",
    "uploadDate": "20260830",
    "hashRank": "010054d89972"
   },
@@ -1059,7 +1072,7 @@
    "channelId": "UCmwKbQN5A3yZGYrtzSbzO8g",
    "url": "https://www.youtube.com/watch?v=8CmKO3hglFQ",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:52.204Z",
+   "licenseReadAt": "2026-12-18T06:46:44.473Z",
    "uploadDate": "20250812",
    "hashRank": "033c7c90e086"
   },
@@ -1077,7 +1090,7 @@
    "channelId": "UCLPbLOCwZRNFFKGo-Fga9eQ",
    "url": "https://www.youtube.com/watch?v=phzD4gSfgzI",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:53.889Z",
+   "licenseReadAt": "2026-12-18T06:46:44.665Z",
    "uploadDate": "20210301",
    "hashRank": "024aa6dae4f4"
   },
@@ -1095,7 +1108,7 @@
    "channelId": "UCnp0ttUnKA0_2ebizFrcPSA",
    "url": "https://www.youtube.com/watch?v=dpLq7HwRVDE",
    "license": "Creative Commons Attribution license (reuse allowed)",
-   "licenseReadAt": "2026-12-18T06:21:55.483Z",
+   "licenseReadAt": "2026-12-18T06:46:44.901Z",
    "uploadDate": "20190818",
    "hashRank": "00054616506c"
   }

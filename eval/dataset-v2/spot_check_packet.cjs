@@ -10,7 +10,7 @@
  *       --answers .benchmarks/dataset-v2/answer-v3 --nuggets eval/nuggets/heldout-v3.json --out .benchmarks/dataset-v2/spot-check
  *   [--n-retrieval 60] [--n-content 24] [--n-unanswerable 6] [--seed 20261218]
  *
- * Retrieval rows are drawn from the REVIEWED rows (the ones that count in the set). Answer cases are drawn from the content cases and the
+ * Retrieval rows are drawn from the REVIEWED rows whose model verdict is "answered" (the ones that count in the set, PREREG T2). Answer cases are drawn from the content cases and the
  * unanswerable ones separately (24 + 6 by default), so the page covers both. Every pick is by a seeded hash of the item id.
  * The labeller marks each item correct, fixable or wrong; `spot_check.py` turns the exported JSON into an error rate with a Wilson interval.
  */
@@ -34,7 +34,7 @@ function windowText(segments, gold) {
 }
 
 function retrievalItems({ file, dirs, n, seed, sources }) {
-  const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.status === 'REVIEWED');
+  const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.status === 'REVIEWED' && r.review?.verdict === 'answered');
   const picked = draw(rows, n, seed, (r) => r.id);
   const refs = new Map();
   const refOf = (r) => {

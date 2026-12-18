@@ -13,4 +13,9 @@ T1 (definitions of PREREG.md; `python3 -B eval/dataset-v2/t1_summary.py <run fol
 Targets: every video playable PASS; short median playable <= 60 s PASS; short p90 searchable <= 300 s PASS; 0 violations in 190,573 probe ticks PASS.
 Incidents and harness deviations are in `DEVIATIONS.md` (Aiven outage, one crash-loop-affected video, one resumed video, one storage `PUT 500`).
 
-Remaining: steps 4 to 7 (retrieval rows for videos without captions, answer cases and nuggets, hashes, spot-check packet, freeze).
+Steps 4 to 6 done (held-out text is in `.benchmarks/`, not here):
+- Retrieval rows: 336 (317 REVIEWED, of which 244 answered; 19 REJECTED) over 45 videos; k = 45 with the old held-out videos, MDE for paired MRR 0.0489 (target <= 0.05).
+- Answer cases: 234 = 174 content (60 videos; 60 need speech and frames) + 60 unanswerable; 1,078 draft nuggets; hashes in `eval/nuggets/heldout-v3.sha256.json`.
+- Spot-check packet: 60 retrieval rows + 24 content + 6 unanswerable cases in `.benchmarks/dataset-v2/spot-check/`; labels become an error rate with `eval/dataset-v2/spot_check.py`.
+
+Remaining: step 7 (freeze) and the final report.

@@ -69,3 +69,32 @@ test('a later freeze uses its own config, file and tag prefix and leaves the fir
   assert.equal(fs.readFileSync(path.join(clone, 'eval/FROZEN.md'), 'utf8'), first, 'the first freeze file is untouched');
   assert.equal(gitC('tag', '--list', 'paper-freeze-20300101'), 'paper-freeze-20300101', 'the first tag is still there');
 });
+
+test('private held-out files: checked strictly when .benchmarks/ exists, reported as not verified when the checkout has none', () => {
+  const priv = path.join(clone, '.benchmarks/pv');
+  fs.mkdirSync(priv, { recursive: true });
+  fs.writeFileSync(path.join(priv, 'a.json'), '{"rows":1}\n');
+  fs.writeFileSync(path.join(clone, 'eval/private.config.json'), JSON.stringify({ extends: 'eval/freeze.config.json', datasets: [{ name: 'private', dir: '.benchmarks/pv', only: ['a.json'] }] }));
+  const args = ['--config', 'eval/private.config.json', '--out', 'eval/FROZEN-private.md'];
+  assert.equal(run(...args, '--tag-prefix', 'paper-freeze-private-', '--date', '20300104', '--allow-dirty').status, 0);
+  assert.equal(run(...args, '--check').status, 0, 'unchanged private file passes');
+  fs.writeFileSync(path.join(priv, 'a.json'), '{"rows":2}\n');
+  const drift = run(...args, '--check');
+  assert.equal(drift.status, 1, 'a changed private file is drift when .benchmarks/ exists');
+  assert.match(drift.stderr, /\.benchmarks\/pv\/a\.json CHANGED/);
+  fs.rmSync(path.join(clone, '.benchmarks'), { recursive: true, force: true });
+  const none = run(...args, '--check');
+  assert.equal(none.status, 0, none.stderr);
+  assert.match(none.stdout, /NOTE: .*not in this checkout/, 'the check says the private files were not verified');
+  assert.doesNotMatch(none.stderr, /DRIFT/);
+});
+
+test('a tracked-file change is still drift when .benchmarks/ is absent', () => {
+  const args = ['--config', 'eval/private.config.json', '--out', 'eval/FROZEN-private.md', '--check'];
+  assert.equal(fs.existsSync(path.join(clone, '.benchmarks')), false);
+  assert.equal(run(...args).status, 0);
+  fs.appendFileSync(path.join(clone, 'apps/ai-service/src/application/use-cases/verifier-agent.use-case.ts'), '\n// edited again\n');
+  const r = run(...args);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /verifier-agent\.use-case\.ts CHANGED/);
+});

@@ -151,8 +151,9 @@ function main() {
     console.error(`(dry run: no tag, no file${dirty ? '; WARNING: tracked files are modified, a real freeze would refuse' : ''})`);
     return;
   }
-  if (dirty && !args['allow-dirty']) throw new Error('tracked files have uncommitted changes; commit them first (or --allow-dirty, which makes the tag misleading)');
+  // The tag check comes first: re-running a freeze rewrites its file, which makes the tree dirty, and "already exists" is the useful answer then.
   if (git(['tag', '--list', tag])) throw new Error(`tag ${tag} already exists; a freeze is never overwritten`);
+  if (dirty && !args['allow-dirty']) throw new Error('tracked files have uncommitted changes; commit them first (or --allow-dirty, which makes the tag misleading)');
   git(['tag', '-a', tag, '-m', `Paper freeze ${date}: prompts, judge and datasets frozen (see ${path.relative(ROOT, out)})`]);
   fs.writeFileSync(out, text);
   console.log(`tagged ${tag} at ${commit.slice(0, 8)}; wrote ${path.relative(ROOT, out)}. Commit it, then run --check before each final run.`);

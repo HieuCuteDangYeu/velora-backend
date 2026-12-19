@@ -106,6 +106,27 @@
     return `${rows.join('\n')}\n`;
   }
 
+  /** Plain text of one case for pasting elsewhere (to ask someone, or a model): the question and the key points as they are now;
+   *  full = also the video link, the reference answer and the source text. A key point marked for deletion is shown as such. */
+  function caseText(data, state, id, { full = false } = {}) {
+    const i = data.cases.findIndex((x) => x.id === id);
+    const c = data.cases[i]; const s = view(data, state, id);
+    const lines = [];
+    if (full) {
+      lines.push(`Case ${i + 1} of ${data.cases.length} (${String(c.answerType).replace(/_/g, ' ').toLowerCase()})`);
+      if (c.title) lines.push(`Video: ${c.title}`);
+      if (c.link) lines.push(`Link${c.at ? ` (moment ${c.at})` : ''}: ${c.link}`);
+      lines.push('');
+    }
+    lines.push('Question:', c.question, '');
+    if (full) lines.push('Reference answer:', c.reference ?? '', '');
+    lines.push('Key points:');
+    s.nuggets.forEach((n, k) => lines.push(`${k + 1}. [${n.importance}] ${n.text}${n.deleted ? '  (marked for deletion)' : ''}`));
+    if (s.flagged) lines.push('', `Flagged: the question or reference may be wrong${s.note ? ` (${s.note})` : ''}`);
+    if (full && c.source) lines.push('', 'Source text the reference was written from:', c.source);
+    return `${lines.join('\n')}\n`;
+  }
+
   /** Progress file: only what the reviewer changed, tied to the data it was made on. */
   const saveProgress = (dataSha, state) => JSON.stringify({ format: 'velora-nugget-review-v1', dataSha, savedAt: new Date().toISOString(), state }, null, 1);
   function loadProgress(dataSha, text) {
@@ -115,5 +136,5 @@
     return d.state;
   }
 
-  return { HEADER, blank, touch, view, isEdited, setText, setImportance, toggleDelete, addNugget, setReviewed, setFlag, summary, validate, exportCsv, saveProgress, loadProgress };
+  return { HEADER, blank, touch, view, isEdited, setText, setImportance, toggleDelete, addNugget, setReviewed, setFlag, summary, validate, exportCsv, caseText, saveProgress, loadProgress };
 }));

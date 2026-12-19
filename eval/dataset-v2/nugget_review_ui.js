@@ -91,6 +91,19 @@
   $('jump').onchange = (e) => { const n = Number(e.target.value); if (n >= 1 && n <= DATA.cases.length) go(n - 1); e.target.value = ''; };
   $('help').onclick = () => { const p = $('help-panel'); const open = p.hidden; p.hidden = !open; $('help').setAttribute('aria-expanded', String(open)); try { localStorage.setItem('velora-nugget-help-seen', '1'); } catch { /* ignore */ } };
 
+  // Copy to the clipboard. navigator.clipboard needs a secure page; the fallback (a hidden text box and execCommand) works from a file.
+  const copyText = async (text, what) => {
+    try { await navigator.clipboard.writeText(text); toast(`Copied: ${what}.`); return; } catch { /* fall back below */ }
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+    t.remove();
+    if (ok) toast(`Copied: ${what}.`); else prompt('Copy this text (Ctrl+C), the browser blocked the clipboard:', text);
+  };
+  const copyCase = (full) => copyText(R.caseText(DATA, state, DATA.cases[cur].id, { full }), full ? 'the full case (question, reference answer, key points, source text)' : 'the question and the key points');
+  $('copy').onclick = () => copyCase(false);
+  $('copy-full').onclick = () => copyCase(true);
+
   $('export').onclick = () => {
     const problems = R.validate(DATA, state);
     const box = $('problems');
@@ -123,6 +136,7 @@
     else if (k === 'p' || k === 'arrowleft') { e.preventDefault(); step(-1); }
     else if (k === '+' || k === '=') { e.preventDefault(); $('add').click(); }
     else if (k === 'f') { e.preventDefault(); $('flag').checked = !$('flag').checked; $('flag').onchange({ target: $('flag') }); }
+    else if (k === 'c') { e.preventDefault(); copyCase(e.shiftKey); }
     else if (k === 's') { const d = $('srcd'); d.open = !d.open; }
     else if (k === '?') { $('help').click(); }
   });

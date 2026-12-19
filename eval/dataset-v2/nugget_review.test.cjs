@@ -92,3 +92,15 @@ test('the built page embeds the data safely and carries the instructions', () =>
   assert.match(html, /How to review/); assert.match(html, /Export CSV/); assert.match(html, /<html lang="en">/);
   assert.doesNotMatch(html, /src=|href="https?:\/\/(?!example)/, 'no external script or style');
 });
+
+test('caseText gives the question and key points as they are now; full adds the context', () => {
+  const data = { cases: [{ ...fresh().cases[0], title: 'Invented video', link: 'https://example.invalid/v?t=5s', at: '0:05', reference: 'The speaker says hello.', source: '[0.0s-2.0s] hello' }] };
+  const state = R.blank(); R.setText(data, state, 'c1', 0, 'The speaker greets everyone'); R.toggleDelete(data, state, 'c1', 1); R.setFlag(data, state, 'c1', true, 'check the video');
+  const short = R.caseText(data, state, 'c1');
+  assert.equal(short, 'Question:\nWhat is said first?\n\nKey points:\n1. [vital] The speaker greets everyone\n2. [okay] It is a short greeting  (marked for deletion)\n\nFlagged: the question or reference may be wrong (check the video)\n');
+  assert.doesNotMatch(short, /Reference answer|Source text|Video:/);
+  const full = R.caseText(data, state, 'c1', { full: true });
+  assert.match(full, /^Case 1 of 1 \(quote\)\nVideo: Invented video\nLink \(moment 0:05\): https:\/\/example.invalid\/v\?t=5s\n\nQuestion:/);
+  assert.match(full, /Reference answer:\nThe speaker says hello\./); assert.match(full, /Source text the reference was written from:\n\[0\.0s-2\.0s\] hello\n$/);
+  assert.equal(R.caseText(data, R.blank(), 'c1').includes('marked for deletion'), false, 'an untouched case shows the extraction');
+});

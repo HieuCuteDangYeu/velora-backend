@@ -39,7 +39,8 @@ The judge scores a model's answer against these key points, so a wrong or missin
 <li><b>Approve</b> (button or <kbd>A</kbd>) to save the case as reviewed and move to the next one that is not approved yet.</li>
 </ol>
 <p><b>Keys</b> (when not typing in a box): <kbd>A</kbd> approve and next · <kbd>N</kbd>/<kbd>→</kbd> next · <kbd>P</kbd>/<kbd>←</kbd> previous · <kbd>1</kbd>–<kbd>9</kbd> delete or restore key point k · <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>9</kbd> switch key point k between vital and okay ·
-<kbd>+</kbd> add a key point · <kbd>F</kbd> flag · <kbd>S</kbd> show or hide the source text · <kbd>Esc</kbd> leave a text box · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> approve from inside a text box.</p>
+<kbd>+</kbd> add a key point · <kbd>C</kbd> copy the question and key points · <kbd>Shift</kbd>+<kbd>C</kbd> copy the full case · <kbd>F</kbd> flag · <kbd>S</kbd> show or hide the source text · <kbd>Esc</kbd> leave a text box · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> approve from inside a text box.</p>
+<p><b>Need to ask someone (or a model) about a case?</b> <i>Copy question + key points</i> puts them on the clipboard as plain text, with your edits and any deletions marked; <i>Copy full case</i> adds the video link, the reference answer and the source text. Paste it wherever you ask.</p>
 <p><b>Your work is saved in this browser after every change.</b> Use <i>Save progress</i> to keep a file copy (or to move to another browser) and <i>Load progress</i> to read it back.
 When you finish press <i>Export CSV</i>, then run the import command in <code>GUIDE.md</code> next to this page.</p>`;
 
@@ -69,7 +70,7 @@ ol#nuggets{list-style:none;margin:0;padding:0}.nug{display:grid;grid-template-co
 .imp button[aria-pressed=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
 textarea{width:100%;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;line-height:1.4;min-height:44px}
 .gone textarea{text-decoration:line-through;color:var(--mut);background:var(--card)}.tag{font-size:12px;color:var(--mut);padding-top:9px}.gone .tag{color:var(--bad);font-weight:600}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.flagrow{margin:10px 0}.flagrow input[type=text]{width:100%;margin-top:6px;padding:7px 9px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.copyrow{margin:2px 0 6px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.flagrow{margin:10px 0}.flagrow input[type=text]{width:100%;margin-top:6px;padding:7px 9px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}`;
 
@@ -97,6 +98,7 @@ function buildPage(data, title = 'Nugget review', extraScript = '') {
 <details id="srcd" open><summary>Source text the reference was written from</summary><pre id="src"></pre></details>
 </div><div>
 <h3>Key points (nuggets)</h3>
+<div class="actions copyrow"><button id="copy" type="button" title="Copies the question and the key points as plain text (C)">Copy question + key points (C)</button><button id="copy-full" type="button" title="Adds the video link, the reference answer and the source text (Shift+C)">Copy full case (Shift+C)</button></div>
 <ol id="nuggets"></ol>
 <div class="actions"><button id="add" type="button">+ Add a key point</button></div>
 <div class="flagrow"><label><input type="checkbox" id="flag"> Flag this case: the question or the reference looks wrong</label><input type="text" id="note" placeholder="comment (optional): what is wrong, or what you changed" aria-label="Comment on this case"></div>
@@ -126,7 +128,8 @@ One short, self-contained fact that a correct answer has to contain, in plain wo
 1. Read the question and the reference. For on-screen cases (scene description, multimodal facts) open the video at the link and look at the frames.
 2. For each key point: keep it, edit the wording, switch vital/okay, delete it, or add a missing one.
 3. Flag the case when the question or the reference itself is wrong (and say why in the comment). Keep at least one key point, because the import needs one.
-4. Approve (button or A). The page moves to the next case that is not approved yet.
+4. To ask someone about a case, use **Copy question + key points** (C) or **Copy full case** (Shift+C): plain text, with your edits, ready to paste.
+5. Approve (button or A). The page moves to the next case that is not approved yet.
 
 ## When you are done
 1. Press **Export CSV**. The browser saves \`heldout-v3.review.edited.csv\` (normally in Downloads). Unapproved cases are exported exactly as extracted.

@@ -23,7 +23,7 @@ const data = {
 // runs inside the page after the UI script; leaves its findings in <pre id="__result">
 const DRIVER = `(() => {
 const out = []; const ok = (name, cond) => out.push([name, !!cond]);
-window.addEventListener('error', (e) => out.push(['page error: ' + e.message, false]));
+window.addEventListener('error', (e) => { out.push(['page error: ' + e.message, false]); if (!document.getElementById('__result')) document.body.insertAdjacentHTML('beforeend', '<pre id="__result"></pre>'); document.getElementById('__result').textContent = JSON.stringify({ out, csv: '' }); });
 const $ = (id) => document.getElementById(id);
 const key = (k, code, shift) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: code || '', shiftKey: !!shift, bubbles: true }));
 const blobs = []; URL.createObjectURL = (b) => { blobs.push(b); return 'blob:test'; }; HTMLAnchorElement.prototype.click = function () {}; window.confirm = () => true; window.alert = (m) => out.push(['alert: ' + m, false]);
@@ -48,6 +48,11 @@ ok('a approves and moves to the next case', $('q').textContent.startsWith('Quote
 key('p', 'KeyP');
 ok('p goes back and keeps the edits', document.querySelectorAll('.nug').length === 3 && $('reviewed').textContent === 'Approved' && $('note').value === 'frame shows a blue box');
 ok('progress is saved in the browser', Object.keys(localStorage).some((k) => k.startsWith('velora-nugget-review-')));
+const copied = []; Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { copied.push(t); return Promise.resolve(); } }, configurable: true });
+$('copy').click(); key('C', 'KeyC', true);
+const fb = []; Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) }, configurable: true });
+document.execCommand = (c) => { fb.push([c, [...document.querySelectorAll('textarea[readonly]')].map((t) => t.value).join('')]); return true; };
+key('c', 'KeyC');
 $('filter').value = 'pending'; $('filter').onchange({ target: $('filter') });
 ok('the pending filter jumps to the next case not approved', $('q').textContent.startsWith('Quote, '));
 $('filter').value = 'changed'; $('filter').onchange({ target: $('filter') });
@@ -56,6 +61,11 @@ ok('the changed filter keeps only the changed case', $('q').textContent === 'Wha
 $('filter').value = 'all'; $('filter').onchange({ target: $('filter') });
 $('export').click();
 Promise.all(blobs.map((b) => b.text())).then((t) => {
+  ok('the copy button puts the question and the key points on the clipboard, with edits and deletions',
+    copied[0] && copied[0].startsWith('Question:\\nWhat is on screen?\\n\\nKey points:\\n1. [okay] A box is shown, "centre"\\n2. [okay] The box is red  (marked for deletion)\\n3. [okay] The box is on a table') && !copied[0].includes('Reference answer'));
+  ok('Shift+C copies the full case', copied[1] && copied[1].includes('Reference answer:\\nA red box.') && copied[1].includes('Source text the reference was written from:') && copied[1].includes('Link (moment 1:05): https://example.invalid/v'));
+  ok('the key C uses the plain copy', copied.length === 2 || fb.length === 1);
+  ok('when the clipboard is blocked the fallback copies the same text', fb.length === 1 && fb[0][0] === 'copy' && fb[0][1].startsWith('Question:\\nWhat is on screen?'));
   ok('export made a CSV', t.length === 1 && t[0].startsWith('"case_id"'));
   document.body.insertAdjacentHTML('beforeend', '<pre id="__result"></pre>');
   $('__result').textContent = JSON.stringify({ out, csv: t[0] || '' });
@@ -75,7 +85,7 @@ test('review page in headless Chrome: keys, edits, flags, filters, saved progres
     const { out, csv } = JSON.parse(text);
     const failed = out.filter(([, ok]) => !ok).map(([n]) => n);
     assert.deepEqual(failed, [], `failed in the browser: ${failed.join(' | ')}`);
-    assert.ok(out.length >= 14, `only ${out.length} checks ran`);
+    assert.ok(out.length >= 18, `only ${out.length} checks ran`);
     // the exported CSV is what the importer accepts, with the edits in it
     const rows = parseCsv(csv); assert.equal(rows.shift().join(','), HEADER.join(','));
     const idx = Object.fromEntries(HEADER.map((h, i) => [h, i]));

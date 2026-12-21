@@ -1,8 +1,8 @@
 {
   "note": "sha256 of the git-ignored held-out files of Goal 13A (new videos). The files themselves are never committed.",
-  "status": "nuggets are reviewed by the owner (imported 2026-12-21T04:02:16.010Z), not frozen",
-  "createdAt": "2026-12-21T04:02:47.208Z",
-  "contentHash": null,
+  "status": "frozen",
+  "createdAt": "2026-12-21T04:11:08.196Z",
+  "contentHash": "7896feb4e33b948227da3e8d5655c135",
   "nuggetPromptSha256": "0c3820dd89f158a9",
   "counts": {
     "answerCases": 234,
@@ -37,13 +37,28 @@
     "retrievalVideos": 45
   },
   "files": {
-    "eval/nuggets/heldout-v3.json": "8f646e76b20ac285bcf8cfab1d6ce4ac4ac39a9c76144b8fa4f3b1d195388b36",
+    "eval/nuggets/heldout-v3.json": "f5f4d1c54141897937a242d8e072e15ce068bc9fe55a64f095769714b8a495b6",
     "eval/nuggets/heldout-v3.review.csv": "dbeb8fe43a30dc66c8ba214bf94eefb30b156922b072374c63ccfd2d6eede146",
     "eval/nuggets/heldout-v3.references.json": "ac3f0c51e97818f39aa699d3484eeaee266661e4d16f3c70b031e09930a98930",
     ".benchmarks/dataset-v2/answer-v3/held_out.json": "366ae793bc996c4f0a29529e7b465d65e96271ddb3024aa1f90622aa8e938083",
     ".benchmarks/dataset-v2/answer-v3/held_out-fixtures.json": "fb4c7c9788a0fa193e2af691ad76fcceede3c8633fdcacc7c40a55e15f6f658e",
     ".benchmarks/dataset-v2/rag-diverse-v3.jsonl": "fc3adc6f7ffcfb86e6c51f119ee719a0f519cc25e77b574c886d3aef4b1bf933",
-    ".benchmarks/dataset-v2/reel-map-v3.json": "8c06ff8e7ba7e7fb3d26904bf6b761a5dcf140c6478f2195c9175d58352c9c2f"
+    ".benchmarks/dataset-v2/reel-map-v3.json": "8c06ff8e7ba7e7fb3d26904bf6b761a5dcf140c6478f2195c9175d58352c9c2f",
+    ".benchmarks/dataset-v2/t3-sets.json": "627340d0aaba0a4e42875c55da77025a93756105415adcb60a5e4f8ed6444e35"
+  },
+  "t3Sets": {
+    "primary": {
+      "cases": 174,
+      "idListSha256": "3ff3dbe6c63d90073221816220d3214cf0a0583a2628028eece5945e4fcbf4b9"
+    },
+    "sensitivity1_unflagged": {
+      "cases": 101,
+      "idListSha256": "dbe928a6453d8d454e14aa55503f03273792ccd1712cf1ff03c52c2312659f0a"
+    },
+    "sensitivity2_without_no_speech_flagged": {
+      "cases": 156,
+      "idListSha256": "ef792da44893f4f879c507077ca3942bd683f55040e2b6b109994278a19c0bee"
+    }
   },
   "reviewExport": {
     "file": "heldout-v3.review.edited-20261221.csv",

@@ -25,3 +25,7 @@ The owner's nugget review was imported: 174 cases, 1,067 key points (79 deleted,
 73 cases are flagged as having a question or reference that looks wrong (counts by type and the file hashes are in `DEVIATIONS.md` and
 `eval/nuggets/heldout-v3.reviewed.sha256.json`; the flagged list is private, in `.benchmarks/dataset-v2/nugget-review/flagged.json`).
 Open: the owner's labels for the spot-check packet; the decision to freeze the nuggets (and what to do with the flagged cases in the T3 analysis).
+
+## Update 2026-12-21 (later): nuggets frozen
+Nuggets frozen (content hash in `eval/nuggets/heldout-v3.reviewed.sha256.json`) under tag `paper-freeze-v3-nuggets-20261221`; the T3 case sets (174 / 101 / 156) and the Goal 13B timing rule are in `DEVIATIONS.md`.
+Open: the owner's labels for the 60 retrieval rows (then error rate with Wilson interval, then stop; 13B waits for the owner's decision on the retrieval gold).

@@ -22,6 +22,8 @@ const files = {
   '.benchmarks/dataset-v2/rag-diverse-v3.jsonl': path.join(ROOT, '.benchmarks/dataset-v2/rag-diverse-v3.jsonl'),
   '.benchmarks/dataset-v2/reel-map-v3.json': path.join(ROOT, '.benchmarks/dataset-v2/reel-map-v3.json'),
 };
+const T3 = path.join(ROOT, '.benchmarks/dataset-v2/t3-sets.json'); // the T3 case sets (owner-confirmed 2026-12-21), written by hand once
+if (fs.existsSync(T3)) files['.benchmarks/dataset-v2/t3-sets.json'] = T3;
 for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`missing ${k}`);
 const nug = JSON.parse(fs.readFileSync(files['eval/nuggets/heldout-v3.json'], 'utf8'));
 const rows = JSON.parse(fs.readFileSync(files['.benchmarks/dataset-v2/answer-v3/held_out.json'], 'utf8'));
@@ -49,6 +51,10 @@ const out = {
   },
   files: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, sha(f)])),
 };
+if (fs.existsSync(T3)) { // counts and hashes of the id lists only
+  const t3 = JSON.parse(fs.readFileSync(T3, 'utf8'));
+  out.t3Sets = Object.fromEntries(Object.entries(t3.sets).map(([k, ids]) => [k, { cases: ids.length, idListSha256: crypto.createHash('sha256').update(ids.join('\n')).digest('hex') }]));
+}
 if (arg('edited-csv')) { // the owner's finished review (kept outside the repo): its hash and what it changed, counts only
   const edited = arg('edited-csv'); const rowsCsv = fs.readFileSync(edited, 'utf8').split('\n');
   out.reviewExport = { file: path.basename(edited), sha256: sha(edited), where: 'outside git (~/Documents/velora-eval-archives/goal13a-nuggets)',

@@ -1,0 +1,14 @@
+{
+  "extends": "eval/freeze.config.json",
+  "_comment": "Goal 13A, third freeze: the reviewed and frozen nuggets of the 174 new content cases, the T3 case sets and their hashes. The earlier freezes (paper-freeze-20261209, paper-freeze-v3-20261219) stay valid and unchanged.",
+  "datasets": [
+    { "name": "Goal 13A frozen nuggets (git-ignored)", "dir": "eval/nuggets", "only": ["heldout-v3.json"] },
+    { "name": "Goal 13A reviewed-nugget hashes (tracked)", "dir": "eval/nuggets", "only": ["heldout-v3.reviewed.sha256.json"] },
+    { "name": "Goal 13A T3 case sets (git-ignored)", "dir": ".benchmarks/dataset-v2", "only": ["t3-sets.json"] }
+  ],
+  "judge": [
+    { "name": "Judge v2 version", "file": "eval/judge_v2/settings.json", "pattern": "\"version\": \"([^\"]+)\"" },
+    { "name": "Judge v2 model", "file": "eval/judge_v2/settings.json", "pattern": "\"model\": \"([^\"]+)\"" },
+    { "name": "heldout-v3 nugget content hash", "file": "eval/nuggets/heldout-v3.reviewed.sha256.json", "pattern": "\"contentHash\": \"([^\"]+)\"" }
+  ]
+}

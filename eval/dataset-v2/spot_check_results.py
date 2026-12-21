@@ -30,7 +30,7 @@ MDE_TARGET, MIN_VIDEOS = 0.05, 44
 
 def rate_row(k: int, n: int) -> dict:
     w = wilson_interval(k, n)
-    return {"errors": k, "marked": n, "rate": round(w["p"], 4), "wilson_lo": round(w["lo"], 4), "wilson_hi": round(w["hi"], 4)}
+    return {"errors": k, "marked": n, "rate": round(w["p"], 6), "wilson_lo": round(w["lo"], 6), "wilson_hi": round(w["hi"], 6)}
 
 
 def strata(items: list, rows: dict, dim: str, key) -> list:

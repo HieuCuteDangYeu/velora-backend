@@ -1,3 +1,3 @@
 scope,correct,fixable,wrong,errors,marked,rate,wilson_lo,wilson_hi
-strict (wrong),51,6,3,3,60,0.05,0.0171,0.137
-any (fixable + wrong),51,6,3,9,60,0.15,0.081,0.2611
+strict (wrong),51,6,3,3,60,0.05,0.01715,0.137005
+any (fixable + wrong),51,6,3,9,60,0.15,0.080974,0.261146

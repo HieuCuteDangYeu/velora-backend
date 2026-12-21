@@ -41,6 +41,7 @@ RUNS = {
     "stats-9b/20261215T005125Z": "Goal 9B repeated replay, run 3 (generation; per-item files archived outside the repository)",
     "stats-9b/20261215T005154Z": "Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository)",
     "stats-9b/20261215T021611Z": "Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository)",
+    "dataset-v2/20261221T2100Z-spot-check": "Goal 13A: owner's spot check of 60 retrieval rows, answer-case error from the nugget review, T2 sensitivity design counts (aggregates only)",
 }
 # repository documents the findings quote (not runs); hashed and pinned the same way
 DOCUMENTS = {

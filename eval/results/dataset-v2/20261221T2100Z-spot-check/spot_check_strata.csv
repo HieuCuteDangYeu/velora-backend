@@ -1,0 +1,8 @@
+dimension,value,marked,correct,fixable,wrong,reason_vague,reason_asr,reason_shifted,reason_short,reason_long,reason_absent,reason_other
+question type,chapter,4,4,0,0,0,0,0,0,0,0,0
+question type,detail,45,37,6,2,6,2,0,0,0,0,0
+question type,opening,8,7,0,1,0,1,1,0,0,0,0
+question type,timestamp,3,3,0,0,0,0,0,0,0,0,0
+reference tier,auto-caption,41,37,4,0,4,0,0,0,0,0,0
+reference tier,indexed,13,9,1,3,1,3,1,0,0,0,0
+reference tier,manual,6,5,1,0,1,0,0,0,0,0,0

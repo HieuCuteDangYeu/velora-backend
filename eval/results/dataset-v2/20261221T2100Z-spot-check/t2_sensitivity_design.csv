@@ -1,0 +1,5 @@
+analysis,population,answered_rows,videos_with_rows,videos_with_5_or_more_rows,mde_paired_mrr,status
+T2 primary: all question types,old held-out + new videos,346,53,45,0.0489,MDE claim allowed
+T2 sensitivity: without type detail,old held-out + new videos,124,48,7,0.145,descriptive only (fewer than 44 videos with 5 or more answered rows; no MDE claim)
+T2 replication: all question types,new videos only,244,42,34,0.0566,descriptive only (fewer than 44 videos with 5 or more answered rows; no MDE claim)
+T2 replication sensitivity: without type detail,new videos only,79,37,2,,descriptive only (fewer than 44 videos with 5 or more answered rows; no MDE claim)

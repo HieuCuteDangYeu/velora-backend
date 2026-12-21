@@ -98,6 +98,13 @@ class Sources(unittest.TestCase):
 
 
 class Leak(unittest.TestCase):
+    def test_nugget_file_metadata_is_not_held_out_text(self):
+        doc = {"status": "frozen", "model": "claude-haiku-4-5-20251001", "set": "heldout-v3-with-a-long-name", "cases": {"c1": {"question": "a held-out question about the opening of the box?", "nuggets": [{"text": "the narrator opens the box slowly"}]}}}
+        got = checks.nugget_strings(doc)
+        self.assertIn("a held-out question about the opening of the box?", got)
+        self.assertNotIn("claude-haiku-4-5-20251001", got)
+        self.assertNotIn("heldout-v3-with-a-long-name", got)
+
     def test_held_out_text_in_out_is_caught(self):
         secret = "a held-out question about the moment the narrator opens the box"
         with tempfile.TemporaryDirectory() as td:

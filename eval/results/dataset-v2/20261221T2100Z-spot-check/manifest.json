@@ -1,0 +1,14 @@
+{
+  "note": "Goal 13A: owner's spot check of 60 retrieval rows, the answer-case error from the nugget review, and the design counts of the pre-specified T2 sensitivity analysis. Aggregates only; no held-out text.",
+  "run": "20261221T2100Z-spot-check",
+  "labelsFile": "spot-check-labels.json",
+  "labelsSha256": "45239b0de8262ac1cbd101ef3f5bc6c6dad4eb2caf30b63a668c18217b3e5fda",
+  "packetSha256": "d7699a02029a5855aee9118aa5f1301e67cb2ede9562083af7d413d9e8690a2b",
+  "retrievalRowsSha256": "fc3adc6f7ffcfb86e6c51f119ee719a0f519cc25e77b574c886d3aef4b1bf933",
+  "oldHeldoutRowsSource": "eval/rag/datasets/rag-diverse-v1.jsonl (split heldout)",
+  "reviewRecord": "eval/nuggets/heldout-v3.reviewed.sha256.json",
+  "reviewRecordSha256": "d87432d1cc4e08ce82f1cb6856c9bf6ea5ef75b9193717dbe8b2cad5ff6cdd31",
+  "decision": "retrieval gold kept as it is (owner, 2026-12-21): no row dropped or edited",
+  "t2SensitivityRule": "the same T2 analysis without the whole question type where the failures cluster (detail: 8 of 9 problem rows); descriptive only (no MDE claim) when fewer than 44 videos keep 5 or more answered rows",
+  "script": "eval/dataset-v2/spot_check_results.py"
+}

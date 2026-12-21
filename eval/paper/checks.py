@@ -26,6 +26,13 @@ def _strings(obj, out: set[str]) -> None:
             _strings(v, out)
 
 
+def nugget_strings(doc) -> set[str]:
+    """The held-out text of a nugget file: its cases (questions, references, key points). Its metadata (model id, status, set name) is not held-out text."""
+    s: set[str] = set()
+    _strings(doc.get("cases", doc) if isinstance(doc, dict) else doc, s)
+    return s
+
+
 def heldout_references() -> list[tuple[str, set[str]]]:
     """Held-out text that exists on this machine. None of it is in git, so a clean checkout may have none of it."""
     refs = []
@@ -37,7 +44,11 @@ def heldout_references() -> list[tuple[str, set[str]]]:
         s: set[str] = set()
         if p.is_file():
             try:
-                _strings(json.loads(p.read_text()), s)
+                doc = json.loads(p.read_text())
+                if name.startswith("eval/nuggets/"):
+                    s = nugget_strings(doc)
+                else:
+                    _strings(doc, s)
             except ValueError:
                 continue
         refs.append((name, s))

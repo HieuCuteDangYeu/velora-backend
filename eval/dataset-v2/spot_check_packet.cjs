@@ -37,13 +37,15 @@ function retrievalItems({ file, dirs, n, seed, sources }) {
   const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.status === 'REVIEWED' && r.review?.verdict === 'answered');
   const picked = draw(rows, n, seed, (r) => r.id);
   const refs = new Map();
+  // A video with no caption has a reference file in both folders; only the indexed one holds segments. Take the one that has segments.
   const refOf = (r) => {
     const id = r.fixtureId.replace(/^diverse-/, '');
-    if (!refs.has(id)) {
-      const f = dirs.map((d) => path.join(d, 'reference', `${id}.json`)).find((p) => fs.existsSync(p));
-      refs.set(id, f ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+    const key = `${id}:${r.referenceTier}`;
+    if (!refs.has(key)) {
+      const found = dirs.map((d) => path.join(d, 'reference', `${id}.json`)).filter((p) => fs.existsSync(p)).map((p) => JSON.parse(fs.readFileSync(p, 'utf8')));
+      refs.set(key, found.find((x) => (x.referenceSegments || []).length) ?? null);
     }
-    return refs.get(id);
+    return refs.get(key);
   };
   return picked.map((r) => {
     const id = r.fixtureId.replace(/^diverse-/, '');

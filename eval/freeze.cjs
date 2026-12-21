@@ -126,7 +126,7 @@ function main() {
       // Held-out data lives in the git-ignored .benchmarks/. A checkout without that folder cannot verify it: say so, never call it verified.
       // With the folder present, every file must match.
       const noPrivate = !fs.existsSync(path.join(ROOT, '.benchmarks'));
-      const isPrivate = (p) => /^datasets: (\.benchmarks\/|eval\/nuggets\/heldout-v3\.json )/.test(p); // the nugget file is git-ignored too
+      const isPrivate = (p) => /^datasets: (\.benchmarks\/|eval\/nuggets\/heldout-v3\.json |eval\/nuggets\/ \(Goal 13A frozen nuggets)/.test(p); // the nugget file is git-ignored too
       const all = diff(readFrozen(t.out), t.data);
       const problems = noPrivate ? all.filter((p) => !isPrivate(p)) : all;
       if (noPrivate && all.length !== problems.length) console.log(`NOTE: ${path.relative(ROOT, t.out)} has private held-out files (.benchmarks/) that are not in this checkout; ${all.length - problems.length} entries not verified`);

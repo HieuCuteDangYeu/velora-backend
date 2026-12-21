@@ -19,3 +19,9 @@ Steps 4 to 6 done (held-out text is in `.benchmarks/`, not here):
 - Spot-check packet: 60 retrieval rows + 24 content + 6 unanswerable cases in `.benchmarks/dataset-v2/spot-check/`; labels become an error rate with `eval/dataset-v2/spot_check.py`.
 
 Remaining: step 7 (freeze) and the final report.
+
+## Update 2026-12-21: nuggets reviewed
+The owner's nugget review was imported: 174 cases, 1,067 key points (79 deleted, 71 added, 304 edited), status "reviewed", not frozen.
+73 cases are flagged as having a question or reference that looks wrong (counts by type and the file hashes are in `DEVIATIONS.md` and
+`eval/nuggets/heldout-v3.reviewed.sha256.json`; the flagged list is private, in `.benchmarks/dataset-v2/nugget-review/flagged.json`).
+Open: the owner's labels for the spot-check packet; the decision to freeze the nuggets (and what to do with the flagged cases in the T3 analysis).

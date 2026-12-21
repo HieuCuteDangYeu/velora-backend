@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
+const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > -1 ? process.argv[i + 1] : d; };
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const ROOT = path.resolve(__dirname, '../..');
 const files = {
@@ -28,7 +29,7 @@ const ret = fs.readFileSync(files['.benchmarks/dataset-v2/rag-diverse-v3.jsonl']
 const count = (xs, f) => xs.reduce((a, x) => { const k = f(x); a[k] = (a[k] || 0) + 1; return a; }, {});
 const out = {
   note: 'sha256 of the git-ignored held-out files of Goal 13A (new videos). The files themselves are never committed.',
-  status: nug.status === 'frozen' ? 'frozen' : `nuggets are ${nug.status}: generated with the frozen nugget prompt, not yet reviewed by the owner`,
+  status: nug.status === 'frozen' ? 'frozen' : nug.status === 'reviewed' ? `nuggets are reviewed by the owner (imported ${nug.reviewedAt}), not frozen` : `nuggets are ${nug.status}: generated with the frozen nugget prompt, not yet reviewed by the owner`,
   createdAt: new Date().toISOString(),
   contentHash: nug.contentHash ?? null,
   nuggetPromptSha256: nug.prompt ?? null,
@@ -48,5 +49,10 @@ const out = {
   },
   files: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, sha(f)])),
 };
-fs.writeFileSync(path.join(ROOT, 'eval/nuggets/heldout-v3.sha256.json'), `${JSON.stringify(out, null, 2)}\n`);
+if (arg('edited-csv')) { // the owner's finished review (kept outside the repo): its hash and what it changed, counts only
+  const edited = arg('edited-csv'); const rowsCsv = fs.readFileSync(edited, 'utf8').split('\n');
+  out.reviewExport = { file: path.basename(edited), sha256: sha(edited), where: 'outside git (~/Documents/velora-eval-archives/goal13a-nuggets)',
+    flaggedCases: rowsCsv.filter((l) => /^"[^"]+","[^"]+","(?:[^"]|"")*","[^"]*","[^"]*","(?:[^"]|"")*","(keep|delete)","FLAG/.test(l)).length };
+}
+fs.writeFileSync(path.join(ROOT, arg('out', 'eval/nuggets/heldout-v3.sha256.json')), `${JSON.stringify(out, null, 2)}\n`);
 console.log(JSON.stringify({ status: out.status, counts: out.counts }));

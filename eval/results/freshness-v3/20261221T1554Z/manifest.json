@@ -3,13 +3,13 @@
  "goal": "freshness-v3 (Goal 13B step 1: RQ1 method on the Goal 13A ingestion run)",
  "status": "complete",
  "git": {
-  "commit": "e54379804b13710fdf251e605065aa26a152cd6e",
+  "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
   "branch": "paper/results-v3",
   "dirty": false
  },
  "command": "python3 -B eval/stats-13b/freshness13b.py",
- "startedAt": "2026-12-21T14:13:21.239156Z",
- "endedAt": "2026-12-21T14:14:21.026525Z",
+ "startedAt": "2026-12-21T15:54:09.202035Z",
+ "endedAt": "2026-12-21T15:55:38.058548Z",
  "flags": {
   "playableDefinition": "PREREG corrected (media-completion outbox event), see DEVIATIONS.md",
   "oldPopulation": [
@@ -91,8 +91,8 @@
   "by_duration_class.csv": "e2ebcd0c4be19d5a1d9f629ef18678886d0cb82c6a7ae4f1ceabd9ed4609c1e4",
   "success_rates.csv": "b4f82b992a88ea7620275a0bfef9a5600b0c7081cf58bc2bc4b8e4625a405462",
   "consistency_bounds.csv": "2148f2dbc7b61da615c50d884f0f6fc50658b0ff2a449ba5e154cdcc6c0d51cd",
-  "t1_targets.csv": "d7d79275be1268a094f3accc9502004f3cdd61b47d819df1d790119c25f41b5a",
-  "summary.json": "ed01c0b0e2a3827e998fc3ddefab3d948d1dd20cfa65c65ab6b6eddd2d908c98"
+  "t1_targets.csv": "63d33f812afc8c6b382a6d4e0693af716d9afae780942fa00868616e554701ec",
+  "summary.json": "11da8a821e6d694ed63d99f94b6c7eeb3ea6482a0f800b12450f0ea436dffd15"
  },
  "counts": {
   "old_attempts_with_timing": 92,

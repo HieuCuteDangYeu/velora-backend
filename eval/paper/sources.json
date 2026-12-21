@@ -201,6 +201,14 @@
       "treeSha256": "efbe7831f29085da7e57521c63d779ff470eaae50bf7ff9b752da66c05924d95",
       "lastCommit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114"
     },
+    "models-v3/20261221T1521Z-retrieval": {
+      "role": "Goal 13B: the T13 model rows (multilingual-e5-large, bge-reranker-v2-m3, mMARCO, no reranker) on the held-out videos",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 14,
+      "treeSha256": "babeabe4883a7eb8b40f30f42dffe809810e3157e0d1a2af73185cdb7fc304dc",
+      "lastCommit": "0e9d2729fc6573524e65b5e55a3a88f51761006e"
+    },
     "freshness-v3/20261221T1554Z": {
       "role": "Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions)",
       "manifest": "manifest.json",

@@ -1,0 +1,131 @@
+\begin{table*}[t]
+\centering\small
+\caption{Embedding and reranker models on the held-out videos: paired tests by video (T13 rows, v3).}
+\label{tab:t17b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllllccc}
+\toprule
+\textbf{Population} & \textbf{Scope} & \textbf{Contrast} & \textbf{Metric} & \textbf{Difference [95\% CI]} & \textbf{Sign-flip p} & \textbf{Holm p} & \textbf{MDE} \\
+\midrule
+\multicolumn{8}{l}{\textit{pooled, reel}} \\
+pooled & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.032 [-0.06, -0.00] & 0.0449 & 0.1347 & 0.040 \\
+pooled & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.032 [-0.07, 0.01] & 0.1536 & 0.2226 & 0.050 \\
+pooled & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & -0.028 [-0.06, 0.00] & 0.1113 & 0.2226 & 0.046 \\
+pooled & reel & mMARCO MiniLM vs no reranker & MRR & -0.001 [-0.03, 0.03] & 0.9658 & 1.0000 & 0.037 \\
+pooled & reel & mMARCO MiniLM vs no reranker & R@5 & 0.000 [-0.04, 0.04] & 1.0000 & 1.0000 & 0.041 \\
+pooled & reel & mMARCO MiniLM vs no reranker & IoU & -0.011 [-0.04, 0.02] & 0.5029 & 1.0000 & 0.042 \\
+pooled & reel & bge-reranker-v2-m3 vs no reranker & MRR & 0.033 [0.01, 0.06] & 0.0154 & 0.1232 & 0.032 \\
+pooled & reel & bge-reranker-v2-m3 vs no reranker & R@5 & 0.023 [0.00, 0.05] & 0.1360 & 0.6799 & 0.032 \\
+pooled & reel & bge-reranker-v2-m3 vs no reranker & IoU & 0.025 [-0.00, 0.05] & 0.0777 & 0.4662 & 0.036 \\
+pooled & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & 0.034 [0.01, 0.06] & 0.0238 & 0.1666 & 0.039 \\
+pooled & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.023 [-0.00, 0.05] & 0.1539 & 0.6799 & 0.039 \\
+pooled & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & \textbf{0.036 [0.01, 0.06]} & 0.0021 & 0.0189 & 0.031 \\
+\multicolumn{8}{l}{\textit{pooled, mixed4}} \\
+pooled & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.013 [-0.05, 0.02] & 0.4536 & 1.0000 & 0.043 \\
+pooled & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.014 [-0.05, 0.02] & 0.5466 & 1.0000 & 0.046 \\
+pooled & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & -0.003 [-0.04, 0.03] & 0.8787 & 1.0000 & 0.048 \\
+pooled & mixed4 & mMARCO MiniLM vs no reranker & MRR & -0.002 [-0.03, 0.02] & 0.8633 & 1.0000 & 0.042 \\
+pooled & mixed4 & mMARCO MiniLM vs no reranker & R@5 & -0.012 [-0.04, 0.01] & 0.5127 & 1.0000 & 0.042 \\
+pooled & mixed4 & mMARCO MiniLM vs no reranker & IoU & -0.006 [-0.03, 0.02] & 0.7015 & 1.0000 & 0.042 \\
+pooled & mixed4 & bge-reranker-v2-m3 vs no reranker & MRR & \textbf{0.044 [0.02, 0.07]} & 0.0006 & 0.0042 & 0.031 \\
+pooled & mixed4 & bge-reranker-v2-m3 vs no reranker & R@5 & 0.014 [-0.00, 0.03] & 0.2344 & 0.9375 & 0.026 \\
+pooled & mixed4 & bge-reranker-v2-m3 vs no reranker & IoU & \textbf{0.038 [0.01, 0.06]} & 0.0069 & 0.0414 & 0.036 \\
+pooled & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & \textbf{0.046 [0.02, 0.07]} & 0.0002 & 0.0018 & 0.039 \\
+pooled & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.026 [0.01, 0.05] & 0.0312 & 0.1562 & 0.039 \\
+pooled & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & \textbf{0.044 [0.02, 0.06]} & 0.0004 & 0.0032 & 0.031 \\
+\multicolumn{8}{l}{\textit{pooled, whole}} \\
+pooled & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.001 [-0.04, 0.04] & 0.9777 & 1.0000 & 0.049 \\
+pooled & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.003 [-0.04, 0.03] & 1.0000 & 1.0000 & 0.047 \\
+pooled & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & 0.001 [-0.03, 0.04] & 0.9759 & 1.0000 & 0.050 \\
+pooled & whole & mMARCO MiniLM vs no reranker & MRR & -0.018 [-0.05, 0.02] & 0.3331 & 0.9992 & 0.062 \\
+pooled & whole & mMARCO MiniLM vs no reranker & R@5 & -0.017 [-0.05, 0.01] & 0.4238 & 0.9992 & 0.066 \\
+pooled & whole & mMARCO MiniLM vs no reranker & IoU & -0.012 [-0.04, 0.02] & 0.4311 & 0.9992 & 0.048 \\
+pooled & whole & bge-reranker-v2-m3 vs no reranker & MRR & \textbf{0.051 [0.03, 0.08]} & 0.0008 & 0.0056 & 0.039 \\
+pooled & whole & bge-reranker-v2-m3 vs no reranker & R@5 & \textbf{0.026 [0.01, 0.04]} & 0.0078 & 0.0391 & 0.023 \\
+pooled & whole & bge-reranker-v2-m3 vs no reranker & IoU & \textbf{0.042 [0.02, 0.07]} & 0.0032 & 0.0192 & 0.037 \\
+pooled & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & \textbf{0.069 [0.04, 0.11]} & 0.0001 & 0.0009 & 0.061 \\
+pooled & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & \textbf{0.043 [0.01, 0.08]} & 0.0078 & 0.0391 & 0.067 \\
+pooled & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & \textbf{0.054 [0.03, 0.08]} & 0.0003 & 0.0024 & 0.040 \\
+\multicolumn{8}{l}{\textit{new videos, reel}} \\
+new videos & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.037 [-0.06, -0.01] & 0.0179 & 0.0537 & 0.038 \\
+new videos & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.037 [-0.08, 0.01] & 0.1929 & 0.3857 & 0.059 \\
+new videos & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & -0.019 [-0.05, 0.02] & 0.3329 & 0.3857 & 0.049 \\
+new videos & reel & mMARCO MiniLM vs no reranker & MRR & -0.003 [-0.04, 0.03] & 0.8610 & 1.0000 & 0.044 \\
+new videos & reel & mMARCO MiniLM vs no reranker & R@5 & -0.004 [-0.05, 0.04] & 1.0000 & 1.0000 & 0.047 \\
+new videos & reel & mMARCO MiniLM vs no reranker & IoU & -0.017 [-0.05, 0.01] & 0.3160 & 1.0000 & 0.045 \\
+new videos & reel & bge-reranker-v2-m3 vs no reranker & MRR & 0.030 [-0.00, 0.06] & 0.0889 & 0.6735 & 0.038 \\
+new videos & reel & bge-reranker-v2-m3 vs no reranker & R@5 & 0.025 [-0.00, 0.06] & 0.2168 & 1.0000 & 0.036 \\
+new videos & reel & bge-reranker-v2-m3 vs no reranker & IoU & 0.019 [-0.01, 0.05] & 0.2268 & 1.0000 & 0.040 \\
+new videos & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & 0.034 [-0.00, 0.07] & 0.0842 & 0.6735 & 0.047 \\
+new videos & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.029 [-0.00, 0.06] & 0.1465 & 0.8789 & 0.042 \\
+new videos & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & 0.036 [0.01, 0.06] & 0.0103 & 0.0927 & 0.035 \\
+\multicolumn{8}{l}{\textit{new videos, mixed4}} \\
+new videos & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.016 [-0.05, 0.02] & 0.3770 & 0.7539 & 0.046 \\
+new videos & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.033 [-0.07, 0.00] & 0.1890 & 0.5669 & 0.052 \\
+new videos & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & 0.013 [-0.02, 0.05] & 0.4910 & 0.7539 & 0.051 \\
+new videos & mixed4 & mMARCO MiniLM vs no reranker & MRR & 0.001 [-0.03, 0.03] & 0.9641 & 1.0000 & 0.051 \\
+new videos & mixed4 & mMARCO MiniLM vs no reranker & R@5 & -0.020 [-0.05, 0.01] & 0.3125 & 1.0000 & 0.051 \\
+new videos & mixed4 & mMARCO MiniLM vs no reranker & IoU & -0.009 [-0.04, 0.02] & 0.5818 & 1.0000 & 0.046 \\
+new videos & mixed4 & bge-reranker-v2-m3 vs no reranker & MRR & \textbf{0.046 [0.02, 0.07]} & 0.0013 & 0.0104 & 0.035 \\
+new videos & mixed4 & bge-reranker-v2-m3 vs no reranker & R@5 & 0.008 [-0.01, 0.03] & 0.6875 & 1.0000 & 0.030 \\
+new videos & mixed4 & bge-reranker-v2-m3 vs no reranker & IoU & 0.037 [0.01, 0.07] & 0.0145 & 0.0870 & 0.040 \\
+new videos & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & \textbf{0.045 [0.02, 0.08]} & 0.0018 & 0.0126 & 0.047 \\
+new videos & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.029 [0.00, 0.06] & 0.0938 & 0.4688 & 0.049 \\
+new videos & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & \textbf{0.046 [0.02, 0.07]} & 0.0008 & 0.0072 & 0.035 \\
+\multicolumn{8}{l}{\textit{new videos, whole}} \\
+new videos & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & 0.002 [-0.04, 0.04] & 0.9450 & 1.0000 & 0.056 \\
+new videos & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.012 [-0.05, 0.02] & 0.6831 & 1.0000 & 0.056 \\
+new videos & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & 0.014 [-0.02, 0.06] & 0.4731 & 1.0000 & 0.055 \\
+new videos & whole & mMARCO MiniLM vs no reranker & MRR & -0.020 [-0.06, 0.01] & 0.2682 & 0.8045 & 0.075 \\
+new videos & whole & mMARCO MiniLM vs no reranker & R@5 & -0.025 [-0.07, 0.01] & 0.3828 & 0.8045 & 0.082 \\
+new videos & whole & mMARCO MiniLM vs no reranker & IoU & -0.016 [-0.05, 0.02] & 0.3519 & 0.8045 & 0.055 \\
+new videos & whole & bge-reranker-v2-m3 vs no reranker & MRR & \textbf{0.053 [0.02, 0.09]} & 0.0019 & 0.0133 & 0.047 \\
+new videos & whole & bge-reranker-v2-m3 vs no reranker & R@5 & 0.025 [0.01, 0.04] & 0.0312 & 0.1562 & 0.027 \\
+new videos & whole & bge-reranker-v2-m3 vs no reranker & IoU & \textbf{0.045 [0.02, 0.08]} & 0.0060 & 0.0360 & 0.043 \\
+new videos & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & \textbf{0.073 [0.04, 0.12]} & 0.0002 & 0.0018 & 0.075 \\
+new videos & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.049 [0.01, 0.10] & 0.0312 & 0.1562 & 0.084 \\
+new videos & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & \textbf{0.061 [0.03, 0.10]} & 0.0003 & 0.0024 & 0.048 \\
+\multicolumn{8}{l}{\textit{old held-out, reel}} \\
+old held-out & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.022 [-0.10, 0.06] & 0.6934 & 1.0000 & 0.140 \\
+old held-out & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & -0.020 [-0.09, 0.05] & 0.8125 & 1.0000 & 0.104 \\
+old held-out & reel & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & -0.051 [-0.13, 0.02] & 0.2188 & 0.6562 & 0.129 \\
+old held-out & reel & mMARCO MiniLM vs no reranker & MRR & 0.006 [-0.04, 0.06] & 0.8330 & 1.0000 & 0.077 \\
+old held-out & reel & mMARCO MiniLM vs no reranker & R@5 & 0.010 [-0.06, 0.08] & 1.0000 & 1.0000 & 0.105 \\
+old held-out & reel & mMARCO MiniLM vs no reranker & IoU & 0.005 [-0.06, 0.07] & 0.9004 & 1.0000 & 0.122 \\
+old held-out & reel & bge-reranker-v2-m3 vs no reranker & MRR & 0.040 [0.00, 0.08] & 0.0859 & 0.7734 & 0.068 \\
+old held-out & reel & bge-reranker-v2-m3 vs no reranker & R@5 & 0.020 [-0.02, 0.07] & 0.7500 & 1.0000 & 0.075 \\
+old held-out & reel & bge-reranker-v2-m3 vs no reranker & IoU & 0.039 [-0.02, 0.09] & 0.2070 & 1.0000 & 0.090 \\
+old held-out & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & 0.034 [-0.01, 0.08] & 0.1699 & 1.0000 & 0.074 \\
+old held-out & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.010 [-0.03, 0.07] & 1.0000 & 1.0000 & 0.109 \\
+old held-out & reel & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & 0.034 [-0.01, 0.08] & 0.1426 & 1.0000 & 0.077 \\
+\multicolumn{8}{l}{\textit{old held-out, mixed4}} \\
+old held-out & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.007 [-0.09, 0.06] & 0.9023 & 1.0000 & 0.131 \\
+old held-out & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & 0.029 [-0.04, 0.10] & 0.6250 & 1.0000 & 0.109 \\
+old held-out & mixed4 & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & -0.040 [-0.12, 0.03] & 0.3506 & 1.0000 & 0.129 \\
+old held-out & mixed4 & mMARCO MiniLM vs no reranker & MRR & -0.010 [-0.06, 0.05] & 0.7344 & 1.0000 & 0.076 \\
+old held-out & mixed4 & mMARCO MiniLM vs no reranker & R@5 & 0.010 [-0.03, 0.06] & 1.0000 & 1.0000 & 0.056 \\
+old held-out & mixed4 & mMARCO MiniLM vs no reranker & IoU & 0.001 [-0.06, 0.07] & 0.9727 & 1.0000 & 0.112 \\
+old held-out & mixed4 & bge-reranker-v2-m3 vs no reranker & MRR & 0.040 [-0.00, 0.08] & 0.0938 & 0.7500 & 0.068 \\
+old held-out & mixed4 & bge-reranker-v2-m3 vs no reranker & R@5 & 0.029 [0.00, 0.07] & 0.5000 & 1.0000 & 0.056 \\
+old held-out & mixed4 & bge-reranker-v2-m3 vs no reranker & IoU & 0.041 [-0.02, 0.09] & 0.2031 & 1.0000 & 0.091 \\
+old held-out & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & 0.049 [0.01, 0.09] & 0.0742 & 0.6680 & 0.066 \\
+old held-out & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.020 [0.00, 0.05] & 0.5000 & 1.0000 & 0.042 \\
+old held-out & mixed4 & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & 0.039 [-0.00, 0.08] & 0.1455 & 1.0000 & 0.072 \\
+\multicolumn{8}{l}{\textit{old held-out, whole}} \\
+old held-out & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & MRR & -0.006 [-0.09, 0.05] & 0.9531 & 1.0000 & 0.119 \\
+old held-out & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & R@5 & 0.020 [-0.04, 0.07] & 0.7500 & 1.0000 & 0.087 \\
+old held-out & whole & multilingual-e5-large vs BGE-M3 (dense, no reranker) & IoU & -0.033 [-0.11, 0.03] & 0.4824 & 1.0000 & 0.130 \\
+old held-out & whole & mMARCO MiniLM vs no reranker & MRR & -0.012 [-0.09, 0.07] & 0.7148 & 1.0000 & 0.105 \\
+old held-out & whole & mMARCO MiniLM vs no reranker & R@5 & 0.000 [-0.05, 0.06] & 1.0000 & 1.0000 & 0.063 \\
+old held-out & whole & mMARCO MiniLM vs no reranker & IoU & -0.002 [-0.06, 0.06] & 0.9414 & 1.0000 & 0.108 \\
+old held-out & whole & bge-reranker-v2-m3 vs no reranker & MRR & 0.047 [-0.00, 0.10] & 0.1094 & 0.8750 & 0.074 \\
+old held-out & whole & bge-reranker-v2-m3 vs no reranker & R@5 & 0.029 [0.00, 0.07] & 0.5000 & 1.0000 & 0.051 \\
+old held-out & whole & bge-reranker-v2-m3 vs no reranker & IoU & 0.035 [-0.02, 0.08] & 0.2402 & 1.0000 & 0.082 \\
+old held-out & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & MRR & 0.059 [0.00, 0.12] & 0.0898 & 0.8086 & 0.080 \\
+old held-out & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & R@5 & 0.029 [0.00, 0.06] & 0.5000 & 1.0000 & 0.043 \\
+old held-out & whole & bge-reranker-v2-m3 vs mMARCO MiniLM & IoU & 0.038 [-0.00, 0.08] & 0.1650 & 1.0000 & 0.076 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Paired differences over the same questions (first ranking minus second), bootstrap resampling whole videos; p from the video-level sign-flip test; Holm over the contrasts and metrics of one group (embedding or reranker) within a population and scope. Bold: Holm $p<0.05$ and the interval excludes 0. MDE: smallest difference detectable at 80\% power from the spread of per-video differences. Source: models-v3 \texttt{contrasts.csv}.\par}
+\end{table*}

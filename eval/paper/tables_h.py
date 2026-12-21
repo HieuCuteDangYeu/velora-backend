@@ -142,3 +142,43 @@ def t16a_freshness(reg, runs) -> Table:
         t.add_row(key, [Lab(lab), s.ci("rate", "wilson_lo", "wilson_hi", digits=3), CI(b.n("violations", 0), b.n("violations", 0), b.n("upper_95_percent", 2), digits=0, ci_digits=2), ply, sch,
                         slope.ci("seconds_per_video_minute_b", "b_lo", "b_hi", digits=1, ci_digits=1, rate=False)])
     return t
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ T17: T13 model rows on the held-out videos
+def t17a_models(reg, runs) -> Table:
+    from tables_f import RANK_LABEL, _ci
+    run = runs["mod_v3"]
+    arms = run.csv("arms.csv")
+    cols = ["Ranking"] + [f"{lab}: {m}" for _, lab in (("old_heldout", "old held-out (11 videos)"), ("new", "new videos"), ("pooled", "pooled")) for m in ("MRR", "R@5")]
+    first = arms.one(population="pooled", ranking="dense_bge_m3", scope="reel", metric="MRR")
+    n = use(reg, "t17.n", first.n("n", 0), 0)
+    v = use(reg, "t17.videos", first.n("videos", 0), 0)
+    note = (rf"The T13 model rows on the held-out videos: {n} answered questions on {v} videos (rows of the old held-out videos of rag-diverse-v1 and of the Goal 13A set). The BGE-M3 ranking and the production reranker (mMARCO) are the "
+            r"production pools and reranker scores of the retrieval-v3 collection; multilingual-e5-large and bge-reranker-v2-m3 ran on side indexes (CPU, float32) over the 7,591 chunks of the 375 reels in the live index on 2026-12-21. "
+            r"Rerankers re-order the top 12 of the BGE-M3 dense list. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218) with questions weighted equally. Source: models-v3 \texttt{arms.csv}.")
+    t = Table("T17A", "Embedding and reranker models on the held-out videos: MRR and Recall@5 by scope (T13 rows, v3).", cols, "l" + "cc" * 3, reg, note, wide=True)
+    for scope in ("reel", "mixed4", "whole"):
+        t.span({"reel": "one reel", "mixed4": "gold reel plus four others", "whole": "whole library"}[scope])
+        for rk, label in RANK_LABEL:
+            cells = [Lab(label)]
+            for pop in ("old_heldout", "new", "pooled"):
+                for m in ("MRR", "R@5"):
+                    cells.append(_ci(arms.one(population=pop, ranking=rk, scope=scope, metric=m), "mean", "lo", "hi", rate=False))
+            t.add_row(f"{scope}.{rk}", cells)
+    return t
+
+
+def t17b_model_tests(reg, runs) -> Table:
+    from tables_f import _dci
+    run = runs["mod_v3"]
+    con = run.csv("contrasts.csv")
+    cols = ["Population", "Scope", "Contrast", "Metric", "Difference [95% CI]", "Sign-flip p", "Holm p", "MDE"]
+    note = (r"Paired differences over the same questions (first ranking minus second), bootstrap resampling whole videos; p from the video-level sign-flip test; Holm over the contrasts and metrics of one group (embedding or reranker) "
+            r"within a population and scope. Bold: Holm $p<0.05$ and the interval excludes 0. MDE: smallest difference detectable at 80\% power from the spread of per-video differences. Source: models-v3 \texttt{contrasts.csv}.")
+    t = Table("T17B", "Embedding and reranker models on the held-out videos: paired tests by video (T13 rows, v3).", cols, "lllllccc", reg, note, wide=True)
+    for pop, plabel in (("pooled", "pooled"), ("new", "new videos"), ("old_heldout", "old held-out")):
+        for scope in ("reel", "mixed4", "whole"):
+            t.span(f"{plabel}, {scope}")
+            for r in con.where(population=pop, scope=scope):
+                t.add_row(f"{pop}.{scope}.{r.raw('contrast')}.{r.raw('metric')}", [Lab(plabel), Lab(scope), Lab(r.raw("contrast")), Lab(r.raw("metric")), _dci(r), r.n("p_flip", 4), r.n("p_holm", 4), r.n("mde", 3)])
+    return t

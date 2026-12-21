@@ -116,9 +116,30 @@ def cmd_analyze(run: Path, check: bool) -> None:
     print("models analysis reproduces the saved files" if check else f"{len(rows)} scored rows, {len(out_arms)} arm cells, {len(out_con)} contrasts")
 
 
+def cmd_manifest(run: Path, collect: Path, store: Path, started: str) -> None:
+    """Run manifest (passes eval/lib/check-run.cjs). The side-index vectors (31 MB) stay outside git; their hash is recorded."""
+    run = run.resolve()
+    (run / "index_meta").mkdir(exist_ok=True)
+    for f in ("e5_large.meta.json",):
+        (run / "index_meta" / f).write_bytes((store / f).read_bytes())
+    cm = json.loads((collect / "manifest.json").read_text())
+    outputs = sorted(str(f.relative_to(run)) for f in run.rglob("*") if f.is_file() and f.name != "manifest.json")
+    C.write_manifest(
+        run, goal="models-v3 retrieval (Goal 13B step 2: the T13 model rows on the held-out videos)", command=f"python3 -B eval/stats-13b/models13b.py analyze {run.relative_to(C.REPO)}", started=started,
+        flags={"split": "heldout", "arms": ["dense_bge_m3 (no reranker)", "dense_bge_m3__mmarco (production reranker, top 12)", "dense_bge_m3__bge_reranker (top 12)", "dense_e5_large (no reranker)"],
+               "scopes": ["reel", "mixed4", "whole"], "rerankTop": R.RERANK_TOP, "e5Prefixes": {"passage": "passage: ", "query": "query: "},
+               "deviationFromGoal12": "BGE-M3 and mMARCO arms come from the collected production pools and reranker scores; e5-large and bge-reranker run on side indexes (TEI, CPU, float32, digest f0a4bb20)",
+               "productionChange": "none"},
+        models={"embedding_baseline": "BAAI/bge-m3 (production index)", "embedding_alt": "intfloat/multilingual-e5-large (TEI side index, 7,591 chunks of 375 reels)", "reranker_prod": "mMARCO MiniLM (production reranker service)", "reranker_alt": "BAAI/bge-reranker-v2-m3 (TEI side server)",
+                "tei_image": "ghcr.io/huggingface/text-embeddings-inference@sha256:f0a4bb206b9d4877746b5b9f638e138fe683eeb9787c14d541a12c993b562d86"},
+        dataset_files=[run / "cases.csv", run / "chunk_index.csv", store / "chunks.jsonl", store / "e5_large.chunks.jsonl"],
+        inputs={"collection_dataset_sha256": cm["dataset"]["sha256"], "collection_items": cm["counts"], "e5_vectors_file_sha256": C.sha_file(store / "e5_large.chunks.jsonl"), "note": "side index weights and vectors are removed after the run"},
+        outputs=outputs, counts={"cases": 346, "videos": 53, "scored_rows": len(RA.score_all(run))})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prepare", "from-pools", "analyze"])
+    ap.add_argument("cmd", choices=["prepare", "from-pools", "analyze", "manifest"])
     ap.add_argument("run", type=Path)
     ap.add_argument("--collect", type=Path)
     ap.add_argument("--cases", type=Path)
@@ -132,6 +153,8 @@ def main(argv=None) -> int:
         cmd_prepare(a.run, a.collect, a.cases, a.map, a.chunks, a.store)
     elif a.cmd == "from-pools":
         cmd_from_pools(a.run, a.collect, a.dense_only)
+    elif a.cmd == "manifest":
+        cmd_manifest(a.run, a.collect, a.store, C.now_iso())
     else:
         cmd_analyze(a.run, a.check)
     return 0

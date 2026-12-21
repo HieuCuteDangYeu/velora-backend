@@ -73,8 +73,12 @@ def quant(xs: list[float], q: float) -> float:
     return S._quantile(s, q)
 
 
-def stat_ci(pts: list[dict], key: str, fn) -> dict:
-    return S.cluster_bootstrap_stat(pts, [p["video"] for p in pts], lambda rows: fn([r[key] for r in rows]), resamples=C.RESAMPLES, seed=C.SEED)
+PREREG_RESAMPLES, PREREG_SEED = 2_000, 20261218  # PREREG analysis plan: the target decisions use these; the RQ1 tables keep 10,000 / 20261207
+
+
+def stat_ci(pts: list[dict], key: str, fn, *, prereg: bool = False) -> dict:
+    return S.cluster_bootstrap_stat(pts, [p["video"] for p in pts], lambda rows: fn([r[key] for r in rows]),
+                                    resamples=PREREG_RESAMPLES if prereg else C.RESAMPLES, seed=PREREG_SEED if prereg else C.SEED)
 
 
 def class_rows(sc: list[tuple[str, list[dict]]]) -> list[dict]:
@@ -142,11 +146,11 @@ def target_rows(new: list[dict]) -> list[dict]:
     out = []
     short = [p for p in new if p["duration_s"] <= 180.0]
     for label, sub in (("all short reels of the new run", short), ("short reels without the flagged incident videos", [p for p in short if not p.get("incident")])):
-        m = stat_ci(sub, "playable_s", lambda v: S._quantile(sorted(v), 0.5))
-        p9 = stat_ci(sub, "searchable_s", lambda v: S._quantile(sorted(v), 0.9))
-        out.append({"population": label, "n_videos": len({p["video"] for p in sub}), "median_playable_s": m["estimate"], "median_playable_lo": m["lo"], "median_playable_hi": m["hi"],
-                    "target_median_playable_s": 60, "met_median_playable": m["estimate"] <= 60, "p90_searchable_s": p9["estimate"], "p90_searchable_lo": p9["lo"], "p90_searchable_hi": p9["hi"],
-                    "target_p90_searchable_s": 300, "met_p90_searchable": p9["estimate"] <= 300})
+        m = stat_ci(sub, "playable_s", lambda v: S._quantile(sorted(v), 0.5), prereg=True)
+        p9 = stat_ci(sub, "searchable_s", lambda v: S._quantile(sorted(v), 0.9), prereg=True)
+        out.append({"population": label, "bootstrap": f"{PREREG_RESAMPLES} resamples, seed {PREREG_SEED} (PREREG)", "n_videos": len({p["video"] for p in sub}), "median_playable_s": m["estimate"], "median_playable_lo": m["lo"], "median_playable_hi": m["hi"],
+                    "target_median_playable_s": 60, "met_median_playable": m["estimate"] <= 60, "confirmed_median_playable": m["hi"] <= 60, "p90_searchable_s": p9["estimate"], "p90_searchable_lo": p9["lo"], "p90_searchable_hi": p9["hi"],
+                    "target_p90_searchable_s": 300, "met_p90_searchable": p9["estimate"] <= 300, "confirmed_p90_searchable": p9["hi"] <= 300})
     return out
 
 

@@ -66,11 +66,11 @@ def cmd_prepare(run: Path, collect: Path, cases_file: Path, map_file: Path, chun
     print(f"{len(rows)} cases, {len({c['video'] for c in rows})} videos, {len(chunks)} chunks of {len({c['reelId'] for c in chunks})} reels")
 
 
-def cmd_from_pools(run: Path, collect: Path) -> None:
+def cmd_from_pools(run: Path, collect: Path, dense_only: bool = False) -> None:
     """Dense BGE-M3 ranking and its mMARCO reranking from what the production index and production reranker returned."""
     items = load_collect(collect)
     rerank = {}
-    for f in sorted((collect / "rerank").glob("*.json")):
+    for f in sorted((collect / "rerank").glob("*.json")) if not dense_only else []:
         raw = json.loads(f.read_text())
         rerank[raw["itemId"]] = {str(k): float(v) for k, v in raw["scores"].items()}
     dense, mm = [], []
@@ -82,12 +82,15 @@ def cmd_from_pools(run: Path, collect: Path) -> None:
         dense.append({"caseId": it["caseId"], "scope": scope, "ids": ids})
         scores = rerank.get(it["itemId"], {})
         head = ids[:R.RERANK_TOP]
+        if dense_only:
+            continue
         if any(i not in scores for i in head):
             raise SystemExit(f"missing production rerank scores for {it['itemId']}")
         mm.append({"caseId": it["caseId"], "scope": scope, "ids": R.rerank_head(ids, {i: scores[i] for i in head})[:30]})
     (run / "rankings").mkdir(exist_ok=True)
     RM.gz_write(run / "rankings" / "dense_bge_m3.jsonl.gz", dense)
-    RM.gz_write(run / "rankings" / "dense_bge_m3__mmarco.jsonl.gz", mm)
+    if not dense_only:
+        RM.gz_write(run / "rankings" / "dense_bge_m3__mmarco.jsonl.gz", mm)
     print(f"{len(dense)} dense lists, {len(mm)} mMARCO lists")
 
 
@@ -123,11 +126,12 @@ def main(argv=None) -> int:
     ap.add_argument("--chunks", type=Path)
     ap.add_argument("--store", type=Path, default=Path.home() / "tei-side-index-v3")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--dense-only", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "prepare":
         cmd_prepare(a.run, a.collect, a.cases, a.map, a.chunks, a.store)
     elif a.cmd == "from-pools":
-        cmd_from_pools(a.run, a.collect)
+        cmd_from_pools(a.run, a.collect, a.dense_only)
     else:
         cmd_analyze(a.run, a.check)
     return 0

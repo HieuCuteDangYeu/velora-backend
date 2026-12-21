@@ -48,7 +48,7 @@ SPOT = {"strict": (3, 60), "any": (9, 60)}
 # ---------------------------------------------------------------------------------------------------------------- extract
 
 def gz_write_jsonl(path: Path, rows) -> None:
-    with gzip.GzipFile(path, "wb", mtime=0) as f:
+    with open(path, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as f:  # no name or time in the header: same content, same bytes
         f.write(("\n".join(json.dumps(r, sort_keys=True, separators=(",", ":")) for r in rows) + "\n").encode())
 
 
@@ -406,17 +406,39 @@ def cmd_analyze(run: Path, check: bool = False) -> None:
         print(json.dumps({"headline_full": heads, "mde": mde, "sensitivity": sens_note}, indent=1))
 
 
+def cmd_manifest(run: Path, collect: Path, started: str) -> None:
+    """The run manifest (passes eval/lib/check-run.cjs): flags of the collection, the frozen configuration, hashes of every saved input and output."""
+    cm = json.loads((collect / "manifest.json").read_text())
+    (run / "collection_manifest.json").write_text(json.dumps(cm, indent=1) + "\n")
+    configs = frozen_configs()
+    outputs = sorted(f.name for f in run.iterdir() if f.is_file() and f.name != "manifest.json")
+    summary = json.loads((run / "summary.json").read_text())
+    C.write_manifest(
+        run, goal="retrieval-v3 (Goal 13B step 2: the frozen retrieval ablation on the held-out videos)", command=f"python3 -B eval/stats-13b/retrieval13b.py analyze {run.relative_to(C.REPO)}", started=started,
+        flags={"split": "heldout", "finalHeldout": True, "scopes": SCOPES, "keywordQueryMode": cm["flags"]["keywordQueryMode"], "poolPerBranch": cm["flags"]["poolPerBranch"], "resultLimit": cm["flags"]["resultLimit"],
+               "querySource": cm["flags"]["querySource"], "configs": {n: {k: v for k, v in s.items()} for n, s in configs.items()}, "convexWeightsFrozenFrom": "eval/results/retrieval/20261209T091937Z/analysis.json",
+               "bootstrap": {"resamples": BOOT, "seed": PREREG_SEED}, "signFlips": FLIPS, "minRowsPerVideo": MIN_ROWS, "productionChange": "none: side indexer on its own broker with a read-only database session, per-request fusion override only"},
+        models={"embedding": f"production BGE-M3 ({summary['embedding'][0]})", "reranker": "production reranker through ai.rerank_texts (model id not reported by the RPC)"},
+        dataset_files=[run / "pools.jsonl.gz", run / "rerank.jsonl.gz", OLD_DATASET, RUN_B / "analysis.json", run / "collection_manifest.json"],
+        inputs={"run_b_items": C.tree_sha(RUN_B / "items", "*.json"), "collection_dataset_sha256": cm["dataset"]["sha256"], "collection_reel_map_sha256": cm["flags"]["reelMapSha256"],
+                "side_indexer": "image velora-reel-indexing-ablation:faeb8799 = live image 67679ba0 with dist/apps/reel-indexing-service/main.js built from this branch; removed after the run"},
+        outputs=outputs, counts={"pools": cm["counts"]["done"], "questions": summary["cohorts"]["pooled"]["questions"], "videos_pooled": summary["cohorts"]["pooled"]["videos"]})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("extract"); e.add_argument("--collect", type=Path, required=True); e.add_argument("--cases", type=Path, required=True); e.add_argument("--out", type=Path, required=True)
     n = sub.add_parser("needed"); n.add_argument("--collect", type=Path, required=True)
     a = sub.add_parser("analyze"); a.add_argument("run", type=Path); a.add_argument("--check", action="store_true")
+    m = sub.add_parser("manifest"); m.add_argument("run", type=Path); m.add_argument("--collect", type=Path, required=True); m.add_argument("--started", default=None)
     args = ap.parse_args(argv)
     if args.cmd == "extract":
         cmd_extract(args.collect, args.cases, args.out)
     elif args.cmd == "needed":
         cmd_needed(args.collect)
+    elif args.cmd == "manifest":
+        cmd_manifest(args.run, args.collect, args.started or C.now_iso())
     else:
         cmd_analyze(args.run, args.check)
     return 0

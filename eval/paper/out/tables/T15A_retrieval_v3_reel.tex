@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering\small
+\caption{Retrieval ablation on held-out videos, one-reel scope: MRR and Recall@5 for the old test videos, the new videos and the pooled set.}
+\label{tab:t15a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{old 9 test videos: MRR} & \textbf{old 9 test videos: Recall@5} & \textbf{new videos: MRR} & \textbf{new videos: Recall@5} & \textbf{pooled set (pre-registered): MRR} & \textbf{pooled set (pre-registered): Recall@5} \\
+\midrule
+\multicolumn{7}{l}{\textit{one reel}} \\
+full (RRF k=60, then reranker on the top 12) & 0.665 [0.57, 0.78] & 0.794 [0.69, 0.91] & 0.761 [0.71, 0.81] & 0.869 [0.82, 0.91] & 0.746 [0.71, 0.79] & 0.856 [0.82, 0.89] \\
+vector only & 0.673 [0.57, 0.78] & 0.833 [0.71, 0.95] & 0.763 [0.71, 0.82] & 0.869 [0.82, 0.91] & 0.749 [0.71, 0.79] & 0.858 [0.82, 0.89] \\
+keyword only & 0.552 [0.43, 0.70] & 0.627 [0.49, 0.78] & 0.650 [0.58, 0.72] & 0.721 [0.64, 0.80] & 0.647 [0.59, 0.70] & 0.723 [0.66, 0.78] \\
+no tag branch (identical to full (the tag branch is empty)) & 0.665 [0.57, 0.78] & 0.794 [0.69, 0.91] & 0.761 [0.71, 0.81] & 0.869 [0.82, 0.91] & 0.746 [0.71, 0.79] & 0.856 [0.82, 0.89] \\
+no keyword branch & 0.673 [0.57, 0.78] & 0.833 [0.71, 0.95] & 0.763 [0.71, 0.82] & 0.869 [0.82, 0.91] & 0.749 [0.71, 0.79] & 0.858 [0.82, 0.89] \\
+no reranker & 0.570 [0.46, 0.70] & 0.784 [0.69, 0.89] & 0.728 [0.67, 0.78] & 0.844 [0.78, 0.90] & 0.706 [0.66, 0.75] & 0.830 [0.78, 0.87] \\
+no section summaries (identical to full by construction) & 0.665 [0.57, 0.78] & 0.794 [0.69, 0.91] & 0.761 [0.71, 0.81] & 0.869 [0.82, 0.91] & 0.746 [0.71, 0.79] & 0.856 [0.82, 0.89] \\
+RRF k=10 & 0.685 [0.57, 0.79] & 0.804 [0.68, 0.92] & 0.766 [0.71, 0.82] & 0.877 [0.82, 0.93] & 0.752 [0.71, 0.79] & 0.864 [0.82, 0.90] \\
+RRF k=100 & 0.666 [0.57, 0.78] & 0.804 [0.69, 0.91] & 0.758 [0.70, 0.81] & 0.865 [0.81, 0.91] & 0.743 [0.70, 0.78] & 0.853 [0.81, 0.89] \\
+convex fusion, weights 0.7 / 0.3 / 0 & 0.678 [0.57, 0.79] & 0.824 [0.70, 0.94] & 0.761 [0.71, 0.81] & 0.869 [0.82, 0.91] & 0.749 [0.71, 0.79] & 0.856 [0.82, 0.89] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright The frozen T1 configurations of Goal 2b, unchanged, on the held-out videos: old 9 test videos = the nine test videos of run b (development split), new videos = the 60 videos of Goal 13A that have reviewed answered rows, pooled = the 12 old held-out videos of rag-diverse-v1 together with the new ones, the set the pre-registration names. Reviewed rows with the verdict answered only. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218), rows weighted by questions. Owner's spot check of 60 retrieval rows of the new set (Goal 13A): wrong rows 3/60 strict (Wilson 95\% [0.017, 0.137]); any problem (fixable or wrong) 9/60 all (Wilson 95\% [0.081, 0.261]). The gold ranges were kept as they are. Source: retrieval-v3 \texttt{table.csv}.\par}
+\end{table*}

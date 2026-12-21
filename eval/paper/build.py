@@ -32,6 +32,7 @@ import tables_d as TD  # noqa: E402
 import tables_e as TE  # noqa: E402
 import tables_f as TF  # noqa: E402
 import tables_g as TG  # noqa: E402
+import tables_h as TH  # noqa: E402
 import update  # noqa: E402
 from paperlib import BuildError  # noqa: E402
 
@@ -49,6 +50,7 @@ RUN_KEYS = {
     "hls": "hls/20261216T1745Z",
     "models_audit": "models/20261217T0030Z", "models_answers": "models/20261217T0430Z-answers", "models_retrieval": "models/20261217T0130Z-retrieval",
     "d2_spot": "dataset-v2/20261221T2100Z-spot-check",
+    "ret_v3": "retrieval-v3/20261221T1552Z", "fresh_v3": "freshness-v3/20261221T1554Z",
 }
 TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), ("T1B_all_videos", TD.t1b_all), ("T2_temporal", TA.t2_temporal),
           ("T3_generation", TA.t3_generation), ("T3B_differences", TD.t3b_differences), ("T3C_repeats", TD.t3c_repeats),
@@ -61,7 +63,9 @@ TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), (
           ("T11_abr", TE.t11_abr), ("T11B_abr_app_buffer", TE.t11b_abr_app_buffer), ("T11C_abr_tests", TE.t11c_abr_tests), ("T11V_validation", TE.t11v_validation), ("T11W_validation_segments", TE.t11w_validation_segments),
           ("T12_answer_models", TF.t12_answer_models), ("T12B_answer_model_tests", TF.t12b_model_tests), ("T12C_sufficiency", TF.t12c_sufficiency), ("T12D_development_comparisons", TF.t12d_development),
           ("T13_retrieval_models", TF.t13_retrieval_models), ("T13B_retrieval_model_tests", TF.t13b_tests), ("T13C_retrieval_model_cost", TF.t13c_cost),
-          ("T14A_dataset_checks", TG.t14a_spot_check), ("T14B_spot_check_strata", TG.t14b_strata), ("T14C_t2_sensitivity", TG.t14c_sensitivity)]
+          ("T14A_dataset_checks", TG.t14a_spot_check), ("T14B_spot_check_strata", TG.t14b_strata), ("T14C_t2_sensitivity", TG.t14c_sensitivity),
+          ("T15A_retrieval_v3_reel", TH.t15a_reel), ("T15B_retrieval_v3_scopes", TH.t15b_other), ("T15C_retrieval_v3_paired", TH.t15c_paired), ("T15D_retrieval_v3_headline", TH.t15d_headline),
+          ("T15E_retrieval_v3_sensitivity", TH.t15e_sensitivity), ("T15F_retrieval_v3_tiers", TH.t15f_tiers), ("T16A_freshness_v3", TH.t16a_freshness)]
 
 PREVIEW = r"""\documentclass[10pt]{article}
 \usepackage[T1]{fontenc}\usepackage{booktabs}\usepackage{graphicx}\usepackage[margin=0.7in,landscape]{geometry}
@@ -113,7 +117,7 @@ def build(out: Path, freeze: bool = True) -> dict:
     write(out / "PAPER-UPDATE.md", update.build_update(reg, runs, docs))
 
     # preview: every table and figure in one compiled document (proves the LaTeX is valid)
-    prev = PREVIEW.replace("%TABLES%", "\n".join(f"\\paragraph{{{n.split('_')[0]}}}\\input{{tables/{n}}}" for n in tex_names)).replace(
+    prev = PREVIEW.replace("%TABLES%", "\n".join(f"\\paragraph{{{n.split('_')[0]}}}\\input{{tables/{n}}}\\clearpage" for n in tex_names)).replace(
         "%FIGS%", "\n".join(f"\\begin{{figure}}[h]\\centering\\includegraphics{{figures/{n}.pdf}}\\caption{{{n.replace('_', ' ')}}}\\end{{figure}}" for n in fig_names))
     env = dict(os.environ, SOURCE_DATE_EPOCH="1", FORCE_SOURCE_DATE="1")
     with tempfile.TemporaryDirectory() as td:

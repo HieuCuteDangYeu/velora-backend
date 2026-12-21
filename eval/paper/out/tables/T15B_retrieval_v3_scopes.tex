@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering\small
+\caption{Retrieval ablation on held-out videos, mixed and whole-library scopes.}
+\label{tab:t15b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{old 9 test videos: MRR} & \textbf{old 9 test videos: Recall@5} & \textbf{new videos: MRR} & \textbf{new videos: Recall@5} & \textbf{pooled set (pre-registered): MRR} & \textbf{pooled set (pre-registered): Recall@5} \\
+\midrule
+\multicolumn{7}{l}{\textit{gold reel plus four others}} \\
+full (RRF k=60, then reranker on the top 12) & 0.595 [0.47, 0.70] & 0.726 [0.62, 0.83] & 0.597 [0.55, 0.64] & 0.664 [0.61, 0.71] & 0.616 [0.58, 0.66] & 0.688 [0.64, 0.73] \\
+vector only & 0.631 [0.52, 0.73] & 0.774 [0.67, 0.89] & 0.627 [0.58, 0.68] & 0.697 [0.65, 0.74] & 0.633 [0.59, 0.67] & 0.711 [0.67, 0.75] \\
+keyword only & 0.481 [0.34, 0.63] & 0.529 [0.37, 0.70] & 0.477 [0.42, 0.54] & 0.537 [0.47, 0.60] & 0.506 [0.46, 0.56] & 0.561 [0.51, 0.61] \\
+no tag branch (identical to full (the tag branch is empty)) & 0.595 [0.47, 0.70] & 0.726 [0.62, 0.83] & 0.597 [0.55, 0.64] & 0.664 [0.61, 0.71] & 0.616 [0.58, 0.66] & 0.688 [0.64, 0.73] \\
+no keyword branch & 0.631 [0.52, 0.73] & 0.774 [0.67, 0.89] & 0.627 [0.58, 0.68] & 0.697 [0.65, 0.74] & 0.633 [0.59, 0.67] & 0.711 [0.67, 0.75] \\
+no reranker & 0.505 [0.38, 0.63] & 0.676 [0.56, 0.79] & 0.545 [0.49, 0.60] & 0.643 [0.59, 0.70] & 0.561 [0.52, 0.60] & 0.670 [0.63, 0.71] \\
+no section summaries (identical to full by construction) & 0.595 [0.47, 0.70] & 0.726 [0.62, 0.83] & 0.597 [0.55, 0.64] & 0.664 [0.61, 0.71] & 0.616 [0.58, 0.66] & 0.688 [0.64, 0.73] \\
+RRF k=10 & 0.632 [0.52, 0.73] & 0.735 [0.64, 0.83] & 0.631 [0.58, 0.68] & 0.705 [0.66, 0.75] & 0.646 [0.60, 0.68] & 0.723 [0.68, 0.76] \\
+RRF k=100 & 0.604 [0.48, 0.71] & 0.726 [0.62, 0.82] & 0.590 [0.54, 0.64] & 0.656 [0.60, 0.71] & 0.612 [0.57, 0.65] & 0.682 [0.64, 0.72] \\
+convex fusion, weights 0.7 / 0.3 / 0 & 0.636 [0.52, 0.75] & 0.784 [0.67, 0.89] & 0.630 [0.58, 0.68] & 0.697 [0.65, 0.74] & 0.639 [0.60, 0.68] & 0.714 [0.67, 0.75] \\
+\multicolumn{7}{l}{\textit{whole library}} \\
+full (RRF k=60, then reranker on the top 12) & 0.512 [0.42, 0.61] & 0.657 [0.55, 0.77] & 0.534 [0.47, 0.59] & 0.615 [0.55, 0.68] & 0.556 [0.50, 0.61] & 0.633 [0.58, 0.69] \\
+vector only & 0.494 [0.41, 0.59] & 0.676 [0.59, 0.76] & 0.535 [0.47, 0.60] & 0.603 [0.53, 0.67] & 0.556 [0.50, 0.61] & 0.633 [0.57, 0.69] \\
+keyword only & 0.255 [0.17, 0.35] & 0.275 [0.19, 0.37] & 0.132 [0.07, 0.20] & 0.135 [0.07, 0.20] & 0.184 [0.12, 0.26] & 0.194 [0.13, 0.27] \\
+no tag branch (identical to full (the tag branch is empty)) & 0.512 [0.42, 0.61] & 0.657 [0.55, 0.77] & 0.534 [0.47, 0.59] & 0.615 [0.55, 0.68] & 0.556 [0.50, 0.61] & 0.633 [0.58, 0.69] \\
+no keyword branch & 0.494 [0.41, 0.59] & 0.676 [0.59, 0.76] & 0.535 [0.47, 0.60] & 0.603 [0.53, 0.67] & 0.556 [0.50, 0.61] & 0.633 [0.57, 0.69] \\
+no reranker & 0.446 [0.32, 0.57] & 0.608 [0.50, 0.71] & 0.355 [0.29, 0.43] & 0.516 [0.44, 0.59] & 0.388 [0.33, 0.45] & 0.535 [0.48, 0.59] \\
+no section summaries (identical to full by construction) & 0.512 [0.42, 0.61] & 0.657 [0.55, 0.77] & 0.534 [0.47, 0.59] & 0.615 [0.55, 0.68] & 0.556 [0.50, 0.61] & 0.633 [0.58, 0.69] \\
+RRF k=10 & 0.526 [0.43, 0.63] & 0.667 [0.55, 0.77] & 0.548 [0.49, 0.61] & 0.635 [0.57, 0.70] & 0.573 [0.52, 0.62] & 0.656 [0.60, 0.71] \\
+RRF k=100 & 0.502 [0.39, 0.62] & 0.657 [0.52, 0.78] & 0.528 [0.47, 0.59] & 0.598 [0.53, 0.66] & 0.549 [0.50, 0.60] & 0.616 [0.56, 0.67] \\
+convex fusion, weights 0.7 / 0.3 / 0 & 0.524 [0.44, 0.61] & 0.676 [0.59, 0.76] & 0.539 [0.48, 0.60] & 0.619 [0.55, 0.68] & 0.563 [0.51, 0.62] & 0.644 [0.59, 0.70] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Same configurations, populations and intervals as the previous table. Mixed scope: the gold reel plus four reels drawn with a fixed seed per question. Whole library: all 375 reels of the live index on 2026-12-21 (run b searched 315). Owner's spot check of 60 retrieval rows of the new set (Goal 13A): wrong rows 3/60 strict (Wilson 95\% [0.017, 0.137]); any problem (fixable or wrong) 9/60 all (Wilson 95\% [0.081, 0.261]). The gold ranges were kept as they are. Source: retrieval-v3 \texttt{table.csv}.\par}
+\end{table*}

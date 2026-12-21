@@ -1,13 +1,13 @@
 {
  "figures": 8,
  "heldout_scan": {
-  "files_scanned": 53,
+  "files_scanned": 60,
   "result": "no held-out text found"
  },
  "newer_runs_not_used": {},
- "numbers": 5417,
+ "numbers": 6345,
  "registry": "ok",
- "runs_read": 25,
+ "runs_read": 27,
  "runs_without_manifest_registered_instead": [
   "streaming/20261212T0924Z-5c-fault",
   "streaming/20261212T1000Z-5c-transcription",
@@ -15,6 +15,6 @@
   "streaming/20261212T2046Z-5c-cloudflare",
   "transcription/20261213T0710Z-retrieval"
  ],
- "table_cells_with_source": 4054,
- "tables": 41
+ "table_cells_with_source": 4524,
+ "tables": 48
 }

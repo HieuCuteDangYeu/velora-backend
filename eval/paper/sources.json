@@ -193,6 +193,22 @@
       "treeSha256": "cc53d36bbc1aea2a8552d3e403f68a9c72f603ca888a8ae2acc4a0bd5b028c5f",
       "lastCommit": "83a42b2e8eeb67fe03b3d8673bcb6cef90068d8b"
     },
+    "retrieval-v3/20261221T1552Z": {
+      "role": "Goal 13B: the frozen retrieval ablation (T1 configurations) on the held-out videos: text-free candidate pools, reranker scores and every table",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 11,
+      "treeSha256": "efbe7831f29085da7e57521c63d779ff470eaae50bf7ff9b752da66c05924d95",
+      "lastCommit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114"
+    },
+    "freshness-v3/20261221T1554Z": {
+      "role": "Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 8,
+      "treeSha256": "24dac1edf51c9b5d328966d11f170f69fb4cf65b8bdc74bc491bce2f0269fd12",
+      "lastCommit": "c23d9937941873b854878ec49b616d3b46f2c32f"
+    },
     "dataset-v2/20261221T2100Z-spot-check": {
       "role": "Goal 13A: owner's spot check of 60 retrieval rows, answer-case error from the nugget review, T2 sensitivity design counts (aggregates only)",
       "manifest": "manifest.json",

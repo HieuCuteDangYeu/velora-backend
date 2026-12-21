@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\caption{Sensitivity analysis without the question type detail (descriptive only).}
+\label{tab:t15e}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Configuration} & \textbf{Questions} & \textbf{Videos} & \textbf{Videos with 5+ rows} & \textbf{MRR [95\% CI]} & \textbf{Recall@5 [95\% CI]} \\
+\midrule
+full (RRF k=60, then reranker on the top 12) & 124 & 48 & 7 & 0.519 [0.44, 0.60] & 0.677 [0.59, 0.76] \\
+vector only & 124 & 48 & 7 & 0.524 [0.45, 0.60] & 0.677 [0.59, 0.76] \\
+keyword only & 124 & 48 & 7 & 0.420 [0.34, 0.50] & 0.508 [0.41, 0.61] \\
+no tag branch & 124 & 48 & 7 & 0.519 [0.44, 0.60] & 0.677 [0.59, 0.76] \\
+no keyword branch & 124 & 48 & 7 & 0.524 [0.45, 0.60] & 0.677 [0.59, 0.76] \\
+no reranker & 124 & 48 & 7 & 0.500 [0.43, 0.58] & 0.653 [0.57, 0.74] \\
+no section summaries & 124 & 48 & 7 & 0.519 [0.44, 0.60] & 0.677 [0.59, 0.76] \\
+RRF k=10 & 124 & 48 & 7 & 0.526 [0.45, 0.60] & 0.694 [0.60, 0.78] \\
+RRF k=100 & 124 & 48 & 7 & 0.522 [0.44, 0.60] & 0.677 [0.59, 0.76] \\
+convex fusion, weights 0.7 / 0.3 / 0 & 124 & 48 & 7 & 0.520 [0.44, 0.59] & 0.669 [0.58, 0.76] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Pre-specified sensitivity analysis (DEVIATIONS.md, before any Goal 13B run): the pooled set without the question type detail, where the owner's spot-check failures cluster. Only 7 videos keep 5 or more answered rows, fewer than the 44 the design needs, so this is \textbf{descriptive only}: no test, no MDE claim. One-reel scope. Owner's spot check of 60 retrieval rows of the new set (Goal 13A): wrong rows 3/60 strict (Wilson 95\% [0.017, 0.137]); any problem (fixable or wrong) 9/60 all (Wilson 95\% [0.081, 0.261]). The gold ranges were kept as they are. Source: retrieval-v3 \texttt{sensitivity\_without\_detail.csv}.\par}
+\end{table*}

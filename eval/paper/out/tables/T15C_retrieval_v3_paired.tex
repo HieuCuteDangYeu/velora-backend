@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering\small
+\caption{Pooled set: each retrieval configuration against the full configuration.}
+\label{tab:t15c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Scope} & \textbf{Configuration against full} & \textbf{MRR difference [95\% CI]} & \textbf{Holm p} & \textbf{Recall@5 difference [95\% CI]} & \textbf{Holm p} & \textbf{MDE (MRR)} \\
+\midrule
+\multicolumn{7}{l}{\textit{one reel}} \\
+one reel & vector only & 0.003 [-0.01, 0.01] & 1.000 & 0.003 [-0.01, 0.02] & 1.000 & 0.013 \\
+one reel & keyword only & \textbf{-0.099 [-0.14, -0.06]} & 0.001 & \textbf{-0.133 [-0.18, -0.08]} & 0.001 & 0.069 \\
+one reel & no keyword branch & 0.003 [-0.01, 0.01] & 1.000 & 0.003 [-0.01, 0.02] & 1.000 & 0.013 \\
+one reel & no reranker & \textbf{-0.040 [-0.06, -0.02]} & 0.011 & -0.026 [-0.06, 0.01] & 1.000 & 0.035 \\
+one reel & RRF k=10 & 0.006 [-0.00, 0.02] & 1.000 & 0.009 [-0.00, 0.02] & 1.000 & 0.013 \\
+one reel & RRF k=100 & -0.003 [-0.01, 0.00] & 1.000 & -0.003 [-0.01, 0.00] & 1.000 & 0.010 \\
+one reel & convex fusion, weights 0.7 / 0.3 / 0 & 0.003 [-0.01, 0.01] & 1.000 & 0.000 [-0.01, 0.01] & 1.000 & 0.014 \\
+\multicolumn{7}{l}{\textit{gold reel plus four others}} \\
+gold reel plus four others & vector only & 0.016 [-0.00, 0.04] & 0.304 & 0.023 [-0.01, 0.05] & 0.635 & 0.032 \\
+gold reel plus four others & keyword only & \textbf{-0.110 [-0.15, -0.07]} & 0.001 & \textbf{-0.127 [-0.18, -0.08]} & 0.001 & 0.069 \\
+gold reel plus four others & no keyword branch & 0.016 [-0.00, 0.04] & 0.304 & 0.023 [-0.01, 0.05] & 0.635 & 0.032 \\
+gold reel plus four others & no reranker & \textbf{-0.055 [-0.08, -0.03]} & 0.001 & -0.017 [-0.05, 0.01] & 0.716 & 0.043 \\
+gold reel plus four others & RRF k=10 & \textbf{0.029 [0.01, 0.05]} & 0.038 & \textbf{0.035 [0.01, 0.06]} & 0.039 & 0.033 \\
+gold reel plus four others & RRF k=100 & \textbf{-0.005 [-0.01, -0.00]} & 0.006 & -0.006 [-0.01, 0.00] & 0.716 & 0.008 \\
+gold reel plus four others & convex fusion, weights 0.7 / 0.3 / 0 & 0.022 [0.00, 0.04] & 0.167 & 0.026 [-0.00, 0.06] & 0.541 & 0.034 \\
+\multicolumn{7}{l}{\textit{whole library}} \\
+whole library & vector only & -0.001 [-0.02, 0.02] & 1.000 & 0.000 [-0.04, 0.03] & 1.000 & 0.030 \\
+whole library & keyword only & \textbf{-0.372 [-0.43, -0.31]} & 0.001 & \textbf{-0.439 [-0.51, -0.37]} & 0.001 & 0.103 \\
+whole library & no keyword branch & -0.001 [-0.02, 0.02] & 1.000 & 0.000 [-0.04, 0.03] & 1.000 & 0.030 \\
+whole library & no reranker & \textbf{-0.169 [-0.22, -0.12]} & 0.001 & \textbf{-0.098 [-0.14, -0.06]} & 0.001 & 0.078 \\
+whole library & RRF k=10 & 0.017 [0.00, 0.03] & 0.112 & \textbf{0.023 [0.01, 0.04]} & 0.039 & 0.021 \\
+whole library & RRF k=100 & -0.008 [-0.02, 0.00] & 0.428 & -0.017 [-0.03, -0.01] & 0.125 & 0.012 \\
+whole library & convex fusion, weights 0.7 / 0.3 / 0 & 0.007 [-0.01, 0.02] & 1.000 & 0.012 [-0.02, 0.04] & 1.000 & 0.025 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Pooled set, paired by question: configuration minus full, with a video-level bootstrap interval (2,000 resamples, seed 20261218), a sign-flip test over videos (10,000 flips, exact when 16 or fewer videos differ) and Holm correction within each scope and metric across the configurations. Bold = Holm p below 0.05 and the interval excludes 0. No tag branch and no section summaries rank exactly like full and are not tested. MDE: minimum detectable paired MRR difference at 80\% power from the between-video SD of the differences (45 videos with 5 or more answered rows). Source: retrieval-v3 \texttt{comparisons.csv}.\par}
+\end{table*}

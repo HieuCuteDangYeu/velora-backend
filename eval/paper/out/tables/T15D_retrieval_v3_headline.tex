@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{Target T2 on the held-out videos: Recall@5 at one-reel scope.}
+\label{tab:t15d}
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Population} & \textbf{Videos with 5+ rows} & \textbf{Questions} & \textbf{Recall@5, mean of per-video values [95\% CI]} & \textbf{Recall@5, per question [95\% CI]} \\
+\midrule
+old 9 test videos (run b, context) & 9 & 102 & 0.827 [0.73, 0.93] & 0.794 [0.69, 0.91] \\
+new videos & 34 & 244 & 0.863 [0.81, 0.91] & 0.869 [0.82, 0.91] \\
+pooled set (pre-registered) & 45 & 346 & 0.848 [0.81, 0.89] & 0.856 [0.82, 0.89] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Target T2: Recall@5 at one-reel scope of 0.85 or more on the held-out videos; headline = mean of the per-video values over videos with 5 or more answered rows, the per-question value beside it. A target counts as met and confirmed when the point estimate and the interval's lower bound both reach it. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). Full configuration. Source: retrieval-v3 \texttt{table.csv}.\par}
+\end{table}

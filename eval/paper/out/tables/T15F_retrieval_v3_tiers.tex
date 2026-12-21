@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Retrieval by reference tier on the pooled held-out set (one-reel scope).}
+\label{tab:t15f}
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Reference tier} & \textbf{Videos} & \textbf{Questions} & \textbf{Recall@5 [95\% CI]} & \textbf{MRR [95\% CI]} \\
+\midrule
+manual & 8 & 65 & 0.800 [0.69, 0.89] & 0.738 [0.63, 0.84] \\
+auto-caption & 34 & 229 & 0.865 [0.82, 0.90] & 0.737 [0.69, 0.78] \\
+indexed & 11 & 52 & 0.885 [0.80, 0.97] & 0.797 [0.68, 0.92] \\
+all & 53 & 346 & 0.856 [0.82, 0.89] & 0.746 [0.71, 0.79] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Pooled set, full configuration, one-reel scope, by how the reference transcript was made: manual (a person transcribed it), auto-caption (the platform's captions) or indexed (the system's own transcript, optimistic by construction). Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). Source: retrieval-v3 \texttt{by\_reference\_tier.csv}.\par}
+\end{table}

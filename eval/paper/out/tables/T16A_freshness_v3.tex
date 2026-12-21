@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\caption{Freshness of the Goal 13A ingestion run (RQ1 method): old videos, new videos and pooled.}
+\label{tab:t16a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Scope} & \textbf{Indexed (Wilson 95\% CI)} & \textbf{Reader-visible violations [one-sided 95\% upper bound, \%]} & \textbf{Short reels: playable p50 (s)} & \textbf{Short reels: searchable p90 (s)} & \textbf{Seconds per video minute, searchable (OLS)} \\
+\midrule
+old (3 after-fix arms) & 0.979 [0.93, 0.99] & 0 [0.00, 2.92] & 38.7 [14.2, 43.0] & 178.5 [164.8, 196.5] & 27.6 [20.2, 34.4] \\
+new (Goal 13A) & 1.000 [0.94, 1.00] & 0 [0.00, 4.87] & 34.4 [26.6, 44.1] & 186.7 [169.4, 309.6] & 71.2 [54.8, 86.1] \\
+pooled old + new & 0.987 [0.95, 1.00] & 0 [0.00, 1.84] & 38.3 [26.6, 42.0] & 185.8 [172.5, 210.0] & 31.1 [24.2, 40.1] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Playable = media-completion outbox event; searchable = every Postgres and Qdrant probe agrees. Short reels are 3 minutes or less. Old = the three after-fix arms of Goals 5b and 5c (33 videos, 92 attempts with timing); new = the 60 videos of Goal 13A (30 short, 30 long), one attempt each. Intervals: percentile bootstrap over videos (10,000 resamples, seed 20261207, the RQ1 method). Source: freshness-v3 \texttt{success\_rates.csv}, \texttt{consistency\_bounds.csv}, \texttt{by\_duration\_class.csv}, \texttt{cost\_model.csv}.\par}
+\end{table*}

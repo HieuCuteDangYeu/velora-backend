@@ -1,0 +1,144 @@
+"""T15-T16 Goal 13B (results v3): the frozen retrieval ablation on the held-out videos and freshness of the Goal 13A ingestion run. Old tables stay as they are."""
+from __future__ import annotations
+
+from paperlib import CI, NA, Lab, Num, Table, derived, use
+
+CONFIGS = [("full", "full (RRF k=60, then reranker on the top 12)"), ("vector_only", "vector only"), ("keyword_only", "keyword only"), ("no_tag_branch", "no tag branch"),
+           ("no_keyword_branch", "no keyword branch"), ("no_reranker", "no reranker"), ("no_section_summaries", "no section summaries"), ("rrf_k10", "RRF k=10"),
+           ("rrf_k100", "RRF k=100"), ("convex_tuned", "convex fusion, weights 0.7 / 0.3 / 0")]
+POPS = [("old9", "old 9 test videos"), ("new", "new videos"), ("pooled", "pooled set (pre-registered)")]
+SCOPE_LABEL = {"reel": "one reel", "mixed:4": "gold reel plus four others", "whole": "whole library"}
+IDENTICAL = {"no_tag_branch": "identical to full (the tag branch is empty)", "no_section_summaries": "identical to full by construction"}
+
+
+def spot_note(reg, runs) -> str:
+    s = runs["d2_spot"].csv("spot_check_retrieval.csv")
+    out = []
+    for scope, lab in (("strict (wrong)", "strict"), ("any (fixable + wrong)", "all")):
+        r = s.one(scope=scope)
+        k = use(reg, f"t15.spot.{lab}.errors", r.n("errors", 0))
+        n = use(reg, f"t15.spot.{lab}.marked", r.n("marked", 0))
+        lo = use(reg, f"t15.spot.{lab}.lo", r.n("wilson_lo", 3, True))
+        hi = use(reg, f"t15.spot.{lab}.hi", r.n("wilson_hi", 3, True))
+        out.append(f"{k}/{n} {lab} (Wilson 95\\% [{lo}, {hi}])")
+    return "Owner's spot check of 60 retrieval rows of the new set (Goal 13A): wrong rows " + out[0] + "; any problem (fixable or wrong) " + out[1] + ". The gold ranges were kept as they are."
+
+
+def _scope_rows(t, tab, scope):
+    t.span(SCOPE_LABEL[scope])
+    for c, label in CONFIGS:
+        cells = [Lab(label + (" (" + IDENTICAL[c] + ")" if c in IDENTICAL else ""))]
+        for p, _ in POPS:
+            r = tab.one(population=p, scope=scope, config=c)
+            cells += [r.ci("mrr", "mrr_lo", "mrr_hi", rate=False), r.ci("recall5", "recall5_lo", "recall5_hi")]
+        t.add_row(f"{scope}.{c}", cells)
+
+
+def t15a_reel(reg, runs) -> Table:
+    run = runs["ret_v3"]
+    tab = run.csv("table.csv")
+    cols = ["Configuration"] + [f"{lab}: {m}" for _, lab in POPS for m in ("MRR", "Recall@5")]
+    note = (r"The frozen T1 configurations of Goal 2b, unchanged, on the held-out videos: old 9 test videos = the nine test videos of run b (development split), new videos = the 60 videos of Goal 13A that have reviewed answered rows, "
+            r"pooled = the 12 old held-out videos of rag-diverse-v1 together with the new ones, the set the pre-registration names. Reviewed rows with the verdict answered only. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218), rows weighted by questions. "
+            + spot_note(reg, runs) + r" Source: retrieval-v3 \texttt{table.csv}.")
+    t = Table("T15A", "Retrieval ablation on held-out videos, one-reel scope: MRR and Recall@5 for the old test videos, the new videos and the pooled set.", cols, "l" + "cc" * 3, reg, note, wide=True)
+    _scope_rows(t, tab, "reel")
+    return t
+
+
+def t15b_other(reg, runs) -> Table:
+    run = runs["ret_v3"]
+    tab = run.csv("table.csv")
+    cols = ["Configuration"] + [f"{lab}: {m}" for _, lab in POPS for m in ("MRR", "Recall@5")]
+    note = (r"Same configurations, populations and intervals as the previous table. Mixed scope: the gold reel plus four reels drawn with a fixed seed per question. Whole library: all 375 reels of the live index on 2026-12-21 "
+            r"(run b searched 315). " + spot_note(reg, runs) + r" Source: retrieval-v3 \texttt{table.csv}.")
+    t = Table("T15B", "Retrieval ablation on held-out videos, mixed and whole-library scopes.", cols, "l" + "cc" * 3, reg, note, wide=True)
+    for scope in ("mixed:4", "whole"):
+        _scope_rows(t, tab, scope)
+    return t
+
+
+def t15c_paired(reg, runs) -> Table:
+    run = runs["ret_v3"]
+    comp = run.csv("comparisons.csv")
+    cols = ["Scope", "Configuration against full", "MRR difference [95% CI]", "Holm p", "Recall@5 difference [95% CI]", "Holm p", "MDE (MRR)"]
+    note = (r"Pooled set, paired by question: configuration minus full, with a video-level bootstrap interval (2,000 resamples, seed 20261218), a sign-flip test over videos (10,000 flips, exact when 16 or fewer videos differ) "
+            r"and Holm correction within each scope and metric across the configurations. Bold = Holm p below 0.05 and the interval excludes 0. No tag branch and no section summaries rank exactly like full and are not tested. "
+            r"MDE: minimum detectable paired MRR difference at 80\% power from the between-video SD of the differences (45 videos with 5 or more answered rows). Source: retrieval-v3 \texttt{comparisons.csv}.")
+    t = Table("T15C", "Pooled set: each retrieval configuration against the full configuration.", cols, "llccccc", reg, note, wide=True)
+    for scope in ("reel", "mixed:4", "whole"):
+        t.span(SCOPE_LABEL[scope])
+        for c, label in CONFIGS:
+            if c == "full" or c in IDENTICAL:
+                continue
+            m = comp.one(population="pooled", scope=scope, config=c, metric="mrr")
+            r5 = comp.one(population="pooled", scope=scope, config=c, metric="recall5")
+            t.add_row(f"{scope}.{c}", [Lab(SCOPE_LABEL[scope]), Lab(label),
+                                       m.ci("diff", "lo", "hi", rate=False, bold=m.raw("significant") == "True"), m.n("p_holm", 3),
+                                       r5.ci("diff", "lo", "hi", rate=False, bold=r5.raw("significant") == "True"), r5.n("p_holm", 3), m.n("mde", 3)])
+    return t
+
+
+def t15d_headline(reg, runs) -> Table:
+    run = runs["ret_v3"]
+    tab = run.csv("table.csv")
+    cols = ["Population", "Videos with 5+ rows", "Questions", "Recall@5, mean of per-video values [95% CI]", "Recall@5, per question [95% CI]"]
+    note = (r"Target T2: Recall@5 at one-reel scope of 0.85 or more on the held-out videos; headline = mean of the per-video values over videos with 5 or more answered rows, the per-question value beside it. "
+            r"A target counts as met and confirmed when the point estimate and the interval's lower bound both reach it. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). Full configuration. "
+            r"Source: retrieval-v3 \texttt{table.csv}.")
+    t = Table("T15D", "Target T2 on the held-out videos: Recall@5 at one-reel scope.", cols, "lcccc", reg, note)
+    for p, lab in (("old9", "old 9 test videos (run b, context)"), ("new", "new videos"), ("pooled", "pooled set (pre-registered)")):
+        r = tab.one(population=p, scope="reel", config="full")
+        t.add_row(p, [Lab(lab), r.n("n_videos_5plus", 0), r.n("n_questions", 0), r.ci("recall5_video_mean", "recall5_video_mean_lo", "recall5_video_mean_hi"), r.ci("recall5", "recall5_lo", "recall5_hi")])
+    return t
+
+
+def t15f_tiers(reg, runs) -> Table:
+    run = runs["ret_v3"]
+    tier = run.csv("by_reference_tier.csv")
+    cols = ["Reference tier", "Videos", "Questions", "Recall@5 [95% CI]", "MRR [95% CI]"]
+    note = (r"Pooled set, full configuration, one-reel scope, by how the reference transcript was made: manual (a person transcribed it), auto-caption (the platform's captions) or indexed (the system's own transcript, optimistic by construction). "
+            r"Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). Source: retrieval-v3 \texttt{by\_reference\_tier.csv}.")
+    t = Table("T15F", "Retrieval by reference tier on the pooled held-out set (one-reel scope).", cols, "lcccc", reg, note)
+    for tr in ("manual", "auto-caption", "indexed", "all"):
+        r = tier.one(config="full", scope="reel", tier=tr)
+        t.add_row("tier." + tr, [Lab(tr), r.n("n_videos", 0), r.n("n_questions", 0), r.ci("recall5", "recall5_lo", "recall5_hi"), r.ci("mrr", "mrr_lo", "mrr_hi", rate=False)])
+    return t
+
+
+def t15e_sensitivity(reg, runs) -> Table:
+    run = runs["ret_v3"]
+    sens = run.csv("sensitivity_without_detail.csv")
+    cols = ["Configuration", "Questions", "Videos", "Videos with 5+ rows", "MRR [95% CI]", "Recall@5 [95% CI]"]
+    note = (r"Pre-specified sensitivity analysis (DEVIATIONS.md, before any Goal 13B run): the pooled set without the question type detail, where the owner's spot-check failures cluster. Only 7 videos keep 5 or more answered rows, "
+            r"fewer than the 44 the design needs, so this is \textbf{descriptive only}: no test, no MDE claim. One-reel scope. " + spot_note(reg, runs) + r" Source: retrieval-v3 \texttt{sensitivity\_without\_detail.csv}.")
+    t = Table("T15E", "Sensitivity analysis without the question type detail (descriptive only).", cols, "lccccc", reg, note, wide=True)
+    for c, label in CONFIGS:
+        r = sens.one(population="pooled_without_detail", scope="reel", config=c)
+        t.add_row(c, [Lab(label), r.n("n_questions", 0), r.n("n_videos", 0), r.n("n_videos_5plus", 0), r.ci("mrr", "mrr_lo", "mrr_hi", rate=False), r.ci("recall5", "recall5_lo", "recall5_hi")])
+    return t
+
+
+def t16a_freshness(reg, runs) -> Table:
+    run = runs["fresh_v3"]
+    cls, suc, cm, bnd = run.csv("by_duration_class.csv"), run.csv("success_rates.csv"), run.csv("cost_model.csv"), run.csv("consistency_bounds.csv")
+    cols = ["Scope", "Indexed (Wilson 95\\% CI)", "Reader-visible violations [one-sided 95\\% upper bound, \\%]", "Short reels: playable p50 (s)", "Short reels: searchable p90 (s)", "Seconds per video minute, searchable (OLS)"]
+    note = (r"Playable = media-completion outbox event; searchable = every Postgres and Qdrant probe agrees. Short reels are 3 minutes or less. Old = the three after-fix arms of Goals 5b and 5c (33 videos, 92 attempts with timing); "
+            r"new = the 60 videos of Goal 13A (30 short, 30 long), one attempt each. Intervals: percentile bootstrap over videos (10,000 resamples, seed 20261207, the RQ1 method). "
+            r"Source: freshness-v3 \texttt{success\_rates.csv}, \texttt{consistency\_bounds.csv}, \texttt{by\_duration\_class.csv}, \texttt{cost\_model.csv}.")
+    t = Table("T16A", "Freshness of the Goal 13A ingestion run (RQ1 method): old videos, new videos and pooled.", cols, "lccccc", reg, note, wide=True)
+    items = [("old", "old (3 after-fix arms)", "old (3 after-fix arms, attempts)", "old after-fix arms (5b + 5c-groq + 5c-cloudflare), attempts monitored", "old, 33 videos (5b + 5c-groq + 5c-cloudflare, pooled after-fix series)"),
+             ("new", "new (Goal 13A)", "new (Goal 13A, attempts)", "new run (Goal 13A), attempts monitored", "new, 60 videos (Goal 13A)"),
+             ("pooled", "pooled old + new", "pooled old + new", "pooled old + new, attempts monitored", "pooled old + new")]
+    for key, lab, s_scope, b_scope, c_scope in items:
+        s, b = suc.one(scope=s_scope), bnd.one(scope=b_scope)
+        short = cls.where(scope=c_scope, duration_class="short reel (3 min or less)")
+        slope = cm.one(metric="searchable_s", scope=c_scope, method="OLS")
+        if short:
+            sh = short[0]
+            ply, sch = sh.ci("playable_median_s", "playable_median_lo", "playable_median_hi", digits=1, ci_digits=1, rate=False), sh.ci("searchable_p90_s", "searchable_p90_lo", "searchable_p90_hi", digits=1, ci_digits=1, rate=False)
+        else:
+            ply = sch = NA("n/a", "by_duration_class.csv")
+        t.add_row(key, [Lab(lab), s.ci("rate", "wilson_lo", "wilson_hi", digits=3), CI(b.n("violations", 0), b.n("violations", 0), b.n("upper_95_percent", 2), digits=0, ci_digits=2), ply, sch,
+                        slope.ci("seconds_per_video_minute_b", "b_lo", "b_hi", digits=1, ci_digits=1, rate=False)])
+    return t

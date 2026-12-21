@@ -29,3 +29,7 @@ Open: the owner's labels for the spot-check packet; the decision to freeze the n
 ## Update 2026-12-21 (later): nuggets frozen
 Nuggets frozen (content hash in `eval/nuggets/heldout-v3.reviewed.sha256.json`) under tag `paper-freeze-v3-nuggets-20261221`; the T3 case sets (174 / 101 / 156) and the Goal 13B timing rule are in `DEVIATIONS.md`.
 Open: the owner's labels for the 60 retrieval rows (then error rate with Wilson interval, then stop; 13B waits for the owner's decision on the retrieval gold).
+
+## Update 2026-12-21 (evening): retrieval labels in
+Owner labelled the 60 retrieval rows: 51 correct, 6 fixable, 3 wrong; strict error 0.050 [0.017, 0.137], any error 0.150 [0.081, 0.261]. Answer cases: 73/174 flagged (0.420 [0.349, 0.494]).
+Stopped here as instructed: Goal 13B waits for the owner's decision on the retrieval gold.

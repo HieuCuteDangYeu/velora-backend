@@ -1,0 +1,45 @@
+{
+ "old_points": 92,
+ "new_points": 60,
+ "outcome": {
+  "old": [
+   96,
+   94
+  ],
+  "new": [
+   60,
+   60
+  ],
+  "videos_new": 60
+ },
+ "t1": [
+  {
+   "population": "all short reels of the new run",
+   "n_videos": 30,
+   "median_playable_s": 34.4,
+   "median_playable_lo": 26.6,
+   "median_playable_hi": 44.1,
+   "target_median_playable_s": 60,
+   "met_median_playable": true,
+   "p90_searchable_s": 186.74,
+   "p90_searchable_lo": 169.41000000000003,
+   "p90_searchable_hi": 309.5600000000014,
+   "target_p90_searchable_s": 300,
+   "met_p90_searchable": true
+  },
+  {
+   "population": "short reels without the flagged incident videos",
+   "n_videos": 28,
+   "median_playable_s": 32.8,
+   "median_playable_lo": 23.299999999999997,
+   "median_playable_hi": 43.5,
+   "target_median_playable_s": 60,
+   "met_median_playable": true,
+   "p90_searchable_s": 183.97,
+   "p90_searchable_lo": 167.9,
+   "p90_searchable_hi": 198.92000000000002,
+   "target_p90_searchable_s": 300,
+   "met_p90_searchable": true
+  }
+ ]
+}

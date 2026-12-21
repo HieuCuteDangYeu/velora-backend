@@ -1,0 +1,3 @@
+population,n_videos,median_playable_s,median_playable_lo,median_playable_hi,target_median_playable_s,met_median_playable,p90_searchable_s,p90_searchable_lo,p90_searchable_hi,target_p90_searchable_s,met_p90_searchable
+all short reels of the new run,30,34.4,26.6,44.1,60,True,186.74,169.41000000000003,309.5600000000014,300,True
+short reels without the flagged incident videos,28,32.8,23.299999999999997,43.5,60,True,183.97,167.9,198.92000000000002,300,True

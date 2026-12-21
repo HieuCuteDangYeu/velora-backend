@@ -1,0 +1,5 @@
+scope,attempts,indexed,failed,rate,wilson_lo,wilson_hi,one_sided_upper_95_failure_rate
+"old (3 after-fix arms, attempts)",96,94,2,0.9791666666666666,0.9271928648221579,0.9942680301475697,0.0641291687663387
+"new (Goal 13A, attempts)",60,60,0,1.0,0.93982814785791,1.0,0.04870291331009746
+pooled old + new,156,154,2,0.9871794871794872,0.9544651890044474,0.9964770829283277,0.03980556060132465
+new run: videos with a harness timeout or failure recorded,60,60,0,,,,

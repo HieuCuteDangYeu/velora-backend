@@ -1,0 +1,5 @@
+scope,n_attempts,violations,upper_95_one_sided,upper_95_percent,reader_visible_violations,qdrant_violations,probe_ticks,note
+"old after-fix arms (5b + 5c-groq + 5c-cloudflare), attempts monitored",101,0,0.029225153539039095,2.92,,,,
+"new run (Goal 13A), attempts monitored",60,0,0.04870291331009746,4.87,,,,
+"pooled old + new, attempts monitored",161,0,0.018434990637976156,1.84,,,,
+"new run, detail",60,0,,,0,0,190573,"ticks inside one attempt are not independent, so the bound above uses attempts"

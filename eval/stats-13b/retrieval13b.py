@@ -408,6 +408,7 @@ def cmd_analyze(run: Path, check: bool = False) -> None:
 
 def cmd_manifest(run: Path, collect: Path, started: str) -> None:
     """The run manifest (passes eval/lib/check-run.cjs): flags of the collection, the frozen configuration, hashes of every saved input and output."""
+    run = run.resolve()
     cm = json.loads((collect / "manifest.json").read_text())
     (run / "collection_manifest.json").write_text(json.dumps(cm, indent=1) + "\n")
     configs = frozen_configs()

@@ -1,0 +1,7 @@
+config,scope,metric,new_videos,old_heldout_videos,new_mean,old_heldout_mean,diff_new_minus_old,p_permutation
+full,reel,mrr,34,11,0.7524,0.7018,0.0506,0.37176282371762825
+full,reel,recall5,34,11,0.8625,0.8048,0.0577,0.2635736426357364
+full,mixed:4,mrr,34,11,0.5929,0.6507,-0.0578,0.27817218278172184
+full,mixed:4,recall5,34,11,0.6632,0.7192,-0.056,0.31396860313968605
+full,whole,mrr,34,11,0.5452,0.6025,-0.0572,0.40375962403759624
+full,whole,recall5,34,11,0.6258,0.6665,-0.0407,0.5753424657534246

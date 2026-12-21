@@ -1,0 +1,55 @@
+{
+ "manifestVersion": 1,
+ "goal": "retrieval",
+ "status": "complete",
+ "git": {
+  "commit": "faeb8799",
+  "branch": "paper/results-v3",
+  "dirty": false
+ },
+ "flags": {
+  "stage": "search",
+  "scopes": [
+   "reel",
+   "mixed:4",
+   "whole"
+  ],
+  "poolPerBranch": 100,
+  "resultLimit": 100,
+  "split": "heldout",
+  "finalHeldout": true,
+  "verdict": "answered",
+  "types": "all",
+  "keywordQueryMode": "any_words",
+  "querySource": "question",
+  "reelMapSha256": "c1e46c3500b380dc2db1349beb009b40cf1e1ca35255171a88a4a8ab22977ee5",
+  "unboundFixtures": []
+ },
+ "models": {
+  "embedding": "ai.generate_embedding RETRIEVAL_QUERY (model and version recorded on every item)",
+  "reranker": "ai.rerank_texts (the RPC does not report a model id)"
+ },
+ "prompts": {},
+ "dataset": {
+  "path": "retrieval-v3-cases.jsonl",
+  "sha256": "45dfe564580d57391d39fc5d7c483296b2adcde1c358cf41b2a2f18cfce02d50",
+  "rows": 465,
+  "version": "rag-diverse-v3-combined"
+ },
+ "startedAt": "2026-12-21T14:21:33.263Z",
+ "endedAt": "2026-12-21T14:51:15.207Z",
+ "segments": [
+  {
+   "startedAt": "2026-12-21T14:21:33.263Z",
+   "endedAt": "2026-12-21T14:51:15.207Z",
+   "commit": "faeb8799",
+   "dirty": false
+  }
+ ],
+ "counts": {
+  "expected": 1038,
+  "done": 1038,
+  "missing": 0,
+  "errorLogLines": 0
+ }
+}

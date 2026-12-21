@@ -1,0 +1,210 @@
+{
+ "manifestVersion": 1,
+ "goal": "retrieval-v3 (Goal 13B step 2: the frozen retrieval ablation on the held-out videos)",
+ "status": "complete",
+ "git": {
+  "commit": "c34d703effa1dc5df4a738ef7637ee1930d277f3",
+  "branch": "paper/results-v3",
+  "dirty": false
+ },
+ "command": "python3 -B eval/stats-13b/retrieval13b.py analyze eval/results/retrieval-v3/20261221T1552Z",
+ "startedAt": "2026-12-21T14:21:00.000Z",
+ "endedAt": "2026-12-21T15:53:57.902044Z",
+ "flags": {
+  "split": "heldout",
+  "finalHeldout": true,
+  "scopes": [
+   "reel",
+   "mixed:4",
+   "whole"
+  ],
+  "keywordQueryMode": "any_words",
+  "poolPerBranch": 100,
+  "resultLimit": 100,
+  "querySource": "question",
+  "configs": {
+   "full": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "vector",
+     "keyword",
+     "tag"
+    ],
+    "rerank": true
+   },
+   "vector_only": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "vector"
+    ],
+    "rerank": true
+   },
+   "keyword_only": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "keyword"
+    ],
+    "rerank": true
+   },
+   "no_tag_branch": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "vector",
+     "keyword"
+    ],
+    "rerank": true
+   },
+   "no_keyword_branch": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "vector",
+     "tag"
+    ],
+    "rerank": true
+   },
+   "no_reranker": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "vector",
+     "keyword",
+     "tag"
+    ],
+    "rerank": false
+   },
+   "no_section_summaries": {
+    "kind": "rrf",
+    "k": 60,
+    "branches": [
+     "vector",
+     "keyword",
+     "tag"
+    ],
+    "rerank": true,
+    "identical_to": "full"
+   },
+   "rrf_k10": {
+    "kind": "rrf",
+    "k": 10,
+    "branches": [
+     "vector",
+     "keyword",
+     "tag"
+    ],
+    "rerank": true
+   },
+   "rrf_k100": {
+    "kind": "rrf",
+    "k": 100,
+    "branches": [
+     "vector",
+     "keyword",
+     "tag"
+    ],
+    "rerank": true
+   },
+   "convex_tuned": {
+    "kind": "convex",
+    "weights": {
+     "vector": 0.7,
+     "keyword": 0.3,
+     "tag": 0.0
+    },
+    "branches": [
+     "vector",
+     "keyword",
+     "tag"
+    ],
+    "rerank": true
+   }
+  },
+  "convexWeightsFrozenFrom": "eval/results/retrieval/20261209T091937Z/analysis.json",
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 20261218
+  },
+  "signFlips": 10000,
+  "minRowsPerVideo": 5,
+  "productionChange": "none: side indexer on its own broker with a read-only database session, per-request fusion override only"
+ },
+ "models": {
+  "embedding": "production BGE-M3 ({\"model\": \"BAAI/bge-m3\", \"version\": \"bge-m3-tei-v1\"})",
+  "reranker": "production reranker through ai.rerank_texts (model id not reported by the RPC)"
+ },
+ "prompts": {
+  "apps/ai-service/src/application/use-cases/build-grounded-answer-revision.use-case.ts": "1d046bc647fb7016e39e9a54b303e6a193b731d21346b4d8d6a0f5ca231b8ce6",
+  "apps/ai-service/src/application/use-cases/check-context-sufficiency.use-case.ts": "8ea22d2590f8c1200cf211bf074c381a0f1d82b097cf51c786095b87c332f46f",
+  "apps/ai-service/src/application/use-cases/classify-rag-input.use-case.ts": "46e93d28247b6f3e085d539921ea4f2ab7f146a349a207d4f06b68e5f611902a",
+  "apps/ai-service/src/application/use-cases/context-tool-agent.use-case.ts": "eb44821ae903e4df3acc3ee05dfb5dd048637df8341feda0e15d78e7967f497f",
+  "apps/ai-service/src/application/use-cases/generate-draft-answer.use-case.ts": "8629114328aec917ff0612e546c81cf6e1b3f6230ab0de76180fe37cf304df0c",
+  "apps/ai-service/src/application/use-cases/query-router-agent.use-case.ts": "814058b3053c8b479f95ed53b026ab76b2f409e0fb69dd110a20bb9d950109e9",
+  "apps/ai-service/src/application/use-cases/rewrite-retrieval-query.use-case.ts": "d1b8e7cdfafe76afcd1f42076e8e98c44f72f2ab3c2f184bd1ae9caddfe12ad8",
+  "apps/ai-service/src/application/use-cases/stream-final-answer.use-case.ts": "9520b430efef7bbac8580023f7c4f11e020acea21cbe6df5be9eabc563dfe17a",
+  "apps/ai-service/src/application/use-cases/verifier-agent.use-case.ts": "bc6f0a98ecf132b6fec2e185274557480f9e18c37b19e81570c6e5d788f84175",
+  "apps/ai-service/src/domain/services/rag-guardrail/rag-output-guardrail.ts": "d20eb03035fe4b8024a844a2cf0db1ae9d40cf34a13ff614eb55e12379013347",
+  "apps/ai-service/src/infrastructure/adapters/chat-prompt-builder.adapter.ts": "5b06571c83abb1b345e1f76e160b70a4731c8532f50060260977df60154e2689",
+  "apps/ai-service/src/infrastructure/adapters/deterministic-retrieval-engine.adapter.ts": "9c78627da6167ed152b4c73977d5771ce536496578cc4d782cacb0a56ffbbbfa",
+  "apps/ai-service/src/infrastructure/adapters/llm/conversation-summary.prompt.ts": "eafa7222c235947a562aaed5652af58c122c8f411529b4a0136cf3dfc4440ad5",
+  "apps/ai-service/src/infrastructure/adapters/remote-evidence-answer-check.adapter.ts": "01f3f7744660f309f6a307ab21f5294e648203fee87f9ba4e9da9305c77f83c9",
+  "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts": "f4d2879d7cbf571cc1188c0eeab6b1609c19a1c246cce7284c42dcc977371537",
+  "eval/judge_v2/prompts/v1/nugget_judge.txt": "d565ead45f813b5ddb963ce6e1c04f71ea5d36764838b11161e0d12ec19b83fb",
+  "eval/judge_v2/prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9b6f6447b68f4d061ec93b3beeca1a4a17632d2bfbdd4256e",
+  "eval/judge_v2/prompts/v1/pairwise.txt": "0a9cc1044eeb1a38363727b88174ffb038b4f6b635a7037c9ac317ddd3f1b004",
+  "eval/judge_v2/prompts/v3/claims.txt": "3dc687221a9128f6e3e43d333642f108f7aa9c95cdd502f50a8ec1f4d28a73bb",
+  "eval/judge_v2/settings.json": "4df6e21b8e89a739186512ccd65d0748a57911e14c754e95632fcc5f32dbc82a"
+ },
+ "dataset": {
+  "sha256": "497b1ca76b409ba42bb69687aa9e543af218d46dcfc2af0057e1c944b185c0ad",
+  "files": {
+   "eval/results/retrieval-v3/20261221T1552Z/pools.jsonl.gz": "e521d57eff892bb34a82cd7d225241cde60282c9845048395997a3343a76409f",
+   "eval/results/retrieval-v3/20261221T1552Z/rerank.jsonl.gz": "027ad211bdf482ef2873231c9fb2a5c2ae28ea288a6b046169c1b0691cfb467d",
+   "eval/rag/datasets/rag-diverse-v1.jsonl": "cda961ccbd3f0fe8f3989d640eaf1e5661b50c07698c1f08253bb9dc0bbf5d3a",
+   "eval/results/retrieval/20261209T091937Z/analysis.json": "f6b1a12f4f286e02eb94f08be9345d0a536d3410bf672552ac5724f0af6bd2f3",
+   "eval/results/retrieval-v3/20261221T1552Z/collection_manifest.json": "10a022f9d5a5da8996721b2405713046f46a8f0fe142419969db13f06bb75489"
+  }
+ },
+ "frozen": {
+  "checks": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md | OK: 20 prompt files, 6 dataset files, judge ids match eval/FROZEN-v3.md | OK: 20 prompt files, 3 dataset files, judge ids match eval/FROZEN-v3-nuggets.md",
+  "files": [
+   "eval/FROZEN.md",
+   "eval/FROZEN-v3.md",
+   "eval/FROZEN-v3-nuggets.md"
+  ]
+ },
+ "seeds": {
+  "bootstrap_and_permutation": 20261207
+ },
+ "resamples": 10000,
+ "inputs": {
+  "run_b_items": {
+   "path": "eval/results/retrieval/20261209T091937Z/items",
+   "files": 726,
+   "sha256_of_name_and_sha256_lines": "fa61533c517cbcf4d01052bf2580078680d91c29e1565c84e914f444cf8a9686"
+  },
+  "collection_dataset_sha256": "45dfe564580d57391d39fc5d7c483296b2adcde1c358cf41b2a2f18cfce02d50",
+  "collection_reel_map_sha256": "c1e46c3500b380dc2db1349beb009b40cf1e1ca35255171a88a4a8ab22977ee5",
+  "side_indexer": "image velora-reel-indexing-ablation:faeb8799 = live image 67679ba0 with dist/apps/reel-indexing-service/main.js built from this branch; removed after the run"
+ },
+ "outputs": {
+  "by_reference_tier.csv": "68a1539c057eb610c48a04463a23bd23da290fe1f32c453647764974462ed4c9",
+  "collection_manifest.json": "10a022f9d5a5da8996721b2405713046f46a8f0fe142419969db13f06bb75489",
+  "comparisons.csv": "978d4c13e254424bdcd7cb9284b8d52bdd94061d938ee8fe4109c7086f30301e",
+  "old_vs_new.csv": "16a7e0a6d3b00bd89385a8fe738f5a4e64774a84809d26552c92f3f6be267edb",
+  "per_video_full.csv": "9e7def0cb852bb476a4b2646d07e4474a3cacc2c16968a0f5a3aba040dac76c6",
+  "pools.jsonl.gz": "e521d57eff892bb34a82cd7d225241cde60282c9845048395997a3343a76409f",
+  "rerank.jsonl.gz": "027ad211bdf482ef2873231c9fb2a5c2ae28ea288a6b046169c1b0691cfb467d",
+  "sensitivity_without_detail.csv": "281b1249f311003c6c40b3fbd31930ad4fdacd3cfb95c44336d00824cb958104",
+  "summary.json": "999f227bc670ff1aa61801bfa2832217626f2511e596965737e1f1efd2bd8479",
+  "table.csv": "b0089639478bfaae38867417178cdf14bd65d384dc4df07518677d818cac1ede"
+ },
+ "counts": {
+  "pools": 1038,
+  "questions": 346,
+  "videos_pooled": 53
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20261218
+ },
+ "cohorts": {
+  "new": {
+   "questions": 244,
+   "videos": 42
+  },
+  "old9": {
+   "questions": 102,
+   "videos": 9
+  },
+  "old_heldout": {
+   "questions": 102,
+   "videos": 11
+  },
+  "pooled": {
+   "questions": 346,
+   "videos": 53
+  }
+ },
+ "configs": [
+  "full",
+  "vector_only",
+  "keyword_only",
+  "no_tag_branch",
+  "no_keyword_branch",
+  "no_reranker",
+  "no_section_summaries",
+  "rrf_k10",
+  "rrf_k100",
+  "convex_tuned"
+ ],
+ "convex_weights": {
+  "keyword": 0.3,
+  "tag": 0.0,
+  "vector": 0.7
+ },
+ "embedding": [
+  "{\"model\": \"BAAI/bge-m3\", \"version\": \"bge-m3-tei-v1\"}"
+ ],
+ "headline_full": {
+  "new": {
+   "questions": 244,
+   "recall5_reel_per_question": [
+    0.8688524590163934,
+    0.8223095580309019,
+    0.9138802706339713
+   ],
+   "recall5_reel_video_mean": [
+    0.8624999999999999,
+    0.8095690359477125,
+    0.9096317693744165
+   ],
+   "videos": 42,
+   "videos_5plus": 34
+  },
+  "old_heldout": {
+   "questions": 102,
+   "recall5_reel_per_question": [
+    0.8235294117647058,
+    0.7604166666666666,
+    0.8800085470085469
+   ],
+   "recall5_reel_video_mean": [
+    0.8048340548340548,
+    0.7404761904761905,
+    0.8676767676767677
+   ],
+   "videos": 11,
+   "videos_5plus": 11
+  },
+  "pooled": {
+   "questions": 346,
+   "recall5_reel_per_question": [
+    0.8554913294797688,
+    0.8181818181818182,
+    0.8915687751004016
+   ],
+   "recall5_reel_video_mean": [
+    0.8484038800705468,
+    0.8070996472663139,
+    0.8881574074074073
+   ],
+   "videos": 53,
+   "videos_5plus": 45
+  }
+ },
+ "identical_by_construction": [
+  "no_section_summaries"
+ ],
+ "index_versions": [
+  "reel-index-v2"
+ ],
+ "mde_paired_mrr_reranker_pooled_reel": {
+  "k": 45,
+  "observed": 0.0352,
+  "prereg_sd_0.1144": 0.0489,
+  "sd": 0.0825
+ },
+ "sensitivity_without_detail": {
+  "descriptive_only": true,
+  "questions": 124,
+  "videos_with_5plus_rows": 7,
+  "videos_with_rows": 48
+ },
+ "sign_flips": 10000,
+ "spot_check": [
+  "strict (wrong): 3/60 = 0.050, Wilson 95% [0.017, 0.137]",
+  "any (wrong or fixable): 9/60 = 0.150, Wilson 95% [0.081, 0.261]"
+ ],
+ "uninformative": {
+  "no_tag_branch": "ranks every pool exactly like full"
+ }
+}

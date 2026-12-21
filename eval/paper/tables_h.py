@@ -182,3 +182,104 @@ def t17b_model_tests(reg, runs) -> Table:
             for r in con.where(population=pop, scope=scope):
                 t.add_row(f"{pop}.{scope}.{r.raw('contrast')}.{r.raw('metric')}", [Lab(plabel), Lab(scope), Lab(r.raw("contrast")), Lab(r.raw("metric")), _dci(r), r.n("p_flip", 4), r.n("p_holm", 4), r.n("mde", 3)])
     return t
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ T18: generation ablation on the new answer cases
+GEN_CFG = [("full", "full"), ("naive_rag", "naive RAG"), ("transcript_only", "transcript only (no frame evidence)"), ("no_sufficiency_check", "no sufficiency check"), ("no_verifier", "no verifier")]
+GEN_POP = [("primary", "primary: old 68 + all 174 new content cases"), ("new_only", "new only: 174 content cases"), ("sens1", "sensitivity 1: 101 cases the owner did not flag"), ("sens2", "sensitivity 2: 156 cases without the 18 no-speech cases")]
+
+
+def _sig(cmp_, pop, metric, cfg) -> bool:
+    if cfg == "full":
+        return False
+    r = cmp_.where(population=pop, metric=metric, config=cfg)
+    return bool(r) and r[0].raw("significant") == "True"
+
+
+def t18a_generation(reg, runs) -> Table:
+    run = runs["gen_v3"]
+    tab, cmp_ = run.csv("table.csv"), run.csv("comparisons.csv")
+    cols = ["Configuration", "Cases (videos)", "Combined [95% CI]", "Nugget recall [95% CI]", "Claim faithfulness, answered [95% CI]", "False abstention [95% CI]", "Pass at 0.7 [95% CI]"]
+    note = (r"Fixture replay of the production answer workflow with Judge v2.4 (claude-haiku-4-5-20251001, temperature 0) and the frozen nuggets of the 174 new content cases. New cases: three replays, the value of a case is the mean over the replays; "
+            r"old cases (primary set only): the single Goal 4b run. The 60 unanswerable new cases are in no content set (T18B). Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). "
+            r"\textbf{Bold}: video-level sign-flip test against full, Holm over the four comparisons within the population and metric, $p<0.05$ and the interval of the difference excludes 0 (T18C). "
+            r"A refusal on an answerable question counts 0 on combined. Source: generation-v3 \texttt{table.csv}, \texttt{comparisons.csv}.")
+    t = Table("T18A", "Generation ablation on the Goal 13A answer cases: combined score, nugget recall, faithfulness, false abstention and pass rate.", cols, "lcccccc", reg, note, wide=True)
+    for pop, plabel in GEN_POP:
+        t.span(plabel)
+        for cfg, label in GEN_CFG:
+            r = tab.one(population=pop, config=cfg)
+            cases = CI(r.n("cases", 0), r.n("videos", 0), r.n("videos", 0), digits=0, ci_digits=0) if False else None
+            t.add_row(f"{pop}.{cfg}", [Lab(label), r.n("cases", 0), r.ci("combined", "combined_lo", "combined_hi", bold=_sig(cmp_, pop, "combined", cfg), rate=False),
+                                       r.ci("nugget_recall", "nugget_recall_lo", "nugget_recall_hi", bold=_sig(cmp_, pop, "nugget_recall", cfg), rate=False),
+                                       r.ci("faithfulness_answered", "faithfulness_answered_lo", "faithfulness_answered_hi", bold=_sig(cmp_, pop, "faithfulness", cfg), rate=False),
+                                       r.ci("false_abstention", "false_abstention_lo", "false_abstention_hi", bold=_sig(cmp_, pop, "false_abstention", cfg), rate=False),
+                                       r.ci("pass_rate", "pass_rate_lo", "pass_rate_hi", bold=_sig(cmp_, pop, "pass", cfg), rate=False)])
+    return t
+
+
+def t18b_decline(reg, runs) -> Table:
+    run = runs["gen_v3"]
+    tab, cmp_ = run.csv("table.csv"), run.csv("comparisons.csv")
+    cols = ["Configuration", "Unanswerable cases (videos)", "Declined, video-level bootstrap [95% CI]", "Declined, Wilson [95% CI]"]
+    note = (r"Target T3 part three: unanswerable questions declined $\geq 95\%$. New set: the 60 ABSTENTION cases of Goal 13A (30 asking for audio the video does not contain, 30 asking about a time after the video ends), three replays averaged per case; "
+            r"primary set: with the 24 ABSTENTION cases of Goal 4b. Declined = the answer abstains by the rule of \texttt{score.cjs} (sufficiency step recommends refusing, or no usable context). Wilson interval on the case counts, rounded from the replay mean; replays are not independent, so it is optimistic. "
+            r"The pre-registered limit stands: with fewer than about 75 unanswerable questions a Wilson lower bound of 0.95 cannot be reached. \textbf{Bold}: differs from full, Holm over four comparisons. Source: generation-v3 \texttt{table.csv}.")
+    t = Table("T18B", "Declining unanswerable questions (ABSTENTION cases) by configuration.", cols, "lccc", reg, note, wide=False)
+    for pop, plabel in (("new_only", "new only (60 cases)"), ("primary", "primary (24 old + 60 new cases)")):
+        t.span(plabel)
+        for cfg, label in GEN_CFG:
+            r = tab.one(population=pop, config=cfg)
+            t.add_row(f"{pop}.{cfg}", [Lab(label), r.n("decline_cases", 0), r.ci("decline_rate", "decline_lo", "decline_hi", bold=_sig(cmp_, pop, "decline", cfg), rate=False), r.ci("decline_rate", "decline_wilson_lo", "decline_wilson_hi", rate=False)])
+    return t
+
+
+def t18c_differences(reg, runs) -> Table:
+    run = runs["gen_v3"]
+    cmp_ = run.csv("comparisons.csv")
+    cols = ["Population", "Configuration minus full", "Metric", "Difference [95% CI]", "Holm p", "Videos worse / better / tied"]
+    note = (r"Paired by case, configuration minus full, video-level percentile bootstrap (2,000 resamples, seed 20261218); p from the sign-flip test over whole videos (10,000 flips), Holm over the four comparisons within a population and metric. "
+            r"Bold: Holm $p<0.05$ and the interval excludes 0. The last column counts videos in which the configuration scores lower, higher or equal. Source: generation-v3 \texttt{comparisons.csv}.")
+    t = Table("T18C", "Generation ablation: paired differences from full, video-level tests (Holm).", cols, "lllccc", reg, note, wide=True)
+    for pop, plabel in GEN_POP:
+        t.span(plabel)
+        for metric, mlabel in (("combined", "combined"), ("nugget_recall", "nugget recall"), ("faithfulness", "faithfulness"), ("false_abstention", "false abstention")):
+            for cfg, label in GEN_CFG[1:]:
+                r = cmp_.where(population=pop, metric=metric, config=cfg)
+                if not r:
+                    continue
+                r = r[0]
+                bold = r.raw("significant") == "True"
+                t.add_row(f"{pop}.{metric}.{cfg}", [Lab(plabel.split(":")[0]), Lab(label), Lab(mlabel), CI(r.n("diff_vs_full", 3), r.n("ci_lo", 3), r.n("ci_hi", 3), bold, 3, 3), r.n("p_holm", 4),
+                                                    Lab(f"{r.raw('videos_config_worse')} / {r.raw('videos_config_better')} / {r.raw('videos_tied')}")])
+    return t
+
+
+def t18d_replays(reg, runs) -> Table:
+    run = runs["gen_v3"]
+    rep, ovn = run.csv("replays.csv"), run.csv("old_vs_new.csv")
+    cols = ["Replay", "Configuration", "Combined [95% CI]", "Difference from full [95% CI]"]
+    note = (r"The 174 new content cases, one replay at a time: the same frozen fixtures, the same models, the same judge; differences between replays are model and judge noise. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218); "
+            r"\textbf{bold}: the difference interval excludes 0. Source: generation-v3 \texttt{replays.csv}.")
+    t = Table("T18D", "Generation ablation, replay by replay (new content cases): the verifier question.", cols, "llcc", reg, note, wide=False)
+    for rp in ("1", "2", "3"):
+        t.span(f"replay {rp}")
+        for cfg, label in GEN_CFG:
+            r = rep.one(replay=rp, config=cfg)
+            d = r.ci("diff_vs_full", "diff_lo", "diff_hi", rate=False, bold=r.raw("diff_excludes_zero") == "True") if cfg != "full" else NA("reference", "replays.csv")
+            t.add_row(f"{rp}.{cfg}", [Lab(f"replay {rp}"), Lab(label), r.ci("combined", "combined_lo", "combined_hi", rate=False), d])
+    return t
+
+
+def t18e_old_new(reg, runs) -> Table:
+    run = runs["gen_v3"]
+    ovn = run.csv("old_vs_new.csv")
+    cols = ["Configuration", "Metric", "New (video means)", "Old 68 (video means)", "New minus old", "Permutation p"]
+    note = (r"Unpaired difference of per-video means, new content cases (three replays averaged) minus the 68 old content cases of Goal 4b, with a two-sample permutation test over video means (10,000 permutations, seed 20261218). "
+            r"The two sets differ in video selection, languages, question types and reference tier, so this is a description of what changed, not a test of the system. Source: generation-v3 \texttt{old\_vs\_new.csv}.")
+    t = Table("T18E", "Generation ablation: the new content cases against the old 68.", cols, "llccc c".replace(" ", ""), reg, note, wide=False)
+    for cfg, label in GEN_CFG:
+        for m in ("combined", "faithfulness", "nugget_recall"):
+            r = ovn.one(config=cfg, metric=m)
+            t.add_row(f"{cfg}.{m}", [Lab(label), Lab(m.replace("_", " ")), r.n("new_mean", 3), r.n("old_mean", 3), r.n("diff_new_minus_old", 3), r.n("p_permutation", 4)])
+    return t

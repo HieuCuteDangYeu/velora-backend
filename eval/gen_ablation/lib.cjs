@@ -54,12 +54,31 @@ const SECRET = /(TOKEN|KEY|SECRET|PASSWORD)/;
 const ROLE_MODELS = ['AI_ROUTER_MODEL', 'AI_RETRIEVAL_PLANNER_MODEL', 'AI_RETRIEVAL_TOOL_MODEL', 'AI_CONTEXT_SUFFICIENCY_MODEL', 'AI_ANSWER_MODEL', 'AI_ANSWER_REVISION_MODEL',
   'AI_VERIFIER_MODEL', 'AI_VERIFIER_ESCALATION_MODEL', 'AI_CITATION_ATTRIBUTION_MODEL', 'AI_CONVERSATION_SUMMARY_MODEL', 'AI_MEMORY_EXTRACTION_MODEL', 'AI_ROUTER_FALLBACK_MODEL', 'AI_VISION_MODEL', 'AI_EMBEDDING_MODEL', 'AI_RERANKER_MODEL'];
 
+/** Per-run settings that replace the production copy for this worker process only (never written back anywhere). Names must be non-secret AI_/RAG_/OLLAMA_/SCOPE_/DRAFT_ settings. */
+function applyOverrides(env, overrides) {
+  for (const [k, v] of Object.entries(overrides ?? {})) {
+    if (!ALLOW.test(k) || DENY.test(k) || SECRET.test(k) || /^OLLAMA_BASE_URL$/.test(k)) throw new Error(`env override ${k} is not allowed`);
+    env[k] = String(v);
+  }
+  return env;
+}
+
+/** The answer types of the content cases the claims judge and the nuggets cover, and the abstention cases (the answer-model comparison covers both). */
+const CONTENT_TYPES = ['SEMANTIC_FACTS', 'SCENE_DESCRIPTION', 'MULTIMODAL_FACTS', 'MULTI_SOURCE_FACTS', 'QUOTE'];
+const TYPE_SETS = { content: CONTENT_TYPES, abstention: ['ABSTENTION'], 'answer-models': [...CONTENT_TYPES, 'ABSTENTION'] };
+/** `spec` is a comma list of set names (content, abstention, answer-models) or answer types. */
+function selectCases(cases, spec) {
+  if (!spec) return cases;
+  const wanted = new Set(String(spec).split(',').flatMap((t) => TYPE_SETS[t.trim()] ?? [t.trim()]));
+  return cases.filter((c) => wanted.has(c.answerType));
+}
+
 /**
  * The worker's environment: the production AI settings from `envFile` (a copy of the homelab .env; never logged), the local
  * Ollama host that production's own gemma4 reaches, the hosted-model credentials, and the replay switches. Returns the
  * environment and a manifest-safe description (names and model ids, no secret values).
  */
-function buildWorkerEnv({ envFile, langfuse }) {
+function buildWorkerEnv({ envFile, langfuse, overrides = {} }) {
   const prod = parseEnvFile(envFile);
   const env = { PATH: process.env.PATH, HOME: process.env.HOME, NODE_ENV: 'production', NODE_PATH: path.join(REPO_ROOT, 'node_modules') };
   for (const [k, v] of Object.entries(prod)) if (ALLOW.test(k) && !DENY.test(k) && !/^OLLAMA_BASE_URL$/.test(k)) env[k] = v;
@@ -74,6 +93,7 @@ function buildWorkerEnv({ envFile, langfuse }) {
     LANGFUSE_RELEASE: `gen-ablation-${git(['rev-parse', '--short', 'HEAD'])}`,
     RELEASE_SHA: git(['rev-parse', 'HEAD']),
   });
+  applyOverrides(env, overrides);
   if (langfuse) Object.assign(env, { LANGFUSE_BASE_URL: langfuse.baseUrl, LANGFUSE_PUBLIC_KEY: langfuse.publicKey, LANGFUSE_SECRET_KEY: langfuse.secretKey });
   const models = Object.fromEntries(ROLE_MODELS.filter((k) => env[k]).map((k) => [k, env[k]]));
   const hosted = env.AI_CLOUDFLARE_LLM_ENABLED === 'true' ? { model: env.AI_CLOUDFLARE_LLM_MODEL, roles: env.AI_CLOUDFLARE_LLM_ROLES, jsonSchema: env.AI_CLOUDFLARE_LLM_JSON_SCHEMA } : null;
@@ -85,14 +105,22 @@ function buildWorkerEnv({ envFile, langfuse }) {
 
 /** One worker process; requests are sent one at a time. A timeout kills it, and the next request starts a new one. */
 class WorkerClient {
-  constructor({ env, logFile }) { this.env = env; this.logFile = logFile; this.child = null; this.pending = null; }
+  constructor({ env, logFile }) { this.env = env; this.logFile = logFile; this.child = null; this.pending = null; this.hosted = []; this.fallbacks = []; }
+  /** Hosted-model calls and fallbacks to the local model seen since the last request started (counted from the worker's own output). */
+  noteLine(line) {
+    if (line.startsWith('__CFUSAGE__')) { try { this.hosted.push(JSON.parse(line.slice(11))); } catch { /* ignore a torn line */ } return true; }
+    const m = /Cloudflare failed for ([A-Z_]+); falling back to Ollama/.exec(line);
+    if (m) this.fallbacks.push(m[1]);
+    return false;
+  }
   async start() {
     const log = fs.createWriteStream(this.logFile, { flags: 'a', mode: 0o600 });
     this.child = cp.spawn(process.execPath, [WORKER], { env: this.env, cwd: REPO_ROOT, stdio: ['pipe', 'pipe', 'pipe'] });
-    this.child.stderr.on('data', (d) => log.write(d));
+    this.child.stderr.on('data', (d) => { log.write(d); for (const l of String(d).split('\n')) this.noteLine(l); });
     let ready; let fail;
     const up = new Promise((res, rej) => { ready = res; fail = rej; });
     readline.createInterface({ input: this.child.stdout }).on('line', (line) => {
+      if (this.noteLine(line)) return;
       if (line.startsWith('__READY__')) ready();
       else if (line.startsWith('__BOOT_FAILURE__')) { this.bootFailure = line.slice(16); fail(Object.assign(new Error(`worker boot failure: ${line.slice(16)}`), { fatal: true })); }
       else if (line.startsWith('__RESULT__') && this.pending) { const p = this.pending; this.pending = null; p.resolve(JSON.parse(line.slice(10))); } else if (!line.startsWith('__USAGE__')) log.write(`${line}\n`);
@@ -102,9 +130,10 @@ class WorkerClient {
   }
   async request(payload, timeoutMs) {
     if (!this.child) await this.start();
+    this.hosted = []; this.fallbacks = [];
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { this.pending = null; this.kill(); reject(Object.assign(new Error(`no result after ${timeoutMs} ms`), { timeout: true })); }, timeoutMs);
-      this.pending = { resolve: (v) => { clearTimeout(timer); resolve(v); }, reject: (e) => { clearTimeout(timer); reject(e); } };
+      this.pending = { resolve: (v) => { clearTimeout(timer); setTimeout(() => resolve({ ...v, hostedCalls: this.hosted, hostedFallbacks: this.fallbacks }), 150); }, reject: (e) => { clearTimeout(timer); reject(e); } };
       this.child.stdin.write(`${JSON.stringify(payload)}\n`);
     });
   }
@@ -120,4 +149,4 @@ function loadHeldOut() {
 }
 
 const uuid = () => crypto.randomUUID();
-module.exports = { BUILD_DIR, COMPILED_BASE, DATASET_DIR, assertCleanAndFrozen, ensureBuild, buildWorkerEnv, WorkerClient, loadHeldOut, parseEnvFile, git, uuid };
+module.exports = { applyOverrides, selectCases, TYPE_SETS, BUILD_DIR, COMPILED_BASE, DATASET_DIR, assertCleanAndFrozen, ensureBuild, buildWorkerEnv, WorkerClient, loadHeldOut, parseEnvFile, git, uuid };

@@ -75,3 +75,69 @@ Tables that change: T1 and T3 (bold now marks video-level significance), T4B (B-
 **Conclusion.** "Four results survive the video-level tests, and human correction where it applies: the sufficiency check and frame evidence help answer quality, RRF k=10 helps retrieval in the four-reel scope, and the fixes let long videos index. Two earlier claims do not: the reranker's effect is consistent in direction but not significant with videos as the unit, and the verifier's combined-score gain is not confirmed after human correction."
 
 Intervals are 95%; "Holm p" is the video-level sign-flip p unless it says question level; differences are configuration minus full unless the sentence says a drop.
+
+## HLS experiments (Goal 11): what to add
+
+Source run `hls/20261216T1745Z` (manifest, session logs, analysis tables and the Android validation; tables T9 to T11W and the figure `fig_seek_vs_segment` in `out/`). Every number below is in `numbers.json` under `U.hls.*`.
+
+### Section 3.1 (system description): add
+
+"Every reel is encoded to an H.264 ladder of up to three renditions (360p, 540p and 720p at 750, 1400 and 2400 kbps, AAC audio), a rendition being produced only if the source is at least that large, and packaged as MPEG-TS HLS with a forced keyframe at every segment boundary: 2 s segments for videos up to 180 s (the short lane) and 4 s segments above that (the long lane). The master playlist lists the highest rendition first. The mobile client opens a citation with an exact-time seek to the cited start (ExoPlayer `seekTo` on Android, AVPlayer with zero tolerance on iOS), not a jump to a segment boundary."
+
+### New subsection: RQ5, how long should a segment be and what does adaptive bitrate buy?
+
+**Citation seeking (T9).** "Opening a citation takes a median of 0.98 s in the short lane and 2.81 s in the long lane at 3 Mbps when the player starts on the lowest rendition (1.73 s and 3.98 s when it starts on the highest, as hls.js and AVPlayer do by default); the 95th percentiles are 2.24 and 4.38 s. The first frame shown is within 260 ms of the cited moment on every constant network (hls.js proxy, 100 citations mapped onto 30 videos)."
+
+**Segment length on the proxy (T10, T10B, figure).** "On the hls.js proxy, shortening the segment from 4 s to 2 s reduced the time to the cited frame by 1.17 s on average at 3 Mbps when the player starts low (95% CI 0.95 to 1.40 s; video-level sign-flip test, Holm p 0.0008), and by 1.77 s with the default start; from 2 s to 1 s the gains were 0.55 and 0.86 s. A client that seeked to the start of the segment instead of the exact time would have shown a frame a median of 0.61 s early at 2 s segments and 1.33 s early at 4 s."
+
+**Cost of shorter segments (T10C).** "Halving the segment length doubles the objects per minute of video (72 at 2 s, 142 at 1 s) and adds 3.2% to the encoded size from 4 s to 2 s, with no measurable change in packaging time (about 57 CPU seconds and 12 s of wall time per minute of video at every length, six videos packaged one at a time on an idle machine)."
+
+**Validation on a real player (T11V, T11W).** "On an Android emulator, ExoPlayer (Media3 1.8.0) showed the cited frame 1.9, 2.2, 2.6 and 3.2 s after the tap at 1, 2, 4 and 6 s segments (3 Mbps, 100 ms; 20 citations on 18 videos, two repetitions). The hls.js proxy started on the highest rendition was 1.39 times slower overall and the more so for long segments; started on the lowest rendition it was 0.89 times ExoPlayer's time. On ExoPlayer, 2 s segments were faster than 4 s by 0.51 s (95% CI 0.27 to 0.74; Holm p 0.006), but 1 s segments were not faster than 2 s (+0.17 s, CI -0.39 to +1.01). The proxy therefore reproduces the direction of the segment effect but over-states its size."
+
+**Adaptive bitrate (T11, T11B, T11C).** "On the three-rung ladder (931, 1,663 and 2,781 kbps advertised), adaptive bitrate selection removed the stalls of a fixed top rung on a sustained 1.5 Mbps link (4.8 stalls and 31% rebuffering per 60 s in the long lane against none; over the 20 HD videos 5.2 fewer stalls, Holm p 0.0006) by playing the lowest rung (1069 kbps against 931 for the fixed lowest), averaged 1742 kbps at 3 Mbps (mostly the middle rung), and on a 20 s dip with a 12 s buffer lowered the mean bitrate by 18% to avoid 0.15 stalls per minute. Started on the top rung, as hls.js does by default, it also doubled the time to the first frame on slow links compared with starting on the lowest."
+
+### Limitations: add
+
+"The segment-length and adaptive-bitrate results come from hls.js in headless Chrome with network shaped by DevTools throttling, on synthetic constant and step traces, with the origin on the same machine (no CDN, no TLS, no loss or jitter). The proxy was validated against ExoPlayer on one Android emulator at one network profile (3 Mbps, 100 ms) on 20 citations; it reproduced the direction of the segment-length effect but over-stated its size, and iOS (AVPlayer) was not measured. The 100 citations are the start times of saved answers mapped onto 30 freshness videos of the matching lane, 19 of the 50 short-lane citations start at 0 s, long videos were cut to their first 10 minutes, and the unit of every test is the video (10 short lane, 20 long lane)."
+
+### Tables and figure to add
+
+T9 (citation seeking by lane and network profile), T10 and T10B (segment length: medians and paired tests), T10C (cost of shorter segments), T11, T11B and T11C (adaptive bitrate: 30 s buffer, 12 s buffer, paired tests), T11V and T11W (validation on ExoPlayer) and the figure `fig_seek_vs_segment` (time to the cited frame against segment length, one line per network profile).
+
+## Model choices (Goal 12): what to add
+
+Source runs `models/20261217T0030Z` (audit of the development comparisons), `models/20261217T0430Z-answers` (answer models in the fixture replay) and `models/20261217T0130Z-retrieval` (embedding and reranker models); tables T12, T12B, T12C, T12D, T13, T13B and T13C in `out/`. Every number below is in `numbers.json` under `U.models.*`. The full audit, with the reason for every verdict, is `eval/models/MODELS.md`.
+
+### Corrections to the report and the paper
+
+1. **Local model concurrency.** The report (chapters 1, 3, 6a, 7 and the full evaluation chapter) says the local model serves one request at a time. In production `OLLAMA_NUM_PARALLEL=2` (live container, server log, `scripts/deploy/model-host-ollama`, `docs/model-host.md`; in place since 2026-11-26), so the model serves two requests at once. Replace "one request at a time" by "two requests at once"; the "roughly 15 chat turns a minute" figure was derived under the single-slot assumption and has to be re-derived or dropped. The same sentence in a comment in `in-process-chat-admission.adapter.ts` is stale.
+
+2. **Which model drafts answers.** In production, and in the generation ablation (4b), the ANSWER role runs on Cloudflare Workers AI (Llama 3.3 70B, fp8), not on the local Gemma; the local Gemma 4 E2B runs the router, planner, sufficiency check, verifier and citation steps. The per-case fingerprint that confirms it for 4b is in `models/20261217T0430Z-answers/step0_4b_answer_model.csv`.
+
+3. **Table 3.7 (model choices).** Of the five model choices only some were measured: the embedding model (BGE-M3) and the reranker (mMARCO MiniLM) were desk choices until the comparison in T13; the transcription host (Groq against Cloudflare) was measured in Goal 5c, the choice of Whisper over a local tiny or base model was not; the vision model was measured on development data with Haiku as judge; the answer model had only development comparisons (T12D). Mark each cell "measured" or "desk" and cite T12 and T13.
+
+### Answer models (T12, T12B, T12C)
+
+**Answer model (T12, T12B).** "We replayed the production answer workflow on 68 held-out content questions and 24 questions that have no answer in the video, changing only the model that drafts the answer. Llama 3.3 70B, the production model, scored 0.858 combined and 0.759 nugget recall. Llama 4 Scout was indistinguishable from it (combined +0.004 [-0.022, +0.026], Holm p 0.75) at 1.27 dollars per 1,000 drafted answers against 2.19. gpt-oss-120b (reasoning effort low) had higher nugget recall (+0.110 [+0.074, +0.148], Holm p below 0.001) and a combined score +0.042 [+0.007, +0.071] above the 70B (Holm p 0.08) at 2.19 dollars per 1,000. With the sufficiency check on, all four models refused every one of the 24 unanswerable questions (24 of 24)."
+
+**Sufficiency check (T12C).** "Switching the sufficiency check off lowered the combined score of Llama 3.3 70B by 0.157 (Holm p 0.001), as in the generation ablation, because 12 content questions (all the multimodal ones) ended in the workflow's fixed fallback reply after its drafts failed the evidence contract; Scout (1 such question), gpt-oss-120b (0) and Gemma (3) did not lose quality (Scout -0.002 [-0.048, +0.042], gpt-oss-120b +0.016 [-0.035, +0.065], Gemma -0.045 [-0.095, +0.003]). In every model the check is what produces the refusals: without it abstention recall fell by 1.00, from all 24 to none."
+
+**Local Gemma 4 E2B as the answer model (T12, T12B).** "Drafting the answer on the local Gemma 4 E2B, which is free to call, was not worse than the 70B in this replay: combined 0.883 against 0.858 (difference +0.025 [-0.000, +0.049], Holm p 0.13), faithfulness 0.959 against 0.971 (-0.012 [-0.053, +0.021]), the same refusals, and a median case latency of 11.7 s against 15.5 s. Its nugget recall was higher (+0.062 [+0.035, +0.090], Holm p 0.001), but its answers are longer (median 422 against 296 characters) and nugget recall rewards length. The replay holds retrieval fixed and uses the generation ablation's held-out questions (25 videos); it does not cover the long-range chapter and range questions on which the development runs found the larger models ahead (T12D), so it does not show that the local model suffices there."
+
+### Embedding and reranker models (T13, T13B, T13C)
+
+**Embedding model (T13, T13B).** "On the retrieval protocol with only the embedding model changed (side indexes over the 4,625 chunks of the 315 indexed reels, dense ranking), multilingual-e5-large did not beat BGE-M3, the production model: MRR -0.018 [-0.064, +0.026] within one reel and -0.036 [-0.083, +0.010] over the whole library, Recall@5 -0.074 [-0.128, -0.025] over the whole library (Holm p 0.070); no embedding contrast is significant after Holm correction."
+
+**Reranker (T13, T13B, T13C).** "Re-ranking the top 12 BGE-M3 candidates with the production reranker (mMARCO MiniLM) did not improve ranking over the dense order: the MRR difference was +0.022 [-0.010, +0.053] within a reel, +0.010 [-0.023, +0.043] in mixed scope and -0.002 [-0.038, +0.028] over the whole library, none significant. bge-reranker-v2-m3 raised MRR by +0.090 [+0.062, +0.118], +0.090 [+0.060, +0.119] and +0.095 [+0.067, +0.123] (Holm p at most 0.002), at a median 7.8 s for the 12 passages of one question on four CPU cores of a laptop, against 0.43 s for mMARCO."
+
+### The development comparisons (T12D)
+
+**One sentence for the text.** "Earlier in the project the answer model was compared by hand-run experiments in November 2026 (a hosted gateway, Llama 4 Scout, Llama 3.3 70B and gpt-oss-120b against the local Gemma); each arm was run once, at a different time and on a different build, scored by a different judge on questions on which the local model's prompts had been tuned, so we treat them as development history and base the model choice on the replay in Table T12, which changes only the model."
+
+Recomputed with video-level statistics (T12D) the gateway's claimed gain disappears against contemporaneous local runs (-0.031, p 0.56), and the Scout, gpt-oss and router results are kept as history because their arms were not concurrent and the router has no per-row data.
+
+### Limitations to state
+
+- Answer models: one replay per arm and configuration (the 70B repeat of 4b and the 9B runs show the run-to-run spread); the replay holds retrieval fixed, so it measures drafting, not search. Latency figures compare hosted calls made at different times and, for part of the run, while a CPU job ran on the same machine.
+- gpt-oss-120b was run at reasoning effort low only; Scout and the 70B use the production JSON-schema setting. The prices are the host's list prices on 2026-12-17 and exclude the free daily allocation.
+- Retrieval models: dense ranking only (the keyword branch never fired on these questions, so it is left out, which differs from run b's fused ranking); the models ran on a laptop CPU, so latency ratios, not absolute times, carry over to the homelab; the 242 questions come from 22 videos, so differences below the MDE in T13B are not detectable.

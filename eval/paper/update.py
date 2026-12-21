@@ -9,6 +9,8 @@ import hashlib
 from pathlib import Path
 
 import paperlib as P
+import update_e
+import update_f
 from paperlib import BuildError, Num, derived
 
 BASELINE = Path(__file__).resolve().parent / "baseline" / "goal8-FINDINGS.md"
@@ -271,4 +273,6 @@ def build_update(reg: P.Registry, runs: dict, docs: dict) -> str:
     for k, v in sent.items():
         L.append(f"**{k}.** \"{v}\"\n")
     L.append("Intervals are 95%; \"Holm p\" is the video-level sign-flip p unless it says question level; differences are configuration minus full unless the sentence says a drop.\n")
+    L.append(update_e.build_hls_update(reg, runs))
+    L.append(update_f.build_models_update(reg, runs))
     return "\n".join(L)

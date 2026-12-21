@@ -86,6 +86,27 @@ global.fetch = async (input, init) => {
         );
     } catch {}
   }
+  // Hosted answer models (Cloudflare Workers AI chat, direct or through AI Gateway): one line per call with the token counts and
+  // the neurons the response reports, so an evaluation can price the run and see calls that failed. No prompt or answer text.
+  if (url && init?.body && /\/chat\/completions(\?|$)/.test(url) && /cloudflare\.com$/.test(new URL(url).hostname)) {
+    try {
+      const body = JSON.parse(init.body);
+      const payload = response.ok ? await response.clone().json() : null;
+      console.log(
+        '__CFUSAGE__' +
+          JSON.stringify({
+            caseId: activeCaseId,
+            model: body.model,
+            status: response.status,
+            promptTokens: payload?.usage?.prompt_tokens ?? null,
+            completionTokens: payload?.usage?.completion_tokens ?? null,
+            neurons: payload?.usage?.neurons ?? null,
+            finishReason: payload?.choices?.[0]?.finish_reason ?? null,
+            emptyContent: payload ? !String(payload.choices?.[0]?.message?.content ?? '').trim() : null,
+          }),
+      );
+    } catch {}
+  }
   return response;
 };
 const proxy = (name) =>

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\caption{Segment length trade-off: seek offset and time to the cited frame at 1, 2, 4 and 6 s segments.}
+\label{tab:t10}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Segment length} & \textbf{Offset if the client seeks to the segment start: median (s)} & \textbf{p95 (s)} & \textbf{Time to cited frame, 1.5 Mbps, 150 ms (s)} & \textbf{Time to cited frame, 3 Mbps, 100 ms (s)} & \textbf{Time to cited frame, 8 Mbps, 50 ms (s)} & \textbf{Time to cited frame, 8, 1.5, 8 Mbps (s)} \\
+\midrule
+\multicolumn{7}{l}{\textit{hls.js default start (first rendition listed: the highest)}} \\
+1 s & 0.38 & 0.90 & 1.74 [1.49, 2.12] & 1.02 [0.86, 1.32] & 0.48 [0.31, 0.57] & 0.72 [0.06, 1.24] \\
+2 s & 0.61 & 1.82 & 3.06 [2.73, 3.97] & 1.92 [1.49, 2.28] & 0.74 [0.54, 1.09] & 0.67 [0.08, 1.62] \\
+4 s & 1.33 & 3.81 & 5.95 [4.80, 7.82] & 3.32 [2.62, 4.53] & 1.30 [1.01, 2.06] & 0.47 [0.08, 2.48] \\
+6 s & 2.17 & 5.71 & 8.63 [6.77, 11.77] & 4.61 [3.58, 6.31] & 1.72 [1.41, 2.83] & 0.34 [0.11, 3.09] \\
+\multicolumn{7}{l}{\textit{start on the lowest rendition (as ExoPlayer did on the emulator)}} \\
+1 s & 0.34 & 0.82 & 1.24 [1.15, 1.32] & 0.72 [0.68, 0.76] & 0.32 [0.27, 0.42] & 0.72 [0.06, 1.21] \\
+2 s & 0.61 & 1.82 & 2.20 [1.78, 2.30] & 1.22 [1.01, 1.42] & 0.57 [0.43, 0.76] & 0.58 [0.06, 1.63] \\
+4 s & 1.33 & 3.80 & 4.05 [3.04, 4.66] & 2.23 [1.69, 2.95] & 1.00 [0.78, 1.43] & 0.29 [0.07, 2.24] \\
+6 s & 2.13 & 5.69 & 5.44 [4.06, 6.79] & 2.85 [2.09, 3.54] & 1.30 [0.93, 1.93] & 0.34 [0.10, 3.10] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright 100 citations on 30 videos, every citation opened at every segment length (same ladder and encoder settings; only the keyframe interval and the segment length change). Time to the cited frame is the median over citations of the seconds from the seek call to the frame shown at the cited moment, exact seek (what the app does). The offset columns are for a client that seeks to the start of the segment holding the cited moment: the shown frame is that many seconds before the cited start (median and 95th percentile of the absolute offset over citations, measured at 8 Mbps; it does not depend on the network). The step column is a warm-session case: its medians do not fall with shorter segments because most seeks land in the buffer, while the paired differences in Table~\ref{tab:t10b} do. Intervals and the paired tests are in Table~\ref{tab:t10b}. Source: hls \texttt{seek\_summary.csv}.\par}
+\end{table*}

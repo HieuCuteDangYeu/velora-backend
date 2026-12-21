@@ -1,0 +1,9 @@
+#!/bin/sh
+# Re-runs the Goal 12 analysis from the saved files and fails if any committed output differs.
+set -e
+cd "$(dirname "$0")/../.."
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B eval/models/audit.py analyze eval/results/models/20261217T0030Z --check
+python3 -B eval/models/answer_models.py analyze eval/results/models/20261217T0430Z-answers --check
+python3 -B eval/models/retrieval_models.py analyze eval/results/models/20261217T0130Z-retrieval --check
+eval/paper/build --check

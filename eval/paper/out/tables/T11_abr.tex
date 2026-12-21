@@ -1,0 +1,48 @@
+\begin{table*}[t]
+\centering\small
+\caption{Adaptive bitrate quality of experience, 60 s of playback, hls.js default forward buffer (30 s).}
+\label{tab:t11}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Network, configuration} & \textbf{Startup (s)} & \textbf{Stalls} & \textbf{Rebuffer (\%)} & \textbf{Mean kbps} & \textbf{Switches} & \textbf{Startup (s)} & \textbf{Stalls} & \textbf{Rebuffer (\%)} & \textbf{Mean kbps} & \textbf{Switches} \\
+\midrule
+\multicolumn{11}{l}{\textit{short lane (2 s segments, 10 videos)}} \\
+1.5 Mbps, 150 ms: ABR, starts high & 3.13 & 0.00 & 0.0 & 996 & 1.0 & 4.27 & 0.57 & 0.7 & 949 & 0.3 \\
+1.5 Mbps, 150 ms: ABR, starts low & 1.44 & 0.00 & 0.0 & 931 & 0.0 & 2.46 & 0.57 & 0.7 & 931 & 0.0 \\
+1.5 Mbps, 150 ms: fixed lowest & 1.44 & 0.00 & 0.0 & 931 & 0.0 & 2.47 & 0.57 & 0.7 & 931 & 0.0 \\
+1.5 Mbps, 150 ms: fixed highest & 3.12 & 6.14 & 34.5 & 2781 & 0.0 & 5.96 & 7.29 & 28.6 & 2781 & 0.0 \\
+3 Mbps, 100 ms: ABR, starts high & 1.72 & 0.00 & 0.0 & 1702 & 1.0 & 2.70 & 0.43 & 0.5 & 1674 & 0.3 \\
+3 Mbps, 100 ms: ABR, starts low & 0.87 & 0.00 & 0.0 & 1614 & 1.0 & 1.54 & 0.14 & 0.3 & 1639 & 0.7 \\
+3 Mbps, 100 ms: fixed lowest & 0.87 & 0.00 & 0.0 & 931 & 0.0 & 1.40 & 0.14 & 0.1 & 931 & 0.0 \\
+3 Mbps, 100 ms: fixed highest & 1.70 & 0.43 & 0.2 & 2781 & 0.0 & 3.18 & 3.00 & 2.7 & 2781 & 0.0 \\
+8 Mbps, 50 ms: ABR, starts high & 0.77 & 0.00 & 0.0 & 2781 & 0.0 & 1.36 & 0.14 & 0.1 & 2775 & 0.3 \\
+8 Mbps, 50 ms: ABR, starts low & 0.44 & 0.00 & 0.0 & 2719 & 1.0 & 1.10 & 0.14 & 0.1 & 2752 & 0.9 \\
+8 Mbps, 50 ms: fixed lowest & 0.44 & 0.00 & 0.0 & 931 & 0.0 & 0.66 & 0.14 & 0.0 & 931 & 0.0 \\
+8 Mbps, 50 ms: fixed highest & 0.77 & 0.00 & 0.0 & 2781 & 0.0 & 1.35 & 0.14 & 0.1 & 2781 & 0.0 \\
+8, 1.5, 8 Mbps: ABR, starts high & 0.76 & 0.00 & 0.0 & 2781 & 0.0 & 1.36 & 0.14 & 0.1 & 2742 & 0.9 \\
+8, 1.5, 8 Mbps: ABR, starts low & 0.45 & 0.00 & 0.0 & 2719 & 1.0 & 1.08 & 0.29 & 0.2 & 2742 & 0.7 \\
+8, 1.5, 8 Mbps: fixed lowest & 0.44 & 0.00 & 0.0 & 931 & 0.0 & 0.66 & 0.14 & 0.0 & 931 & 0.0 \\
+8, 1.5, 8 Mbps: fixed highest & 0.77 & 0.00 & 0.0 & 2781 & 0.0 & 1.37 & 0.14 & 0.1 & 2781 & 0.0 \\
+\multicolumn{11}{l}{\textit{long lane (4 s segments, 20 videos)}} \\
+1.5 Mbps, 150 ms: ABR, starts high & 6.29 & 0.00 & 0.0 & 1069 & 1.0 & 8.47 & 0.38 & 1.3 & 931 & 0.0 \\
+1.5 Mbps, 150 ms: ABR, starts low & 2.52 & 0.00 & 0.0 & 931 & 0.0 & 4.53 & 0.38 & 1.2 & 931 & 0.0 \\
+1.5 Mbps, 150 ms: fixed lowest & 2.54 & 0.00 & 0.0 & 931 & 0.0 & 4.52 & 0.38 & 1.2 & 931 & 0.0 \\
+1.5 Mbps, 150 ms: fixed highest & 6.28 & 4.77 & 30.7 & 2781 & 0.0 & 11.64 & 3.77 & 34.1 & 2781 & 0.0 \\
+3 Mbps, 100 ms: ABR, starts high & 3.29 & 0.00 & 0.0 & 1742 & 1.0 & 5.11 & 0.38 & 1.0 & 1655 & 0.3 \\
+3 Mbps, 100 ms: ABR, starts low & 1.42 & 0.00 & 0.0 & 1602 & 1.0 & 3.18 & 0.38 & 0.9 & 1652 & 0.3 \\
+3 Mbps, 100 ms: fixed lowest & 1.42 & 0.00 & 0.0 & 931 & 0.0 & 2.45 & 0.31 & 0.3 & 931 & 0.0 \\
+3 Mbps, 100 ms: fixed highest & 3.28 & 0.23 & 0.3 & 2781 & 0.0 & 6.03 & 3.85 & 5.7 & 2781 & 0.0 \\
+8 Mbps, 50 ms: ABR, starts high & 1.36 & 0.00 & 0.0 & 2781 & 0.0 & 2.46 & 0.15 & 0.2 & 2755 & 0.5 \\
+8 Mbps, 50 ms: ABR, starts low & 0.65 & 0.00 & 0.0 & 2656 & 1.0 & 1.82 & 0.08 & 0.0 & 2745 & 0.6 \\
+8 Mbps, 50 ms: fixed lowest & 0.66 & 0.00 & 0.0 & 931 & 0.0 & 1.06 & 0.08 & 0.0 & 931 & 0.0 \\
+8 Mbps, 50 ms: fixed highest & 1.36 & 0.00 & 0.0 & 2781 & 0.0 & 2.47 & 0.31 & 0.4 & 2781 & 0.0 \\
+8, 1.5, 8 Mbps: ABR, starts high & 1.36 & 0.00 & 0.0 & 2781 & 0.0 & 2.47 & 0.15 & 0.2 & 2706 & 1.0 \\
+8, 1.5, 8 Mbps: ABR, starts low & 0.65 & 0.00 & 0.0 & 2656 & 1.0 & 1.82 & 0.08 & 0.0 & 2705 & 1.2 \\
+8, 1.5, 8 Mbps: fixed lowest & 0.64 & 0.00 & 0.0 & 931 & 0.0 & 1.07 & 0.08 & 0.0 & 931 & 0.0 \\
+8, 1.5, 8 Mbps: fixed highest & 1.37 & 0.00 & 0.0 & 2781 & 0.0 & 2.47 & 0.31 & 0.4 & 2781 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright 60 s of playback in headless Chrome with hls.js, once from the start of the video (left block) and once from a citation (right block), on the HD videos only (7 of the short lane, 13 of the long lane; the 720$\times$576 videos have a single 360p rendition, so there is nothing to choose). Configurations: ABR with hls.js's default start (first listed rendition, the highest), ABR starting on the lowest rendition, the lowest rendition fixed, the highest fixed. Forward buffer 30 s (hls.js default). Means over videos. Stalls: playback stops for lack of data after the first frame; rebuffer: stalled time over the window after the first frame; mean kbps: the played fragments' advertised bandwidth weighted by seconds played. Intervals and paired tests are in the CSV and in Table~\ref{tab:t11c}. Source: hls \texttt{abr\_summary.csv}.\par}
+\end{table*}

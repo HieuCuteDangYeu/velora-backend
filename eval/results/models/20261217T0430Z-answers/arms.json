@@ -1,0 +1,147 @@
+[
+ {
+  "arm": "llama33_70b",
+  "build": null,
+  "envOverrides": {},
+  "finishedAt": null,
+  "generationRun": "20261217T004032Z",
+  "hostedModelsSeen": [
+   "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "label": "llama33_70b",
+  "models": {
+   "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+   "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+   "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+   "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+   "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "hostedAnswer": {
+    "jsonSchema": "true",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "roles": "ANSWER"
+   },
+   "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)"
+  },
+  "scoreRun": "20261217T012940Z",
+  "startedAt": "2026-12-17T00:40:32.796Z"
+ },
+ {
+  "arm": "scout",
+  "build": null,
+  "envOverrides": {
+   "AI_CLOUDFLARE_LLM_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct"
+  },
+  "finishedAt": null,
+  "generationRun": "20261217T012857Z",
+  "hostedModelsSeen": [
+   "@cf/meta/llama-4-scout-17b-16e-instruct"
+  ],
+  "label": "scout",
+  "models": {
+   "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+   "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+   "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+   "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+   "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "hostedAnswer": {
+    "jsonSchema": "true",
+    "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "roles": "ANSWER"
+   },
+   "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)"
+  },
+  "scoreRun": "20261217T023332Z",
+  "startedAt": "2026-12-17T01:28:57.308Z"
+ },
+ {
+  "arm": "gpt_oss_120b",
+  "build": null,
+  "envOverrides": {
+   "AI_CLOUDFLARE_LLM_EXTRA_BODY": "{\"reasoning_effort\":\"low\"}",
+   "AI_CLOUDFLARE_LLM_MODEL": "@cf/openai/gpt-oss-120b"
+  },
+  "finishedAt": null,
+  "generationRun": "20261217T023340Z",
+  "hostedModelsSeen": [
+   "@cf/openai/gpt-oss-120b"
+  ],
+  "label": "gpt_oss_120b",
+  "models": {
+   "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+   "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+   "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+   "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+   "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "hostedAnswer": {
+    "jsonSchema": "true",
+    "model": "@cf/openai/gpt-oss-120b",
+    "roles": "ANSWER"
+   },
+   "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)"
+  },
+  "scoreRun": "20261217T041359Z",
+  "startedAt": "2026-12-17T02:33:40.440Z"
+ },
+ {
+  "arm": "gemma_e2b",
+  "build": null,
+  "envOverrides": {
+   "AI_CLOUDFLARE_LLM_ENABLED": "false"
+  },
+  "finishedAt": null,
+  "generationRun": "20261217T032814Z",
+  "hostedModelsSeen": [],
+  "label": "gemma_e2b",
+  "models": {
+   "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+   "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+   "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+   "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+   "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+   "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+   "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+   "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+   "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+   "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "hostedAnswer": null,
+   "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)"
+  },
+  "scoreRun": "20261217T041741Z",
+  "startedAt": "2026-12-17T03:28:14.591Z"
+ }
+]

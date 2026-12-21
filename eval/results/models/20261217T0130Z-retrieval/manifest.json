@@ -1,0 +1,76 @@
+{
+ "goal": "models-retrieval",
+ "host": {
+  "cpuLimits": "3 to 4 CPUs per container; the answer-model arms were running concurrently for part of the embedding time",
+  "machine": {
+   "cpu": "12th Gen Intel Core i7-12650H (16 threads)",
+   "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (4 GB)",
+   "os": "Linux 7.0.0-44-generic",
+   "ram_gb": 15
+  },
+  "server": {
+   "device": "CPU",
+   "digest": "sha256:f0a4bb206b9d4877746b5b9f638e138fe683eeb9787c14d541a12c993b562d86",
+   "dtype": "float32",
+   "image": "ghcr.io/huggingface/text-embeddings-inference:cpu-latest",
+   "version": "1.10.0"
+  }
+ },
+ "manifestVersion": 1,
+ "models": {
+  "bge_m3": {
+   "id": "BAAI/bge-m3",
+   "pooling": "cls",
+   "prefixes": null,
+   "role": "embedding (production)"
+  },
+  "bge_reranker": {
+   "id": "BAAI/bge-reranker-v2-m3",
+   "role": "reranker"
+  },
+  "e5_large": {
+   "id": "intfloat/multilingual-e5-large",
+   "prefixes": {
+    "passage": "passage: ",
+    "query": "query: "
+   },
+   "role": "embedding"
+  },
+  "mmarco": {
+   "id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "role": "reranker (production)"
+  }
+ },
+ "purpose": "embedding and reranker models on the retrieval-ablation run-b protocol, side indexes only",
+ "reproduction": {
+  "file": "repro_bge_m3.json",
+  "meaning": "agreement of the side-index BGE-M3 dense ranking with the production dense ranking saved in run b (reel and mixed:4 scopes)"
+ },
+ "settings": {
+  "bootstrapResamples": 2000,
+  "denseCandidates": 100,
+  "keywordBranch": "not used: it never fired on these questions (Goal 2b); this deviates from run b's fused ranking and is stated in MODELS.md",
+  "metrics": [
+   "MRR",
+   "R@5",
+   "top-1 IoU"
+  ],
+  "relevance": "lenient hit: min(5 s, 30% of gold length) overlap, gold reel",
+  "rerankBatching": "16 passages per request (server limit 32); scores are per pair, so batching does not change them",
+  "rerankTop": 12,
+  "scopes": [
+   "reel",
+   "mixed4",
+   "whole"
+  ],
+  "seed": 20261217,
+  "signFlipResamples": 10000,
+  "similarity": "cosine on normalised vectors",
+  "split": "all 242 questions (no model or weight is tuned)"
+ },
+ "source": {
+  "chunks": "all active ReelChunk rows (retrievalText, reelId, start/end) of the live index, 4,625 chunks of 315 reels, read read-only from the homelab index database; text is not stored in the repository",
+  "pools": "eval/results/retrieval/20261209T091937Z (run b: cases, gold intervals, mixed:4 scopes, saved production dense ranking)",
+  "questions": "eval/rag/datasets/rag-diverse-v1.jsonl (242 questions, 22 videos)"
+ }
+}

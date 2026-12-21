@@ -1,0 +1,37 @@
+group,contrast,scope,metric,n,videos,diff,lo,hi,p_flip,p_exact,p_holm,significant,a_only,b_only,p_mcnemar,mde,a,b
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",reel,MRR,242,22,-0.017699,-0.063983,0.026217,0.461754,False,0.923508,0,,,,0.072075,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",reel,R@5,242,22,-0.045455,-0.093388,0.000000,0.121094,True,0.363281,0,10,21,0.070756,0.082124,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",reel,IoU,242,22,0.008067,-0.029482,0.040619,0.671633,False,0.923508,0,,,,0.068747,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",mixed4,MRR,242,22,-0.028847,-0.068718,0.010216,0.179982,False,0.359964,0,,,,0.074347,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",mixed4,R@5,242,22,-0.057851,-0.107450,-0.005696,0.077148,True,0.231445,0,7,21,0.012541,0.089484,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",mixed4,IoU,242,22,0.006006,-0.030112,0.036797,0.724528,False,0.724528,0,,,,0.067775,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",whole,MRR,242,22,-0.035843,-0.082537,0.010227,0.171183,False,0.342366,0,,,,0.076091,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",whole,R@5,242,22,-0.074380,-0.127774,-0.025419,0.023438,True,0.070312,0,3,21,0.000277,0.064241,dense_e5_large,dense_bge_m3
+embedding,"multilingual-e5-large vs BGE-M3 (dense, no reranker)",whole,IoU,242,22,0.000788,-0.035352,0.037503,0.966203,False,0.966203,0,,,,0.077658,dense_e5_large,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,reel,MRR,242,22,0.022058,-0.010080,0.053047,0.203380,False,0.406759,0,,,,0.051359,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,reel,R@5,242,22,-0.012397,-0.045873,0.021559,0.656250,True,0.656250,0,9,12,0.663624,0.056403,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,reel,IoU,242,22,0.030039,0.002995,0.057759,0.052495,False,0.157484,0,,,,0.060465,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,mixed4,MRR,242,22,0.010450,-0.022545,0.042692,0.528147,False,1.000000,0,,,,0.053588,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,mixed4,R@5,242,22,-0.016529,-0.052637,0.017865,0.492188,True,1.000000,0,7,11,0.480682,0.064182,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,mixed4,IoU,242,22,0.022114,-0.002871,0.046978,0.108189,False,0.432757,0,,,,0.054923,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,whole,MRR,242,22,-0.001691,-0.037642,0.028219,0.916408,False,0.916408,0,,,,0.067634,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,whole,R@5,242,22,-0.037190,-0.075201,-0.004484,0.117188,True,0.468750,0,2,11,0.022461,0.045152,dense_bge_m3__mmarco,dense_bge_m3
+reranker,mMARCO MiniLM vs no reranker,whole,IoU,242,22,0.010842,-0.018164,0.037792,0.448955,False,0.897910,0,,,,0.058785,dense_bge_m3__mmarco,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,reel,MRR,242,22,0.090140,0.061838,0.117681,0.000200,False,0.001800,1,,,,0.048864,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,reel,R@5,242,22,0.041322,0.011664,0.071435,0.039062,True,0.156250,0,13,3,0.021271,0.052143,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,reel,IoU,242,22,0.078416,0.047846,0.107061,0.000400,False,0.003200,1,,,,0.049119,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,mixed4,MRR,242,22,0.090020,0.060332,0.118710,0.000200,False,0.001800,1,,,,0.051185,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,mixed4,R@5,242,22,0.012397,-0.004886,0.035305,0.500000,True,1.000000,0,5,2,0.453125,0.028222,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,mixed4,IoU,242,22,0.070712,0.042168,0.095430,0.000700,False,0.004900,1,,,,0.057166,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,whole,MRR,242,22,0.094967,0.066739,0.122729,0.000100,False,0.000900,1,,,,0.053811,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,whole,R@5,242,22,0.016529,0.004131,0.031821,0.125000,True,0.468750,0,4,0,0.125000,0.019699,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs no reranker,whole,IoU,242,22,0.063837,0.036735,0.091650,0.000700,False,0.004900,1,,,,0.066396,dense_bge_m3__bge_reranker,dense_bge_m3
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,reel,MRR,242,22,0.068081,0.039514,0.096068,0.000700,False,0.004900,1,,,,0.047680,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,reel,R@5,242,22,0.053719,0.019045,0.092254,0.023438,True,0.117188,0,16,3,0.004425,0.062979,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,reel,IoU,242,22,0.048377,0.016155,0.080118,0.006799,False,0.040796,1,,,,0.066266,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,mixed4,MRR,242,22,0.079570,0.048978,0.111791,0.000200,False,0.001800,1,,,,0.052222,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,mixed4,R@5,242,22,0.028926,0.005234,0.055556,0.062500,True,0.312500,0,10,3,0.092285,0.056310,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,mixed4,IoU,242,22,0.048598,0.022116,0.074669,0.002700,False,0.016198,1,,,,0.062092,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,whole,MRR,242,22,0.096658,0.059418,0.140346,0.000100,False,0.000900,1,,,,0.077706,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,whole,R@5,242,22,0.053719,0.021891,0.095075,0.007812,True,0.039062,1,13,0,0.000244,0.045751,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco
+reranker,bge-reranker-v2-m3 vs mMARCO MiniLM,whole,IoU,242,22,0.052994,0.025432,0.082670,0.002100,False,0.012599,1,,,,0.066626,dense_bge_m3__bge_reranker,dense_bge_m3__mmarco

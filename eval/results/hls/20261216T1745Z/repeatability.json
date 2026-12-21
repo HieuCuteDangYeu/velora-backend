@@ -1,0 +1,26 @@
+{
+ "note": "A random sample of 300 seek sessions (the first 300 of the shuffled job list) was run a second time at concurrency 6, after the main run (which ran at concurrency 8 to 24), and compared with the same session ids. seekToFrameMs, repeat minus original.",
+ "groups": {
+  "constant profiles, exact": {
+   "n": 151,
+   "meanDiffMs": -0.6,
+   "medianDiffMs": -16.9,
+   "sdMs": 223.3,
+   "p95AbsMs": 92.80000000000018
+  },
+  "constant profiles, segstart": {
+   "n": 76,
+   "meanDiffMs": -14.9,
+   "medianDiffMs": -11.9,
+   "sdMs": 26.0,
+   "p95AbsMs": 45.5
+  },
+  "step, exact": {
+   "n": 51,
+   "meanDiffMs": -22.5,
+   "medianDiffMs": -18.0,
+   "sdMs": 17.5,
+   "p95AbsMs": 51.80000000000109
+  }
+ }
+}

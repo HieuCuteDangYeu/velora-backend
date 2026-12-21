@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\small
+\caption{Segment length on the real player: ExoPlayer against the hls.js proxy.}
+\label{tab:t11w}
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Segment length} & \textbf{Time diff (s) [95\% CI]} & \textbf{Videos faster / slower} & \textbf{$p$, video} & \textbf{Holm $p$} \\
+\midrule
+\multicolumn{5}{l}{\textit{ExoPlayer on the Android emulator}} \\
+1 s vs 2 s & 0.17 [-0.39, 1.01] & 11 / 7 & 0.8338 & 0.8338 \\
+2 s vs 4 s & \textbf{-0.51 [-0.74, -0.27]} & 14 / 4 & 0.0020 & 0.0060 \\
+4 s vs 6s & \textbf{-0.94 [-1.42, -0.47]} & 14 / 4 & 0.0025 & 0.0060 \\
+\multicolumn{5}{l}{\textit{hls.js, start on the lowest rendition}} \\
+1 s vs 2 s & \textbf{-0.63 [-0.82, -0.42]} & 18 / 0 & 0.0001 & 0.0003 \\
+2 s vs 4 s & \textbf{-1.53 [-1.95, -1.16]} & 18 / 0 & 0.0001 & 0.0003 \\
+4 s vs 6s & -0.07 [-0.46, 0.38] & 9 / 9 & 0.8098 & 0.8098 \\
+\multicolumn{5}{l}{\textit{hls.js, default start}} \\
+1 s vs 2 s & \textbf{-1.41 [-1.80, -1.00]} & 18 / 0 & 0.0001 & 0.0003 \\
+2 s vs 4 s & \textbf{-3.00 [-4.00, -2.10]} & 18 / 0 & 0.0001 & 0.0003 \\
+4 s vs 6s & -0.30 [-0.84, 0.16] & 12 / 6 & 0.2540 & 0.2540 \\
+\multicolumn{5}{l}{\textit{hls.js, default start, DevTools throttling}} \\
+1 s vs 2 s & \textbf{-1.05 [-1.33, -0.74]} & 18 / 0 & 0.0001 & 0.0003 \\
+2 s vs 4 s & \textbf{-2.21 [-2.83, -1.64]} & 18 / 0 & 0.0001 & 0.0003 \\
+4 s vs 6s & \textbf{-1.57 [-2.11, -1.04]} & 17 / 1 & 0.0001 & 0.0003 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright The segment-length effect on the validation citations (18 videos, 3 Mbps, 100 ms, two repetitions averaged), measured from the tap to the first frame at the cited moment. Difference between the shorter and the longer segment (negative: the shorter segment is faster), paired by video; interval: bootstrap over videos; $p$: sign-flip test over whole videos (10\,000 draws), Holm-adjusted over the three comparisons of a player. \textbf{Bold}: Holm $p<0.05$. Source: hls \texttt{validation\_segments.csv}.\par}
+\end{table}

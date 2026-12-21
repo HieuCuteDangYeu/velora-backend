@@ -217,4 +217,36 @@ def fig_cost_model(runs, reg, outdir: Path, meta: dict) -> None:
                               "attempts": {k: len(v) for k, v in pts.items()}, "line_ols": {"a_s": a, "b_s_per_minute": b}, "line_theil_sen": {"a_s": a2, "b_s_per_minute": b2}}
 
 
-ALL = [fig_cdf, fig_stage_shares, fig_generation, fig_judge_noise, fig_hls, fig_reranker_per_video, fig_cost_model]
+def fig_seek_vs_segment(runs, reg, outdir: Path, meta: dict) -> None:
+    """Time to the cited frame against segment length, one line per network profile; one panel per player start policy."""
+    run = runs["hls"]
+    ss = run.csv("seek_summary.csv")
+    profs = [("c1.5", "1.5 Mbps", "solid", "o"), ("c3", "3 Mbps", "dashed", "square*"), ("c8", "8 Mbps", "dotted", "triangle*"), ("step", "8/1.5/8 Mbps", "dashdotted", "diamond*")]
+    panels, used, top = [], [], 0.0
+    for variant, title in (("first", "hls.js default start"), ("low", "start on the lowest rendition")):
+        plots = []
+        for prof, label, dash, mark in profs:
+            pts = []
+            for seg in (1, 2, 4, 6):
+                r = ss.one(variant=variant, lane="all", segmentSeconds=seg, profile=prof, mode="exact", metric="seekToFrameMs")
+                y, lo, hi = (float(r.raw(c)) / 1000.0 for c in ("median", "median_lo", "median_hi"))
+                top = max(top, hi)
+                pts.append(f"({seg},{y:.4g}) += (0,{hi - y:.4g}) -= (0,{y - lo:.4g})")
+                used.append(f"{run.rel}/seek_summary.csv [variant={variant},lane=all,segmentSeconds={seg},profile={prof},mode=exact,metric=seekToFrameMs] median, median_lo, median_hi")
+            leg = rf"\addlegendentry{{{label}}}" if variant == "first" else ""
+            plots.append(rf"\addplot[black,{dash},mark={mark},mark size=1.5pt,error bars/.cd,y dir=both,y explicit] coordinates {{{' '.join(pts)}}}; {leg}")
+        panels.append((title, plots))
+    ymax = round(top * 1.12 + 0.05, 1)
+    axes = []
+    for i, (title, plots) in enumerate(panels):
+        pos = "" if i == 0 else ",at={(a.east)},anchor=west,xshift=0.35cm,yticklabels={},ylabel={}"
+        legend = "legend pos=north west,legend cell align=left,legend style={font=\\scriptsize}" if i == 0 else "legend style={draw=none}"
+        axes.append(rf"""\begin{{axis}}[{"name=a," if i == 0 else ""}width=3.1in,height=2.5in,title={{{title}}},title style={{font=\scriptsize}},xlabel={{segment length (s)}},ylabel={{seconds to the cited frame}},xmin=0.5,xmax=6.5,xtick={{1,2,4,6}},ymin=0,ymax={ymax},grid=both,grid style={{gray!25}},{legend}{pos}]
+{chr(10).join(plots)}
+\end{{axis}}""")
+    body = "\\begin{tikzpicture}\n" + "\n".join(axes) + "\n\\end{tikzpicture}"
+    compile_tikz("fig_seek_vs_segment", body, outdir)
+    meta["fig_seek_vs_segment"] = {"source": sorted(set(used))[:4] + ["... one row per variant, segment length and profile"], "note": "median over 100 citations of the time from the seek call to the frame shown at the cited moment; bars are 95% bootstrap intervals resampling the 30 videos"}
+
+
+ALL = [fig_cdf, fig_stage_shares, fig_generation, fig_judge_noise, fig_hls, fig_reranker_per_video, fig_cost_model, fig_seek_vs_segment]

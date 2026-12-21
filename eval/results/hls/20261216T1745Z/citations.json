@@ -1,0 +1,1317 @@
+{
+ "seed": 20261216,
+ "citations": [
+  {
+   "id": "c01358202f6",
+   "lane": "short",
+   "video": "shortLane-06928e7a",
+   "hd": true,
+   "startSec": 28.7,
+   "srcStartSec": 28.7,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c014974a426",
+   "lane": "short",
+   "video": "shortLane-1c610210",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c02afe39b29",
+   "lane": "short",
+   "video": "shortLane-070c97b2",
+   "hd": true,
+   "startSec": 54.7,
+   "srcStartSec": 54.7,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c031deedd92",
+   "lane": "short",
+   "video": "shortLane-099b9161",
+   "hd": true,
+   "startSec": 27.9,
+   "srcStartSec": 27.9,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c060de11c06",
+   "lane": "short",
+   "video": "shortLane-0bc48f52",
+   "hd": true,
+   "startSec": 62.7,
+   "srcStartSec": 62.7,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c083ef68fcf",
+   "lane": "short",
+   "video": "shortLane-0886b5ea",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c0940210ec5",
+   "lane": "short",
+   "video": "shortLane-1cc57eb1",
+   "hd": false,
+   "startSec": 83.2,
+   "srcStartSec": 83.2,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c0991e4fa5a",
+   "lane": "short",
+   "video": "shortLane-18a492b2",
+   "hd": false,
+   "startSec": 52,
+   "srcStartSec": 52,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c0b487c1ee8",
+   "lane": "short",
+   "video": "shortLane-0827f402",
+   "hd": false,
+   "startSec": 30.7,
+   "srcStartSec": 30.7,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c0d8b0cd565",
+   "lane": "short",
+   "video": "shortLane-16fa19a5",
+   "hd": true,
+   "startSec": 37.8,
+   "srcStartSec": 37.8,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c0dd20d9147",
+   "lane": "short",
+   "video": "shortLane-06928e7a",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c1026ab757c",
+   "lane": "short",
+   "video": "shortLane-1c610210",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c116f970664",
+   "lane": "short",
+   "video": "shortLane-070c97b2",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c12dfc25bae",
+   "lane": "short",
+   "video": "shortLane-099b9161",
+   "hd": true,
+   "startSec": 56.4,
+   "srcStartSec": 56.4,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c136bc0d037",
+   "lane": "short",
+   "video": "shortLane-0bc48f52",
+   "hd": true,
+   "startSec": 29.9,
+   "srcStartSec": 29.9,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c1427965ebf",
+   "lane": "short",
+   "video": "shortLane-0886b5ea",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c1b2e779613",
+   "lane": "short",
+   "video": "shortLane-1cc57eb1",
+   "hd": false,
+   "startSec": 57.5,
+   "srcStartSec": 57.5,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c1f02cfdbf6",
+   "lane": "short",
+   "video": "shortLane-18a492b2",
+   "hd": false,
+   "startSec": 56.5,
+   "srcStartSec": 56.5,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c20f64709d9",
+   "lane": "short",
+   "video": "shortLane-0827f402",
+   "hd": false,
+   "startSec": 28,
+   "srcStartSec": 28,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c217349cc24",
+   "lane": "short",
+   "video": "shortLane-16fa19a5",
+   "hd": true,
+   "startSec": 26.2,
+   "srcStartSec": 26.2,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c21d5193284",
+   "lane": "short",
+   "video": "shortLane-06928e7a",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c2232b882b4",
+   "lane": "short",
+   "video": "shortLane-1c610210",
+   "hd": true,
+   "startSec": 57.8,
+   "srcStartSec": 57.8,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c262cb95e87",
+   "lane": "short",
+   "video": "shortLane-070c97b2",
+   "hd": true,
+   "startSec": 32,
+   "srcStartSec": 32,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c26436240c6",
+   "lane": "short",
+   "video": "shortLane-099b9161",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c276b5a4b67",
+   "lane": "short",
+   "video": "shortLane-0bc48f52",
+   "hd": true,
+   "startSec": 7.9,
+   "srcStartSec": 7.9,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c2b35e704d0",
+   "lane": "short",
+   "video": "shortLane-0886b5ea",
+   "hd": true,
+   "startSec": 36.2,
+   "srcStartSec": 36.2,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c2dadc859a9",
+   "lane": "short",
+   "video": "shortLane-1cc57eb1",
+   "hd": false,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c2f9ce33cad",
+   "lane": "short",
+   "video": "shortLane-18a492b2",
+   "hd": false,
+   "startSec": 59.9,
+   "srcStartSec": 59.9,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c2fb6c5beec",
+   "lane": "short",
+   "video": "shortLane-0827f402",
+   "hd": false,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c33b9c3846f",
+   "lane": "short",
+   "video": "shortLane-16fa19a5",
+   "hd": true,
+   "startSec": 4,
+   "srcStartSec": 4,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c33cdccd757",
+   "lane": "short",
+   "video": "shortLane-06928e7a",
+   "hd": true,
+   "startSec": 28.1,
+   "srcStartSec": 28.1,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c35c7c0591a",
+   "lane": "short",
+   "video": "shortLane-1c610210",
+   "hd": true,
+   "startSec": 90.6,
+   "srcStartSec": 90.6,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c369688b0ff",
+   "lane": "short",
+   "video": "shortLane-070c97b2",
+   "hd": true,
+   "startSec": 8,
+   "srcStartSec": 8,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c399c567fd1",
+   "lane": "short",
+   "video": "shortLane-099b9161",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c3ff0b50127",
+   "lane": "short",
+   "video": "shortLane-0bc48f52",
+   "hd": true,
+   "startSec": 4.8,
+   "srcStartSec": 4.8,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c49ec0dbe8e",
+   "lane": "short",
+   "video": "shortLane-0886b5ea",
+   "hd": true,
+   "startSec": 4,
+   "srcStartSec": 4,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c4bda1cf1b2",
+   "lane": "short",
+   "video": "shortLane-1cc57eb1",
+   "hd": false,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c4fea519f5d",
+   "lane": "short",
+   "video": "shortLane-18a492b2",
+   "hd": false,
+   "startSec": 61.2,
+   "srcStartSec": 61.2,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c5207b1f8ec",
+   "lane": "short",
+   "video": "shortLane-0827f402",
+   "hd": false,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c52eb28bbb6",
+   "lane": "short",
+   "video": "shortLane-16fa19a5",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c55180cdbc2",
+   "lane": "short",
+   "video": "shortLane-06928e7a",
+   "hd": true,
+   "startSec": 8,
+   "srcStartSec": 8,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c578b6748f4",
+   "lane": "short",
+   "video": "shortLane-1c610210",
+   "hd": true,
+   "startSec": 26.3,
+   "srcStartSec": 26.3,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c5de9cd8cb5",
+   "lane": "short",
+   "video": "shortLane-070c97b2",
+   "hd": true,
+   "startSec": 48,
+   "srcStartSec": 48,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c5e538ebc0b",
+   "lane": "short",
+   "video": "shortLane-099b9161",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c5e562e3d6b",
+   "lane": "short",
+   "video": "shortLane-0bc48f52",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c607014d37f",
+   "lane": "short",
+   "video": "shortLane-0886b5ea",
+   "hd": true,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c624ac4d0b7",
+   "lane": "short",
+   "video": "shortLane-1cc57eb1",
+   "hd": false,
+   "startSec": 32.4,
+   "srcStartSec": 32.4,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c6402db43ed",
+   "lane": "short",
+   "video": "shortLane-18a492b2",
+   "hd": false,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c67a0b6718d",
+   "lane": "short",
+   "video": "shortLane-0827f402",
+   "hd": false,
+   "startSec": 0,
+   "srcStartSec": 0,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c6ff8da21de",
+   "lane": "short",
+   "video": "shortLane-16fa19a5",
+   "hd": true,
+   "startSec": 31.9,
+   "srcStartSec": 31.9,
+   "srcDurationSec": null,
+   "relPos": null,
+   "source": "gen_ablation"
+  },
+  {
+   "id": "c0199132077",
+   "lane": "long",
+   "video": "short-3aae5c0a",
+   "hd": true,
+   "startSec": 368.47,
+   "srcStartSec": 303.6,
+   "srcDurationSec": 445,
+   "relPos": 0.6822,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c01e76b9c3e",
+   "lane": "long",
+   "video": "short-3e0a51f5",
+   "hd": true,
+   "startSec": 89.71,
+   "srcStartSec": 690.0,
+   "srcDurationSec": 3232,
+   "relPos": 0.2135,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c055fc3cade",
+   "lane": "long",
+   "video": "long-669e8ad4",
+   "hd": false,
+   "startSec": 434.85,
+   "srcStartSec": 2328.3,
+   "srcDurationSec": 3213,
+   "relPos": 0.7246,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c05a3b46ae9",
+   "lane": "long",
+   "video": "long-7668e889",
+   "hd": true,
+   "startSec": 364.16,
+   "srcStartSec": 1151.2,
+   "srcDurationSec": 1897,
+   "relPos": 0.6069,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c05b576f7af",
+   "lane": "long",
+   "video": "short-422a606e",
+   "hd": true,
+   "startSec": 203.18,
+   "srcStartSec": 1367.5,
+   "srcDurationSec": 3232,
+   "relPos": 0.4231,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c076d98bdcc",
+   "lane": "long",
+   "video": "short-4385a0b5",
+   "hd": true,
+   "startSec": 266.81,
+   "srcStartSec": 937.1,
+   "srcDurationSec": 1897,
+   "relPos": 0.494,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c07d6633f8e",
+   "lane": "long",
+   "video": "short-3be4da1b",
+   "hd": true,
+   "startSec": 205.42,
+   "srcStartSec": 3221.8,
+   "srcDurationSec": 4707,
+   "relPos": 0.6845,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0912abf8ae",
+   "lane": "long",
+   "video": "long-5ef93193",
+   "hd": false,
+   "startSec": 471.46,
+   "srcStartSec": 476.9,
+   "srcDurationSec": 607,
+   "relPos": 0.7857,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0976c6fb96",
+   "lane": "long",
+   "video": "short-333a8580",
+   "hd": true,
+   "startSec": 430.39,
+   "srcStartSec": 4082.6,
+   "srcDurationSec": 4554,
+   "relPos": 0.8965,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0b20eae2ef",
+   "lane": "long",
+   "video": "long-77078359",
+   "hd": true,
+   "startSec": 515.4,
+   "srcStartSec": 2759.6,
+   "srcDurationSec": 3213,
+   "relPos": 0.8589,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0b8b80df1a",
+   "lane": "long",
+   "video": "short-2fb147d5",
+   "hd": true,
+   "startSec": 229.65,
+   "srcStartSec": 3001.4,
+   "srcDurationSec": 4707,
+   "relPos": 0.6376,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0d78983343",
+   "lane": "long",
+   "video": "short-2264aaad",
+   "hd": false,
+   "startSec": 193.4,
+   "srcStartSec": 1816.8,
+   "srcDurationSec": 2819,
+   "relPos": 0.6445,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0e6113e83a",
+   "lane": "long",
+   "video": "short-3029ab5c",
+   "hd": true,
+   "startSec": 235.48,
+   "srcStartSec": 496.1,
+   "srcDurationSec": 885,
+   "relPos": 0.5606,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0ebe8b9b89",
+   "lane": "long",
+   "video": "long-51a9f476",
+   "hd": false,
+   "startSec": 29.76,
+   "srcStartSec": 139.8,
+   "srcDurationSec": 2819,
+   "relPos": 0.0496,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c0f38539d52",
+   "lane": "long",
+   "video": "long-47606612",
+   "hd": true,
+   "startSec": 396.98,
+   "srcStartSec": 2138.1,
+   "srcDurationSec": 3232,
+   "relPos": 0.6615,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c1084277581",
+   "lane": "long",
+   "video": "short-3d0170ed",
+   "hd": true,
+   "startSec": 160.78,
+   "srcStartSec": 2101.0,
+   "srcDurationSec": 4707,
+   "relPos": 0.4464,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c11ff1c778a",
+   "lane": "long",
+   "video": "long-61ab92a1",
+   "hd": false,
+   "startSec": 258.98,
+   "srcStartSec": 1216.6,
+   "srcDurationSec": 2819,
+   "relPos": 0.4316,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c12ab61ef5a",
+   "lane": "long",
+   "video": "long-56a5c6da",
+   "hd": false,
+   "startSec": 243.99,
+   "srcStartSec": 246.8,
+   "srcDurationSec": 607,
+   "relPos": 0.4066,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c12c70c5be4",
+   "lane": "long",
+   "video": "long-4e309838",
+   "hd": false,
+   "startSec": 358.69,
+   "srcStartSec": 529.0,
+   "srcDurationSec": 885,
+   "relPos": 0.5977,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c15a4b1fd71",
+   "lane": "long",
+   "video": "long-6f45a5e7",
+   "hd": true,
+   "startSec": 168.9,
+   "srcStartSec": 249.1,
+   "srcDurationSec": 885,
+   "relPos": 0.2815,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c16215b8c90",
+   "lane": "long",
+   "video": "short-3aae5c0a",
+   "hd": true,
+   "startSec": 30.51,
+   "srcStartSec": 257.3,
+   "srcDurationSec": 4554,
+   "relPos": 0.0565,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c16f3b47bad",
+   "lane": "long",
+   "video": "short-3e0a51f5",
+   "hd": true,
+   "startSec": 273.69,
+   "srcStartSec": 342.6,
+   "srcDurationSec": 526,
+   "relPos": 0.6513,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c18e32620d0",
+   "lane": "long",
+   "video": "long-669e8ad4",
+   "hd": false,
+   "startSec": 317.35,
+   "srcStartSec": 2408.4,
+   "srcDurationSec": 4554,
+   "relPos": 0.5289,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c1ad6305a96",
+   "lane": "long",
+   "video": "long-7668e889",
+   "hd": true,
+   "startSec": 269.77,
+   "srcStartSec": 1444.4,
+   "srcDurationSec": 3213,
+   "relPos": 0.4495,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c1cd129e3d9",
+   "lane": "long",
+   "video": "short-422a606e",
+   "hd": true,
+   "startSec": 46.3,
+   "srcStartSec": 210.5,
+   "srcDurationSec": 2183,
+   "relPos": 0.0964,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c21fd61148d",
+   "lane": "long",
+   "video": "short-4385a0b5",
+   "hd": true,
+   "startSec": 121.78,
+   "srcStartSec": 427.7,
+   "srcDurationSec": 1897,
+   "relPos": 0.2255,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c22a772b69f",
+   "lane": "long",
+   "video": "short-3be4da1b",
+   "hd": true,
+   "startSec": 266.36,
+   "srcStartSec": 2613.7,
+   "srcDurationSec": 2945,
+   "relPos": 0.8875,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c22ae6ae2e8",
+   "lane": "long",
+   "video": "long-5ef93193",
+   "hd": false,
+   "startSec": 422.82,
+   "srcStartSec": 427.7,
+   "srcDurationSec": 607,
+   "relPos": 0.7046,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c259a8d4064",
+   "lane": "long",
+   "video": "short-333a8580",
+   "hd": true,
+   "startSec": 437.79,
+   "srcStartSec": 405.8,
+   "srcDurationSec": 445,
+   "relPos": 0.9119,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c2ad608d8fe",
+   "lane": "long",
+   "video": "long-77078359",
+   "hd": true,
+   "startSec": 167.27,
+   "srcStartSec": 608.5,
+   "srcDurationSec": 2183,
+   "relPos": 0.2787,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c31b22dd60f",
+   "lane": "long",
+   "video": "short-2fb147d5",
+   "hd": true,
+   "startSec": 84.27,
+   "srcStartSec": 1031.8,
+   "srcDurationSec": 4410,
+   "relPos": 0.234,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c33d49572e5",
+   "lane": "long",
+   "video": "short-2264aaad",
+   "hd": false,
+   "startSec": 46.68,
+   "srcStartSec": 70.0,
+   "srcDurationSec": 450,
+   "relPos": 0.1556,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c341a29e9b0",
+   "lane": "long",
+   "video": "short-3029ab5c",
+   "hd": true,
+   "startSec": 283.88,
+   "srcStartSec": 304.1,
+   "srcDurationSec": 450,
+   "relPos": 0.6758,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c3a8445d0b0",
+   "lane": "long",
+   "video": "long-51a9f476",
+   "hd": false,
+   "startSec": 3.53,
+   "srcStartSec": 17.3,
+   "srcDurationSec": 2945,
+   "relPos": 0.0059,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c3b12c73832",
+   "lane": "long",
+   "video": "long-47606612",
+   "hd": true,
+   "startSec": 336.65,
+   "srcStartSec": 1833.4,
+   "srcDurationSec": 3268,
+   "relPos": 0.561,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c3bc4aec04b",
+   "lane": "long",
+   "video": "short-3d0170ed",
+   "hd": true,
+   "startSec": 260.22,
+   "srcStartSec": 380,
+   "srcDurationSec": 526,
+   "relPos": 0.7224,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c3c1510c787",
+   "lane": "long",
+   "video": "long-61ab92a1",
+   "hd": false,
+   "startSec": 207.75,
+   "srcStartSec": 182.1,
+   "srcDurationSec": 526,
+   "relPos": 0.3462,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c3dbe77ca17",
+   "lane": "long",
+   "video": "long-56a5c6da",
+   "hd": false,
+   "startSec": 358.48,
+   "srcStartSec": 2634.5,
+   "srcDurationSec": 4410,
+   "relPos": 0.5974,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c4239380574",
+   "lane": "long",
+   "video": "long-4e309838",
+   "hd": false,
+   "startSec": 407.12,
+   "srcStartSec": 305.3,
+   "srcDurationSec": 450,
+   "relPos": 0.6784,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c428567b71d",
+   "lane": "long",
+   "video": "long-6f45a5e7",
+   "hd": true,
+   "startSec": 0.09,
+   "srcStartSec": 0.2,
+   "srcDurationSec": 1289,
+   "relPos": 0.0002,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c4acd897374",
+   "lane": "long",
+   "video": "short-3aae5c0a",
+   "hd": true,
+   "startSec": 324.84,
+   "srcStartSec": 1313.0,
+   "srcDurationSec": 2183,
+   "relPos": 0.6015,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c5fab1f25df",
+   "lane": "long",
+   "video": "short-3e0a51f5",
+   "hd": true,
+   "startSec": 106.87,
+   "srcStartSec": 749.0,
+   "srcDurationSec": 2945,
+   "relPos": 0.2543,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c6a679d6f15",
+   "lane": "long",
+   "video": "long-669e8ad4",
+   "hd": false,
+   "startSec": 197.39,
+   "srcStartSec": 424.0,
+   "srcDurationSec": 1289,
+   "relPos": 0.3289,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c71ebb4fe81",
+   "lane": "long",
+   "video": "long-7668e889",
+   "hd": true,
+   "startSec": 231.02,
+   "srcStartSec": 1258.1,
+   "srcDurationSec": 3268,
+   "relPos": 0.385,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c79915c0903",
+   "lane": "long",
+   "video": "short-422a606e",
+   "hd": true,
+   "startSec": 180.8,
+   "srcStartSec": 1230.4,
+   "srcDurationSec": 3268,
+   "relPos": 0.3765,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c84a2c93182",
+   "lane": "long",
+   "video": "short-4385a0b5",
+   "hd": true,
+   "startSec": 211.44,
+   "srcStartSec": 174.2,
+   "srcDurationSec": 445,
+   "relPos": 0.3915,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c8ff8be91c9",
+   "lane": "long",
+   "video": "short-3be4da1b",
+   "hd": true,
+   "startSec": 149.9,
+   "srcStartSec": 654.3,
+   "srcDurationSec": 1310,
+   "relPos": 0.4995,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "c91050ab148",
+   "lane": "long",
+   "video": "long-5ef93193",
+   "hd": false,
+   "startSec": 505.58,
+   "srcStartSec": 1086.0,
+   "srcDurationSec": 1289,
+   "relPos": 0.8425,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "cd5f5388548",
+   "lane": "long",
+   "video": "short-333a8580",
+   "hd": true,
+   "startSec": 0.44,
+   "srcStartSec": 1.2,
+   "srcDurationSec": 1310,
+   "relPos": 0.0009,
+   "source": "diverse-e2e"
+  },
+  {
+   "id": "ced77320b52",
+   "lane": "long",
+   "video": "long-77078359",
+   "hd": true,
+   "startSec": 472.24,
+   "srcStartSec": 3470.5,
+   "srcDurationSec": 4410,
+   "relPos": 0.787,
+   "source": "diverse-e2e"
+  }
+ ],
+ "videos": [
+  {
+   "video": "shortLane-06928e7a",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.12,
+   "hd": true
+  },
+  {
+   "video": "shortLane-070c97b2",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.2,
+   "hd": true
+  },
+  {
+   "video": "shortLane-0827f402",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.16,
+   "hd": false
+  },
+  {
+   "video": "shortLane-0886b5ea",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.16,
+   "hd": true
+  },
+  {
+   "video": "shortLane-099b9161",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.16,
+   "hd": true
+  },
+  {
+   "video": "shortLane-0bc48f52",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.2,
+   "hd": true
+  },
+  {
+   "video": "shortLane-16fa19a5",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.12,
+   "hd": true
+  },
+  {
+   "video": "shortLane-18a492b2",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.08,
+   "hd": false
+  },
+  {
+   "video": "shortLane-1c610210",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.2,
+   "hd": true
+  },
+  {
+   "video": "shortLane-1cc57eb1",
+   "lane": "short",
+   "group": "shortLane",
+   "packagedSeconds": 100.12,
+   "hd": false
+  },
+  {
+   "video": "short-2264aaad",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 300.08,
+   "hd": false
+  },
+  {
+   "video": "short-2fb147d5",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 360.16,
+   "hd": true
+  },
+  {
+   "video": "short-3029ab5c",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 420.08,
+   "hd": true
+  },
+  {
+   "video": "short-333a8580",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 480.08,
+   "hd": true
+  },
+  {
+   "video": "short-3aae5c0a",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 540.08,
+   "hd": true
+  },
+  {
+   "video": "short-3be4da1b",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 300.12,
+   "hd": true
+  },
+  {
+   "video": "short-3d0170ed",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 360.2,
+   "hd": true
+  },
+  {
+   "video": "short-3e0a51f5",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 420.2,
+   "hd": true
+  },
+  {
+   "video": "short-422a606e",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 480.2,
+   "hd": true
+  },
+  {
+   "video": "short-4385a0b5",
+   "lane": "long",
+   "group": "short",
+   "packagedSeconds": 540.12,
+   "hd": true
+  },
+  {
+   "video": "long-47606612",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": true
+  },
+  {
+   "video": "long-4e309838",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": false
+  },
+  {
+   "video": "long-51a9f476",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": false
+  },
+  {
+   "video": "long-56a5c6da",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": false
+  },
+  {
+   "video": "long-5ef93193",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": false
+  },
+  {
+   "video": "long-61ab92a1",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": false
+  },
+  {
+   "video": "long-669e8ad4",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": false
+  },
+  {
+   "video": "long-6f45a5e7",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": true
+  },
+  {
+   "video": "long-7668e889",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": true
+  },
+  {
+   "video": "long-77078359",
+   "lane": "long",
+   "group": "long",
+   "packagedSeconds": 600.08,
+   "hd": true
+  }
+ ]
+}

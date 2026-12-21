@@ -1,0 +1,194 @@
+{
+ "run": "hls",
+ "created": "2026-12-16T22:24:56Z",
+ "note": "Goal 11 HLS experiments: citation seeking, segment length 1/2/4/6 s, adaptive bitrate; hls.js proxy validated on an Android emulator with ExoPlayer 1.8.0",
+ "commit": "e5b8c813d6e14b48c8458410e9c67492649215e9",
+ "branch": "paper/hls",
+ "dirtyAtWrite": false,
+ "productionEncoderSources": {
+  "apps/media-processing-service/src/application/use-cases/select-reel-encoding-profile.use-case.ts": "db71f682548fb50ddc5e76c912ca639b0d68ce37de2bba566d86d3362e83f2ae",
+  "apps/media-processing-service/src/infrastructure/services/ffmpeg-arguments.ts": "619f82b81d08d95c58217568165b154b920ea8e5d3da5221527e5b30569f0cb5",
+  "apps/media-processing-service/src/infrastructure/services/hls-master-playlist.ts": "3cbc951b138f0ec8bb2b4b21be0a9562b858b47a657753895e781001a9b1d4d4"
+ },
+ "tools": {
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "x264": "x264 core 164 r3108 31e19f9",
+  "node": "v20.19.2",
+  "python": "3.12.3",
+  "chrome": "Google Chrome 159.0.8154.58",
+  "hlsjs": "1.7.5",
+  "playwrightCore": "1.57.0"
+ },
+ "players": {
+  "proxy": "hls.js in headless Google Chrome, default hls.js configuration (ABR on, 30 s forward buffer), master playlist as production writes it (highest rendition first)",
+  "real": "androidx.media3 ExoPlayer 1.8.0 with the HLS module and the OkHttp data source: the version inside the app's expo-video 3.0.16",
+  "android": {
+   "device": "Android Virtual Device velora_video (headless, 4 virtual cores, software GPU swiftshader_indirect, 2048 MB RAM (command line), google_apis system image)",
+   "androidApi": 34,
+   "abi": "x86_64",
+   "emulator": "Android emulator 36.6.11.0",
+   "kind": "emulator, not a physical phone",
+   "app": "eval/hls/android-validator (debug APK, androidx.media3 1.8.0 exoplayer, exoplayer-hls, datasource-okhttp), flow of the Velora-Mobile citation tap",
+   "touch": "adb shell input tap on an on-screen button (a real input event)",
+   "networkPath": "emulator -> 10.0.2.2 (host) -> constant-rate shaping proxy (3000 kbps, 100 ms before each response) -> static origin"
+  }
+ },
+ "clientSeek": "expo-video player.currentTime = startTime (exact seek: ExoPlayer seekTo(ms) with default SeekParameters on Android, AVPlayer seek with zero tolerance on iOS), queued by queueReelInitialSeek and applied 240 ms after the player is created",
+ "ladder": {
+  "advertisedBandwidthBps": [
+   2780800,
+   1663200,
+   930600
+  ],
+  "profile": "balanced",
+  "hdSource": [
+   {
+    "name": "360p",
+    "width": 640,
+    "height": 360,
+    "bitrateKbps": 750,
+    "maxrateKbps": 950,
+    "bufsizeKbps": 1500,
+    "audioBitrateKbps": 96
+   },
+   {
+    "name": "540p",
+    "width": 960,
+    "height": 540,
+    "bitrateKbps": 1400,
+    "maxrateKbps": 1800,
+    "bufsizeKbps": 2800,
+    "audioBitrateKbps": 112
+   },
+   {
+    "name": "720p",
+    "width": 1280,
+    "height": 720,
+    "bitrateKbps": 2400,
+    "maxrateKbps": 3100,
+    "bufsizeKbps": 4800,
+    "audioBitrateKbps": 128
+   }
+  ],
+  "sdSource720x576": [
+   {
+    "name": "360p",
+    "width": 640,
+    "height": 360,
+    "bitrateKbps": 750
+   }
+  ],
+  "codec": "H.264 main level 4.0 yuv420p, AAC 48 kHz, MPEG-TS segments, independent_segments",
+  "x264Preset": "veryfast",
+  "outputFps": 25,
+  "keyframes": "GOP = fps x segment seconds, keyint_min equal, scenecut off, forced keyframe at every segment boundary"
+ },
+ "segmentLengthsSeconds": [
+  1,
+  2,
+  4,
+  6
+ ],
+ "productionSegmentSeconds": {
+  "short": 2,
+  "long": 4
+ },
+ "excerpt": "videos longer than 600 s are cut to their first 600 s before packaging (stream copy)",
+ "networkProfiles": {
+  "c1.5": {
+   "label": "1.5 Mbps, 150 ms",
+   "steps": [
+    {
+     "atMs": 0,
+     "kbps": 1500,
+     "rttMs": 150
+    }
+   ]
+  },
+  "c3": {
+   "label": "3 Mbps, 100 ms",
+   "steps": [
+    {
+     "atMs": 0,
+     "kbps": 3000,
+     "rttMs": 100
+    }
+   ]
+  },
+  "c8": {
+   "label": "8 Mbps, 50 ms",
+   "steps": [
+    {
+     "atMs": 0,
+     "kbps": 8000,
+     "rttMs": 50
+    }
+   ]
+  },
+  "step": {
+   "label": "8, 1.5, 8 Mbps (20 s each)",
+   "steps": [
+    {
+     "atMs": 0,
+     "kbps": 8000,
+     "rttMs": 50
+    },
+    {
+     "atMs": 20000,
+     "kbps": 1500,
+     "rttMs": 150
+    },
+    {
+     "atMs": 40000,
+     "kbps": 8000,
+     "rttMs": 50
+    }
+   ],
+   "seekSteps": [
+    {
+     "atMs": 0,
+     "kbps": 8000,
+     "rttMs": 50
+    },
+    {
+     "atMs": 10000,
+     "kbps": 1500,
+     "rttMs": 150
+    }
+   ],
+   "seekAtMs": 11000
+  }
+ },
+ "seeds": {
+  "citationSelection": 20261216,
+  "bootstrapAndSignFlip": 20261216,
+  "bootstrapResamples": 2000,
+  "signFlipMonteCarloDraws": 10000
+ },
+ "host": {
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpus": 16,
+  "cpuModel": "12th Gen Intel(R) Core(TM) i7-12650H"
+ },
+ "files": {
+  "citations.json": "752d342247c93eb12394b16947612915a32dc9b998218c16deb4e7b07ac3d71c",
+  "packaging.jsonl": "4fe4ebbbfaa9c7db5edaef26dad5bb5dc956ded29183bcc21e93b4d4d5f9e593",
+  "profiles.json": "b2a996cc65ed7de5e98c526111e6956cbd5178959d5817e809756efd4c4f0281",
+  "sessions-abr.jsonl.gz": "9dd5c0cccd07ef7709167bc52fd4805b0f48db0503c352fd09aa5dee77f0f86f",
+  "sessions-seek.jsonl.gz": "46ca0d39651db3f96416dc9af89f10a15facb69e0311956deb03a76df0dbb256",
+  "sessions-start.jsonl.gz": "1c231c38ef5ac6751cc0b623b16feea249b58b98150d6a037bdd1cc580547fc3",
+  "packaging_retime.jsonl": "57750622ae2c39a465dbdbe70332d3e0eaffcbfefb908c5cf9ba0c9bc553fb07",
+  "android-info.json": "66ff5d9b38eb72f91625ce0a5bfbec040a628aef01821457696592664878a7d0",
+  "repeatability.json": "a6ca07aefe08026993f54db85caf9c845eec88f456cf900dbfc92f89f0f7794b",
+  "validation/chrome_cdp.jsonl": "c12c8eb6b704042f14ad3466b286217914d61a971351c9bf598c5659f5f43c17",
+  "validation/chrome_shaper.jsonl": "d199cfd5ac4079017f193f01e7072bccc7cad2e6ecff18b1065c85cc453eca98",
+  "validation/chrome_shaper_low.jsonl": "ebef99ddd2720eb4e3848829835dfb9cba89f600dbe1883fce9ea3072dc15ccc",
+  "validation/exoplayer.jsonl": "cf3e3f6a27caddd1ad86953a86f79af17460c423ab0b08ca88b3a998703c8a4e"
+ },
+ "videos": {
+  "count": 30,
+  "licence": "CC BY 4.0 (media.ccc.de talks, see eval/results/streaming for the list and hashes)",
+  "testCopiesDeleted": true,
+  "testCopiesDeletedNote": "the bucket with the 30 video copies and all HLS output (about 22 GB) was deleted after the last measurement; the source archives under velora-eval-archives were not touched"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "seek": {
+  "sessions": 9600,
+  "failedSessions": 0,
+  "cells": 6400
+ },
+ "start": {
+  "sessions": 1920
+ },
+ "abr": {
+  "sessions": 1280,
+  "failedSessions": 0
+ }
+}

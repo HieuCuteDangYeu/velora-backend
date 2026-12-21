@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering\small
+\caption{Segment length: paired tests of 1 s against 2 s and of 2 s against 4 s on the time to the cited frame and the bytes per seek.}
+\label{tab:t10b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Comparison} & \textbf{Network} & \textbf{Time diff (s) [95\% CI]} & \textbf{Videos faster / slower} & \textbf{$p$, video} & \textbf{Holm $p$} & \textbf{Bytes diff (KB) [95\% CI]} & \textbf{Holm $p$} \\
+\midrule
+\multicolumn{8}{l}{\textit{hls.js default start (first rendition listed: the highest)}} \\
+1 s vs 2 s & 1.5 Mbps, 150 ms & \textbf{-1.45 [-1.74, -1.15]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-273 [-327, -217]} & 0.0008 \\
+1 s vs 2 s & 3 Mbps, 100 ms & \textbf{-0.86 [-1.03, -0.68]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-199 [-264, -142]} & 0.0008 \\
+1 s vs 2 s & 8 Mbps, 50 ms & \textbf{-0.34 [-0.42, -0.25]} & 29 / 1 & 0.0001 & 0.0008 & \textbf{-169 [-213, -127]} & 0.0008 \\
+1 s vs 2 s & 8, 1.5, 8 Mbps & \textbf{-0.37 [-0.55, -0.22]} & 26 / 4 & 0.0001 & 0.0008 & \textbf{-70 [-103, -42]} & 0.0008 \\
+2 s vs 4 s & 1.5 Mbps, 150 ms & \textbf{-3.00 [-3.70, -2.35]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-560 [-692, -438]} & 0.0008 \\
+2 s vs 4 s & 3 Mbps, 100 ms & \textbf{-1.77 [-2.21, -1.36]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-387 [-528, -261]} & 0.0008 \\
+2 s vs 4 s & 8 Mbps, 50 ms & \textbf{-0.78 [-0.97, -0.60]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-321 [-404, -238]} & 0.0008 \\
+2 s vs 4 s & 8, 1.5, 8 Mbps & \textbf{-0.78 [-1.13, -0.47]} & 27 / 3 & 0.0001 & 0.0008 & \textbf{-143 [-208, -87]} & 0.0008 \\
+\multicolumn{8}{l}{\textit{start on the lowest rendition (as ExoPlayer did on the emulator)}} \\
+1 s vs 2 s & 1.5 Mbps, 150 ms & \textbf{-0.82 [-0.95, -0.70]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-157 [-180, -133]} & 0.0008 \\
+1 s vs 2 s & 3 Mbps, 100 ms & \textbf{-0.55 [-0.67, -0.44]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-154 [-199, -113]} & 0.0008 \\
+1 s vs 2 s & 8 Mbps, 50 ms & \textbf{-0.31 [-0.37, -0.25]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-219 [-274, -162]} & 0.0008 \\
+1 s vs 2 s & 8, 1.5, 8 Mbps & \textbf{-0.38 [-0.58, -0.20]} & 27 / 3 & 0.0003 & 0.0008 & \textbf{-75 [-109, -44]} & 0.0008 \\
+2 s vs 4 s & 1.5 Mbps, 150 ms & \textbf{-1.75 [-2.07, -1.44]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-323 [-384, -268]} & 0.0008 \\
+2 s vs 4 s & 3 Mbps, 100 ms & \textbf{-1.17 [-1.40, -0.95]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-304 [-393, -226]} & 0.0008 \\
+2 s vs 4 s & 8 Mbps, 50 ms & \textbf{-0.54 [-0.65, -0.43]} & 30 / 0 & 0.0001 & 0.0008 & \textbf{-320 [-410, -239]} & 0.0008 \\
+2 s vs 4 s & 8, 1.5, 8 Mbps & \textbf{-0.76 [-1.10, -0.48]} & 29 / 1 & 0.0001 & 0.0008 & \textbf{-141 [-205, -88]} & 0.0008 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Paired by citation, with the video as the unit: difference in the median-free per-citation value, shorter segment minus longer (negative: the shorter segment is faster). Interval: bootstrap resampling whole videos. $p$: sign-flip permutation test that flips the sign of each whole video's paired difference (10\,000 Monte Carlo draws, 30 videos), Holm-adjusted over the eight comparisons of the same start policy (two comparisons, four networks). \textbf{Bold}: Holm $p<0.05$. Source: hls \texttt{segment\_tests.csv}.\par}
+\end{table*}

@@ -1,0 +1,9 @@
+{
+ "name": "bge_m3",
+ "kind": "embed",
+ "requests": 100,
+ "p50Ms": 79.9,
+ "p95Ms": 126.9,
+ "meanMs": 80.2,
+ "perRequest": "one query"
+}

@@ -1,0 +1,10 @@
+{
+  "device": "Android Virtual Device velora_video (headless, 4 virtual cores, software GPU swiftshader_indirect, 2048 MB RAM (command line), google_apis system image)",
+  "androidApi": 34,
+  "abi": "x86_64",
+  "emulator": "Android emulator 36.6.11.0",
+  "kind": "emulator, not a physical phone",
+  "app": "eval/hls/android-validator (debug APK, androidx.media3 1.8.0 exoplayer, exoplayer-hls, datasource-okhttp), flow of the Velora-Mobile citation tap",
+  "touch": "adb shell input tap on an on-screen button (a real input event)",
+  "networkPath": "emulator -> 10.0.2.2 (host) -> constant-rate shaping proxy (3000 kbps, 100 ms before each response) -> static origin"
+}

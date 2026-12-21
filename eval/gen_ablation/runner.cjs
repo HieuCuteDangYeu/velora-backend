@@ -4,6 +4,7 @@
  * Generation ablation on the 160 held-out cases: the real LangGraph answer workflow (production prompts, production model ids,
  * hosted Llama 3.3 70B for ANSWER) replayed on the frozen fixtures, once per configuration, one request at a time.
  *   node eval/gen_ablation/runner.cjs generate --env-file <copy of the homelab .env> [--configs full,naive_rag] [--limit N]
+ *        [--types content,abstention|answer-models|<answer types>] [--env-overrides '<json of non-secret AI_* settings for this run only>'] [--label <name>]
  *        [--goal <folder under eval/results, default gen_ablation>] [--resume <run dir>] [--retry-failed] [--deadline <ISO time>] [--timeout-ms 420000] [--langfuse-env <file>]
  * Retrieval is the fixture replay of scripts/ops/rag-coverage-fixture.cjs (lexical ranking; embeddings and the reranker service are
  * stubbed), so `no_reranker` cannot differ from `full` here; the report says so. Failed and timed-out items are saved as such.
@@ -55,12 +56,13 @@ async function generate(args) {
   const build = L.ensureBuild();
   const lf = args['langfuse-env'] ? L.parseEnvFile(args['langfuse-env']) : null;
   const langfuse = lf ? { baseUrl: args['langfuse-base-url'] ?? 'http://127.0.0.1:13000', publicKey: lf.LANGFUSE_PUBLIC_KEY, secretKey: lf.LANGFUSE_SECRET_KEY } : null;
-  const { env, description } = L.buildWorkerEnv({ envFile: path.resolve(args['env-file']), langfuse });
+  const overrides = args['env-overrides'] ? JSON.parse(String(args['env-overrides'])) : {};
+  const { env, description } = L.buildWorkerEnv({ envFile: path.resolve(args['env-file']), langfuse, overrides });
   const { DEFAULT_RAG_EXPERIMENT_FLAGS: DEFAULTS } = require(path.join(L.BUILD_DIR, 'libs/common/src/ai/rag-experiment-flags.js'));
   const wanted = args.configs ? String(args.configs).split(',') : CONFIGS.map((c) => c.name);
   for (const w of wanted) if (!CONFIGS.some((c) => c.name === w)) throw new Error(NOT_RUN[w] ? `${w} is not run: ${NOT_RUN[w]}` : `unknown config ${w}`);
   const configs = CONFIGS.filter((c) => wanted.includes(c.name)); // run order stays the order of CONFIGS
-  let cases = L.loadHeldOut();
+  let cases = L.selectCases(L.loadHeldOut(), args.types);
   if (args.limit) cases = cases.slice(0, Number(args.limit));
   const timeoutMs = Number(args['timeout-ms'] ?? 420_000);
   const deadline = args.deadline ? new Date(String(args.deadline)) : null;
@@ -68,7 +70,7 @@ async function generate(args) {
   const run = harness.openRun({
     goal: args.goal ?? 'gen_ablation', resumeDir: args.resume,
     flags: { judge: 'judge-v2.4 (scored separately)', configs: Object.fromEntries(configs.map((c) => [c.name, c.overrides])), defaults: DEFAULTS, retries: RETRIES, timeoutMs, path: 'fixture replay, real workflow and models',
-      cases: cases.length, notRun: NOT_RUN, freezeTag: 'paper-freeze-20261209', langfuse: Boolean(langfuse) },
+      cases: cases.length, caseTypes: args.types ?? 'all', envOverrides: overrides, label: args.label ?? null, notRun: NOT_RUN, freezeTag: 'paper-freeze-20261209', langfuse: Boolean(langfuse) },
     models: { ...description.roleModels, hostedAnswer: description.hostedAnswerModel, ollamaHost: description.ollamaHost },
     prompts: { aiServiceBuild: build.fingerprint, productionSettingsSha256: harness.sha256(JSON.stringify(description.settings)).slice(0, 16) },
     dataset: { ...harness.describeDataset(dsFile, { version: 'v8-held-out' }), sha256: harness.sha256(fs.readFileSync(dsFile) + fs.readFileSync(path.join(L.DATASET_DIR, 'held_out-fixtures.json'))) },
@@ -112,7 +114,7 @@ async function generate(args) {
         if (problem) return { config: cfg.name, caseId: c.id, status: 'failed', reason: `flag not applied: ${problem}`, attempts, answerType: c.answerType, bucket: c.bucket };
         const flagReached = cfg.expectSkipped === null || cfg.expectSkipped.length === 0 ? null : cfg.expectSkipped.some((n) => (picked.skippedNodes ?? []).includes(n));
         return { config: cfg.name, caseId: c.id, status: 'ok', flagReached, answer: String(r.res.output?.answer ?? ''), citations: r.res.output?.citations ?? [], trace: picked,
-          attempts, wallMs: r.wallMs, answerType: c.answerType, bucket: c.bucket };
+          hostedCalls: r.res.hostedCalls ?? [], hostedFallbacks: r.res.hostedFallbacks ?? [], attempts, wallMs: r.wallMs, answerType: c.answerType, bucket: c.bucket };
       }
       if (r.kind !== 'timeout' && r.kind !== 'crash' && n >= 2) break; // a workflow error is retried once; timeouts and crashes twice
     }

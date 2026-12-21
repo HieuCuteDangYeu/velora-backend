@@ -1,0 +1,5 @@
+name,kind,model_id,passage_prefix,query_prefix,chunks,dimensions,index_mb,index_seconds,chunks_per_second,requests,p50_ms,p95_ms,per_request
+bge_m3,embedding,BAAI/bge-m3,,,4625,1024,18.066406,3013.300000,1.530000,100,79.900000,126.900000,one query
+e5_large,embedding,intfloat/multilingual-e5-large,passage: ,query: ,4625,1024,18.066406,2961.800000,1.560000,100,84.300000,121.100000,one query
+mmarco,reranker,cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,,,,,,,,100,434.900000,546.900000,12 passages
+bge_reranker,reranker,BAAI/bge-reranker-v2-m3,,,,,,,,100,7778.600000,8548.700000,12 passages

@@ -11,6 +11,7 @@ sys.path.insert(0, str(HERE))
 import common13b as C  # noqa: E402
 import retrieval13b as R  # noqa: E402
 import ux13b as U  # noqa: E402
+import generation13b as G  # noqa: E402
 
 
 def pool(gold_first: bool, reel="r1"):
@@ -112,6 +113,63 @@ class UxTests(unittest.TestCase):
             allc = by["first citation overlaps the gold moment, PREREG lenient rule (all answerable (as pre-registered))"]
             boundary = by["first citation overlaps the gold moment, PREREG lenient rule (without the range-boundary-flagged cases)"]
             self.assertEqual(allc["n"] - boundary["n"], 1)
+
+
+class GenerationTests(unittest.TestCase):
+    def make_records(self, d: Path):
+        import random
+        rng = random.Random(1)
+        recs, lat = [], []
+        for cohort, n_cases, n_rep in (("old", 12, 1), ("new", 30, 3)):
+            for i in range(n_cases):
+                cid = f"{cohort}-{i}"
+                sets = ["primary"] if cohort == "new" else []
+                if cohort == "new" and i % 3 == 0:
+                    sets.append("sensitivity1_unflagged")
+                if cohort == "new" and i % 6 != 5:
+                    sets.append("sensitivity2_without_no_speech_flagged")
+                for rep in range(1, n_rep + 1):
+                    for cfg in G.CONFIGS:
+                        base = 0.8 - (0.3 if cfg == "naive_rag" else 0.08 if cfg == "no_verifier" else 0.0)
+                        v = max(0.0, min(1.0, base + rng.uniform(-0.1, 0.1)))
+                        recs.append({"config": cfg, "caseId": cid, "answerType": "QUOTE", "bucket": "TRANSCRIPT", "cluster": f"{cohort}-v{i // 3}", "abstained": False, "degraded": False, "judgedType": True,
+                                     "namesTimeRange": False, "faithfulness": v, "nuggetRecall": v, "vitalRecall": v, "combined": v, "pass": v >= 0.7, "scoredAs": "x", "cohort": cohort, "replay": rep,
+                                     "bestGoldIou": 0.3, "goldOverlapShare": 0.5, "sets": sets})
+                        lat.append({"replay": rep, "config": cfg, "caseId": cid, "latencyMs": 1000 + i, "nodeTimings": {"draft": 500, "verifierNode": 0 if cfg == "no_verifier" else 200}, "skipped": ["verifierNode"] if cfg == "no_verifier" else [],
+                                    "verifierPassed": True, "answerType": "QUOTE"})
+            for i in range(8 if cohort == "old" else 10):
+                for rep in range(1, n_rep + 1):
+                    for cfg in G.CONFIGS:
+                        recs.append({"config": cfg, "caseId": f"{cohort}-abs-{i}", "answerType": "ABSTENTION", "bucket": "ABSTENTION", "cluster": f"{cohort}-abs-v{i // 2}", "abstained": i != 0, "degraded": False,
+                                     "judgedType": False, "namesTimeRange": False, "faithfulness": None, "nuggetRecall": None, "vitalRecall": None, "combined": None, "pass": None, "scoredAs": None,
+                                     "cohort": cohort, "replay": rep, "bestGoldIou": None, "goldOverlapShare": None, "sets": []})
+        G.gz_write(d / "records.jsonl.gz", recs)
+        G.gz_write(d / "latency.jsonl.gz", lat)
+
+    def test_pipeline_runs_and_is_reproducible(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            self.make_records(d)
+            G.cmd_analyze(d, check=False)
+            G.cmd_analyze(d, check=True)
+            import csv as _csv
+            cmp_ = list(_csv.DictReader(open(d / "comparisons.csv")))
+            naive = next(r for r in cmp_ if r["population"] == "primary" and r["metric"] == "combined" and r["config"] == "naive_rag")
+            self.assertLess(float(naive["diff_vs_full"]), -0.2)
+            self.assertEqual(naive["significant"], "True")
+            tab = list(_csv.DictReader(open(d / "table.csv")))
+            prim = next(r for r in tab if r["population"] == "primary" and r["config"] == "full")
+            self.assertEqual(int(prim["cases"]), 12 + 30)
+            self.assertEqual(int(next(r for r in tab if r["population"] == "new_only" and r["config"] == "full")["decline_cases"]), 10)
+            self.assertEqual(int(prim["decline_cases"]), 18)
+
+    def test_replay_average_per_case(self):
+        recs = [{"config": "full", "caseId": "c", "cluster": "v", "abstained": False, "judgedType": True, "pass": True, "combined": v, "nuggetRecall": v, "faithfulness": v, "bestGoldIou": None, "goldOverlapShare": None,
+                 "cohort": "new", "replay": i + 1, "sets": ["primary"], "answerType": "QUOTE"} for i, v in enumerate((0.6, 0.9, 0.9))]
+        agg = G.aggregate(recs)
+        self.assertEqual(len(agg), 1)
+        self.assertAlmostEqual(agg[0]["combined"], 0.8)
+        self.assertEqual(agg[0]["replays"], 3)
 
 
 class CommonTests(unittest.TestCase):

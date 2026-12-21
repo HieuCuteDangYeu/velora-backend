@@ -13507,6 +13507,648 @@
    "source": "stats-9a/20261214T224126Z/power.csv [population=all-pool-videos,scope=reel,config=no_keyword_branch] videos_for_mde_002",
    "value": 52
   },
+  "T9A.r0.strict.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=strict (wrong)] marked",
+   "value": 60
+  },
+  "T9A.r0.strict.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=strict (wrong)] errors",
+   "value": 3
+  },
+  "T9A.r0.strict.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=strict (wrong)] rate",
+   "value": 0.05
+  },
+  "T9A.r0.strict.3.hi": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=strict (wrong)] wilson_hi",
+   "value": 0.137005
+  },
+  "T9A.r0.strict.3.lo": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=strict (wrong)] wilson_lo",
+   "value": 0.01715
+  },
+  "T9A.r1.any (f.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=any (fixable + wrong)] marked",
+   "value": 60
+  },
+  "T9A.r1.any (f.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=any (fixable + wrong)] errors",
+   "value": 9
+  },
+  "T9A.r1.any (f.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=any (fixable + wrong)] rate",
+   "value": 0.15
+  },
+  "T9A.r1.any (f.3.hi": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=any (fixable + wrong)] wilson_hi",
+   "value": 0.261146
+  },
+  "T9A.r1.any (f.3.lo": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_retrieval.csv [scope=any (fixable + wrong)] wilson_lo",
+   "value": 0.080974
+  },
+  "T9A.r2.answer.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_answer_cases.csv [scope=answer cases, owner's full nugget review] reviewed",
+   "value": 174
+  },
+  "T9A.r2.answer.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_answer_cases.csv [scope=answer cases, owner's full nugget review] flagged",
+   "value": 73
+  },
+  "T9A.r2.answer.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_answer_cases.csv [scope=answer cases, owner's full nugget review] rate",
+   "value": 0.41954
+  },
+  "T9A.r2.answer.3.hi": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_answer_cases.csv [scope=answer cases, owner's full nugget review] wilson_hi",
+   "value": 0.493827
+  },
+  "T9A.r2.answer.3.lo": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_answer_cases.csv [scope=answer cases, owner's full nugget review] wilson_lo",
+   "value": 0.34873
+  },
+  "T9B.r1.chapter.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] marked",
+   "value": 4
+  },
+  "T9B.r1.chapter.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_absent",
+   "value": 0
+  },
+  "T9B.r1.chapter.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_other",
+   "value": 0
+  },
+  "T9B.r1.chapter.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] correct",
+   "value": 4
+  },
+  "T9B.r1.chapter.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] fixable",
+   "value": 0
+  },
+  "T9B.r1.chapter.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] wrong",
+   "value": 0
+  },
+  "T9B.r1.chapter.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_vague",
+   "value": 0
+  },
+  "T9B.r1.chapter.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_asr",
+   "value": 0
+  },
+  "T9B.r1.chapter.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_shifted",
+   "value": 0
+  },
+  "T9B.r1.chapter.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_short",
+   "value": 0
+  },
+  "T9B.r1.chapter.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=chapter] reason_long",
+   "value": 0
+  },
+  "T9B.r2.detail.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] marked",
+   "value": 45
+  },
+  "T9B.r2.detail.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_absent",
+   "value": 0
+  },
+  "T9B.r2.detail.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_other",
+   "value": 0
+  },
+  "T9B.r2.detail.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] correct",
+   "value": 37
+  },
+  "T9B.r2.detail.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] fixable",
+   "value": 6
+  },
+  "T9B.r2.detail.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] wrong",
+   "value": 2
+  },
+  "T9B.r2.detail.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_vague",
+   "value": 6
+  },
+  "T9B.r2.detail.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_asr",
+   "value": 2
+  },
+  "T9B.r2.detail.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_shifted",
+   "value": 0
+  },
+  "T9B.r2.detail.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_short",
+   "value": 0
+  },
+  "T9B.r2.detail.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=detail] reason_long",
+   "value": 0
+  },
+  "T9B.r3.opening.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] marked",
+   "value": 8
+  },
+  "T9B.r3.opening.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_absent",
+   "value": 0
+  },
+  "T9B.r3.opening.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_other",
+   "value": 0
+  },
+  "T9B.r3.opening.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] correct",
+   "value": 7
+  },
+  "T9B.r3.opening.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] fixable",
+   "value": 0
+  },
+  "T9B.r3.opening.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] wrong",
+   "value": 1
+  },
+  "T9B.r3.opening.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_vague",
+   "value": 0
+  },
+  "T9B.r3.opening.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_asr",
+   "value": 1
+  },
+  "T9B.r3.opening.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_shifted",
+   "value": 1
+  },
+  "T9B.r3.opening.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_short",
+   "value": 0
+  },
+  "T9B.r3.opening.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=opening] reason_long",
+   "value": 0
+  },
+  "T9B.r4.timestamp.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] marked",
+   "value": 3
+  },
+  "T9B.r4.timestamp.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_absent",
+   "value": 0
+  },
+  "T9B.r4.timestamp.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_other",
+   "value": 0
+  },
+  "T9B.r4.timestamp.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] correct",
+   "value": 3
+  },
+  "T9B.r4.timestamp.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] fixable",
+   "value": 0
+  },
+  "T9B.r4.timestamp.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] wrong",
+   "value": 0
+  },
+  "T9B.r4.timestamp.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_vague",
+   "value": 0
+  },
+  "T9B.r4.timestamp.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_asr",
+   "value": 0
+  },
+  "T9B.r4.timestamp.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_shifted",
+   "value": 0
+  },
+  "T9B.r4.timestamp.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_short",
+   "value": 0
+  },
+  "T9B.r4.timestamp.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=question type,value=timestamp] reason_long",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] marked",
+   "value": 41
+  },
+  "T9B.r6.auto-caption.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_absent",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_other",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] correct",
+   "value": 37
+  },
+  "T9B.r6.auto-caption.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] fixable",
+   "value": 4
+  },
+  "T9B.r6.auto-caption.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] wrong",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_vague",
+   "value": 4
+  },
+  "T9B.r6.auto-caption.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_asr",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_shifted",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_short",
+   "value": 0
+  },
+  "T9B.r6.auto-caption.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=auto-caption] reason_long",
+   "value": 0
+  },
+  "T9B.r7.indexed.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] marked",
+   "value": 13
+  },
+  "T9B.r7.indexed.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_absent",
+   "value": 0
+  },
+  "T9B.r7.indexed.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_other",
+   "value": 0
+  },
+  "T9B.r7.indexed.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] correct",
+   "value": 9
+  },
+  "T9B.r7.indexed.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] fixable",
+   "value": 1
+  },
+  "T9B.r7.indexed.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] wrong",
+   "value": 3
+  },
+  "T9B.r7.indexed.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_vague",
+   "value": 1
+  },
+  "T9B.r7.indexed.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_asr",
+   "value": 3
+  },
+  "T9B.r7.indexed.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_shifted",
+   "value": 1
+  },
+  "T9B.r7.indexed.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_short",
+   "value": 0
+  },
+  "T9B.r7.indexed.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=indexed] reason_long",
+   "value": 0
+  },
+  "T9B.r8.manual.1": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] marked",
+   "value": 6
+  },
+  "T9B.r8.manual.10": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_absent",
+   "value": 0
+  },
+  "T9B.r8.manual.11": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_other",
+   "value": 0
+  },
+  "T9B.r8.manual.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] correct",
+   "value": 5
+  },
+  "T9B.r8.manual.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] fixable",
+   "value": 1
+  },
+  "T9B.r8.manual.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] wrong",
+   "value": 0
+  },
+  "T9B.r8.manual.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_vague",
+   "value": 1
+  },
+  "T9B.r8.manual.6": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_asr",
+   "value": 0
+  },
+  "T9B.r8.manual.7": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_shifted",
+   "value": 0
+  },
+  "T9B.r8.manual.8": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_short",
+   "value": 0
+  },
+  "T9B.r8.manual.9": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/spot_check_strata.csv [dimension=reference tier,value=manual] reason_long",
+   "value": 0
+  },
+  "T9C.r0.T2 primary: .2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 primary: all question types] answered_rows",
+   "value": 346
+  },
+  "T9C.r0.T2 primary: .3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 primary: all question types] videos_with_rows",
+   "value": 53
+  },
+  "T9C.r0.T2 primary: .4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 primary: all question types] videos_with_5_or_more_rows",
+   "value": 45
+  },
+  "T9C.r0.T2 primary: .5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 primary: all question types] mde_paired_mrr",
+   "value": 0.0489
+  },
+  "T9C.r1.T2 sensitivi.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 sensitivity: without type detail] answered_rows",
+   "value": 124
+  },
+  "T9C.r1.T2 sensitivi.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 sensitivity: without type detail] videos_with_rows",
+   "value": 48
+  },
+  "T9C.r1.T2 sensitivi.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 sensitivity: without type detail] videos_with_5_or_more_rows",
+   "value": 7
+  },
+  "T9C.r1.T2 sensitivi.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 sensitivity: without type detail] mde_paired_mrr",
+   "value": 0.145
+  },
+  "T9C.r2.T2 replicati.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication: all question types] answered_rows",
+   "value": 244
+  },
+  "T9C.r2.T2 replicati.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication: all question types] videos_with_rows",
+   "value": 42
+  },
+  "T9C.r2.T2 replicati.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication: all question types] videos_with_5_or_more_rows",
+   "value": 34
+  },
+  "T9C.r2.T2 replicati.5": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication: all question types] mde_paired_mrr",
+   "value": 0.0566
+  },
+  "T9C.r3.T2 replicati.2": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication sensitivity: without type detail] answered_rows",
+   "value": 79
+  },
+  "T9C.r3.T2 replicati.3": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication sensitivity: without type detail] videos_with_rows",
+   "value": 37
+  },
+  "T9C.r3.T2 replicati.4": {
+   "commit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4",
+   "run": "dataset-v2/20261221T2100Z-spot-check",
+   "source": "dataset-v2/20261221T2100Z-spot-check/t2_sensitivity_design.csv [analysis=T2 replication sensitivity: without type detail] videos_with_5_or_more_rows",
+   "value": 2
+  },
   "U.a.ca": {
    "commit": "67d798b86420feed170807bcd0930e1453637507",
    "run": "stats-9a/20261214T224126Z",

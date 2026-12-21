@@ -160,6 +160,14 @@
       "files": 2,
       "treeSha256": "5e56c3585c631dd8ca33ffc738d9bfac43ae373a88b8bfcbdbeb61d93bc5c4f7",
       "lastCommit": "4e13abb5fb2c047e7a5ae7fc4ff27605f1fd26ef"
+    },
+    "dataset-v2/20261221T2100Z-spot-check": {
+      "role": "Goal 13A: owner's spot check of 60 retrieval rows, answer-case error from the nugget review, T2 sensitivity design counts (aggregates only)",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 5,
+      "treeSha256": "58f6506b161d5777d231dda56673280f66562c4bf2bd2246d5f74ab6f2c985b9",
+      "lastCommit": "c50ffd44c8dad8e11089c3a506c137d2ea53f8b4"
     }
   },
   "documents": {

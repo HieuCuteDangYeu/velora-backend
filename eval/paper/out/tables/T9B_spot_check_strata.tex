@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{Spot check of retrieval rows by question type and reference tier, with the reasons ticked.}
+\label{tab:t9b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Group} & \textbf{Rows} & \textbf{Correct} & \textbf{Fixable} & \textbf{Wrong} & \textbf{Question vague} & \textbf{Caption errors} & \textbf{Range in wrong place} & \textbf{Range too short} & \textbf{Range too long} & \textbf{Answer not in range} & \textbf{Other topic} \\
+\midrule
+\multicolumn{12}{l}{\textit{question type}} \\
+chapter & 4 & 4 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+detail & 45 & 37 & 6 & 2 & 6 & 2 & 0 & 0 & 0 & 0 & 0 \\
+opening & 8 & 7 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+timestamp & 3 & 3 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\multicolumn{12}{l}{\textit{reference tier}} \\
+auto-caption & 41 & 37 & 4 & 0 & 4 & 0 & 0 & 0 & 0 & 0 & 0 \\
+indexed & 13 & 9 & 1 & 3 & 1 & 3 & 1 & 0 & 0 & 0 & 0 \\
+manual & 6 & 5 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright The 60 marked retrieval rows by question type and by reference tier, with the number of times each reason was ticked for a fixable or wrong row (a row can carry more than one reason). The groups are small: read them as a description of where the 9 problem rows are, not as a comparison. Source: dataset-v2 spot-check run, \texttt{spot\_check\_strata.csv}.\par}
+\end{table*}

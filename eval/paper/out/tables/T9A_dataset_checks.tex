@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{Owner's checks of the new datasets (Goal 13A): error rates.}
+\label{tab:t9a}
+
+\begin{tabular}{lccc}
+\toprule
+\textbf{Check} & \textbf{Items marked} & \textbf{Errors} & \textbf{Error rate [Wilson 95\% CI]} \\
+\midrule
+Retrieval rows, strict (wrong) & 60 & 3 & 0.050 [0.02, 0.14] \\
+Retrieval rows, any problem (fixable + wrong) & 60 & 9 & 0.150 [0.08, 0.26] \\
+Answer cases flagged in the full nugget review & 174 & 73 & 0.420 [0.35, 0.49] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Retrieval: the owner marked 60 retrieval rows drawn at random from the reviewed rows the model reviewer called answered; strict counts only wrong, any counts fixable and wrong. Answer cases: the owner reviewed the nuggets of all 174 content cases and flagged those whose question or reference looks wrong (a full review, not a sample). Source: dataset-v2 spot-check run, \texttt{spot\_check\_retrieval.csv} and \texttt{spot\_check\_answer\_cases.csv}.\par}
+\end{table}

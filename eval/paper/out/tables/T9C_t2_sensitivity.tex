@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small
+\caption{T2 sensitivity analysis without the question type where the spot-check failures cluster: design counts.}
+\label{tab:t9c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccl}
+\toprule
+\textbf{Analysis} & \textbf{Videos} & \textbf{Answered rows} & \textbf{Videos with rows} & \textbf{Videos with 5+ rows} & \textbf{MDE paired MRR} & \textbf{Status} \\
+\midrule
+T2 primary: all question types & old held-out + new videos & 346 & 53 & 45 & 0.049 & MDE claim allowed \\
+T2 sensitivity: without type detail & old held-out + new videos & 124 & 48 & 7 & 0.145 & descriptive only \\
+T2 replication: all question types & new videos only & 244 & 42 & 34 & 0.057 & descriptive only \\
+T2 replication sensitivity: without type detail & new videos only & 79 & 37 & 2 & \textit{not computed} & descriptive only \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Pre-specified before any Goal 13B run: the same T2 analysis without the whole question type where the owner's spot-check failures cluster (detail: all 6 fixable rows and 2 of the 3 wrong rows). Answered rows: reviewed rows with the verdict answered. MDE: \texttt{mde\_clusters} with the between-video SD of 0.1144 and k equal to the videos with 5 or more answered rows; the design needs 44 videos for an MDE of 0.05 or less. Below 44 videos the analysis is descriptive only and makes no MDE claim (the MDE is printed only to show how far the design is from the target). Source: dataset-v2 spot-check run, \texttt{t2\_sensitivity\_design.csv}.\par}
+\end{table*}

@@ -43,4 +43,6 @@ To add or replace a run: edit `RUNS`, run `python3 eval/paper/registry.py --writ
 Bold in T1 and T3 marks significance with videos as the unit (Goals 9A and 9B); T1b and T3B print the video-level and the question-level Holm p side by side. T1b: retrieval differences from full on the 9 test videos and on all 22 videos; T3B: generation differences with human correction and the three replays; T3C: the replays; T5B, T5C: paired freshness and indexing tests; T6C: zero-event upper bounds; T8A, T8B: cost model and power.
 T4B shows human A against human B as *pending*. When labeller B has exported, run `eval/stats-9b/run-b <labels-B.json>`, commit its output folder under `eval/results/stats-9b/`, add it to `RUNS` in `registry.py`, run `registry.py --write` and rebuild: the A-B rows then read the new `agreement_AB.csv`.
 
+T9A to T9C are the Goal 13A dataset checks (the owner's spot check of 60 retrieval rows, the answer-case error from the nugget review, and the design counts of the pre-specified T2 sensitivity analysis), read from `eval/results/dataset-v2/`.
+
 T1 retrieval (run b, `any_words` keyword mode, which is not today's default) and T2 temporal grounding; T3 generation; T4A/T4B judge noise and agreement; T5 freshness; T6A/T6B faults and probes; T7A to T7E transcription.

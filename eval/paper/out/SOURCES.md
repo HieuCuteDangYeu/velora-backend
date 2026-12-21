@@ -23,6 +23,7 @@ Every run below is registered in `eval/paper/sources.json` with the sha256 of it
 | `stats-9b/20261215T005125Z` | Goal 9B repeated replay, run 3 (generation; per-item files archived outside the repository) | 3 | generation-summary.json, manifest.json | manifest.json | `4e13abb5` |
 | `stats-9b/20261215T005154Z` | Goal 9B Judge v2.4 scoring of run 2 (per-item files archived outside the repository) | 2 | manifest.json | manifest.json | `4e13abb5` |
 | `stats-9b/20261215T021611Z` | Goal 9B Judge v2.4 scoring of run 3 (per-item files archived outside the repository) | 2 | manifest.json | manifest.json | `4e13abb5` |
+| `dataset-v2/20261221T2100Z-spot-check` | Goal 13A: owner's spot check of 60 retrieval rows, answer-case error from the nugget review, T2 sensitivity design counts (aggregates only) | 5 | spot_check_answer_cases.csv, spot_check_retrieval.csv, spot_check_strata.csv, t2_sensitivity_design.csv | manifest.json | `c50ffd44` |
 | `stats-9b/20261217T145847Z` | Goal 9B item 4: human A against human B agreement (B's export of the full labelling page; the 30 packet items as a subset) | 4 | agreement_AB.csv | manifest.json | `aa7dca55` |
 
 ## Documents quoted

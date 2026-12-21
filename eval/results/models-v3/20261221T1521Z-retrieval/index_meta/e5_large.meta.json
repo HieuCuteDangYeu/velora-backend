@@ -1,0 +1,33 @@
+{
+ "name": "e5_large",
+ "chunks": 7591,
+ "embeddedThisRun": 7591,
+ "dimensions": 1024,
+ "indexSeconds": 3178.4,
+ "chunksPerSecond": 2.39,
+ "querySeconds": 35.6,
+ "passagePrefix": "passage: ",
+ "queryPrefix": "query: ",
+ "tei": {
+  "model_id": "intfloat/multilingual-e5-large",
+  "model_sha": null,
+  "model_dtype": "float32",
+  "served_model_name": "intfloat/multilingual-e5-large",
+  "model_type": {
+   "embedding": {
+    "pooling": "mean"
+   }
+  },
+  "max_concurrent_requests": 512,
+  "max_input_length": 512,
+  "max_batch_tokens": 16384,
+  "max_batch_requests": 8,
+  "max_client_batch_size": 32,
+  "auto_truncate": true,
+  "tokenization_workers": 7,
+  "version": "1.10.0",
+  "sha": "96053ddb5bb25d48283d0593597cf3b4a12e7bc5",
+  "docker_label": "sha-96053dd"
+ },
+ "vectorBytes": 31092736
+}

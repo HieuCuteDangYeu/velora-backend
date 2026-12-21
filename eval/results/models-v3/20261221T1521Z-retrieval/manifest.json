@@ -1,0 +1,115 @@
+{
+ "manifestVersion": 1,
+ "goal": "models-v3 retrieval (Goal 13B step 2: the T13 model rows on the held-out videos)",
+ "status": "complete",
+ "git": {
+  "commit": "c171966f659227a64e1610bcca71249e4febf7d0",
+  "branch": "paper/results-v3",
+  "dirty": false
+ },
+ "command": "python3 -B eval/stats-13b/models13b.py analyze eval/results/models-v3/20261221T1521Z-retrieval",
+ "startedAt": "2026-12-21T17:07:39.272106Z",
+ "endedAt": "2026-12-21T17:07:44.763047Z",
+ "flags": {
+  "split": "heldout",
+  "arms": [
+   "dense_bge_m3 (no reranker)",
+   "dense_bge_m3__mmarco (production reranker, top 12)",
+   "dense_bge_m3__bge_reranker (top 12)",
+   "dense_e5_large (no reranker)"
+  ],
+  "scopes": [
+   "reel",
+   "mixed4",
+   "whole"
+  ],
+  "rerankTop": 12,
+  "e5Prefixes": {
+   "passage": "passage: ",
+   "query": "query: "
+  },
+  "deviationFromGoal12": "BGE-M3 and mMARCO arms come from the collected production pools and reranker scores; e5-large and bge-reranker run on side indexes (TEI, CPU, float32, digest f0a4bb20)",
+  "productionChange": "none"
+ },
+ "models": {
+  "embedding_baseline": "BAAI/bge-m3 (production index)",
+  "embedding_alt": "intfloat/multilingual-e5-large (TEI side index, 7,591 chunks of 375 reels)",
+  "reranker_prod": "mMARCO MiniLM (production reranker service)",
+  "reranker_alt": "BAAI/bge-reranker-v2-m3 (TEI side server)",
+  "tei_image": "ghcr.io/huggingface/text-embeddings-inference@sha256:f0a4bb206b9d4877746b5b9f638e138fe683eeb9787c14d541a12c993b562d86"
+ },
+ "prompts": {
+  "apps/ai-service/src/application/use-cases/build-grounded-answer-revision.use-case.ts": "1d046bc647fb7016e39e9a54b303e6a193b731d21346b4d8d6a0f5ca231b8ce6",
+  "apps/ai-service/src/application/use-cases/check-context-sufficiency.use-case.ts": "8ea22d2590f8c1200cf211bf074c381a0f1d82b097cf51c786095b87c332f46f",
+  "apps/ai-service/src/application/use-cases/classify-rag-input.use-case.ts": "46e93d28247b6f3e085d539921ea4f2ab7f146a349a207d4f06b68e5f611902a",
+  "apps/ai-service/src/application/use-cases/context-tool-agent.use-case.ts": "eb44821ae903e4df3acc3ee05dfb5dd048637df8341feda0e15d78e7967f497f",
+  "apps/ai-service/src/application/use-cases/generate-draft-answer.use-case.ts": "8629114328aec917ff0612e546c81cf6e1b3f6230ab0de76180fe37cf304df0c",
+  "apps/ai-service/src/application/use-cases/query-router-agent.use-case.ts": "814058b3053c8b479f95ed53b026ab76b2f409e0fb69dd110a20bb9d950109e9",
+  "apps/ai-service/src/application/use-cases/rewrite-retrieval-query.use-case.ts": "d1b8e7cdfafe76afcd1f42076e8e98c44f72f2ab3c2f184bd1ae9caddfe12ad8",
+  "apps/ai-service/src/application/use-cases/stream-final-answer.use-case.ts": "9520b430efef7bbac8580023f7c4f11e020acea21cbe6df5be9eabc563dfe17a",
+  "apps/ai-service/src/application/use-cases/verifier-agent.use-case.ts": "bc6f0a98ecf132b6fec2e185274557480f9e18c37b19e81570c6e5d788f84175",
+  "apps/ai-service/src/domain/services/rag-guardrail/rag-output-guardrail.ts": "d20eb03035fe4b8024a844a2cf0db1ae9d40cf34a13ff614eb55e12379013347",
+  "apps/ai-service/src/infrastructure/adapters/chat-prompt-builder.adapter.ts": "5b06571c83abb1b345e1f76e160b70a4731c8532f50060260977df60154e2689",
+  "apps/ai-service/src/infrastructure/adapters/deterministic-retrieval-engine.adapter.ts": "9c78627da6167ed152b4c73977d5771ce536496578cc4d782cacb0a56ffbbbfa",
+  "apps/ai-service/src/infrastructure/adapters/llm/conversation-summary.prompt.ts": "eafa7222c235947a562aaed5652af58c122c8f411529b4a0136cf3dfc4440ad5",
+  "apps/ai-service/src/infrastructure/adapters/remote-evidence-answer-check.adapter.ts": "01f3f7744660f309f6a307ab21f5294e648203fee87f9ba4e9da9305c77f83c9",
+  "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts": "f4d2879d7cbf571cc1188c0eeab6b1609c19a1c246cce7284c42dcc977371537",
+  "eval/judge_v2/prompts/v1/nugget_judge.txt": "d565ead45f813b5ddb963ce6e1c04f71ea5d36764838b11161e0d12ec19b83fb",
+  "eval/judge_v2/prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9b6f6447b68f4d061ec93b3beeca1a4a17632d2bfbdd4256e",
+  "eval/judge_v2/prompts/v1/pairwise.txt": "0a9cc1044eeb1a38363727b88174ffb038b4f6b635a7037c9ac317ddd3f1b004",
+  "eval/judge_v2/prompts/v3/claims.txt": "3dc687221a9128f6e3e43d333642f108f7aa9c95cdd502f50a8ec1f4d28a73bb",
+  "eval/judge_v2/settings.json": "4df6e21b8e89a739186512ccd65d0748a57911e14c754e95632fcc5f32dbc82a"
+ },
+ "dataset": {
+  "sha256": "fd60c7c7afb2e45ee0cd25088362032859bbd3ba33a668048295e7b13bc864a3",
+  "files": {
+   "eval/results/models-v3/20261221T1521Z-retrieval/cases.csv": "71fbf304be6130d00a0a7a8400c88332996e623b7fd6f78677f93dec5d08f963",
+   "eval/results/models-v3/20261221T1521Z-retrieval/chunk_index.csv": "68aa79638cba75b38a63b4df59ad30305b7f166bb3196581015fe5ddcf955dae",
+   "/home/hieucutedangyeu/tei-side-index-v3/chunks.jsonl": "2f01c1a8162d373b1673814b456aab4f2ea0b4c36248426e3b75fd63a6ca843f",
+   "/home/hieucutedangyeu/tei-side-index-v3/e5_large.chunks.jsonl": "4bf56f07b68a4ec6bf3be6b9dc92e098d02b8263de1cdf90f98f2a641232e234"
+  }
+ },
+ "frozen": {
+  "checks": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md | OK: 20 prompt files, 6 dataset files, judge ids match eval/FROZEN-v3.md | OK: 20 prompt files, 3 dataset files, judge ids match eval/FROZEN-v3-nuggets.md",
+  "files": [
+   "eval/FROZEN.md",
+   "eval/FROZEN-v3.md",
+   "eval/FROZEN-v3-nuggets.md"
+  ]
+ },
+ "seeds": {
+  "bootstrap_and_permutation": 20261207
+ },
+ "resamples": 10000,
+ "inputs": {
+  "collection_dataset_sha256": "45dfe564580d57391d39fc5d7c483296b2adcde1c358cf41b2a2f18cfce02d50",
+  "collection_items": {
+   "expected": 1038,
+   "done": 1038,
+   "missing": 0,
+   "errorLogLines": 0
+  },
+  "e5_vectors_file_sha256": "4bf56f07b68a4ec6bf3be6b9dc92e098d02b8263de1cdf90f98f2a641232e234",
+  "note": "side index weights and vectors are removed after the run"
+ },
+ "outputs": {
+  "arms.csv": "2259ea5cf6234602b57c7b50ed1bfc1dcd4c41318714bf112e18ee6eb9e3c040",
+  "cases.csv": "71fbf304be6130d00a0a7a8400c88332996e623b7fd6f78677f93dec5d08f963",
+  "chunk_index.csv": "68aa79638cba75b38a63b4df59ad30305b7f166bb3196581015fe5ddcf955dae",
+  "contrasts.csv": "71f465debce1eea4de1758e84cb1dcc6f04bfff85003d13f12329623f539f443",
+  "index_meta/e5_large.meta.json": "ff4561a811e41d7a5a7eb58c4d50f17596258e1c9bb4d2c05a57a914fc2384b9",
+  "mixed_scopes.json": "a55fcd1a4144f8dfd6b1fdd2765010863403f7f049e66253ef3b615c3f58970b",
+  "rankings/dense_bge_m3.jsonl.gz": "f54dbf657387af0fcc987e18ca901f0907b71e65f28b7d90c7ec78a60f550e5b",
+  "rankings/dense_bge_m3__bge_reranker.jsonl.gz": "845e3e5449da976b4841f972d64687ee82e148c721916b02e2e9b2e3d69a5c0f",
+  "rankings/dense_bge_m3__mmarco.jsonl.gz": "1b5d8a67b40b5608fde210bf76a5a11b3b6da57f62e88bb278329cce433fbac6",
+  "rankings/dense_e5_large.jsonl.gz": "14b59411c630cc4bd658cb97ace9a0ff5aebec7cb2bfeea995833230ab501aea",
+  "rerank_bge_reranker.meta.json": "5bab8b89eea056d05ad55ef359bbf4a4c6b628c11696865f97fcf93283b44236",
+  "rerank_scores/bge_reranker.jsonl.gz": "ce83c6bd5a4a82a677f24a3382e5498803310f63f3b73de4e1bdde6d7f94fd1c",
+  "scores.csv": "217a5681226a39b35bb6c84ff9e7176bdcbe278037d1c523dfe07cc79f5b32f4"
+ },
+ "counts": {
+  "cases": 346,
+  "videos": 53,
+  "scored_rows": 4152
+ }
+}

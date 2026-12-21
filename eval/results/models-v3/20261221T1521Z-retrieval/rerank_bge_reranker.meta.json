@@ -1,0 +1,7 @@
+{
+ "name": "bge_reranker",
+ "base": "bge_m3",
+ "requests": 346,
+ "texts": 7400,
+ "seconds": 5734.5
+}

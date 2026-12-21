@@ -97,14 +97,17 @@ function loadQuerySource(file) {
 
 async function runSearch(args, deps = runner.rabbitDeps()) {
   const all = sem.parseJsonl(fs.readFileSync(args.cases, 'utf8'));
-  // The held-out split is refused here, not just filtered: tuning and ablation use dev videos only.
-  const devRows = selectSplit(all, 'dev');
-  const rows = div.selectRows(devRows, { split: 'dev', verdict: 'answered', types: args.types, only: args.only, limit: args.limit });
+  // The held-out split is refused here, not just filtered: tuning and ablation use dev videos only. The final, frozen
+  // evaluation (Goal 13B) passes --split heldout together with --final-heldout; both are recorded in the manifest.
+  const split = String(args.split ?? 'dev');
+  if (split !== 'dev' && split !== 'heldout') throw new Error('--split must be dev or heldout');
+  const splitRows = selectSplit(all, split, { allowHeldout: split === 'heldout' && args['final-heldout'] === true });
+  const rows = div.selectRows(splitRows, { split, verdict: 'answered', types: args.types, only: args.only, limit: args.limit });
   const mapRaw = fs.readFileSync(args['reel-map'], 'utf8');
   const map = JSON.parse(mapRaw);
   const bound = rows.filter((r) => div.resolveReelId(map, r.fixtureId));
   const unbound = [...new Set(rows.filter((r) => !div.resolveReelId(map, r.fixtureId)).map((r) => r.fixtureId))];
-  if (!bound.length) throw new Error('no dev row has an indexed reel');
+  if (!bound.length) throw new Error(`no ${split} row has an indexed reel`);
   const scopes = String(args.scopes ?? 'reel,mixed:4,whole').split(',');
   const keywordMode = String(args['keyword-mode'] ?? 'all_words');
   if (keywordMode !== 'all_words' && keywordMode !== 'any_words') throw new Error('--keyword-mode must be all_words or any_words');
@@ -118,13 +121,13 @@ async function runSearch(args, deps = runner.rabbitDeps()) {
     resumeDir: args.resume,
     resultsRoot: args['results-root'] ? path.resolve(args['results-root']) : undefined,
     git: args['git-commit'] ? { commit: String(args['git-commit']), branch: String(args['git-branch'] ?? 'unknown'), dirty: false } : undefined,
-    flags: { stage: 'search', scopes, poolPerBranch: POOL_PER_BRANCH, resultLimit: RESULT_LIMIT, split: 'dev', verdict: 'answered',
+    flags: { stage: 'search', scopes, poolPerBranch: POOL_PER_BRANCH, resultLimit: RESULT_LIMIT, split, finalHeldout: split === 'heldout', verdict: 'answered',
       types: args.types ?? 'all', keywordQueryMode: keywordMode,
       querySource: args['query-source'] ? { sha256: querySource.sha256, rowsWithProductionQuery: bound.filter((r) => querySource.map.has(r.id)).length, rows: bound.length } : 'question',
       reelMapSha256: crypto.createHash('sha256').update(mapRaw).digest('hex'), unboundFixtures: unbound },
     models: { embedding: 'ai.generate_embedding RETRIEVAL_QUERY (model and version recorded on every item)', reranker: 'ai.rerank_texts (the RPC does not report a model id)' },
     prompts: {},
-    dataset: { ...harness.describeDataset(args.cases, { version: 'rag-diverse-v1' }), sha256: casesSha },
+    dataset: { ...harness.describeDataset(args.cases, { version: String(args['dataset-version'] ?? 'rag-diverse-v1') }), sha256: casesSha },
   });
 
   const counters = { retried: 0 };

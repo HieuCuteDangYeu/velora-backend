@@ -36,6 +36,19 @@ const goodHits = () => [
 ];
 const common = (s, extra = {}) => ({ cases: s.cases, 'reel-map': s.mapFile, 'results-root': path.join(s.dir, 'out'), 'git-commit': 'f'.repeat(40), 'delay-ms': '0', 'retry-delay-ms': '1', ...extra });
 
+test('held-out rows are read only with --split heldout and --final-heldout together, and the manifest says so', async () => {
+  const s = setup();
+  await assert.rejects(() => collect.runSearch(common(s, { scopes: 'reel', split: 'heldout' }), fakeDeps({ hits: goodHits, calls: [] })), /refusing to read held-out rows/);
+  const calls = [];
+  const res = await collect.runSearch(common(s, { scopes: 'reel', split: 'heldout', 'final-heldout': true }), fakeDeps({ hits: goodHits, calls }));
+  assert.equal(res.status, 'complete');
+  assert.ok(calls.some((c) => JSON.stringify(c.data).includes('question h1')));
+  assert.ok(!calls.some((c) => JSON.stringify(c.data).includes('question a1')));
+  const m = JSON.parse(fs.readFileSync(path.join(res.dir, 'manifest.json'), 'utf8'));
+  assert.equal(m.flags.split, 'heldout');
+  assert.equal(m.flags.finalHeldout, true);
+});
+
 test('search collects one pool per dev question and scope, asks for branch scores, and never reads held-out rows', async () => {
   const s = setup();
   const calls = [];

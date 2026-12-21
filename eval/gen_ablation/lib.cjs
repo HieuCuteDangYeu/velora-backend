@@ -10,7 +10,8 @@ const { REPO_ROOT, sha256 } = require('../lib/run-harness.cjs');
 const BUILD_DIR = path.join(REPO_ROOT, '.gen-ablation-build');
 const COMPILED_BASE = path.join(BUILD_DIR, 'apps/ai-service/src');
 const WORKER = path.join(REPO_ROOT, 'scripts/ops/rag-coverage-worker.cjs');
-const DATASET_DIR = path.join(REPO_ROOT, '.benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01');
+// GEN_DATASET_DIR (relative to the repo or absolute) points the replay and the scorer at another held-out folder, for example the Goal 13A cases in .benchmarks/dataset-v2/answer-v3
+const DATASET_DIR = process.env.GEN_DATASET_DIR ? path.resolve(REPO_ROOT, process.env.GEN_DATASET_DIR) : path.join(REPO_ROOT, '.benchmarks/rag-remediation-v8-20261027-01/dataset-v8-frame-reviewed-20261027-01');
 
 const git = (args) => cp.execFileSync('git', args, { cwd: REPO_ROOT, encoding: 'utf8' }).trim();
 

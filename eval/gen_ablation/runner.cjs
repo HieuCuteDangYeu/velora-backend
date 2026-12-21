@@ -73,7 +73,7 @@ async function generate(args) {
       cases: cases.length, caseTypes: args.types ?? 'all', envOverrides: overrides, label: args.label ?? null, notRun: NOT_RUN, freezeTag: 'paper-freeze-20261209', langfuse: Boolean(langfuse) },
     models: { ...description.roleModels, hostedAnswer: description.hostedAnswerModel, ollamaHost: description.ollamaHost },
     prompts: { aiServiceBuild: build.fingerprint, productionSettingsSha256: harness.sha256(JSON.stringify(description.settings)).slice(0, 16) },
-    dataset: { ...harness.describeDataset(dsFile, { version: 'v8-held-out' }), sha256: harness.sha256(fs.readFileSync(dsFile) + fs.readFileSync(path.join(L.DATASET_DIR, 'held_out-fixtures.json'))) },
+    dataset: { ...harness.describeDataset(dsFile, { version: process.env.GEN_DATASET_DIR ? 'goal13a-answer-v3' : 'v8-held-out' }), sha256: harness.sha256(fs.readFileSync(dsFile) + fs.readFileSync(path.join(L.DATASET_DIR, 'held_out-fixtures.json'))) },
   });
   fs.writeFileSync(path.join(run.dir, 'production-settings.json'), `${JSON.stringify(description, null, 2)}\n`, { mode: 0o600 });
   if (args['retry-failed']) {

@@ -282,3 +282,38 @@ def t18e_old_new(reg, runs) -> Table:
             r = ovn.one(config=cfg, metric=m)
             t.add_row(f"{cfg}.{m}", [Lab(label), Lab(m.replace("_", " ")), r.n("new_mean", 3), r.n("old_mean", 3), r.n("diff_new_minus_old", 3), r.n("p_permutation", 4)])
     return t
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ T19: answer-model rows (T12) on the new answer cases
+ANS_ARMS = [("llama33_70b (production, mean of 3 replays)", "Llama 3.3 70B (production, three replays)"), ("scout", "Llama 4 Scout 17B-16E (hosted)"), ("gemma_e2b", "Gemma 4 E2B (local, hosted routing off)")]
+
+
+def t19a_answer_models(reg, runs) -> Table:
+    run = runs["ans_v3"]
+    tab = run.csv("answer_table.csv")
+    cols = ["Answer model", "Combined [95% CI]", "Nugget recall [95% CI]", "Faithfulness, answered [95% CI]", "False abstention [95% CI]", "Declined (60 unanswerable)", "Latency p50 / p90 (s)"]
+    note = (r"The answer-model rows of T12 on the 174 new content cases and 60 unanswerable cases of Goal 13A, configuration full only, one replay per alternative model (the reference is the mean of the three production replays of T18A). "
+            r"Same fixture replay and Judge v2.4 as T18. Gemma 4 E2B: hosted answer routing switched off by a per-request override, so the answer is written on the laptop worker. Latency of the fixture replay is not the production latency. Interval: percentile bootstrap over videos. Source: models-v3-answers \texttt{answer\_table.csv}.")
+    t = Table("T19A", "Answer models on the Goal 13A answer cases (configuration full).", cols, "lcccccc", reg, note, wide=True)
+    for key, label in ANS_ARMS:
+        r = tab.one(arm=key)
+        lat = [r.n("latency_p50_ms", 0), r.n("latency_p90_ms", 0)] if r.raw("latency_p50_ms") not in ("", None) else None
+        latcell = NA("n/a", "reference arm: three replays in T18") if lat is None else Lab(f"{lat[0].value / 1000:.1f} / {lat[1].value / 1000:.1f}")
+        t.add_row(key, [Lab(label), r.ci("combined", "combined_lo", "combined_hi", rate=False), r.ci("nugget_recall", "nugget_recall_lo", "nugget_recall_hi", rate=False),
+                        r.ci("faithfulness_answered", "faithfulness_answered_lo", "faithfulness_answered_hi", rate=False), r.ci("false_abstention", "false_abstention_lo", "false_abstention_hi", rate=False),
+                        r.n("decline_rate", 3), latcell])
+    return t
+
+
+def t19b_answer_model_tests(reg, runs) -> Table:
+    run = runs["ans_v3"]
+    con = run.csv("answer_contrasts.csv")
+    cols = ["Model", "Metric", "Cases (videos)", "Difference from Llama 3.3 70B [95% CI]", "Sign-flip p", "Holm p"]
+    note = (r"Paired differences on the same cases (alternative model minus the production Llama 3.3 70B), bootstrap resampling whole videos; sign-flip p over videos; Holm over the two alternative models within a metric. "
+            r"Bold: Holm $p<0.05$ and the interval excludes 0. Source: models-v3-answers \texttt{answer\_contrasts.csv}.")
+    t = Table("T19B", "Answer models against the production model: paired tests by video.", cols, "llcccc", reg, note, wide=False)
+    for r in con.rows_as_list():
+        t.add_row(f"{r.raw('arm')}.{r.raw('metric')}", [Lab(dict(ANS_ARMS)[r.raw("arm")] if r.raw("arm") in dict(ANS_ARMS) else r.raw("arm")), Lab(r.raw("metric")),
+                                                      Lab(f"{r.n('n_cases', 0).value:.0f} ({r.n('n_videos', 0).value:.0f})"),
+                                                      CI(r.n("diff_vs_70b", 3), r.n("ci_lo", 3), r.n("ci_hi", 3), r.raw("significant") == "True", 3, 3), r.n("p", 4), r.n("p_holm", 4)])
+    return t

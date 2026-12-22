@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{Answer models against the production model: paired tests by video.}
+\label{tab:t19b}
+
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Metric} & \textbf{Cases (videos)} & \textbf{Difference from Llama 3.3 70B [95\% CI]} & \textbf{Sign-flip p} & \textbf{Holm p} \\
+\midrule
+Llama 4 Scout 17B-16E (hosted) & combined & 174 (60) & 0.005 [-0.018, 0.031] & 0.6656 & 0.6656 \\
+Gemma 4 E2B (local, hosted routing off) & combined & 174 (60) & 0.025 [-0.006, 0.055] & 0.1220 & 0.2440 \\
+Llama 4 Scout 17B-16E (hosted) & nugget\_recall & 174 (60) & 0.014 [-0.012, 0.041] & 0.3096 & 0.3096 \\
+Gemma 4 E2B (local, hosted routing off) & nugget\_recall & 174 (60) & 0.040 [0.005, 0.074] & 0.0348 & 0.0696 \\
+Llama 4 Scout 17B-16E (hosted) & faithfulness & 157 (60) & -0.012 [-0.051, 0.028] & 0.5586 & 1.0000 \\
+Gemma 4 E2B (local, hosted routing off) & faithfulness & 157 (60) & 0.002 [-0.020, 0.026] & 0.8425 & 1.0000 \\
+Llama 4 Scout 17B-16E (hosted) & false\_abstention & 174 (60) & 0.008 [-0.002, 0.023] & 0.5000 & 1.0000 \\
+Gemma 4 E2B (local, hosted routing off) & false\_abstention & 174 (60) & -0.010 [-0.029, 0.010] & 0.5000 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Paired differences on the same cases (alternative model minus the production Llama 3.3 70B), bootstrap resampling whole videos; sign-flip p over videos; Holm over the two alternative models within a metric. Bold: Holm $p<0.05$ and the interval excludes 0. Source: models-v3-answers \texttt{answer\_contrasts.csv}.\par}
+\end{table}

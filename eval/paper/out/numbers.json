@@ -34541,6 +34541,480 @@
    "source": "generation-v3/20261222T0654Z-analysis/old_vs_new.csv [config=no_sufficiency_check,metric=combined] p_permutation",
    "value": 0.0001
   },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).1": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] combined",
+   "value": 0.7671
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).1.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] combined_hi",
+   "value": 0.8075
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).1.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] combined_lo",
+   "value": 0.725
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).2": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] nugget_recall",
+   "value": 0.7023
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).2.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] nugget_recall_hi",
+   "value": 0.7481
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).2.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] nugget_recall_lo",
+   "value": 0.6579
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] faithfulness_answered",
+   "value": 0.9141
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] faithfulness_answered_hi",
+   "value": 0.9469
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] faithfulness_answered_lo",
+   "value": 0.8779
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] false_abstention",
+   "value": 0.0613
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).4.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] false_abstention_hi",
+   "value": 0.093
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).4.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] false_abstention_lo",
+   "value": 0.0294
+  },
+  "T19A.r0.llama33_70b (production, mean of 3 replays).5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] decline_rate",
+   "value": 1.0
+  },
+  "T19A.r1.scout.1": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] combined",
+   "value": 0.7726
+  },
+  "T19A.r1.scout.1.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] combined_hi",
+   "value": 0.8142
+  },
+  "T19A.r1.scout.1.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] combined_lo",
+   "value": 0.7295
+  },
+  "T19A.r1.scout.2": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] nugget_recall",
+   "value": 0.7163
+  },
+  "T19A.r1.scout.2.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] nugget_recall_hi",
+   "value": 0.7581
+  },
+  "T19A.r1.scout.2.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] nugget_recall_lo",
+   "value": 0.6749
+  },
+  "T19A.r1.scout.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] faithfulness_answered",
+   "value": 0.907
+  },
+  "T19A.r1.scout.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] faithfulness_answered_hi",
+   "value": 0.9446
+  },
+  "T19A.r1.scout.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] faithfulness_answered_lo",
+   "value": 0.866
+  },
+  "T19A.r1.scout.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] false_abstention",
+   "value": 0.069
+  },
+  "T19A.r1.scout.4.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] false_abstention_hi",
+   "value": 0.1041
+  },
+  "T19A.r1.scout.4.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] false_abstention_lo",
+   "value": 0.0347
+  },
+  "T19A.r1.scout.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] decline_rate",
+   "value": 1.0
+  },
+  "T19A.r2.gemma_e2b.1": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] combined",
+   "value": 0.7921
+  },
+  "T19A.r2.gemma_e2b.1.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] combined_hi",
+   "value": 0.8362
+  },
+  "T19A.r2.gemma_e2b.1.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] combined_lo",
+   "value": 0.747
+  },
+  "T19A.r2.gemma_e2b.2": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] nugget_recall",
+   "value": 0.742
+  },
+  "T19A.r2.gemma_e2b.2.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] nugget_recall_hi",
+   "value": 0.7881
+  },
+  "T19A.r2.gemma_e2b.2.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] nugget_recall_lo",
+   "value": 0.6954
+  },
+  "T19A.r2.gemma_e2b.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] faithfulness_answered",
+   "value": 0.9216
+  },
+  "T19A.r2.gemma_e2b.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] faithfulness_answered_hi",
+   "value": 0.9552
+  },
+  "T19A.r2.gemma_e2b.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] faithfulness_answered_lo",
+   "value": 0.8859
+  },
+  "T19A.r2.gemma_e2b.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] false_abstention",
+   "value": 0.0517
+  },
+  "T19A.r2.gemma_e2b.4.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] false_abstention_hi",
+   "value": 0.0852
+  },
+  "T19A.r2.gemma_e2b.4.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] false_abstention_lo",
+   "value": 0.0227
+  },
+  "T19A.r2.gemma_e2b.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] decline_rate",
+   "value": 1.0
+  },
+  "T19B.r0.scout.combined.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 0] diff_vs_70b",
+   "value": 0.0055
+  },
+  "T19B.r0.scout.combined.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 0] ci_hi",
+   "value": 0.0312
+  },
+  "T19B.r0.scout.combined.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 0] ci_lo",
+   "value": -0.0185
+  },
+  "T19B.r0.scout.combined.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 0] p",
+   "value": 0.6656
+  },
+  "T19B.r0.scout.combined.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 0] p_holm",
+   "value": 0.6656
+  },
+  "T19B.r1.gemma_e2b.combined.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 1] diff_vs_70b",
+   "value": 0.025
+  },
+  "T19B.r1.gemma_e2b.combined.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 1] ci_hi",
+   "value": 0.0552
+  },
+  "T19B.r1.gemma_e2b.combined.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 1] ci_lo",
+   "value": -0.0064
+  },
+  "T19B.r1.gemma_e2b.combined.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 1] p",
+   "value": 0.122
+  },
+  "T19B.r1.gemma_e2b.combined.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 1] p_holm",
+   "value": 0.244
+  },
+  "T19B.r2.scout.nugget_recall.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 2] diff_vs_70b",
+   "value": 0.0141
+  },
+  "T19B.r2.scout.nugget_recall.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 2] ci_hi",
+   "value": 0.0408
+  },
+  "T19B.r2.scout.nugget_recall.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 2] ci_lo",
+   "value": -0.0124
+  },
+  "T19B.r2.scout.nugget_recall.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 2] p",
+   "value": 0.3096
+  },
+  "T19B.r2.scout.nugget_recall.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 2] p_holm",
+   "value": 0.3096
+  },
+  "T19B.r3.gemma_e2b.nugget_recall.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 3] diff_vs_70b",
+   "value": 0.0398
+  },
+  "T19B.r3.gemma_e2b.nugget_recall.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 3] ci_hi",
+   "value": 0.0738
+  },
+  "T19B.r3.gemma_e2b.nugget_recall.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 3] ci_lo",
+   "value": 0.0053
+  },
+  "T19B.r3.gemma_e2b.nugget_recall.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 3] p",
+   "value": 0.0348
+  },
+  "T19B.r3.gemma_e2b.nugget_recall.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 3] p_holm",
+   "value": 0.0696
+  },
+  "T19B.r4.scout.faithfulness.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 4] diff_vs_70b",
+   "value": -0.0118
+  },
+  "T19B.r4.scout.faithfulness.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 4] ci_hi",
+   "value": 0.0275
+  },
+  "T19B.r4.scout.faithfulness.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 4] ci_lo",
+   "value": -0.0514
+  },
+  "T19B.r4.scout.faithfulness.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 4] p",
+   "value": 0.5586
+  },
+  "T19B.r4.scout.faithfulness.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 4] p_holm",
+   "value": 1.0
+  },
+  "T19B.r5.gemma_e2b.faithfulness.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 5] diff_vs_70b",
+   "value": 0.0024
+  },
+  "T19B.r5.gemma_e2b.faithfulness.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 5] ci_hi",
+   "value": 0.026
+  },
+  "T19B.r5.gemma_e2b.faithfulness.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 5] ci_lo",
+   "value": -0.0203
+  },
+  "T19B.r5.gemma_e2b.faithfulness.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 5] p",
+   "value": 0.8425
+  },
+  "T19B.r5.gemma_e2b.faithfulness.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 5] p_holm",
+   "value": 1.0
+  },
+  "T19B.r6.scout.false_abstention.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 6] diff_vs_70b",
+   "value": 0.0077
+  },
+  "T19B.r6.scout.false_abstention.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 6] ci_hi",
+   "value": 0.0226
+  },
+  "T19B.r6.scout.false_abstention.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 6] ci_lo",
+   "value": -0.002
+  },
+  "T19B.r6.scout.false_abstention.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 6] p",
+   "value": 0.5
+  },
+  "T19B.r6.scout.false_abstention.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 6] p_holm",
+   "value": 1.0
+  },
+  "T19B.r7.gemma_e2b.false_abstention.3": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 7] diff_vs_70b",
+   "value": -0.0096
+  },
+  "T19B.r7.gemma_e2b.false_abstention.3.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 7] ci_hi",
+   "value": 0.0097
+  },
+  "T19B.r7.gemma_e2b.false_abstention.3.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 7] ci_lo",
+   "value": -0.0289
+  },
+  "T19B.r7.gemma_e2b.false_abstention.4": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 7] p",
+   "value": 0.5
+  },
+  "T19B.r7.gemma_e2b.false_abstention.5": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [row 7] p_holm",
+   "value": 1.0
+  },
   "T1B_ALL.n_questions": {
    "commit": "67d798b86420feed170807bcd0930e1453637507",
    "run": "stats-9a/20261214T224126Z",
@@ -47896,6 +48370,120 @@
    "run": "stats-9a/20261214T224126Z",
    "source": "stats-9a/20261214T224126Z/freshness_wilcoxon.csv [comparison=5c-cloudflare minus 5c-groq,group=5-9 min clips] p_holm_across_groups",
    "value": 0.0234375
+  },
+  "U.v3.a.ge": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] combined",
+   "value": 0.7921
+  },
+  "U.v3.a.ge.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] combined_hi",
+   "value": 0.8362
+  },
+  "U.v3.a.ge.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=gemma_e2b] combined_lo",
+   "value": 0.747
+  },
+  "U.v3.a.ged": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=combined] diff_vs_70b",
+   "value": 0.025
+  },
+  "U.v3.a.ged.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=combined] ci_hi",
+   "value": 0.0552
+  },
+  "U.v3.a.ged.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=combined] ci_lo",
+   "value": -0.0064
+  },
+  "U.v3.a.gen": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=nugget_recall] diff_vs_70b",
+   "value": 0.0398
+  },
+  "U.v3.a.gen.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=nugget_recall] ci_hi",
+   "value": 0.0738
+  },
+  "U.v3.a.gen.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=nugget_recall] ci_lo",
+   "value": 0.0053
+  },
+  "U.v3.a.genp": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=nugget_recall] p_holm",
+   "value": 0.0696
+  },
+  "U.v3.a.gep": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=gemma_e2b,metric=combined] p_holm",
+   "value": 0.244
+  },
+  "U.v3.a.ref": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=llama33_70b (production, mean of 3 replays)] combined",
+   "value": 0.7671
+  },
+  "U.v3.a.sc": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] combined",
+   "value": 0.7726
+  },
+  "U.v3.a.sc.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] combined_hi",
+   "value": 0.8142
+  },
+  "U.v3.a.sc.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_table.csv [arm=scout] combined_lo",
+   "value": 0.7295
+  },
+  "U.v3.a.scd": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=scout,metric=combined] diff_vs_70b",
+   "value": 0.0055
+  },
+  "U.v3.a.scd.hi": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=scout,metric=combined] ci_hi",
+   "value": 0.0312
+  },
+  "U.v3.a.scd.lo": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=scout,metric=combined] ci_lo",
+   "value": -0.0185
+  },
+  "U.v3.a.scp": {
+   "commit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448",
+   "run": "models-v3-answers/20261222T1100Z-analysis",
+   "source": "models-v3-answers/20261222T1100Z-analysis/answer_contrasts.csv [arm=scout,metric=combined] p_holm",
+   "value": 0.6656
   },
   "U.v3.f.cn": {
    "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",

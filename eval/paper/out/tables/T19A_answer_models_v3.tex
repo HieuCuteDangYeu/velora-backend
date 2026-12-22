@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\caption{Answer models on the Goal 13A answer cases (configuration full).}
+\label{tab:t19a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Answer model} & \textbf{Combined [95\% CI]} & \textbf{Nugget recall [95\% CI]} & \textbf{Faithfulness, answered [95\% CI]} & \textbf{False abstention [95\% CI]} & \textbf{Declined (60 unanswerable)} & \textbf{Latency p50 / p90 (s)} \\
+\midrule
+Llama 3.3 70B (production, three replays) & 0.767 [0.72, 0.81] & 0.702 [0.66, 0.75] & 0.914 [0.88, 0.95] & 0.061 [0.03, 0.09] & 1.000 & \textit{n/a} \\
+Llama 4 Scout 17B-16E (hosted) & 0.773 [0.73, 0.81] & 0.716 [0.67, 0.76] & 0.907 [0.87, 0.94] & 0.069 [0.03, 0.10] & 1.000 & 17.5 / 50.9 \\
+Gemma 4 E2B (local, hosted routing off) & 0.792 [0.75, 0.84] & 0.742 [0.70, 0.79] & 0.922 [0.89, 0.96] & 0.052 [0.02, 0.09] & 1.000 & 12.4 / 21.9 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright The answer-model rows of T12 on the 174 new content cases and 60 unanswerable cases of Goal 13A, configuration full only, one replay per alternative model (the reference is the mean of the three production replays of T18A). Same fixture replay and Judge v2.4 as T18. Gemma 4 E2B: hosted answer routing switched off by a per-request override, so the answer is written on the laptop worker. Latency of the fixture replay is not the production latency. Interval: percentile bootstrap over videos. Source: models-v3-answers \texttt{answer\_table.csv}.\par}
+\end{table*}

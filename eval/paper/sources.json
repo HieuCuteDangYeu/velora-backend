@@ -217,6 +217,14 @@
       "treeSha256": "57269aa901287e17a75c46a26c4680b6809fc7aa8b3119718e1ddcd292e8c8cf",
       "lastCommit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990"
     },
+    "models-v3-answers/20261222T1100Z-analysis": {
+      "role": "Goal 13B: T12 answer-model rows (Llama 4 Scout, local Gemma 4 E2B) on the 234 new answer cases, configuration full, Judge v2.4; per-item files archived outside the repository",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 10,
+      "treeSha256": "eea67d1d424dc21a271a406705fcc956539b3671d22c8677f2a54249cc9d4118",
+      "lastCommit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448"
+    },
     "freshness-v3/20261221T1554Z": {
       "role": "Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions)",
       "manifest": "manifest.json",

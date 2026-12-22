@@ -9,7 +9,11 @@ def build_v3(reg: P.Registry, runs: dict) -> str:
     from update import Ctx  # late import: update imports this module
     c = Ctx(reg)
     V = lambda k, n, d=3, s=False: c.v("v3." + k, n, d, s)  # noqa: E731
-    fr, rt, md, gn = runs["fresh_v3"], runs["ret_v3"], runs["mod_v3"], runs["gen_v3"]
+    fr, rt, md, gn, an = runs["fresh_v3"], runs["ret_v3"], runs["mod_v3"], runs["gen_v3"], runs["ans_v3"]
+    at, ac = an.csv("answer_table.csv"), an.csv("answer_contrasts.csv")
+    a_ref, a_sc, a_ge = (at.one(arm=k) for k in ("llama33_70b (production, mean of 3 replays)", "scout", "gemma_e2b"))
+    sc_c, ge_c = ac.one(arm="scout", metric="combined"), ac.one(arm="gemma_e2b", metric="combined")
+    ge_n = ac.one(arm="gemma_e2b", metric="nugget_recall")
     t1, suc = fr.csv("t1_targets.csv").one(population="all short reels of the new run"), fr.csv("success_rates.csv")
     bnd = fr.csv("consistency_bounds.csv").one(scope="new run (Goal 13A), attempts monitored")
     bnd_p = fr.csv("consistency_bounds.csv").one(scope="pooled old + new, attempts monitored")
@@ -46,7 +50,7 @@ def build_v3(reg: P.Registry, runs: dict) -> str:
     L = ["## Goal 13B: results on the larger test set (v3)\n"]
     L.append("Frozen configuration, datasets and nuggets (tags paper-freeze-v3-20261219, paper-freeze-v3-nuggets-20261221); the targets and decision rule of `eval/dataset-v2/PREREG.md`; the rules of `DEVIATIONS.md`. Intervals are 95%, resampled by video (2,000 resamples, seed 20261218, except freshness: 10,000, the RQ1 method). "
              "**The user-experience run (target T4, step 4) was not run**: node-2 (the second Mongo shard and Langfuse) was unreachable from 2026-12-20 15:00 UTC to the end of this work, and the public chat endpoint cannot create a conversation without it (HTTP 504). "
-             "The answer-model rows of T12 (Llama 4 Scout, Gemma 4 E2B) were not run.\n")
+             "The answer-model rows of T12 were run (below).\n")
     L.append("### Headline numbers\n")
     L.append(f"- **Freshness (new, 60 videos).** {V('f.ok', suc.one(scope='new (Goal 13A, attempts)').n('indexed', 0), 0)} of 60 videos indexed. Short reels (30 videos): median time to playable {ciw('f.pl', t1, 'median_playable_s', 'median_playable_lo', 'median_playable_hi', 1)} s (target 60 s); p90 time to searchable {ciw('f.sr', t1, 'p90_searchable_s', 'p90_searchable_lo', 'p90_searchable_hi', 1)} s (target 300 s: the point meets it, the upper bound does not). "
              f"Reader-visible violations: {V('f.v', bnd.n('violations', 0), 0)} in 60 attempts, one-sided 95% upper bound {V('f.vb', bnd.n('upper_95_percent', 2), 2)}% (pooled with the old arms: {V('f.vp', bnd_p.n('violations', 0), 0)} in {V('f.vpn', bnd_p.n('n_attempts', 0), 0)}, {V('f.vpb', bnd_p.n('upper_95_percent', 2), 2)}%). "
@@ -65,6 +69,9 @@ def build_v3(reg: P.Registry, runs: dict) -> str:
     L.append(f"- **The verifier (key replication question).** Removing it does **not** lower the combined score on the new cases: {ciw('g.vc', nv_c, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('g.vcp', nv_c.n('p_holm', 3))}). Claim faithfulness is {ciw('g.vf', nv_f, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)} *higher* without the verifier (Holm p {V('g.vfp', nv_f.n('p_holm', 3))}, significant). "
              f"Per replay the combined difference is {V('g.r1', nv_r[0].n('diff_vs_full', 3), 3, True)}, {V('g.r2', nv_r[1].n('diff_vs_full', 3), 3, True)} and {V('g.r3', nv_r[2].n('diff_vs_full', 3), 3, True)}. On the primary set, with the old 68 included, the difference is {ciw('g.pvc', nv_pc, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('g.pvcp', nv_pc.n('p_holm', 3))}) and faithfulness {ciw('g.pvf', nv_pf, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)}. "
              f"The Goal 4b finding (a significantly lower combined score without the verifier on 68 cases) does not replicate on the 174 new cases: across the three replays the verifier did not pass the draft in {V('g.vrej', _sum(vo, 'verifier_not_passed'), 0)} of {V('g.vtot', _sum(vo, 'full_answers_with_verifier_result'), 0)} full answers on the new set (verifier_outcomes.csv), so there is little for it to change.")
+    L.append(f"- **Answer models (T12 rows, configuration full, new 174 content cases, one replay each).** Combined: production Llama 3.3 70B {V('a.ref', a_ref.n('combined', 3))}, Llama 4 Scout {ciw('a.sc', a_sc, 'combined', 'combined_lo', 'combined_hi')}, local Gemma 4 E2B {ciw('a.ge', a_ge, 'combined', 'combined_lo', 'combined_hi')}. "
+             f"Differences from the production model: Scout {ciw('a.scd', sc_c, 'diff_vs_70b', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('a.scp', sc_c.n('p_holm', 3))}), Gemma {ciw('a.ged', ge_c, 'diff_vs_70b', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('a.gep', ge_c.n('p_holm', 3))}); nugget recall of Gemma {ciw('a.gen', ge_n, 'diff_vs_70b', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('a.genp', ge_n.n('p_holm', 3))}). "
+             "No alternative model differs from the production model after correction; every model declined all 60 unanswerable questions. The local model matches the hosted one on this fixture replay, which does not measure its production latency or its answers on live evidence.")
     L.append("\n### What changed from the 9- and 68-question results\n")
     L.append("- Reranker: not significant on the 9 test videos after correction; significant for MRR on the 53-video pooled set (one reel and mixed scopes) and large over the whole library. The earlier statement that the reranker has no reliable effect should be limited to Recall@5 at one reel.")
     L.append("- Verifier: the earlier significant gain in the combined score is not reproduced on new questions; the faithfulness gain from the verifier is reversed (answers without the verifier are slightly more faithful). Report both results, not only the first.")
@@ -78,7 +85,6 @@ def build_v3(reg: P.Registry, runs: dict) -> str:
     L.append(f"5. \"Removing the verifier did not lower the combined score on the new questions ({V('s.vd', nv_c.n('diff_vs_full', 3), 3, True)}, 95% interval {V('s.vl', nv_c.n('ci_lo', 3), 3, True)} to {V('s.vh', nv_c.n('ci_hi', 3), 3, True)}), and claim faithfulness was slightly higher without it; the improvement seen on the first 68 questions did not replicate.\"")
     L.append("\n### Not run or partial\n")
     L.append("- T4 user experience (100 + 20 + 30 questions through the public chat endpoint, Langfuse stage timings): not run, node-2 unreachable. The client (`eval/stats-13b/ux13b.cjs`) and analysis (`ux13b.py`) are committed and tested on synthetic data; the plan is fixed (seed 20261218). The 60 `[paper-test]` reels were left in production for it; delete them with `eval/streaming/cleanup.cjs` after the run.")
-    L.append("- T12 answer-model rows (Llama 4 Scout, Gemma 4 E2B on `full`): not run.")
     L.append("- Judge scoring: 3,509 of 3,510 new-case items scored; one (`transcript_only`, replay 3, case 0102) was left unscored because the pinned judge omitted one nugget on every retry (DEVIATIONS 2026-12-22).")
     L.append("- Retrieval models: BGE-M3 and mMARCO arms come from the production pools and reranker scores of the collection; e5-large and bge-reranker ran on CPU side indexes (see the run manifest).")
     L.append("\nSources: " + ", ".join(f"`{s}`" for s in c.take()) + "\n")

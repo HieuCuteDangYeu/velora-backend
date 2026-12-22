@@ -32,6 +32,7 @@ Every run below is registered in `eval/paper/sources.json` with the sha256 of it
 | `freshness-v3/20261221T1554Z` | Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions) | 8 | by_duration_class.csv, consistency_bounds.csv, cost_model.csv, success_rates.csv, t1_targets.csv | manifest.json | `c23d9937` |
 | `models-v3/20261221T1521Z-retrieval` | Goal 13B: the T13 model rows (multilingual-e5-large, bge-reranker-v2-m3, mMARCO, no reranker) on the held-out videos | 14 | arms.csv, contrasts.csv | manifest.json | `0e9d2729` |
 | `generation-v3/20261222T0654Z-analysis` | Goal 13B: generation ablation on the Goal 13A answer cases (five configurations, three replays, Judge v2.4), old 68 reused from Goal 4b | 20 | comparisons.csv, old_vs_new.csv, replays.csv, table.csv, verifier_outcomes.csv | manifest.json | `36bee878` |
+| `models-v3-answers/20261222T1100Z-analysis` | Goal 13B: T12 answer-model rows (Llama 4 Scout, local Gemma 4 E2B) on the 234 new answer cases, configuration full, Judge v2.4; per-item files archived outside the repository | 10 | answer_contrasts.csv, answer_table.csv | manifest.json | `21dc29f0` |
 | `stats-9b/20261217T145847Z` | Goal 9B item 4: human A against human B agreement (B's export of the full labelling page; the 30 packet items as a subset) | 4 | agreement_AB.csv | manifest.json | `aa7dca55` |
 
 ## Documents quoted

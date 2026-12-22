@@ -1,0 +1,16 @@
+config,metric,new_videos,old_videos,new_mean,old_mean,diff_new_minus_old,p_permutation
+full,combined,60,25,0.7730,0.8477,-0.0747,0.0423
+full,faithfulness,60,25,0.9173,0.9301,-0.0128,0.7494
+full,nugget_recall,60,25,0.7084,0.7813,-0.0728,0.0788
+naive_rag,combined,60,25,0.3224,0.2642,0.0581,0.1864
+naive_rag,faithfulness,60,25,0.4845,0.1581,0.3264,0.0001
+naive_rag,nugget_recall,60,25,0.1783,0.3655,-0.1871,0.0002
+transcript_only,combined,60,25,0.1896,0.5490,-0.3594,0.0001
+transcript_only,faithfulness,48,22,0.7971,0.9936,-0.1965,0.0067
+transcript_only,nugget_recall,60,25,0.1741,0.5190,-0.3450,0.0001
+no_sufficiency_check,combined,60,25,0.5569,0.7540,-0.1971,0.0001
+no_sufficiency_check,faithfulness,60,25,0.8089,0.8823,-0.0734,0.1262
+no_sufficiency_check,nugget_recall,60,25,0.5080,0.6722,-0.1642,0.0002
+no_verifier,combined,60,25,0.7856,0.7735,0.0121,0.7591
+no_verifier,faithfulness,60,25,0.9420,0.7950,0.1470,0.0019
+no_verifier,nugget_recall,60,25,0.7050,0.7619,-0.0569,0.1933

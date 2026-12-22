@@ -1,0 +1,49 @@
+config,step,n,p50_ms,p90_ms
+full,END-TO-END (workflow latency),702,15080.0000,30374.5000
+full,citationCoverageGateNode,516,0.0000,0.0000
+full,citationNode,516,2514.5000,3890.0000
+full,contextSufficiencyNode,702,0.0000,1939.6000
+full,contextToolAgentNode,702,0.0000,1.0000
+full,draftAnswerNode,522,9730.0000,23035.4000
+full,finalAnswerNode,702,0.0000,0.0000
+full,noContextAnswerNode,180,0.0000,0.0000
+full,queryRouterNode,702,1406.5000,1574.8000
+full,resolveReelContextNode,702,0.0000,0.0000
+full,verifierNode,502,3514.0000,4837.9000
+naive_rag,END-TO-END (workflow latency),702,7918.0000,17420.9000
+naive_rag,citationNode,702,1229.0000,3138.0000
+naive_rag,draftAnswerNode,702,2809.0000,9309.7000
+naive_rag,finalAnswerNode,702,0.0000,0.0000
+naive_rag,neuralRerankerNode,0,,
+naive_rag,resolveReelContextNode,702,0.0000,0.0000
+naive_rag,retrievalNode,702,3651.5000,6617.4000
+transcript_only,END-TO-END (workflow latency),701,1423.0000,19080.0000
+transcript_only,citationCoverageGateNode,158,0.0000,0.0000
+transcript_only,citationNode,158,1906.0000,3354.6000
+transcript_only,contextSufficiencyNode,701,0.0000,1.0000
+transcript_only,contextToolAgentNode,701,0.0000,1.0000
+transcript_only,draftAnswerNode,161,10789.0000,22446.0000
+transcript_only,finalAnswerNode,701,0.0000,0.0000
+transcript_only,noContextAnswerNode,540,0.0000,0.0000
+transcript_only,queryRouterNode,701,1366.0000,1509.0000
+transcript_only,resolveReelContextNode,701,0.0000,0.0000
+transcript_only,verifierNode,148,3086.5000,4592.9000
+no_sufficiency_check,END-TO-END (workflow latency),702,12918.0000,24960.2000
+no_sufficiency_check,citationCoverageGateNode,699,0.0000,0.0000
+no_sufficiency_check,citationNode,699,1589.0000,3611.6000
+no_sufficiency_check,contextToolAgentNode,702,0.0000,1.0000
+no_sufficiency_check,draftAnswerNode,702,6851.5000,19142.1000
+no_sufficiency_check,finalAnswerNode,702,0.0000,0.0000
+no_sufficiency_check,queryRouterNode,702,1378.5000,1522.9000
+no_sufficiency_check,resolveReelContextNode,702,0.0000,0.0000
+no_sufficiency_check,verifierNode,341,3299.0000,4461.0000
+no_verifier,END-TO-END (workflow latency),702,11855.5000,25668.4000
+no_verifier,citationCoverageGateNode,522,0.0000,0.0000
+no_verifier,citationNode,522,2621.5000,4782.6000
+no_verifier,contextSufficiencyNode,702,0.0000,1907.5000
+no_verifier,contextToolAgentNode,702,0.0000,1.0000
+no_verifier,draftAnswerNode,522,9357.5000,21457.5000
+no_verifier,finalAnswerNode,702,0.0000,0.0000
+no_verifier,noContextAnswerNode,180,0.0000,0.0000
+no_verifier,queryRouterNode,702,1357.5000,1482.8000
+no_verifier,resolveReelContextNode,702,0.0000,0.0000

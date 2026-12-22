@@ -1,0 +1,158 @@
+{
+  "manifestVersion": 1,
+  "goal": "generation-v3-judge",
+  "status": "complete",
+  "git": {
+    "commit": "afbb2ec39c86452505c26079ab786f86bb53f4dc",
+    "branch": "paper/results-v3",
+    "dirty": false
+  },
+  "flags": {
+    "judgeVersion": "judge-v2.4",
+    "generationRun": "20261221T205242Z",
+    "judgedTypes": [
+      "SEMANTIC_FACTS",
+      "SCENE_DESCRIPTION",
+      "MULTIMODAL_FACTS",
+      "MULTI_SOURCE_FACTS",
+      "QUOTE"
+    ],
+    "nuggets": {
+      "set": "heldout-v3",
+      "status": "frozen",
+      "contentHash": "7896feb4e33b948227da3e8d5655c135"
+    },
+    "reusedFrom": null,
+    "abstainedAnswerScore": 0,
+    "pass": 0.7,
+    "juror": "claude only (Codex optional, not used)"
+  },
+  "models": {
+    "judge": "claude-haiku-4-5-20251001",
+    "temperature": "0, enforced (MAX_THINKING_TOKENS=0, CLAUDE_CODE_EXTRA_BODY temperature 0)"
+  },
+  "prompts": {
+    "prompts/v3/claims.txt": "3dc687221a9128f6",
+    "prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9",
+    "prompts/v1/nugget_judge.txt": "d565ead45f813b5d",
+    "prompts/v1/pairwise.txt": "0a9cc1044eeb1a38"
+  },
+  "dataset": {
+    "path": ".benchmarks/dataset-v2/answer-v3/held_out.json",
+    "sha256": "efc415a4cc6718a6e238d3c7d4c9f9a36010d4274d701a0f96aed268b7c3478f",
+    "rows": null,
+    "version": "goal13a-answer-v3"
+  },
+  "startedAt": "2026-12-22T00:40:18.699Z",
+  "endedAt": "2026-12-22T05:08:11.317Z",
+  "segments": [
+    {
+      "startedAt": "2026-12-22T00:40:18.699Z",
+      "endedAt": "2026-12-22T00:53:24.301Z",
+      "commit": "afbb2ec39c86452505c26079ab786f86bb53f4dc",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T00:53:37.347Z",
+      "endedAt": "2026-12-22T00:53:39.253Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T01:13:39.710Z",
+      "endedAt": "2026-12-22T01:13:42.732Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T01:33:43.304Z",
+      "endedAt": "2026-12-22T01:33:45.141Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T01:53:45.705Z",
+      "endedAt": "2026-12-22T01:53:47.691Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T02:13:48.360Z",
+      "endedAt": "2026-12-22T02:13:50.557Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T02:33:51.140Z",
+      "endedAt": "2026-12-22T02:33:53.063Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T02:53:53.617Z",
+      "endedAt": "2026-12-22T02:53:55.496Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T03:13:55.942Z",
+      "endedAt": "2026-12-22T03:13:57.928Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T03:33:58.389Z",
+      "endedAt": "2026-12-22T03:34:00.198Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T03:54:00.803Z",
+      "endedAt": "2026-12-22T03:54:02.633Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T04:14:03.121Z",
+      "endedAt": "2026-12-22T04:14:05.132Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T04:34:05.536Z",
+      "endedAt": "2026-12-22T04:34:07.342Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T04:54:07.794Z",
+      "endedAt": "2026-12-22T05:07:29.864Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T05:07:30.341Z",
+      "endedAt": "2026-12-22T05:07:40.101Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T05:07:40.627Z",
+      "endedAt": "2026-12-22T05:07:55.667Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    },
+    {
+      "startedAt": "2026-12-22T05:07:56.167Z",
+      "endedAt": "2026-12-22T05:08:11.317Z",
+      "commit": "73f7db4be0f0bcc3f236451a5baf08de32aca80d",
+      "dirty": false
+    }
+  ],
+  "counts": {
+    "expected": 1170,
+    "done": 1170,
+    "missing": 0,
+    "errorLogLines": 17
+  }
+}

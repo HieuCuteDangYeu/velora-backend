@@ -1,0 +1,5 @@
+answer_type,full_answers_with_verifier_result,verifier_not_passed,share_not_passed
+MULTIMODAL_FACTS,180,3,0.0167
+QUOTE,54,3,0.0556
+SCENE_DESCRIPTION,180,0,0.0000
+SEMANTIC_FACTS,108,0,0.0000

@@ -306,6 +306,91 @@ def cmd_analyze(run: Path, check: bool) -> None:
     print("generation analysis reproduces the saved files" if check else json.dumps(summary["rows"]))
 
 
+# ------------------------------------------------------------------------------------------------------------------------------ T12 rows (answer models)
+FULL_RUN_GLOB = "eval/results/generation-v3/*-analysis"
+ARM_LABEL = {"scout": "Llama 4 Scout 17B-16E (hosted)", "gemma_e2b": "Gemma 4 E2B (local, hosted routing off)"}
+
+
+def cmd_answers_extract(arms: list[str], out: Path) -> None:
+    """--arms scout=GENDIR:SCOREDIR gemma_e2b=GENDIR:SCOREDIR -> answer_records.jsonl.gz (ids, scores, timings, token counts; no text)."""
+    recs = []
+    for spec in arms:
+        name, dirs = spec.split("=")
+        gd, sd = (Path(x) for x in dirs.split(":"))
+        gen = {(g["config"], g["caseId"]): g for g in read_items(gd)}
+        for s in read_items(sd):
+            g = gen.get((s["config"], s["caseId"]))
+            hc = (g or {}).get("hostedCalls") or []
+            row = {k: s.get(k) for k in KEEP}
+            c = s.get("citation") or {}
+            row.update(arm=name, bestGoldIou=c.get("bestGoldIou"), wallMs=(g or {}).get("wallMs"), latencyMs=((g or {}).get("trace") or {}).get("latencyMs"),
+                       fallbacks=len((g or {}).get("hostedFallbacks") or []), promptTokens=sum(h.get("promptTokens") or 0 for h in hc), completionTokens=sum(h.get("completionTokens") or 0 for h in hc),
+                       neurons=sum(h.get("neurons") or 0 for h in hc), hostedCalls=len(hc), status=(g or {}).get("status"))
+            recs.append(row)
+    out.mkdir(parents=True, exist_ok=True)
+    gz_write(out / "answer_records.jsonl.gz", recs)
+    print(f"{len(recs)} answer-model records")
+
+
+def cmd_answers_analyze(run: Path, check: bool) -> None:
+    full_dirs = sorted(C.REPO.glob(FULL_RUN_GLOB))
+    full_recs = [r for r in gz_read(full_dirs[-1] / "records.jsonl.gz") if r["cohort"] == "new" and r["config"] == "full"]
+    full = {a["caseId"]: a for a in aggregate(full_recs)}
+    recs = gz_read(run / "answer_records.jsonl.gz")
+    def metric_rows(arm_rows, content_only=True):
+        return [r for r in arm_rows if r["judgedType"]] if content_only else arm_rows
+    table, contrasts = [], []
+    arms = sorted({r["arm"] for r in recs}, key=lambda a: list(ARM_LABEL).index(a))
+    def stats(rows_, getter, cl):
+        vals = [(getter(r), r["cluster"]) for r in rows_ if getter(r) is not None]
+        return boot_mean([v for v, _ in vals], [k for _, k in vals]) + (len(vals),)
+    # reference arm: the production model, three replays averaged per case
+    for name, rows_ in [("llama33_70b (production, mean of 3 replays)", [a for a in full.values()])] + [(a, [r for r in recs if r["arm"] == a]) for a in arms]:
+        content = [r for r in rows_ if r["judgedType"]]
+        absn = [r for r in rows_ if r["answerType"] == ABSTENTION_TYPE]
+        g = (lambda f: (lambda r: r[f]))
+        row = {"arm": name, "content_cases": len(content), "abstention_cases": len(absn)}
+        for key, field in (("combined", "combined"), ("nugget_recall", "nuggetRecall"), ("faithfulness_answered", "faithfulness"), ("false_abstention", "abstained")):
+            m, lo, hi, n = stats(content, g(field), None)
+            row.update({key: m, key + "_lo": lo, key + "_hi": hi})
+        row["decline_rate"] = statistics.fmean(1.0 if (r["abstained"] is True or (isinstance(r["abstained"], float) and r["abstained"] >= 0.5)) else 0.0 for r in absn) if absn else None
+        if name in arms:
+            ar = [r for r in rows_]
+            lat = sorted(r["latencyMs"] for r in ar if r.get("latencyMs") is not None)
+            row.update({"latency_p50_ms": lat[len(lat) // 2] if lat else None, "latency_p90_ms": lat[int(0.9 * (len(lat) - 1))] if lat else None, "hosted_fallbacks": sum(r["fallbacks"] for r in ar),
+                        "prompt_tokens_per_1000_answers": 1000 * sum(r["promptTokens"] for r in ar) / len(ar), "completion_tokens_per_1000_answers": 1000 * sum(r["completionTokens"] for r in ar) / len(ar),
+                        "neurons_per_1000_answers": 1000 * sum(r["neurons"] for r in ar) / len(ar)})
+        table.append(row)
+    fams = {}
+    for arm in arms:
+        content = {r["caseId"]: r for r in recs if r["arm"] == arm and r["judgedType"]}
+        for metric, field in (("combined", "combined"), ("nugget_recall", "nuggetRecall"), ("faithfulness", "faithfulness"), ("false_abstention", "abstained")):
+            pairs = [(content[k], full[k]) for k in content if k in full and content[k][field] is not None and full[k][field] is not None]
+            if len(pairs) < 2:
+                continue
+            x = [float(p[0][field]) for p in pairs]
+            y = [float(p[1][field]) for p in pairs]
+            cl = [p[0]["cluster"] for p in pairs]
+            ci = S.paired_bootstrap_ci(x, y, resamples=BOOT, seed=PREREG_SEED, clusters=cl)
+            flip = X.cluster_sign_flip_test([a - b for a, b in zip(x, y)], cl, resamples=FLIPS, seed=PREREG_SEED, weights="observations")
+            fams.setdefault(metric, []).append({"arm": arm, "metric": metric, "n_cases": len(pairs), "n_videos": ci["units"], "arm_mean": statistics.fmean(x), "reference_mean": statistics.fmean(y), "diff_vs_70b": ci["diff"], "ci_lo": ci["lo"], "ci_hi": ci["hi"], "p": flip["p"]})
+    for metric, fam in fams.items():
+        adj = S.holm_correction([f["p"] for f in fam])["adjusted"]
+        for f, h in zip(fam, adj):
+            f["p_holm"] = h
+            f["significant"] = bool(h < 0.05 and (f["ci_lo"] > 0 or f["ci_hi"] < 0))
+            contrasts.append(f)
+    for fname, rows_ in (("answer_table.csv", table), ("answer_contrasts.csv", contrasts)):
+        tmp = run / (f".check_{fname}" if check else fname)
+        write_csv(tmp, rows_)
+        if check:
+            same = tmp.read_bytes() == (run / fname).read_bytes()
+            tmp.unlink()
+            if not same:
+                raise SystemExit(f"analysis differs from saved: {fname}")
+    print("answer-model analysis reproduces the saved files" if check else f"{len(table)} arms, {len(contrasts)} contrasts")
+
+
 def cmd_manifest(run: Path, scores: list[Path], gens: list[Path], started: str, archive: dict) -> None:
     run = run.resolve()
     outputs = sorted(f.name for f in run.iterdir() if f.is_file() and f.name != "manifest.json")
@@ -324,7 +409,7 @@ def cmd_manifest(run: Path, scores: list[Path], gens: list[Path], started: str, 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["extract", "analyze", "manifest"])
+    ap.add_argument("cmd", choices=["extract", "analyze", "manifest", "answers-extract", "answers-analyze"])
     ap.add_argument("run", type=Path, nargs="?")
     ap.add_argument("--scores", type=Path, nargs="*")
     ap.add_argument("--gens", type=Path, nargs="*")
@@ -334,12 +419,17 @@ def main(argv=None) -> int:
     ap.add_argument("--old-gen", type=Path)
     ap.add_argument("--archive-json", type=Path)
     ap.add_argument("--started", default=None)
+    ap.add_argument("--arms", nargs="*")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "extract":
         cmd_extract(a.scores, a.gens, a.out, a.sets, a.old_scores, a.old_gen)
     elif a.cmd == "analyze":
         cmd_analyze(a.run, a.check)
+    elif a.cmd == "answers-extract":
+        cmd_answers_extract(a.arms, a.out)
+    elif a.cmd == "answers-analyze":
+        cmd_answers_analyze(a.run, a.check)
     else:
         cmd_manifest(a.run, a.scores, a.gens, a.started or C.now_iso(), json.loads(a.archive_json.read_text()) if a.archive_json else {})
     return 0

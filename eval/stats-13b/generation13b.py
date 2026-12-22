@@ -407,9 +407,25 @@ def cmd_manifest(run: Path, scores: list[Path], gens: list[Path], started: str, 
         outputs=outputs, counts=counts)
 
 
+def cmd_answers_manifest(run: Path, scores: list[Path], gens: list[Path], started: str, archive: dict) -> None:
+    run = run.resolve()
+    outputs = sorted(f.name for f in run.iterdir() if f.is_file() and f.name != "manifest.json")
+    gm = json.loads((gens[0] / "manifest.json").read_text())
+    sm = json.loads((scores[0] / "manifest.json").read_text())
+    C.write_manifest(
+        run, goal="models-v3-answers (Goal 13B step 3 optional: T12 answer-model rows, configuration full only, 234 new answer cases)", command=f"python3 -B eval/stats-13b/generation13b.py answers-analyze {run.relative_to(C.REPO)}", started=started,
+        flags={"configs": ["full"], "arms": {"scout": "AI_CLOUDFLARE_LLM_MODEL=@cf/meta/llama-4-scout-17b-16e-instruct", "gemma_e2b": "AI_CLOUDFLARE_LLM_ENABLED=false (ANSWER on laptop Ollama gemma4 e2b)"},
+               "reference": "production Llama 3.3 70B = mean of the three full replays in generation-v3", "replays": 1, "bootstrap": {"resamples": BOOT, "seed": PREREG_SEED}, "signFlips": FLIPS,
+               "judge": "Judge v2.4, claude-haiku-4-5-20251001, temperature 0, frozen nuggets heldout-v3", "productionChange": "none: per-request/env override on a fixture replay"},
+        models={**gm.get("models", {}), "judge": sm.get("models", {}).get("judge")},
+        dataset_files=[run / "answer_records.jsonl.gz"],
+        inputs={"generation_runs": [p.name for p in gens], "score_runs": [p.name for p in scores], "private_archive": archive, "note": "answers and per-item folders are archived outside git"},
+        outputs=outputs, counts={"records": len(gz_read(run / "answer_records.jsonl.gz")), "arms": len(gens)})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["extract", "analyze", "manifest", "answers-extract", "answers-analyze"])
+    ap.add_argument("cmd", choices=["extract", "analyze", "manifest", "answers-extract", "answers-analyze", "answers-manifest"])
     ap.add_argument("run", type=Path, nargs="?")
     ap.add_argument("--scores", type=Path, nargs="*")
     ap.add_argument("--gens", type=Path, nargs="*")
@@ -430,6 +446,8 @@ def main(argv=None) -> int:
         cmd_answers_extract(a.arms, a.out)
     elif a.cmd == "answers-analyze":
         cmd_answers_analyze(a.run, a.check)
+    elif a.cmd == "answers-manifest":
+        cmd_answers_manifest(a.run, a.scores, a.gens, a.started or C.now_iso(), json.loads(a.archive_json.read_text()) if a.archive_json else {})
     else:
         cmd_manifest(a.run, a.scores, a.gens, a.started or C.now_iso(), json.loads(a.archive_json.read_text()) if a.archive_json else {})
     return 0

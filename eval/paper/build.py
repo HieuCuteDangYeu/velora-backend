@@ -50,7 +50,7 @@ RUN_KEYS = {
     "hls": "hls/20261216T1745Z",
     "models_audit": "models/20261217T0030Z", "models_answers": "models/20261217T0430Z-answers", "models_retrieval": "models/20261217T0130Z-retrieval",
     "d2_spot": "dataset-v2/20261221T2100Z-spot-check",
-    "ret_v3": "retrieval-v3/20261221T1552Z", "fresh_v3": "freshness-v3/20261221T1554Z", "mod_v3": "models-v3/20261221T1521Z-retrieval",
+    "ret_v3": "retrieval-v3/20261221T1552Z", "fresh_v3": "freshness-v3/20261221T1554Z", "mod_v3": "models-v3/20261221T1521Z-retrieval", "gen_v3": "generation-v3/20261222T0654Z-analysis",
 }
 TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), ("T1B_all_videos", TD.t1b_all), ("T2_temporal", TA.t2_temporal),
           ("T3_generation", TA.t3_generation), ("T3B_differences", TD.t3b_differences), ("T3C_repeats", TD.t3c_repeats),
@@ -66,7 +66,8 @@ TABLES = [("T1_retrieval", TA.t1_retrieval), ("T1B_test_videos", TD.t1b_test), (
           ("T14A_dataset_checks", TG.t14a_spot_check), ("T14B_spot_check_strata", TG.t14b_strata), ("T14C_t2_sensitivity", TG.t14c_sensitivity),
           ("T15A_retrieval_v3_reel", TH.t15a_reel), ("T15B_retrieval_v3_scopes", TH.t15b_other), ("T15C_retrieval_v3_paired", TH.t15c_paired), ("T15D_retrieval_v3_headline", TH.t15d_headline),
           ("T15E_retrieval_v3_sensitivity", TH.t15e_sensitivity), ("T15F_retrieval_v3_tiers", TH.t15f_tiers), ("T16A_freshness_v3", TH.t16a_freshness),
-          ("T17A_models_v3", TH.t17a_models), ("T17B_models_v3_tests", TH.t17b_model_tests)]
+          ("T17A_models_v3", TH.t17a_models), ("T17B_models_v3_tests", TH.t17b_model_tests),
+          ("T18A_generation_v3", TH.t18a_generation), ("T18B_decline_v3", TH.t18b_decline), ("T18C_generation_v3_differences", TH.t18c_differences), ("T18D_generation_v3_replays", TH.t18d_replays), ("T18E_generation_v3_old_new", TH.t18e_old_new)]
 
 PREVIEW = r"""\documentclass[10pt]{article}
 \usepackage[T1]{fontenc}\usepackage{booktabs}\usepackage{graphicx}\usepackage[margin=0.7in,landscape]{geometry}

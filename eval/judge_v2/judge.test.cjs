@@ -137,6 +137,15 @@ test('judgeNuggets refuses a reply that skips a nugget', async () => {
   await assert.rejects(() => J.judgeNuggets(judge, { question: 'q', answer: 'a', goldWindow: 'w', nuggets }), /skipped 1 nugget/);
 });
 
+test('judgeNuggets judges more than 10 nuggets in batches of 10 and scores all of them', async () => {
+  const nuggets = Array.from({ length: 13 }, (_, i) => ({ id: `n${i + 1}`, text: `t${i + 1}`, importance: i % 2 ? 'okay' : 'vital' }));
+  const judge = L.makeFakeJudge((prompt) => ({ nuggets: [...new Set([...prompt.matchAll(/"id":\s*"(n\d+)"/g)].map((m) => m[1]))].map((id) => ({ id, reason: 'r', verdict: 'present' })) }));
+  const r = await J.judgeNuggets(judge, { question: 'q', answer: 'a', goldWindow: 'w', nuggets });
+  assert.equal(judge.calls.length, 2);
+  assert.equal(r.verdicts.length, 13);
+  assert.equal(r.recall, 1);
+});
+
 test('claude judge: pinned model, schema passed, tool-less session, failures retried then thrown', async () => {
   const seen = [];
   const run = async (cmd, args) => { seen.push({ cmd, args }); return seen.length < 2 ? { code: 1, stdout: '', stderr: 'boom' } : { code: 0, stdout: JSON.stringify({ structured_output: { ok: true } }), stderr: '' }; };

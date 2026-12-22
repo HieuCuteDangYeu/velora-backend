@@ -88,13 +88,22 @@ async function judgeClaims(judge, { question, answer, ranges }) {
   return { claims_list: claims, ...metrics, noCitations: ranges.length === 0 };
 }
 
+const NUGGET_BATCH = 10; // the output schema allows at most 10 verdicts per call (SCHEMAS.nuggetJudge.maxItems)
+
 async function judgeNuggets(judge, { question, answer, goldWindow, nuggets }) {
-  const data = { question, answer, goldWindow, nuggets: nuggets.map((n) => ({ id: n.id, nugget: n.text, importance: n.importance })) };
-  const out = await judge.json(buildPrompt('nuggetJudge', data), SCHEMAS.nuggetJudge);
-  const verdicts = (out?.nuggets ?? []).map((v) => ({ id: String(v.id), reason: String(v.reason), verdict: v.verdict }));
-  const ids = new Set(verdicts.map((v) => v.id));
-  const missing = nuggets.filter((n) => !ids.has(n.id));
-  if (missing.length) throw new Error(`nugget judge skipped ${missing.length} nugget(s): ${missing.map((n) => n.id).join(',')}`);
+  // A case with more than NUGGET_BATCH nuggets (Goal 13A: 7 cases have 11 to 13) is judged in consecutive batches with the same prompt, each batch
+  // listing its own nuggets; with 10 or fewer nuggets this is exactly one call, as before.
+  const verdicts = [];
+  for (let i = 0; i < nuggets.length; i += NUGGET_BATCH) {
+    const batch = nuggets.slice(i, i + NUGGET_BATCH);
+    const data = { question, answer, goldWindow, nuggets: batch.map((n) => ({ id: n.id, nugget: n.text, importance: n.importance })) };
+    const out = await judge.json(buildPrompt('nuggetJudge', data), SCHEMAS.nuggetJudge);
+    const got = (out?.nuggets ?? []).map((v) => ({ id: String(v.id), reason: String(v.reason), verdict: v.verdict }));
+    const ids = new Set(got.map((v) => v.id));
+    const missing = batch.filter((n) => !ids.has(n.id));
+    if (missing.length) throw new Error(`nugget judge skipped ${missing.length} nugget(s): ${missing.map((n) => n.id).join(',')}`);
+    verdicts.push(...got);
+  }
   return { verdicts, ...scoring.nuggetRecall(nuggets, verdicts, { credit: SETTINGS.scoring.nuggetCredit, weight: SETTINGS.scoring.nuggetWeight }) };
 }
 

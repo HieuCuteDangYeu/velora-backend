@@ -1,0 +1,82 @@
+\begin{table*}[t]
+\centering\small
+\caption{Generation ablation: paired differences from full, video-level tests (Holm).}
+\label{tab:t18c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllccc}
+\toprule
+\textbf{Population} & \textbf{Configuration minus full} & \textbf{Metric} & \textbf{Difference [95\% CI]} & \textbf{Holm p} & \textbf{Videos worse / better / tied} \\
+\midrule
+\multicolumn{6}{l}{\textit{primary: old 68 + all 174 new content cases}} \\
+primary & naive RAG & combined & \textbf{-0.473 [-0.517, -0.428]} & 0.0004 & 84 / 1 / 0 \\
+primary & transcript only (no frame evidence) & combined & \textbf{-0.508 [-0.551, -0.460]} & 0.0004 & 77 / 5 / 3 \\
+primary & no sufficiency check & combined & \textbf{-0.183 [-0.219, -0.146]} & 0.0004 & 68 / 13 / 4 \\
+primary & no verifier & combined & -0.009 [-0.028, 0.013] & 0.4330 & 39 / 29 / 17 \\
+primary & naive RAG & nugget recall & \textbf{-0.479 [-0.527, -0.431]} & 0.0004 & 83 / 2 / 0 \\
+primary & transcript only (no frame evidence) & nugget recall & \textbf{-0.458 [-0.501, -0.411]} & 0.0004 & 77 / 4 / 4 \\
+primary & no sufficiency check & nugget recall & \textbf{-0.170 [-0.206, -0.134]} & 0.0004 & 67 / 12 / 6 \\
+primary & no verifier & nugget recall & -0.014 [-0.034, 0.008] & 0.2370 & 34 / 27 / 24 \\
+primary & naive RAG & faithfulness & \textbf{-0.515 [-0.576, -0.454]} & 0.0004 & 80 / 2 / 3 \\
+primary & transcript only (no frame evidence) & faithfulness & 0.050 [0.008, 0.098] & 0.0640 & 6 / 15 / 48 \\
+primary & no sufficiency check & faithfulness & \textbf{-0.119 [-0.161, -0.075]} & 0.0004 & 35 / 11 / 39 \\
+primary & no verifier & faithfulness & -0.015 [-0.043, 0.008] & 0.2389 & 17 / 19 / 49 \\
+primary & naive RAG & false abstention & \textbf{-0.052 [-0.079, -0.028]} & 0.0004 & 14 / 0 / 71 \\
+primary & transcript only (no frame evidence) & false abstention & \textbf{0.588 [0.542, 0.630]} & 0.0004 & 0 / 76 / 9 \\
+primary & no sufficiency check & false abstention & \textbf{-0.052 [-0.078, -0.028]} & 0.0004 & 14 / 0 / 71 \\
+primary & no verifier & false abstention & -0.007 [-0.021, 0.003] & 0.4375 & 3 / 2 / 80 \\
+\multicolumn{6}{l}{\textit{new only: 174 content cases}} \\
+new only & naive RAG & combined & \textbf{-0.446 [-0.497, -0.396]} & 0.0004 & 59 / 1 / 0 \\
+new only & transcript only (no frame evidence) & combined & \textbf{-0.571 [-0.609, -0.534]} & 0.0004 & 60 / 0 / 0 \\
+new only & no sufficiency check & combined & \textbf{-0.207 [-0.250, -0.162]} & 0.0004 & 51 / 9 / 0 \\
+new only & no verifier & combined & 0.013 [-0.007, 0.039] & 0.3003 & 23 / 25 / 12 \\
+new only & naive RAG & nugget recall & \textbf{-0.522 [-0.574, -0.472]} & 0.0004 & 59 / 1 / 0 \\
+new only & transcript only (no frame evidence) & nugget recall & \textbf{-0.522 [-0.563, -0.481]} & 0.0004 & 60 / 0 / 0 \\
+new only & no sufficiency check & nugget recall & \textbf{-0.191 [-0.236, -0.145]} & 0.0004 & 51 / 9 / 0 \\
+new only & no verifier & nugget recall & -0.003 [-0.027, 0.024] & 0.8249 & 25 / 20 / 15 \\
+new only & naive RAG & faithfulness & \textbf{-0.420 [-0.484, -0.354]} & 0.0004 & 56 / 2 / 2 \\
+new only & transcript only (no frame evidence) & faithfulness & 0.040 [-0.008, 0.099] & 0.1277 & 3 / 10 / 34 \\
+new only & no sufficiency check & faithfulness & \textbf{-0.127 [-0.177, -0.073]} & 0.0004 & 25 / 8 / 27 \\
+new only & no verifier & faithfulness & \textbf{0.023 [0.009, 0.039]} & 0.0028 & 5 / 16 / 39 \\
+new only & naive RAG & false abstention & \textbf{-0.061 [-0.094, -0.032]} & 0.0015 & 12 / 0 / 48 \\
+new only & transcript only (no frame evidence) & false abstention & \textbf{0.646 [0.613, 0.681]} & 0.0004 & 0 / 60 / 0 \\
+new only & no sufficiency check & false abstention & \textbf{-0.061 [-0.095, -0.031]} & 0.0015 & 12 / 0 / 48 \\
+new only & no verifier & false abstention & -0.004 [-0.019, 0.008] & 0.8750 & 2 / 2 / 56 \\
+\multicolumn{6}{l}{\textit{sensitivity 1: 101 cases the owner did not flag}} \\
+sensitivity 1 & naive RAG & combined & \textbf{-0.490 [-0.562, -0.422]} & 0.0004 & 48 / 3 / 3 \\
+sensitivity 1 & transcript only (no frame evidence) & combined & \textbf{-0.612 [-0.672, -0.551]} & 0.0004 & 48 / 2 / 4 \\
+sensitivity 1 & no sufficiency check & combined & \textbf{-0.199 [-0.256, -0.136]} & 0.0004 & 32 / 10 / 12 \\
+sensitivity 1 & no verifier & combined & 0.005 [-0.017, 0.033] & 0.7268 & 18 / 17 / 19 \\
+sensitivity 1 & naive RAG & nugget recall & \textbf{-0.572 [-0.645, -0.500]} & 0.0004 & 48 / 3 / 3 \\
+sensitivity 1 & transcript only (no frame evidence) & nugget recall & \textbf{-0.560 [-0.620, -0.499]} & 0.0004 & 48 / 2 / 4 \\
+sensitivity 1 & no sufficiency check & nugget recall & \textbf{-0.173 [-0.228, -0.111]} & 0.0004 & 32 / 10 / 12 \\
+sensitivity 1 & no verifier & nugget recall & -0.014 [-0.045, 0.018] & 0.4223 & 19 / 16 / 19 \\
+sensitivity 1 & naive RAG & faithfulness & \textbf{-0.427 [-0.506, -0.349]} & 0.0004 & 41 / 2 / 9 \\
+sensitivity 1 & transcript only (no frame evidence) & faithfulness & -0.007 [-0.037, 0.014] & 0.8750 & 2 / 3 / 22 \\
+sensitivity 1 & no sufficiency check & faithfulness & \textbf{-0.139 [-0.207, -0.075]} & 0.0006 & 16 / 2 / 32 \\
+sensitivity 1 & no verifier & faithfulness & 0.018 [0.001, 0.045] & 0.1289 & 3 / 7 / 42 \\
+sensitivity 1 & naive RAG & false abstention & -0.030 [-0.067, 0.000] & 0.7500 & 3 / 0 / 51 \\
+sensitivity 1 & transcript only (no frame evidence) & false abstention & \textbf{0.683 [0.621, 0.745]} & 0.0004 & 0 / 48 / 6 \\
+sensitivity 1 & no sufficiency check & false abstention & -0.030 [-0.067, 0.000] & 0.7500 & 3 / 0 / 51 \\
+sensitivity 1 & no verifier & false abstention & -0.010 [-0.032, 0.000] & 1.0000 & 1 / 0 / 53 \\
+\multicolumn{6}{l}{\textit{sensitivity 2: 156 cases without the 18 no-speech cases}} \\
+sensitivity 2 & naive RAG & combined & \textbf{-0.463 [-0.515, -0.416]} & 0.0004 & 59 / 0 / 1 \\
+sensitivity 2 & transcript only (no frame evidence) & combined & \textbf{-0.588 [-0.628, -0.549]} & 0.0004 & 59 / 0 / 1 \\
+sensitivity 2 & no sufficiency check & combined & \textbf{-0.198 [-0.240, -0.150]} & 0.0004 & 46 / 9 / 5 \\
+sensitivity 2 & no verifier & combined & 0.007 [-0.012, 0.028] & 0.5301 & 23 / 23 / 14 \\
+sensitivity 2 & naive RAG & nugget recall & \textbf{-0.532 [-0.582, -0.484]} & 0.0004 & 59 / 0 / 1 \\
+sensitivity 2 & transcript only (no frame evidence) & nugget recall & \textbf{-0.535 [-0.577, -0.493]} & 0.0004 & 59 / 0 / 1 \\
+sensitivity 2 & no sufficiency check & nugget recall & \textbf{-0.175 [-0.220, -0.128]} & 0.0004 & 46 / 9 / 5 \\
+sensitivity 2 & no verifier & nugget recall & -0.009 [-0.033, 0.016] & 0.4687 & 25 / 20 / 15 \\
+sensitivity 2 & naive RAG & faithfulness & \textbf{-0.433 [-0.499, -0.363]} & 0.0004 & 54 / 2 / 2 \\
+sensitivity 2 & transcript only (no frame evidence) & faithfulness & 0.046 [-0.002, 0.108] & 0.0820 & 2 / 9 / 30 \\
+sensitivity 2 & no sufficiency check & faithfulness & \textbf{-0.113 [-0.161, -0.057]} & 0.0009 & 21 / 6 / 32 \\
+sensitivity 2 & no verifier & faithfulness & \textbf{0.021 [0.006, 0.039]} & 0.0070 & 4 / 14 / 40 \\
+sensitivity 2 & naive RAG & false abstention & \textbf{-0.053 [-0.086, -0.024]} & 0.0059 & 10 / 0 / 50 \\
+sensitivity 2 & transcript only (no frame evidence) & false abstention & \textbf{0.664 [0.625, 0.703]} & 0.0004 & 0 / 59 / 1 \\
+sensitivity 2 & no sufficiency check & false abstention & \textbf{-0.053 [-0.087, -0.024]} & 0.0059 & 10 / 0 / 50 \\
+sensitivity 2 & no verifier & false abstention & -0.002 [-0.020, 0.011] & 1.0000 & 2 / 3 / 55 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Paired by case, configuration minus full, video-level percentile bootstrap (2,000 resamples, seed 20261218); p from the sign-flip test over whole videos (10,000 flips), Holm over the four comparisons within a population and metric. Bold: Holm $p<0.05$ and the interval excludes 0. The last column counts videos in which the configuration scores lower, higher or equal. Source: generation-v3 \texttt{comparisons.csv}.\par}
+\end{table*}

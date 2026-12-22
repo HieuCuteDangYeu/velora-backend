@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering\small
+\caption{Generation ablation on the Goal 13A answer cases: combined score, nugget recall, faithfulness, false abstention and pass rate.}
+\label{tab:t18a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{Cases (videos)} & \textbf{Combined [95\% CI]} & \textbf{Nugget recall [95\% CI]} & \textbf{Claim faithfulness, answered [95\% CI]} & \textbf{False abstention [95\% CI]} & \textbf{Pass at 0.7 [95\% CI]} \\
+\midrule
+\multicolumn{7}{l}{\textit{primary: old 68 + all 174 new content cases}} \\
+full & 242 & 0.788 [0.75, 0.82] & 0.719 [0.68, 0.75] & 0.925 [0.90, 0.95] & 0.052 [0.03, 0.08] & 0.813 [0.77, 0.85] \\
+naive RAG & 242 & \textbf{0.316 [0.28, 0.35]} & \textbf{0.240 [0.20, 0.28]} & \textbf{0.403 [0.35, 0.46]} & \textbf{0.000 [0.00, 0.00]} & \textbf{0.164 [0.12, 0.21]} \\
+transcript only (no frame evidence) & 242 & \textbf{0.281 [0.24, 0.33]} & \textbf{0.261 [0.22, 0.31]} & 0.880 [0.82, 0.93] & \textbf{0.640 [0.60, 0.68]} & \textbf{0.284 [0.23, 0.34]} \\
+no sufficiency check & 242 & \textbf{0.606 [0.57, 0.64]} & \textbf{0.549 [0.51, 0.58]} & \textbf{0.809 [0.77, 0.85]} & \textbf{0.000 [0.00, 0.00]} & \textbf{0.621 [0.58, 0.66]} \\
+no verifier & 242 & 0.780 [0.75, 0.81] & 0.705 [0.67, 0.74] & 0.913 [0.88, 0.94] & 0.045 [0.02, 0.07] & \textbf{0.766 [0.71, 0.82]} \\
+\multicolumn{7}{l}{\textit{new only: 174 content cases}} \\
+full & 174 & 0.767 [0.72, 0.81] & 0.702 [0.66, 0.75] & 0.914 [0.88, 0.95] & 0.061 [0.03, 0.09] & 0.797 [0.75, 0.84] \\
+naive RAG & 174 & \textbf{0.321 [0.27, 0.37]} & \textbf{0.180 [0.14, 0.22]} & \textbf{0.479 [0.41, 0.55]} & \textbf{0.000 [0.00, 0.00]} & \textbf{0.171 [0.12, 0.23]} \\
+transcript only (no frame evidence) & 174 & \textbf{0.196 [0.16, 0.23]} & \textbf{0.180 [0.14, 0.21]} & 0.797 [0.70, 0.89] & \textbf{0.707 [0.68, 0.73]} & \textbf{0.188 [0.15, 0.23]} \\
+no sufficiency check & 174 & \textbf{0.560 [0.53, 0.59]} & \textbf{0.511 [0.48, 0.55]} & \textbf{0.788 [0.74, 0.84]} & \textbf{0.000 [0.00, 0.00]} & \textbf{0.577 [0.54, 0.62]} \\
+no verifier & 174 & 0.780 [0.74, 0.82] & 0.699 [0.65, 0.74] & \textbf{0.940 [0.91, 0.97]} & 0.058 [0.03, 0.09] & 0.801 [0.76, 0.84] \\
+\multicolumn{7}{l}{\textit{sensitivity 1: 101 cases the owner did not flag}} \\
+full & 101 & 0.848 [0.79, 0.89] & 0.777 [0.72, 0.83] & 0.966 [0.93, 0.99] & 0.030 [0.00, 0.07] & 0.894 [0.84, 0.95] \\
+naive RAG & 101 & \textbf{0.357 [0.30, 0.41]} & \textbf{0.205 [0.15, 0.25]} & \textbf{0.525 [0.45, 0.60]} & 0.000 [0.00, 0.00] & \textbf{0.205 [0.14, 0.28]} \\
+transcript only (no frame evidence) & 101 & \textbf{0.235 [0.18, 0.29]} & \textbf{0.218 [0.17, 0.27]} & 0.937 [0.85, 0.99] & \textbf{0.713 [0.66, 0.77]} & \textbf{0.247 [0.19, 0.30]} \\
+no sufficiency check & 101 & \textbf{0.648 [0.60, 0.70]} & \textbf{0.604 [0.55, 0.65]} & \textbf{0.835 [0.76, 0.90]} & 0.000 [0.00, 0.00] & \textbf{0.683 [0.62, 0.74]} \\
+no verifier & 101 & 0.853 [0.81, 0.89] & 0.763 [0.71, 0.82] & 0.984 [0.96, 1.00] & 0.020 [0.00, 0.05] & 0.875 [0.81, 0.93] \\
+\multicolumn{7}{l}{\textit{sensitivity 2: 156 cases without the 18 no-speech cases}} \\
+full & 156 & 0.787 [0.75, 0.82] & 0.717 [0.67, 0.76] & 0.926 [0.89, 0.96] & 0.053 [0.02, 0.09] & 0.818 [0.77, 0.86] \\
+naive RAG & 156 & \textbf{0.324 [0.28, 0.37]} & \textbf{0.185 [0.15, 0.23]} & \textbf{0.477 [0.41, 0.55]} & \textbf{0.000 [0.00, 0.00]} & \textbf{0.179 [0.12, 0.24]} \\
+transcript only (no frame evidence) & 156 & \textbf{0.199 [0.17, 0.23]} & \textbf{0.182 [0.15, 0.22]} & 0.836 [0.74, 0.92] & \textbf{0.718 [0.69, 0.75]} & \textbf{0.190 [0.15, 0.23]} \\
+no sufficiency check & 156 & \textbf{0.590 [0.56, 0.62]} & \textbf{0.541 [0.50, 0.58]} & \textbf{0.807 [0.75, 0.86]} & \textbf{0.000 [0.00, 0.00]} & \textbf{0.609 [0.56, 0.65]} \\
+no verifier & 156 & 0.794 [0.75, 0.83] & 0.707 [0.66, 0.75] & \textbf{0.944 [0.91, 0.97]} & 0.051 [0.02, 0.09] & 0.810 [0.76, 0.86] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Fixture replay of the production answer workflow with Judge v2.4 (claude-haiku-4-5-20251001, temperature 0) and the frozen nuggets of the 174 new content cases. New cases: three replays, the value of a case is the mean over the replays; old cases (primary set only): the single Goal 4b run. The 60 unanswerable new cases are in no content set (T18B). Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). \textbf{Bold}: video-level sign-flip test against full, Holm over the four comparisons within the population and metric, $p<0.05$ and the interval of the difference excludes 0 (T18C). A refusal on an answerable question counts 0 on combined. Source: generation-v3 \texttt{table.csv}, \texttt{comparisons.csv}.\par}
+\end{table*}

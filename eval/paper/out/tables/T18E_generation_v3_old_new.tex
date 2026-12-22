@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering\small
+\caption{Generation ablation: the new content cases against the old 68.}
+\label{tab:t18e}
+
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Configuration} & \textbf{Metric} & \textbf{New (video means)} & \textbf{Old 68 (video means)} & \textbf{New minus old} & \textbf{Permutation p} \\
+\midrule
+full & combined & 0.773 & 0.848 & -0.075 & 0.0423 \\
+full & faithfulness & 0.917 & 0.930 & -0.013 & 0.7494 \\
+full & nugget recall & 0.708 & 0.781 & -0.073 & 0.0788 \\
+naive RAG & combined & 0.322 & 0.264 & 0.058 & 0.1864 \\
+naive RAG & faithfulness & 0.484 & 0.158 & 0.326 & 0.0001 \\
+naive RAG & nugget recall & 0.178 & 0.365 & -0.187 & 0.0002 \\
+transcript only (no frame evidence) & combined & 0.190 & 0.549 & -0.359 & 0.0001 \\
+transcript only (no frame evidence) & faithfulness & 0.797 & 0.994 & -0.197 & 0.0067 \\
+transcript only (no frame evidence) & nugget recall & 0.174 & 0.519 & -0.345 & 0.0001 \\
+no sufficiency check & combined & 0.557 & 0.754 & -0.197 & 0.0001 \\
+no sufficiency check & faithfulness & 0.809 & 0.882 & -0.073 & 0.1262 \\
+no sufficiency check & nugget recall & 0.508 & 0.672 & -0.164 & 0.0002 \\
+no verifier & combined & 0.786 & 0.773 & 0.012 & 0.7591 \\
+no verifier & faithfulness & 0.942 & 0.795 & 0.147 & 0.0019 \\
+no verifier & nugget recall & 0.705 & 0.762 & -0.057 & 0.1933 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Unpaired difference of per-video means, new content cases (three replays averaged) minus the 68 old content cases of Goal 4b, with a two-sample permutation test over video means (10,000 permutations, seed 20261218). The two sets differ in video selection, languages, question types and reference tier, so this is a description of what changed, not a test of the system. Source: generation-v3 \texttt{old\_vs\_new.csv}.\par}
+\end{table}

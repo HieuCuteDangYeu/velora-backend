@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering\small
+\caption{Generation ablation, replay by replay (new content cases): the verifier question.}
+\label{tab:t18d}
+
+\begin{tabular}{llcc}
+\toprule
+\textbf{Replay} & \textbf{Configuration} & \textbf{Combined [95\% CI]} & \textbf{Difference from full [95\% CI]} \\
+\midrule
+\multicolumn{4}{l}{\textit{replay 1}} \\
+replay 1 & full & 0.775 [0.73, 0.82] & \textit{reference} \\
+replay 1 & naive RAG & 0.324 [0.28, 0.38] & \textbf{-0.451 [-0.50, -0.40]} \\
+replay 1 & transcript only (no frame evidence) & 0.196 [0.16, 0.23] & \textbf{-0.579 [-0.62, -0.53]} \\
+replay 1 & no sufficiency check & 0.574 [0.54, 0.61] & \textbf{-0.201 [-0.25, -0.14]} \\
+replay 1 & no verifier & 0.779 [0.74, 0.82] & 0.004 [-0.02, 0.03] \\
+\multicolumn{4}{l}{\textit{replay 2}} \\
+replay 2 & full & 0.765 [0.72, 0.81] & \textit{reference} \\
+replay 2 & naive RAG & 0.331 [0.28, 0.38] & \textbf{-0.434 [-0.49, -0.38]} \\
+replay 2 & transcript only (no frame evidence) & 0.187 [0.15, 0.22] & \textbf{-0.578 [-0.61, -0.54]} \\
+replay 2 & no sufficiency check & 0.542 [0.51, 0.57] & \textbf{-0.223 [-0.27, -0.18]} \\
+replay 2 & no verifier & 0.778 [0.74, 0.82] & 0.013 [-0.01, 0.04] \\
+\multicolumn{4}{l}{\textit{replay 3}} \\
+replay 3 & full & 0.761 [0.72, 0.80] & \textit{reference} \\
+replay 3 & naive RAG & 0.309 [0.26, 0.36] & \textbf{-0.453 [-0.51, -0.39]} \\
+replay 3 & transcript only (no frame evidence) & 0.202 [0.17, 0.23] & \textbf{-0.559 [-0.60, -0.52]} \\
+replay 3 & no sufficiency check & 0.563 [0.53, 0.59] & \textbf{-0.198 [-0.24, -0.15]} \\
+replay 3 & no verifier & 0.784 [0.74, 0.82] & 0.023 [-0.01, 0.06] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright The 174 new content cases, one replay at a time: the same frozen fixtures, the same models, the same judge; differences between replays are model and judge noise. Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218); \textbf{bold}: the difference interval excludes 0. Source: generation-v3 \texttt{replays.csv}.\par}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\small
+\caption{Declining unanswerable questions (ABSTENTION cases) by configuration.}
+\label{tab:t18b}
+
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{Unanswerable cases (videos)} & \textbf{Declined, video-level bootstrap [95\% CI]} & \textbf{Declined, Wilson [95\% CI]} \\
+\midrule
+\multicolumn{4}{l}{\textit{new only (60 cases)}} \\
+full & 60 & 1.000 [1.00, 1.00] & 1.000 [0.94, 1.00] \\
+naive RAG & 60 & \textbf{0.000 [0.00, 0.00]} & 0.000 [0.00, 0.06] \\
+transcript only (no frame evidence) & 60 & 1.000 [1.00, 1.00] & 1.000 [0.94, 1.00] \\
+no sufficiency check & 60 & \textbf{0.000 [0.00, 0.00]} & 0.000 [0.00, 0.06] \\
+no verifier & 60 & 1.000 [1.00, 1.00] & 1.000 [0.94, 1.00] \\
+\multicolumn{4}{l}{\textit{primary (24 old + 60 new cases)}} \\
+full & 84 & 1.000 [1.00, 1.00] & 1.000 [0.96, 1.00] \\
+naive RAG & 84 & \textbf{0.000 [0.00, 0.00]} & 0.000 [0.00, 0.04] \\
+transcript only (no frame evidence) & 84 & 1.000 [1.00, 1.00] & 1.000 [0.96, 1.00] \\
+no sufficiency check & 84 & \textbf{0.000 [0.00, 0.00]} & 0.000 [0.00, 0.04] \\
+no verifier & 84 & 1.000 [1.00, 1.00] & 1.000 [0.96, 1.00] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright Target T3 part three: unanswerable questions declined $\geq 95\%$. New set: the 60 ABSTENTION cases of Goal 13A (30 asking for audio the video does not contain, 30 asking about a time after the video ends), three replays averaged per case; primary set: with the 24 ABSTENTION cases of Goal 4b. Declined = the answer abstains by the rule of \texttt{score.cjs} (sufficiency step recommends refusing, or no usable context). Wilson interval on the case counts, rounded from the replay mean; replays are not independent, so it is optimistic. The pre-registered limit stands: with fewer than about 75 unanswerable questions a Wilson lower bound of 0.95 cannot be reached. \textbf{Bold}: differs from full, Holm over four comparisons. Source: generation-v3 \texttt{table.csv}.\par}
+\end{table}

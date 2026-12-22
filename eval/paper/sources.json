@@ -209,6 +209,14 @@
       "treeSha256": "babeabe4883a7eb8b40f30f42dffe809810e3157e0d1a2af73185cdb7fc304dc",
       "lastCommit": "0e9d2729fc6573524e65b5e55a3a88f51761006e"
     },
+    "generation-v3/20261222T0654Z-analysis": {
+      "role": "Goal 13B: generation ablation on the Goal 13A answer cases (five configurations, three replays, Judge v2.4), old 68 reused from Goal 4b",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 20,
+      "treeSha256": "57269aa901287e17a75c46a26c4680b6809fc7aa8b3119718e1ddcd292e8c8cf",
+      "lastCommit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990"
+    },
     "freshness-v3/20261221T1554Z": {
       "role": "Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions)",
       "manifest": "manifest.json",

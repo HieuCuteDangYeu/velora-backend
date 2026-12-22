@@ -209,7 +209,6 @@ def t18a_generation(reg, runs) -> Table:
         t.span(plabel)
         for cfg, label in GEN_CFG:
             r = tab.one(population=pop, config=cfg)
-            cases = CI(r.n("cases", 0), r.n("videos", 0), r.n("videos", 0), digits=0, ci_digits=0) if False else None
             t.add_row(f"{pop}.{cfg}", [Lab(label), r.n("cases", 0), r.ci("combined", "combined_lo", "combined_hi", bold=_sig(cmp_, pop, "combined", cfg), rate=False),
                                        r.ci("nugget_recall", "nugget_recall_lo", "nugget_recall_hi", bold=_sig(cmp_, pop, "nugget_recall", cfg), rate=False),
                                        r.ci("faithfulness_answered", "faithfulness_answered_lo", "faithfulness_answered_hi", bold=_sig(cmp_, pop, "faithfulness", cfg), rate=False),

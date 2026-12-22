@@ -1,11 +1,11 @@
 {
  "figures": 8,
  "heldout_scan": {
-  "files_scanned": 67,
+  "files_scanned": 68,
   "result": "no held-out text found"
  },
  "newer_runs_not_used": {},
- "numbers": 7998,
+ "numbers": 8130,
  "registry": "ok",
  "runs_read": 29,
  "runs_without_manifest_registered_instead": [

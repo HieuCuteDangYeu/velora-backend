@@ -95,6 +95,9 @@ class Rows:
     def has(self, col: str) -> bool:
         return bool(self.rows) and col in self.rows[0]
 
+    def rows_as_list(self) -> list["Row"]:
+        return [Row(self, i, r, {}) for i, r in enumerate(self.rows)]
+
 
 class Row:
     def __init__(self, rows: Rows, index: int, data: dict, flt: dict):

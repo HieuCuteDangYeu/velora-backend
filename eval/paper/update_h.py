@@ -1,0 +1,94 @@
+"""Goal 13B (results v3): the FINDINGS-v3 text and the PAPER-UPDATE section. Every number is registered through Ctx (U.v3.*) and carries its source."""
+from __future__ import annotations
+
+import paperlib as P
+
+
+
+def build_v3(reg: P.Registry, runs: dict) -> str:
+    from update import Ctx  # late import: update imports this module
+    c = Ctx(reg)
+    V = lambda k, n, d=3, s=False: c.v("v3." + k, n, d, s)  # noqa: E731
+    fr, rt, md, gn = runs["fresh_v3"], runs["ret_v3"], runs["mod_v3"], runs["gen_v3"]
+    t1, suc = fr.csv("t1_targets.csv").one(population="all short reels of the new run"), fr.csv("success_rates.csv")
+    bnd = fr.csv("consistency_bounds.csv").one(scope="new run (Goal 13A), attempts monitored")
+    bnd_p = fr.csv("consistency_bounds.csv").one(scope="pooled old + new, attempts monitored")
+    cm = fr.csv("cost_model.csv")
+    new_s = cm.one(metric="searchable_s", scope="new, 60 videos (Goal 13A)", method="OLS")
+    old_s = cm.one(metric="searchable_s", scope="old, 33 videos (5b + 5c-groq + 5c-cloudflare, pooled after-fix series)", method="OLS")
+    tab, comp, ovn = rt.csv("table.csv"), rt.csv("comparisons.csv"), rt.csv("old_vs_new.csv")
+    pooled = tab.one(population="pooled", scope="reel", config="full")
+    old9 = tab.one(population="old9", scope="reel", config="full")
+    newr = tab.one(population="new", scope="reel", config="full")
+    whole = tab.one(population="pooled", scope="whole", config="full")
+    nr_p = comp.one(population="pooled", scope="reel", config="no_reranker", metric="mrr")
+    nr_o = comp.one(population="old9", scope="reel", config="no_reranker", metric="mrr")
+    nr_w = comp.one(population="pooled", scope="whole", config="no_reranker", metric="mrr")
+    nr_m = comp.one(population="pooled", scope="mixed:4", config="no_reranker", metric="mrr")
+    k10 = comp.one(population="pooled", scope="mixed:4", config="rrf_k10", metric="mrr")
+    kw = comp.one(population="pooled", scope="reel", config="keyword_only", metric="recall5")
+    ov = ovn.one(config="full", scope="reel", metric="recall5")
+    mc = md.csv("contrasts.csv")
+    bge_mm = mc.one(population="pooled", scope="reel", contrast="bge-reranker-v2-m3 vs mMARCO MiniLM", metric="IoU")
+    bge_no = mc.one(population="pooled", scope="reel", contrast="bge-reranker-v2-m3 vs no reranker", metric="MRR")
+    e5 = mc.one(population="pooled", scope="reel", contrast="multilingual-e5-large vs BGE-M3 (dense, no reranker)", metric="MRR")
+    vo = gn.csv("verifier_outcomes.csv")
+    gt, gc, gr = gn.csv("table.csv"), gn.csv("comparisons.csv"), gn.csv("replays.csv")
+    full_n, full_p = gt.one(population="new_only", config="full"), gt.one(population="primary", config="full")
+    s1 = gt.one(population="sens1", config="full")
+    nv_c = gc.one(population="new_only", metric="combined", config="no_verifier")
+    nv_f = gc.one(population="new_only", metric="faithfulness", config="no_verifier")
+    nv_pc = gc.one(population="primary", metric="combined", config="no_verifier")
+    nv_pf = gc.one(population="primary", metric="faithfulness", config="no_verifier")
+    nv_r = [gr.one(replay=str(i), config="no_verifier") for i in (1, 2, 3)]
+    nai, tro, nos = (gc.one(population="new_only", metric="combined", config=k) for k in ("naive_rag", "transcript_only", "no_sufficiency_check"))
+    ciw = lambda key, row, v, lo, hi, d=3, s=False: c.ci("v3." + key, row, v, lo, hi, d, False, s)  # noqa: E731
+    L = ["## Goal 13B: results on the larger test set (v3)\n"]
+    L.append("Frozen configuration, datasets and nuggets (tags paper-freeze-v3-20261219, paper-freeze-v3-nuggets-20261221); the targets and decision rule of `eval/dataset-v2/PREREG.md`; the rules of `DEVIATIONS.md`. Intervals are 95%, resampled by video (2,000 resamples, seed 20261218, except freshness: 10,000, the RQ1 method). "
+             "**The user-experience run (target T4, step 4) was not run**: node-2 (the second Mongo shard and Langfuse) was unreachable from 2026-12-20 15:00 UTC to the end of this work, and the public chat endpoint cannot create a conversation without it (HTTP 504). "
+             "The answer-model rows of T12 (Llama 4 Scout, Gemma 4 E2B) were not run.\n")
+    L.append("### Headline numbers\n")
+    L.append(f"- **Freshness (new, 60 videos).** {V('f.ok', suc.one(scope='new (Goal 13A, attempts)').n('indexed', 0), 0)} of 60 videos indexed. Short reels (30 videos): median time to playable {ciw('f.pl', t1, 'median_playable_s', 'median_playable_lo', 'median_playable_hi', 1)} s (target 60 s); p90 time to searchable {ciw('f.sr', t1, 'p90_searchable_s', 'p90_searchable_lo', 'p90_searchable_hi', 1)} s (target 300 s: the point meets it, the upper bound does not). "
+             f"Reader-visible violations: {V('f.v', bnd.n('violations', 0), 0)} in 60 attempts, one-sided 95% upper bound {V('f.vb', bnd.n('upper_95_percent', 2), 2)}% (pooled with the old arms: {V('f.vp', bnd_p.n('violations', 0), 0)} in {V('f.vpn', bnd_p.n('n_attempts', 0), 0)}, {V('f.vpb', bnd_p.n('upper_95_percent', 2), 2)}%). "
+             f"Cost per video minute to searchable (OLS): new {ciw('f.cn', new_s, 'seconds_per_video_minute_b', 'b_lo', 'b_hi', 1)} s against old {ciw('f.co', old_s, 'seconds_per_video_minute_b', 'b_lo', 'b_hi', 1)} s: the new set contains 25 videos over 10 minutes, long videos index slower than the old ones.")
+    L.append(f"- **Retrieval, one reel, pooled set ({V('r.q', pooled.n('n_questions', 0), 0)} questions, {V('r.v', pooled.n('n_videos', 0), 0)} videos).** Recall@5 {ciw('r.r5', pooled, 'recall5_video_mean', 'recall5_video_mean_lo', 'recall5_video_mean_hi')} (mean of per-video values over {V('r.v5', pooled.n('n_videos_5plus', 0), 0)} videos with 5 or more rows; target 0.85: not met); per question {ciw('r.r5q', pooled, 'recall5', 'recall5_lo', 'recall5_hi')}. "
+             f"MRR {ciw('r.mrr', pooled, 'mrr', 'mrr_lo', 'mrr_hi')}. Old 9 test videos Recall@5 {V('r.o9', old9.n('recall5', 3))}, new videos {V('r.nw', newr.n('recall5', 3))}; new minus old held-out video means {V('r.ovn', ov.n('diff_new_minus_old', 3), 3, True)} (permutation p {V('r.ovnp', ov.n('p_permutation', 3))}). Whole library: Recall@5 {V('r.wl', whole.n('recall5', 3))}.")
+    L.append(f"- **The reranker.** Without it MRR changes by {ciw('r.nrp', nr_p, 'diff', 'lo', 'hi', 3, True)} (pooled, one reel; Holm p {V('r.nrph', nr_p.n('p_holm', 3))}), {ciw('r.nrm', nr_m, 'diff', 'lo', 'hi', 3, True)} at mixed scope and {ciw('r.nrw', nr_w, 'diff', 'lo', 'hi', 3, True)} over the whole library. "
+             f"On the old 9 test videos alone the same contrast was {ciw('r.nro', nr_o, 'diff', 'lo', 'hi', 3, True)} with Holm p {V('r.nroh', nr_o.n('p_holm', 3))}: too few videos to survive correction. The extra videos make the one-reel MRR effect significant. Recall@5 at one reel is not significantly affected.")
+    L.append(f"- **Other T1 rows.** Keyword only is far worse (Recall@5 difference {ciw('r.kw', kw, 'diff', 'lo', 'hi', 3, True)}); vector only, convex fusion and RRF k=100 are indistinguishable from full; RRF k=10 gains {ciw('r.k10', k10, 'diff', 'lo', 'hi', 3, True)} MRR at mixed scope (Holm p {V('r.k10p', k10.n('p_holm', 3))}). No tag branch and no section summaries rank exactly like full on these questions.")
+    L.append(f"- **Models (T13 rows).** bge-reranker-v2-m3 against the production mMARCO reranker, one reel, IoU: {ciw('m.bm', bge_mm, 'diff', 'lo', 'hi', 3, True)}, Holm p {V('m.bmp', bge_mm.n('p_holm', 3))} (the one contrast that survives Holm); against no reranker MRR {ciw('m.bn', bge_no, 'diff', 'lo', 'hi', 3, True)}, Holm p {V('m.bnp', bge_no.n('p_holm', 3))} (not significant). "
+             f"multilingual-e5-large against BGE-M3: MRR {ciw('m.e5', e5, 'diff', 'lo', 'hi', 3, True)}, Holm p {V('m.e5p', e5.n('p_holm', 3))} (not significant, point estimate lower). The production reranker (mMARCO) adds nothing over dense BGE-M3 alone on this set.")
+    L.append(f"- **Generation (three replays, Judge v2.4; new 174 content cases).** Full: combined {ciw('g.c', full_n, 'combined', 'combined_lo', 'combined_hi')} (target 0.80: not met), faithfulness {ciw('g.f', full_n, 'faithfulness_answered', 'faithfulness_answered_lo', 'faithfulness_answered_hi')} (target 0.95: not met), nugget recall {V('g.n', full_n.n('nugget_recall', 3))}. "
+             f"Primary set (old 68 + new 174, {V('g.pn', full_p.n('cases', 0), 0)} cases): combined {ciw('g.pc', full_p, 'combined', 'combined_lo', 'combined_hi')}, faithfulness {ciw('g.pf', full_p, 'faithfulness_answered', 'faithfulness_answered_lo', 'faithfulness_answered_hi')}. "
+             f"On the {V('g.s1n', s1.n('cases', 0), 0)} cases the owner did not flag: combined {V('g.s1c', s1.n('combined', 3))}, faithfulness {V('g.s1f', s1.n('faithfulness_answered', 3))}. Unanswerable questions declined: {V('g.d', full_n.n('decline_rate', 3))} of {V('g.dn', full_n.n('decline_cases', 0), 0)} (Wilson lower bound {V('g.dl', full_n.n('decline_wilson_lo', 3))}: the target of 0.95 is met, not confirmed).")
+    L.append(f"- **Components (new 174, combined minus full).** Naive RAG {ciw('g.na', nai, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)}; transcript only {ciw('g.tr', tro, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)}; no sufficiency check {ciw('g.ns', nos, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)}; all significant after Holm at the video level, as in the 68-case result.")
+    L.append(f"- **The verifier (key replication question).** Removing it does **not** lower the combined score on the new cases: {ciw('g.vc', nv_c, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('g.vcp', nv_c.n('p_holm', 3))}). Claim faithfulness is {ciw('g.vf', nv_f, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)} *higher* without the verifier (Holm p {V('g.vfp', nv_f.n('p_holm', 3))}, significant). "
+             f"Per replay the combined difference is {V('g.r1', nv_r[0].n('diff_vs_full', 3), 3, True)}, {V('g.r2', nv_r[1].n('diff_vs_full', 3), 3, True)} and {V('g.r3', nv_r[2].n('diff_vs_full', 3), 3, True)}. On the primary set, with the old 68 included, the difference is {ciw('g.pvc', nv_pc, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)} (Holm p {V('g.pvcp', nv_pc.n('p_holm', 3))}) and faithfulness {ciw('g.pvf', nv_pf, 'diff_vs_full', 'ci_lo', 'ci_hi', 3, True)}. "
+             f"The Goal 4b finding (a significantly lower combined score without the verifier on 68 cases) does not replicate on the 174 new cases: across the three replays the verifier did not pass the draft in {V('g.vrej', _sum(vo, 'verifier_not_passed'), 0)} of {V('g.vtot', _sum(vo, 'full_answers_with_verifier_result'), 0)} full answers on the new set (verifier_outcomes.csv), so there is little for it to change.")
+    L.append("\n### What changed from the 9- and 68-question results\n")
+    L.append("- Reranker: not significant on the 9 test videos after correction; significant for MRR on the 53-video pooled set (one reel and mixed scopes) and large over the whole library. The earlier statement that the reranker has no reliable effect should be limited to Recall@5 at one reel.")
+    L.append("- Verifier: the earlier significant gain in the combined score is not reproduced on new questions; the faithfulness gain from the verifier is reversed (answers without the verifier are slightly more faithful). Report both results, not only the first.")
+    L.append("- Retrieval target T2 is missed by 0.002 at the point estimate on the headline definition (0.848 against 0.85); the per-question value is 0.855. Report the headline as defined in the pre-registration: not met.")
+    L.append("- Generation targets T3 faithfulness and combined are not met on the new cases; they are nearer on the cases the owner did not flag (sensitivity 1, descriptive).")
+    L.append("\n### Paste-ready sentences\n")
+    L.append(f"1. \"On 60 newly selected videos, all 60 became playable and searchable; short reels reached playable in a median of {V('s.pl', t1.n('median_playable_s', 1), 1)} s and the p90 of time to searchable was {V('s.sr', t1.n('p90_searchable_s', 1), 1)} s, with no reader-visible inconsistency in 60 uploads (one-sided 95% upper bound {V('s.vb', bnd.n('upper_95_percent', 1), 1)}%).\"")
+    L.append(f"2. \"On 53 held-out videos and 346 questions, Recall@5 within the reel was {V('s.r5', pooled.n('recall5_video_mean', 3), 3)} (video-level 95% interval {V('s.r5l', pooled.n('recall5_video_mean_lo', 3), 3)} to {V('s.r5h', pooled.n('recall5_video_mean_hi', 3), 3)}), just under the pre-registered target of 0.85.\"")
+    L.append(f"3. \"Removing the reranker lowered MRR by {V('s.nr', _a(nr_p.n('diff', 3)), 3)} within the reel and by {V('s.nrw', _a(nr_w.n('diff', 3)), 3)} across the whole library (Holm-adjusted p {V('s.nrp', nr_p.n('p_holm', 3))} and {V('s.nrwp', nr_w.n('p_holm', 4), 4)}); on the nine test videos of the first experiment the difference was not significant after correction.\"")
+    L.append(f"4. \"On 174 new content questions, the full pipeline reached a combined score of {V('s.gc', full_n.n('combined', 2), 2)} and claim faithfulness of {V('s.gf', full_n.n('faithfulness_answered', 2), 2)}; it declined all 60 unanswerable questions.\"")
+    L.append(f"5. \"Removing the verifier did not lower the combined score on the new questions ({V('s.vd', nv_c.n('diff_vs_full', 3), 3, True)}, 95% interval {V('s.vl', nv_c.n('ci_lo', 3), 3, True)} to {V('s.vh', nv_c.n('ci_hi', 3), 3, True)}), and claim faithfulness was slightly higher without it; the improvement seen on the first 68 questions did not replicate.\"")
+    L.append("\n### Not run or partial\n")
+    L.append("- T4 user experience (100 + 20 + 30 questions through the public chat endpoint, Langfuse stage timings): not run, node-2 unreachable. The client (`eval/stats-13b/ux13b.cjs`) and analysis (`ux13b.py`) are committed and tested on synthetic data; the plan is fixed (seed 20261218). The 60 `[paper-test]` reels were left in production for it; delete them with `eval/streaming/cleanup.cjs` after the run.")
+    L.append("- T12 answer-model rows (Llama 4 Scout, Gemma 4 E2B on `full`): not run.")
+    L.append("- Judge scoring: 3,509 of 3,510 new-case items scored; one (`transcript_only`, replay 3, case 0102) was left unscored because the pinned judge omitted one nugget on every retry (DEVIATIONS 2026-12-22).")
+    L.append("- Retrieval models: BGE-M3 and mMARCO arms come from the production pools and reranker scores of the collection; e5-large and bge-reranker ran on CPU side indexes (see the run manifest).")
+    L.append("\nSources: " + ", ".join(f"`{s}`" for s in c.take()) + "\n")
+    return "\n".join(L)
+
+
+def _a(n: P.Num) -> P.Num:
+    return P.derived(abs(n.value), f"absolute value of {n.src}", n.run, n.digits, n.rate)
+
+
+def _sum(rows, col):
+    vals = [r.n(col, 0) for r in rows.rows_as_list()]
+    return P.derived(sum(v.value for v in vals), f"sum of {col} over verifier_outcomes.csv", vals[0].run, 0)

@@ -47897,6 +47897,798 @@
    "source": "stats-9a/20261214T224126Z/freshness_wilcoxon.csv [comparison=5c-cloudflare minus 5c-groq,group=5-9 min clips] p_holm_across_groups",
    "value": 0.0234375
   },
+  "U.v3.f.cn": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/cost_model.csv [metric=searchable_s,scope=new, 60 videos (Goal 13A),method=OLS] seconds_per_video_minute_b",
+   "value": 71.20573568959927
+  },
+  "U.v3.f.cn.hi": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/cost_model.csv [metric=searchable_s,scope=new, 60 videos (Goal 13A),method=OLS] b_hi",
+   "value": 86.09442205323626
+  },
+  "U.v3.f.cn.lo": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/cost_model.csv [metric=searchable_s,scope=new, 60 videos (Goal 13A),method=OLS] b_lo",
+   "value": 54.835345053999156
+  },
+  "U.v3.f.co": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/cost_model.csv [metric=searchable_s,scope=old, 33 videos (5b + 5c-groq + 5c-cloudflare, pooled after-fix series),method=OLS] seconds_per_video_minute_b",
+   "value": 27.62253938441433
+  },
+  "U.v3.f.co.hi": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/cost_model.csv [metric=searchable_s,scope=old, 33 videos (5b + 5c-groq + 5c-cloudflare, pooled after-fix series),method=OLS] b_hi",
+   "value": 34.351847394549104
+  },
+  "U.v3.f.co.lo": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/cost_model.csv [metric=searchable_s,scope=old, 33 videos (5b + 5c-groq + 5c-cloudflare, pooled after-fix series),method=OLS] b_lo",
+   "value": 20.199186517461214
+  },
+  "U.v3.f.ok": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/success_rates.csv [scope=new (Goal 13A, attempts)] indexed",
+   "value": 60
+  },
+  "U.v3.f.pl": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] median_playable_s",
+   "value": 34.4
+  },
+  "U.v3.f.pl.hi": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] median_playable_hi",
+   "value": 44.5
+  },
+  "U.v3.f.pl.lo": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] median_playable_lo",
+   "value": 26.6
+  },
+  "U.v3.f.sr": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] p90_searchable_s",
+   "value": 186.74
+  },
+  "U.v3.f.sr.hi": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] p90_searchable_hi",
+   "value": 309.5600000000014
+  },
+  "U.v3.f.sr.lo": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] p90_searchable_lo",
+   "value": 169.41000000000003
+  },
+  "U.v3.f.v": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/consistency_bounds.csv [scope=new run (Goal 13A), attempts monitored] violations",
+   "value": 0
+  },
+  "U.v3.f.vb": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/consistency_bounds.csv [scope=new run (Goal 13A), attempts monitored] upper_95_percent",
+   "value": 4.87
+  },
+  "U.v3.f.vp": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/consistency_bounds.csv [scope=pooled old + new, attempts monitored] violations",
+   "value": 0
+  },
+  "U.v3.f.vpb": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/consistency_bounds.csv [scope=pooled old + new, attempts monitored] upper_95_percent",
+   "value": 1.84
+  },
+  "U.v3.f.vpn": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/consistency_bounds.csv [scope=pooled old + new, attempts monitored] n_attempts",
+   "value": 161
+  },
+  "U.v3.g.c": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] combined",
+   "value": 0.7671
+  },
+  "U.v3.g.c.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] combined_hi",
+   "value": 0.8075
+  },
+  "U.v3.g.c.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] combined_lo",
+   "value": 0.725
+  },
+  "U.v3.g.d": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] decline_rate",
+   "value": 1.0
+  },
+  "U.v3.g.dl": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] decline_wilson_lo",
+   "value": 0.9398
+  },
+  "U.v3.g.dn": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] decline_cases",
+   "value": 60
+  },
+  "U.v3.g.f": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] faithfulness_answered",
+   "value": 0.9141
+  },
+  "U.v3.g.f.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] faithfulness_answered_hi",
+   "value": 0.9469
+  },
+  "U.v3.g.f.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] faithfulness_answered_lo",
+   "value": 0.8779
+  },
+  "U.v3.g.n": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] nugget_recall",
+   "value": 0.7023
+  },
+  "U.v3.g.na": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=naive_rag] diff_vs_full",
+   "value": -0.4458
+  },
+  "U.v3.g.na.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=naive_rag] ci_hi",
+   "value": -0.3957
+  },
+  "U.v3.g.na.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=naive_rag] ci_lo",
+   "value": -0.4972
+  },
+  "U.v3.g.ns": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_sufficiency_check] diff_vs_full",
+   "value": -0.2075
+  },
+  "U.v3.g.ns.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_sufficiency_check] ci_hi",
+   "value": -0.1622
+  },
+  "U.v3.g.ns.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_sufficiency_check] ci_lo",
+   "value": -0.2498
+  },
+  "U.v3.g.pc": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] combined",
+   "value": 0.7885
+  },
+  "U.v3.g.pc.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] combined_hi",
+   "value": 0.8195
+  },
+  "U.v3.g.pc.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] combined_lo",
+   "value": 0.7544
+  },
+  "U.v3.g.pf": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] faithfulness_answered",
+   "value": 0.9253
+  },
+  "U.v3.g.pf.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] faithfulness_answered_hi",
+   "value": 0.9509
+  },
+  "U.v3.g.pf.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] faithfulness_answered_lo",
+   "value": 0.8969
+  },
+  "U.v3.g.pn": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] cases",
+   "value": 242
+  },
+  "U.v3.g.pvc": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=combined,config=no_verifier] diff_vs_full",
+   "value": -0.0088
+  },
+  "U.v3.g.pvc.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=combined,config=no_verifier] ci_hi",
+   "value": 0.013
+  },
+  "U.v3.g.pvc.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=combined,config=no_verifier] ci_lo",
+   "value": -0.0282
+  },
+  "U.v3.g.pvcp": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=combined,config=no_verifier] p_holm",
+   "value": 0.433
+  },
+  "U.v3.g.pvf": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=faithfulness,config=no_verifier] diff_vs_full",
+   "value": -0.0155
+  },
+  "U.v3.g.pvf.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=faithfulness,config=no_verifier] ci_hi",
+   "value": 0.0083
+  },
+  "U.v3.g.pvf.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=primary,metric=faithfulness,config=no_verifier] ci_lo",
+   "value": -0.043
+  },
+  "U.v3.g.r1": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/replays.csv [replay=1,config=no_verifier] diff_vs_full",
+   "value": 0.004
+  },
+  "U.v3.g.r2": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/replays.csv [replay=2,config=no_verifier] diff_vs_full",
+   "value": 0.0128
+  },
+  "U.v3.g.r3": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/replays.csv [replay=3,config=no_verifier] diff_vs_full",
+   "value": 0.0227
+  },
+  "U.v3.g.s1c": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=sens1,config=full] combined",
+   "value": 0.8476
+  },
+  "U.v3.g.s1f": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=sens1,config=full] faithfulness_answered",
+   "value": 0.9658
+  },
+  "U.v3.g.s1n": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=sens1,config=full] cases",
+   "value": 101
+  },
+  "U.v3.g.tr": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=transcript_only] diff_vs_full",
+   "value": -0.5709
+  },
+  "U.v3.g.tr.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=transcript_only] ci_hi",
+   "value": -0.5345
+  },
+  "U.v3.g.tr.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=transcript_only] ci_lo",
+   "value": -0.609
+  },
+  "U.v3.g.vc": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] diff_vs_full",
+   "value": 0.0132
+  },
+  "U.v3.g.vc.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] ci_hi",
+   "value": 0.0389
+  },
+  "U.v3.g.vc.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] ci_lo",
+   "value": -0.0074
+  },
+  "U.v3.g.vcp": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] p_holm",
+   "value": 0.3003
+  },
+  "U.v3.g.vf": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=faithfulness,config=no_verifier] diff_vs_full",
+   "value": 0.0228
+  },
+  "U.v3.g.vf.hi": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=faithfulness,config=no_verifier] ci_hi",
+   "value": 0.0392
+  },
+  "U.v3.g.vf.lo": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=faithfulness,config=no_verifier] ci_lo",
+   "value": 0.0091
+  },
+  "U.v3.g.vfp": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=faithfulness,config=no_verifier] p_holm",
+   "value": 0.0028
+  },
+  "U.v3.g.vrej": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "derived in build: sum of verifier_not_passed over verifier_outcomes.csv",
+   "value": 6
+  },
+  "U.v3.g.vtot": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "derived in build: sum of full_answers_with_verifier_result over verifier_outcomes.csv",
+   "value": 522
+  },
+  "U.v3.m.bm": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs mMARCO MiniLM,metric=IoU] diff",
+   "value": 0.035777
+  },
+  "U.v3.m.bm.hi": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs mMARCO MiniLM,metric=IoU] hi",
+   "value": 0.056001
+  },
+  "U.v3.m.bm.lo": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs mMARCO MiniLM,metric=IoU] lo",
+   "value": 0.013934
+  },
+  "U.v3.m.bmp": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs mMARCO MiniLM,metric=IoU] p_holm",
+   "value": 0.018898
+  },
+  "U.v3.m.bn": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs no reranker,metric=MRR] diff",
+   "value": 0.033089
+  },
+  "U.v3.m.bn.hi": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs no reranker,metric=MRR] hi",
+   "value": 0.057937
+  },
+  "U.v3.m.bn.lo": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs no reranker,metric=MRR] lo",
+   "value": 0.00826
+  },
+  "U.v3.m.bnp": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=bge-reranker-v2-m3 vs no reranker,metric=MRR] p_holm",
+   "value": 0.123188
+  },
+  "U.v3.m.e5": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=multilingual-e5-large vs BGE-M3 (dense, no reranker),metric=MRR] diff",
+   "value": -0.032441
+  },
+  "U.v3.m.e5.hi": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=multilingual-e5-large vs BGE-M3 (dense, no reranker),metric=MRR] hi",
+   "value": -0.001433
+  },
+  "U.v3.m.e5.lo": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=multilingual-e5-large vs BGE-M3 (dense, no reranker),metric=MRR] lo",
+   "value": -0.062581
+  },
+  "U.v3.m.e5p": {
+   "commit": "0e9d2729fc6573524e65b5e55a3a88f51761006e",
+   "run": "models-v3/20261221T1521Z-retrieval",
+   "source": "models-v3/20261221T1521Z-retrieval/contrasts.csv [population=pooled,scope=reel,contrast=multilingual-e5-large vs BGE-M3 (dense, no reranker),metric=MRR] p_holm",
+   "value": 0.134687
+  },
+  "U.v3.r.k10": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=rrf_k10,metric=mrr] diff",
+   "value": 0.0295
+  },
+  "U.v3.r.k10.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=rrf_k10,metric=mrr] hi",
+   "value": 0.0514
+  },
+  "U.v3.r.k10.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=rrf_k10,metric=mrr] lo",
+   "value": 0.0099
+  },
+  "U.v3.r.k10p": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=rrf_k10,metric=mrr] p_holm",
+   "value": 0.0375962403759624
+  },
+  "U.v3.r.kw": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=keyword_only,metric=recall5] diff",
+   "value": -0.1329
+  },
+  "U.v3.r.kw.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=keyword_only,metric=recall5] hi",
+   "value": -0.0838
+  },
+  "U.v3.r.kw.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=keyword_only,metric=recall5] lo",
+   "value": -0.1843
+  },
+  "U.v3.r.mrr": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] mrr",
+   "value": 0.7462
+  },
+  "U.v3.r.mrr.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] mrr_hi",
+   "value": 0.7856
+  },
+  "U.v3.r.mrr.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] mrr_lo",
+   "value": 0.7054
+  },
+  "U.v3.r.nrm": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=no_reranker,metric=mrr] diff",
+   "value": -0.0552
+  },
+  "U.v3.r.nrm.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=no_reranker,metric=mrr] hi",
+   "value": -0.0263
+  },
+  "U.v3.r.nrm.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=mixed:4,config=no_reranker,metric=mrr] lo",
+   "value": -0.0849
+  },
+  "U.v3.r.nro": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=old9,scope=reel,config=no_reranker,metric=mrr] diff",
+   "value": -0.0956
+  },
+  "U.v3.r.nro.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=old9,scope=reel,config=no_reranker,metric=mrr] hi",
+   "value": -0.0478
+  },
+  "U.v3.r.nro.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=old9,scope=reel,config=no_reranker,metric=mrr] lo",
+   "value": -0.1371
+  },
+  "U.v3.r.nroh": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=old9,scope=reel,config=no_reranker,metric=mrr] p_holm",
+   "value": 0.1171875
+  },
+  "U.v3.r.nrp": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=no_reranker,metric=mrr] diff",
+   "value": -0.0401
+  },
+  "U.v3.r.nrp.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=no_reranker,metric=mrr] hi",
+   "value": -0.0167
+  },
+  "U.v3.r.nrp.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=no_reranker,metric=mrr] lo",
+   "value": -0.0641
+  },
+  "U.v3.r.nrph": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=no_reranker,metric=mrr] p_holm",
+   "value": 0.011398860113988602
+  },
+  "U.v3.r.nrw": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=whole,config=no_reranker,metric=mrr] diff",
+   "value": -0.1687
+  },
+  "U.v3.r.nrw.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=whole,config=no_reranker,metric=mrr] hi",
+   "value": -0.1235
+  },
+  "U.v3.r.nrw.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=whole,config=no_reranker,metric=mrr] lo",
+   "value": -0.2154
+  },
+  "U.v3.r.nw": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=new,scope=reel,config=full] recall5",
+   "value": 0.8689
+  },
+  "U.v3.r.o9": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=old9,scope=reel,config=full] recall5",
+   "value": 0.7941
+  },
+  "U.v3.r.ovn": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/old_vs_new.csv [config=full,scope=reel,metric=recall5] diff_new_minus_old",
+   "value": 0.0577
+  },
+  "U.v3.r.ovnp": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/old_vs_new.csv [config=full,scope=reel,metric=recall5] p_permutation",
+   "value": 0.2635736426357364
+  },
+  "U.v3.r.q": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] n_questions",
+   "value": 346
+  },
+  "U.v3.r.r5": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_video_mean",
+   "value": 0.8484
+  },
+  "U.v3.r.r5.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_video_mean_hi",
+   "value": 0.8882
+  },
+  "U.v3.r.r5.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_video_mean_lo",
+   "value": 0.8071
+  },
+  "U.v3.r.r5q": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5",
+   "value": 0.8555
+  },
+  "U.v3.r.r5q.hi": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_hi",
+   "value": 0.8916
+  },
+  "U.v3.r.r5q.lo": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_lo",
+   "value": 0.8182
+  },
+  "U.v3.r.v": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] n_videos",
+   "value": 53
+  },
+  "U.v3.r.v5": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] n_videos_5plus",
+   "value": 45
+  },
+  "U.v3.r.wl": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=whole,config=full] recall5",
+   "value": 0.6329
+  },
+  "U.v3.s.gc": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] combined",
+   "value": 0.7671
+  },
+  "U.v3.s.gf": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=new_only,config=full] faithfulness_answered",
+   "value": 0.9141
+  },
+  "U.v3.s.nr": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "derived in build: absolute value of retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=no_reranker,metric=mrr] diff",
+   "value": 0.0401
+  },
+  "U.v3.s.nrp": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=reel,config=no_reranker,metric=mrr] p_holm",
+   "value": 0.011398860113988602
+  },
+  "U.v3.s.nrw": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "derived in build: absolute value of retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=whole,config=no_reranker,metric=mrr] diff",
+   "value": 0.1687
+  },
+  "U.v3.s.nrwp": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/comparisons.csv [population=pooled,scope=whole,config=no_reranker,metric=mrr] p_holm",
+   "value": 0.0006999300069993001
+  },
+  "U.v3.s.pl": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] median_playable_s",
+   "value": 34.4
+  },
+  "U.v3.s.r5": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_video_mean",
+   "value": 0.8484
+  },
+  "U.v3.s.r5h": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_video_mean_hi",
+   "value": 0.8882
+  },
+  "U.v3.s.r5l": {
+   "commit": "0a8fc58d4b00f85e8ca37b5c942158229a8e1114",
+   "run": "retrieval-v3/20261221T1552Z",
+   "source": "retrieval-v3/20261221T1552Z/table.csv [population=pooled,scope=reel,config=full] recall5_video_mean_lo",
+   "value": 0.8071
+  },
+  "U.v3.s.sr": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] p90_searchable_s",
+   "value": 186.74
+  },
+  "U.v3.s.vb": {
+   "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
+   "run": "freshness-v3/20261221T1554Z",
+   "source": "freshness-v3/20261221T1554Z/consistency_bounds.csv [scope=new run (Goal 13A), attempts monitored] upper_95_percent",
+   "value": 4.87
+  },
+  "U.v3.s.vd": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] diff_vs_full",
+   "value": 0.0132
+  },
+  "U.v3.s.vh": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] ci_hi",
+   "value": 0.0389
+  },
+  "U.v3.s.vl": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] ci_lo",
+   "value": -0.0074
+  },
   "U.z0.cn": {
    "commit": "67d798b86420feed170807bcd0930e1453637507",
    "run": "stats-9a/20261214T224126Z",

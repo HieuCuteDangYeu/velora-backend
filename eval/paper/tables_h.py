@@ -199,7 +199,7 @@ def _sig(cmp_, pop, metric, cfg) -> bool:
 def t18a_generation(reg, runs) -> Table:
     run = runs["gen_v3"]
     tab, cmp_ = run.csv("table.csv"), run.csv("comparisons.csv")
-    cols = ["Configuration", "Cases (videos)", "Combined [95% CI]", "Nugget recall [95% CI]", "Claim faithfulness, answered [95% CI]", "False abstention [95% CI]", "Pass at 0.7 [95% CI]"]
+    cols = ["Configuration", "Cases", "Combined [95% CI]", "Nugget recall [95% CI]", "Claim faithfulness, answered [95% CI]", "False abstention [95% CI]", "Pass at 0.7 [95% CI]"]
     note = (r"Fixture replay of the production answer workflow with Judge v2.4 (claude-haiku-4-5-20251001, temperature 0) and the frozen nuggets of the 174 new content cases. New cases: three replays, the value of a case is the mean over the replays; "
             r"old cases (primary set only): the single Goal 4b run. The 60 unanswerable new cases are in no content set (T18B). Interval: percentile bootstrap over videos (2,000 resamples, seed 20261218). "
             r"\textbf{Bold}: video-level sign-flip test against full, Holm over the four comparisons within the population and metric, $p<0.05$ and the interval of the difference excludes 0 (T18C). "

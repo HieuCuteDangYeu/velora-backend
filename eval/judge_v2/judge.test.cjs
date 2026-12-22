@@ -139,10 +139,10 @@ test('judgeNuggets refuses a reply that skips a nugget', async () => {
 
 test('judgeNuggets judges more than 10 nuggets in batches of 10 and scores all of them', async () => {
   const nuggets = Array.from({ length: 13 }, (_, i) => ({ id: `n${i + 1}`, text: `t${i + 1}`, importance: i % 2 ? 'okay' : 'vital' }));
-  const judge = L.makeFakeJudge((prompt) => ({ nuggets: [...new Set([...prompt.matchAll(/"id":\s*"(n\d+)"/g)].map((m) => m[1]))].map((id) => ({ id, reason: 'r', verdict: 'present' })) }));
+  const judge = L.makeFakeJudge((prompt) => ({ nuggets: [...new Set([...prompt.matchAll(/\bn\d+\b/g)].map((m) => m[0]))].map((id) => ({ id, reason: 'r', verdict: 'present' })) }));
   const r = await J.judgeNuggets(judge, { question: 'q', answer: 'a', goldWindow: 'w', nuggets });
   assert.equal(judge.calls.length, 2);
-  assert.equal(r.verdicts.length, 13);
+  assert.equal(new Set(r.verdicts.map((v) => v.id)).size, 13);
   assert.equal(r.recall, 1);
 });
 

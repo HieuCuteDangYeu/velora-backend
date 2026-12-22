@@ -1,0 +1,9 @@
+arm,metric,n_cases,n_videos,arm_mean,reference_mean,diff_vs_70b,ci_lo,ci_hi,p,p_holm,significant
+scout,combined,174,60,0.7726,0.7671,0.0055,-0.0185,0.0312,0.6656,0.6656,False
+gemma_e2b,combined,174,60,0.7921,0.7671,0.0250,-0.0064,0.0552,0.1220,0.2440,False
+scout,nugget_recall,174,60,0.7163,0.7023,0.0141,-0.0124,0.0408,0.3096,0.3096,False
+gemma_e2b,nugget_recall,174,60,0.7420,0.7023,0.0398,0.0053,0.0738,0.0348,0.0696,False
+scout,faithfulness,157,60,0.9059,0.9177,-0.0118,-0.0514,0.0275,0.5586,1.0000,False
+gemma_e2b,faithfulness,157,60,0.9206,0.9181,0.0024,-0.0203,0.0260,0.8425,1.0000,False
+scout,false_abstention,174,60,0.0690,0.0613,0.0077,-0.0020,0.0226,0.5000,1.0000,False
+gemma_e2b,false_abstention,174,60,0.0517,0.0613,-0.0096,-0.0289,0.0097,0.5000,1.0000,False

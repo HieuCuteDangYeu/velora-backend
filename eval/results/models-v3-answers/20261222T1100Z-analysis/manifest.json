@@ -1,0 +1,120 @@
+{
+ "manifestVersion": 1,
+ "goal": "models-v3-answers (Goal 13B step 3 optional: T12 answer-model rows, configuration full only, 234 new answer cases)",
+ "status": "complete",
+ "git": {
+  "commit": "7f4f928a9c01434ee10a23de87374860827df934",
+  "branch": "paper/results-v3",
+  "dirty": false
+ },
+ "command": "python3 -B eval/stats-13b/generation13b.py answers-analyze eval/results/models-v3-answers/20261222T1100Z-analysis",
+ "startedAt": "2026-12-22T07:32:09Z",
+ "endedAt": "2026-12-22T10:58:38.537965Z",
+ "flags": {
+  "configs": [
+   "full"
+  ],
+  "arms": {
+   "scout": "AI_CLOUDFLARE_LLM_MODEL=@cf/meta/llama-4-scout-17b-16e-instruct",
+   "gemma_e2b": "AI_CLOUDFLARE_LLM_ENABLED=false (ANSWER on laptop Ollama gemma4 e2b)"
+  },
+  "reference": "production Llama 3.3 70B = mean of the three full replays in generation-v3",
+  "replays": 1,
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 20261218
+  },
+  "signFlips": 10000,
+  "judge": "Judge v2.4, claude-haiku-4-5-20251001, temperature 0, frozen nuggets heldout-v3",
+  "productionChange": "none: per-request/env override on a fixture replay"
+ },
+ "models": {
+  "AI_ROUTER_MODEL": "gemma4:e2b-it-qat",
+  "AI_RETRIEVAL_PLANNER_MODEL": "gemma4:e2b-it-qat",
+  "AI_RETRIEVAL_TOOL_MODEL": "gemma4:e2b-it-qat",
+  "AI_CONTEXT_SUFFICIENCY_MODEL": "gemma4:e2b-it-qat",
+  "AI_ANSWER_MODEL": "gemma4:e2b-it-qat",
+  "AI_ANSWER_REVISION_MODEL": "gemma4:e2b-it-qat",
+  "AI_VERIFIER_MODEL": "gemma4:e2b-it-qat",
+  "AI_VERIFIER_ESCALATION_MODEL": "gemma4:e2b-it-qat",
+  "AI_CITATION_ATTRIBUTION_MODEL": "gemma4:e2b-it-qat",
+  "AI_CONVERSATION_SUMMARY_MODEL": "gemma4:e2b-it-qat",
+  "AI_MEMORY_EXTRACTION_MODEL": "gemma4:e2b-it-qat",
+  "AI_ROUTER_FALLBACK_MODEL": "gemma4:e2b-it-qat",
+  "AI_VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "AI_EMBEDDING_MODEL": "BAAI/bge-m3",
+  "AI_RERANKER_MODEL": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "hostedAnswer": {
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "roles": "ANSWER",
+   "jsonSchema": "true"
+  },
+  "ollamaHost": "http://127.0.0.1:11434 (the laptop that serves production gemma4 through a reverse tunnel)",
+  "judge": "claude-haiku-4-5-20251001"
+ },
+ "prompts": {
+  "apps/ai-service/src/application/use-cases/build-grounded-answer-revision.use-case.ts": "1d046bc647fb7016e39e9a54b303e6a193b731d21346b4d8d6a0f5ca231b8ce6",
+  "apps/ai-service/src/application/use-cases/check-context-sufficiency.use-case.ts": "8ea22d2590f8c1200cf211bf074c381a0f1d82b097cf51c786095b87c332f46f",
+  "apps/ai-service/src/application/use-cases/classify-rag-input.use-case.ts": "46e93d28247b6f3e085d539921ea4f2ab7f146a349a207d4f06b68e5f611902a",
+  "apps/ai-service/src/application/use-cases/context-tool-agent.use-case.ts": "eb44821ae903e4df3acc3ee05dfb5dd048637df8341feda0e15d78e7967f497f",
+  "apps/ai-service/src/application/use-cases/generate-draft-answer.use-case.ts": "8629114328aec917ff0612e546c81cf6e1b3f6230ab0de76180fe37cf304df0c",
+  "apps/ai-service/src/application/use-cases/query-router-agent.use-case.ts": "814058b3053c8b479f95ed53b026ab76b2f409e0fb69dd110a20bb9d950109e9",
+  "apps/ai-service/src/application/use-cases/rewrite-retrieval-query.use-case.ts": "d1b8e7cdfafe76afcd1f42076e8e98c44f72f2ab3c2f184bd1ae9caddfe12ad8",
+  "apps/ai-service/src/application/use-cases/stream-final-answer.use-case.ts": "9520b430efef7bbac8580023f7c4f11e020acea21cbe6df5be9eabc563dfe17a",
+  "apps/ai-service/src/application/use-cases/verifier-agent.use-case.ts": "bc6f0a98ecf132b6fec2e185274557480f9e18c37b19e81570c6e5d788f84175",
+  "apps/ai-service/src/domain/services/rag-guardrail/rag-output-guardrail.ts": "d20eb03035fe4b8024a844a2cf0db1ae9d40cf34a13ff614eb55e12379013347",
+  "apps/ai-service/src/infrastructure/adapters/chat-prompt-builder.adapter.ts": "5b06571c83abb1b345e1f76e160b70a4731c8532f50060260977df60154e2689",
+  "apps/ai-service/src/infrastructure/adapters/deterministic-retrieval-engine.adapter.ts": "9c78627da6167ed152b4c73977d5771ce536496578cc4d782cacb0a56ffbbbfa",
+  "apps/ai-service/src/infrastructure/adapters/llm/conversation-summary.prompt.ts": "eafa7222c235947a562aaed5652af58c122c8f411529b4a0136cf3dfc4440ad5",
+  "apps/ai-service/src/infrastructure/adapters/remote-evidence-answer-check.adapter.ts": "01f3f7744660f309f6a307ab21f5294e648203fee87f9ba4e9da9305c77f83c9",
+  "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts": "f4d2879d7cbf571cc1188c0eeab6b1609c19a1c246cce7284c42dcc977371537",
+  "eval/judge_v2/prompts/v1/nugget_judge.txt": "d565ead45f813b5ddb963ce6e1c04f71ea5d36764838b11161e0d12ec19b83fb",
+  "eval/judge_v2/prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9b6f6447b68f4d061ec93b3beeca1a4a17632d2bfbdd4256e",
+  "eval/judge_v2/prompts/v1/pairwise.txt": "0a9cc1044eeb1a38363727b88174ffb038b4f6b635a7037c9ac317ddd3f1b004",
+  "eval/judge_v2/prompts/v3/claims.txt": "3dc687221a9128f6e3e43d333642f108f7aa9c95cdd502f50a8ec1f4d28a73bb",
+  "eval/judge_v2/settings.json": "4df6e21b8e89a739186512ccd65d0748a57911e14c754e95632fcc5f32dbc82a"
+ },
+ "dataset": {
+  "sha256": "0fddb12329c51084ea54d5b5e9f220dc57bc01fd0022805903e92274e6f5dbd1",
+  "files": {
+   "eval/results/models-v3-answers/20261222T1100Z-analysis/answer_records.jsonl.gz": "5f0e181d5ab43f876c8fc9448a96fd0d53e801b17f3f0cddf7b4ad3fa6d12835"
+  }
+ },
+ "frozen": {
+  "checks": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md | OK: 20 prompt files, 6 dataset files, judge ids match eval/FROZEN-v3.md | OK: 20 prompt files, 3 dataset files, judge ids match eval/FROZEN-v3-nuggets.md",
+  "files": [
+   "eval/FROZEN.md",
+   "eval/FROZEN-v3.md",
+   "eval/FROZEN-v3-nuggets.md"
+  ]
+ },
+ "seeds": {
+  "bootstrap_and_permutation": 20261207
+ },
+ "resamples": 10000,
+ "inputs": {
+  "generation_runs": [
+   "models-v3-answers-20261222T073209Z",
+   "models-v3-answers-20261222T100321Z"
+  ],
+  "score_runs": [
+   "models-v3-answers-judge-20261222T090108Z",
+   "models-v3-answers-judge-20261222T104926Z"
+  ],
+  "private_archive": {
+   "path": "~/Documents/velora-eval-archives/goal13b/models_v3_answers_per_item.tar.gz",
+   "sha256": "a52edd59ac85bb6510083c5cc458be0a62745df2a2342bac4f6bafd4567676ca",
+   "contents": "per-item generation and judge folders of the two answer-model arms; never committed"
+  },
+  "note": "answers and per-item folders are archived outside git"
+ },
+ "outputs": {
+  "answer_contrasts.csv": "d803d9c8ce7151a63311a6cd015917249af57b49c50190fe04cb563abd658ff6",
+  "answer_records.jsonl.gz": "5f0e181d5ab43f876c8fc9448a96fd0d53e801b17f3f0cddf7b4ad3fa6d12835",
+  "answer_table.csv": "393bcfd347c9fb0332f9a28b92e742d0edeb8a267483959ffeb79c7bb6b7618e"
+ },
+ "counts": {
+  "records": 468,
+  "arms": 2
+ }
+}

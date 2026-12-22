@@ -1,0 +1,4 @@
+arm,content_cases,abstention_cases,combined,combined_lo,combined_hi,nugget_recall,nugget_recall_lo,nugget_recall_hi,faithfulness_answered,faithfulness_answered_lo,faithfulness_answered_hi,false_abstention,false_abstention_lo,false_abstention_hi,decline_rate,latency_p50_ms,latency_p90_ms,hosted_fallbacks,prompt_tokens_per_1000_answers,completion_tokens_per_1000_answers,neurons_per_1000_answers
+"llama33_70b (production, mean of 3 replays)",174,60,0.7671,0.7250,0.8075,0.7023,0.6579,0.7481,0.9141,0.8779,0.9469,0.0613,0.0294,0.0930,1.0000,,,,,,
+scout,174,60,0.7726,0.7295,0.8142,0.7163,0.6749,0.7581,0.9070,0.8660,0.9446,0.0690,0.0347,0.1041,1.0000,17522,50860,0,2094371.7949,144670.9402,62586.4273
+gemma_e2b,174,60,0.7921,0.7470,0.8362,0.7420,0.6954,0.7881,0.9216,0.8859,0.9552,0.0517,0.0227,0.0852,1.0000,12418,21940,0,0.0000,0.0000,0.0000

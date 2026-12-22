@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "stoppedAt": null,
+  "skippedBecauseTimeRanOut": [],
+  "byConfig": {
+    "full": {
+      "planned": 234,
+      "saved": 234,
+      "ok": 234,
+      "failed": 0,
+      "timeout": 0,
+      "notRun": 0
+    }
+  },
+  "failures": [],
+  "notRun": {
+    "no_section_summaries": "Goal 2 found section summaries are never read at answer time: USE_SECTION_SUMMARIES only switches section-level transcript search, and serving has it off, so this row would equal full."
+  }
+}

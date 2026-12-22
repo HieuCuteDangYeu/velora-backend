@@ -98,9 +98,9 @@ class Session {
     })().finally(() => { this.inflight = null; });
     return this.inflight;
   }
-  async api(method, route, body, retry = true) {
-    const r = await fetch(`${this.base}${route}`, { method, headers: { 'Content-Type': 'application/json', Cookie: this.cookie }, body: body ? JSON.stringify(body) : undefined });
-    if (r.status === 401 && retry) { await this.login(); return this.api(method, route, body, false); }
+  async api(method, route, body, retry = true, abortMs = 0) {
+    const r = await fetch(`${this.base}${route}`, { method, headers: { 'Content-Type': 'application/json', Cookie: this.cookie }, body: body ? JSON.stringify(body) : undefined, ...(abortMs ? { signal: AbortSignal.timeout(abortMs) } : {}) });
+    if (r.status === 401 && retry) { await this.login(); return this.api(method, route, body, false, abortMs); }
     const text = await r.text();
     if (!r.ok) throw new Error(`${method} ${route} ${r.status}: ${text.slice(0, 160)}`);
     return text ? JSON.parse(text) : {};
@@ -115,7 +115,17 @@ async function ask(session, io, wsBase, item, timeoutMs) {
   const out = { caseId: item.caseId, phase: item.phase, answerable: item.answerable, answerType: item.answerType, reelId: item.reelId, startedAt: new Date().toISOString() };
   let socket;
   try {
-    const conv = await session.api('POST', '/conversations', { participantIds: [BOT_USER_ID], type: 'GROUP', isGroup: true, name: `UX 13B ${item.caseId.slice(-4)}` });
+    // About half of new conversations hash to shard rs1; while that shard is offline the create hangs and fails (504), so abort early and retry.
+    // Creation time is not part of any measured latency (all times start at the send_message emit).
+    let conv = null;
+    for (let attempt = 1; attempt <= 14 && !conv?.id; attempt += 1) {
+      out.createAttempts = attempt;
+      try {
+        conv = await session.api('POST', '/conversations', { participantIds: [BOT_USER_ID], type: 'GROUP', isGroup: true, name: `UX 13B ${item.caseId.slice(-4)}` }, true, 9000);
+      } catch (err) {
+        if (attempt === 14 || !/504|abort|timeout|fetch failed|rs1/i.test(String(err.message || err))) throw err;
+      }
+    }
     if (!conv?.id) throw new Error('no conversation id');
     out.conversationId = conv.id;
     await session.api('POST', `/content/reels/${item.reelId}/share`, { conversationId: conv.id, sharedWithUserId: BOT_USER_ID });

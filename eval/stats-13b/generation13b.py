@@ -102,7 +102,7 @@ def gz_read(path: Path) -> list[dict]:
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
-    cols = list(rows[0].keys())
+    cols = list(dict.fromkeys(k for r in rows for k in r))  # union, first-appearance order (a row may carry extra columns)
     with open(path, "w", newline="", encoding="utf8") as fh:
         w = csv.writer(fh)
         w.writerow(cols)

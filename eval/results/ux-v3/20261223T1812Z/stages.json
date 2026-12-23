@@ -1,0 +1,1492 @@
+{
+ "rag-coverage-v3-answers-20261218-01-0018": {
+  "router": 4.9,
+  "retrieval": 0.021,
+  "sufficiency": 0.0,
+  "draft": 8.191,
+  "verifier": 8.152,
+  "citations": 7.356,
+  "guardrails": 0.0,
+  "workflow": 28.691
+ },
+ "rag-coverage-v3-answers-20261218-01-0120": {
+  "router": 5.051,
+  "retrieval": 0.019,
+  "sufficiency": 0.0,
+  "draft": 16.287,
+  "verifier": 11.998,
+  "citations": 10.109,
+  "guardrails": 0.0,
+  "workflow": 43.535
+ },
+ "rag-coverage-v3-answers-20261218-01-0048": {
+  "router": 5.147,
+  "retrieval": 0.004,
+  "sufficiency": 5.93,
+  "draft": 7.99,
+  "verifier": 8.573,
+  "citations": 6.292,
+  "guardrails": 0.0,
+  "workflow": 34.052
+ },
+ "rag-coverage-v3-answers-20261218-01-0094": {
+  "router": 9.743,
+  "retrieval": 0.018,
+  "sufficiency": 0.0,
+  "draft": 8.077,
+  "verifier": 28.524,
+  "citations": 3.276,
+  "guardrails": 0.0,
+  "workflow": 49.772
+ },
+ "rag-coverage-v3-answers-20261218-01-0197": {
+  "router": 9.35,
+  "retrieval": 0.013,
+  "sufficiency": 8.432,
+  "draft": 7.968,
+  "verifier": 10.84,
+  "citations": 11.233,
+  "guardrails": 0.001,
+  "workflow": 47.904
+ },
+ "rag-coverage-v3-answers-20261218-01-0083": {
+  "router": 9.207,
+  "retrieval": 0.015,
+  "sufficiency": 5.771,
+  "draft": 7.675,
+  "verifier": 8.01,
+  "citations": 6.094,
+  "guardrails": 0.0,
+  "workflow": 36.855
+ },
+ "rag-coverage-v3-answers-20261218-01-0229": {
+  "router": 11.266,
+  "retrieval": 0.055,
+  "sufficiency": 0.0,
+  "draft": 15.271,
+  "verifier": 25.412,
+  "citations": 8.119,
+  "guardrails": 0.0,
+  "workflow": 60.191
+ },
+ "rag-coverage-v3-answers-20261218-01-0206": {
+  "router": 10.008,
+  "retrieval": 0.027,
+  "sufficiency": 0.0,
+  "draft": 9.534,
+  "verifier": 23.135,
+  "citations": 12.007,
+  "guardrails": 0.0,
+  "workflow": 54.778
+ },
+ "rag-coverage-v3-answers-20261218-01-0200": {
+  "router": 3.542,
+  "retrieval": 0.025,
+  "sufficiency": 0.002,
+  "draft": 0.001,
+  "verifier": 0.0,
+  "citations": 1.47,
+  "guardrails": 0.0,
+  "workflow": 5.098
+ },
+ "rag-coverage-v3-answers-20261218-01-0020": {
+  "router": 0.002,
+  "retrieval": 0.019,
+  "sufficiency": 0.0,
+  "draft": 22.128,
+  "verifier": 25.692,
+  "citations": 12.008,
+  "guardrails": 0.0,
+  "workflow": 59.909
+ },
+ "rag-coverage-v3-answers-20261218-01-0158": {
+  "router": 4.698,
+  "retrieval": 0.006,
+  "sufficiency": 6.105,
+  "draft": 4.621,
+  "verifier": 9.499,
+  "citations": 7.73,
+  "guardrails": 0.0,
+  "workflow": 32.75
+ },
+ "rag-coverage-v3-answers-20261218-01-0225": {
+  "router": 4.671,
+  "retrieval": 0.025,
+  "sufficiency": 0.0,
+  "draft": 13.254,
+  "verifier": 23.626,
+  "citations": 8.629,
+  "guardrails": 0.001,
+  "workflow": 50.293
+ },
+ "rag-coverage-v3-answers-20261218-01-0045": {
+  "router": 4.865,
+  "retrieval": 0.013,
+  "sufficiency": 0.0,
+  "draft": 21.43,
+  "verifier": 24.823,
+  "citations": 10.918,
+  "guardrails": 0.0,
+  "workflow": 62.104
+ },
+ "rag-coverage-v3-answers-20261218-01-0037": {
+  "router": 5.045,
+  "retrieval": 0.035,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 5.163
+ },
+ "rag-coverage-v3-answers-20261218-01-0124": {
+  "router": 8.445,
+  "retrieval": 0.063,
+  "sufficiency": 0.001,
+  "draft": 30.885,
+  "verifier": 27.857,
+  "citations": 12.006,
+  "guardrails": 0.0,
+  "workflow": 79.351
+ },
+ "rag-coverage-v3-answers-20261218-01-0066": {
+  "router": 0.0,
+  "retrieval": 0.015,
+  "sufficiency": 0.0,
+  "draft": 14.337,
+  "verifier": 10.294,
+  "citations": 8.13,
+  "guardrails": 0.0,
+  "workflow": 32.845
+ },
+ "rag-coverage-v3-answers-20261218-01-0178": {
+  "router": 5.305,
+  "retrieval": 0.02,
+  "sufficiency": 8.378,
+  "draft": 5.215,
+  "verifier": 6.003,
+  "citations": 4.269,
+  "guardrails": 0.001,
+  "workflow": 29.279
+ },
+ "rag-coverage-v3-answers-20261218-01-0088": {
+  "router": 11.277,
+  "retrieval": 0.036,
+  "sufficiency": 0.001,
+  "draft": 17.491,
+  "verifier": 25.512,
+  "citations": 12.008,
+  "guardrails": 0.0,
+  "workflow": 66.412
+ },
+ "rag-coverage-v3-answers-20261218-01-0150": {
+  "router": 0.004,
+  "retrieval": 0.013,
+  "sufficiency": 0.0,
+  "draft": 12.14,
+  "verifier": 22.658,
+  "citations": 6.333,
+  "guardrails": 0.0,
+  "workflow": 41.215
+ },
+ "rag-coverage-v3-answers-20261218-01-0003": {
+  "router": 5.801,
+  "retrieval": 0.028,
+  "sufficiency": 0.0,
+  "draft": 17.393,
+  "verifier": 23.621,
+  "citations": 7.339,
+  "guardrails": 0.0,
+  "workflow": 54.241
+ },
+ "rag-coverage-v3-answers-20261218-01-0049": {
+  "router": 7.036,
+  "retrieval": 0.033,
+  "sufficiency": 0.0,
+  "draft": 17.027,
+  "verifier": 30.915,
+  "citations": 12.012,
+  "guardrails": 0.0,
+  "workflow": 67.172
+ },
+ "rag-coverage-v3-answers-20261218-01-0080": {
+  "router": 6.414,
+  "retrieval": 0.035,
+  "sufficiency": 0.0,
+  "draft": 31.703,
+  "verifier": 26.123,
+  "citations": 12.047,
+  "guardrails": 0.0,
+  "workflow": 76.432
+ },
+ "rag-coverage-v3-answers-20261218-01-0044": {
+  "router": 3.208,
+  "retrieval": 0.009,
+  "sufficiency": 3.42,
+  "draft": 3.826,
+  "verifier": 4.643,
+  "citations": 4.549,
+  "guardrails": 0.0,
+  "workflow": 19.716
+ },
+ "rag-coverage-v3-answers-20261218-01-0010": {
+  "router": 5.882,
+  "retrieval": 0.024,
+  "sufficiency": 0.0,
+  "draft": 11.288,
+  "verifier": 8.227,
+  "citations": 4.374,
+  "guardrails": 0.0,
+  "workflow": 29.871
+ },
+ "rag-coverage-v3-answers-20261218-01-0202": {
+  "router": 5.608,
+  "retrieval": 0.019,
+  "sufficiency": 0.0,
+  "draft": 8.429,
+  "verifier": 7.046,
+  "citations": 5.363,
+  "guardrails": 0.0,
+  "workflow": 26.511
+ },
+ "rag-coverage-v3-answers-20261218-01-0095": {
+  "router": 8.094,
+  "retrieval": 0.004,
+  "sufficiency": 6.407,
+  "draft": 5.544,
+  "verifier": 8.91,
+  "citations": 4.748,
+  "guardrails": 0.0,
+  "workflow": 33.794
+ },
+ "rag-coverage-v3-answers-20261218-01-0140": {
+  "router": 4.02,
+  "retrieval": 0.026,
+  "sufficiency": 0.0,
+  "draft": 24.249,
+  "verifier": 28.626,
+  "citations": 12.004,
+  "guardrails": 0.0,
+  "workflow": 68.973
+ },
+ "rag-coverage-v3-answers-20261218-01-0118": {
+  "router": 5.924,
+  "retrieval": 0.022,
+  "sufficiency": 0.0,
+  "draft": 0.001,
+  "verifier": 0.0,
+  "citations": 3.211,
+  "guardrails": 0.0,
+  "workflow": 9.232
+ },
+ "rag-coverage-v3-answers-20261218-01-0040": {
+  "router": 5.447,
+  "retrieval": 0.014,
+  "sufficiency": 4.827,
+  "draft": 11.429,
+  "verifier": 9.957,
+  "citations": 11.728,
+  "guardrails": 0.0,
+  "workflow": 43.48
+ },
+ "rag-coverage-v3-answers-20261218-01-0036": {
+  "router": 5.43,
+  "retrieval": 0.012,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 5.509
+ },
+ "rag-coverage-v3-answers-20261218-01-0071": {
+  "router": 3.067,
+  "retrieval": 0.01,
+  "sufficiency": 3.225,
+  "draft": 7.459,
+  "verifier": 8.456,
+  "citations": 8.018,
+  "guardrails": 0.0,
+  "workflow": 30.305
+ },
+ "rag-coverage-v3-answers-20261218-01-0039": {
+  "router": 0.0,
+  "retrieval": 0.024,
+  "sufficiency": 0.0,
+  "draft": 18.681,
+  "verifier": 8.24,
+  "citations": 6.7,
+  "guardrails": 0.0,
+  "workflow": 33.749
+ },
+ "rag-coverage-v3-answers-20261218-01-0161": {
+  "router": 0.001,
+  "retrieval": 0.049,
+  "sufficiency": 3.908,
+  "draft": 10.55,
+  "verifier": 6.67,
+  "citations": 5.677,
+  "guardrails": 0.0,
+  "workflow": 26.918
+ },
+ "rag-coverage-v3-answers-20261218-01-0096": {
+  "router": 3.391,
+  "retrieval": 0.048,
+  "sufficiency": 0.0,
+  "draft": 16.999,
+  "verifier": 10.022,
+  "citations": 7.653,
+  "guardrails": 0.0,
+  "workflow": 38.209
+ },
+ "rag-coverage-v3-answers-20261218-01-0209": {
+  "router": 3.313,
+  "retrieval": 0.014,
+  "sufficiency": 4.26,
+  "draft": 6.263,
+  "verifier": 7.423,
+  "citations": 6.817,
+  "guardrails": 0.0,
+  "workflow": 28.204
+ },
+ "rag-coverage-v3-answers-20261218-01-0107": {
+  "router": 3.387,
+  "retrieval": 0.014,
+  "sufficiency": 3.94,
+  "draft": 6.096,
+  "verifier": 6.835,
+  "citations": 5.45,
+  "guardrails": 0.0,
+  "workflow": 25.786
+ },
+ "rag-coverage-v3-answers-20261218-01-0217": {
+  "router": 3.144,
+  "retrieval": 0.016,
+  "sufficiency": 3.497,
+  "draft": 11.576,
+  "verifier": 8.289,
+  "citations": 6.52,
+  "guardrails": 0.001,
+  "workflow": 33.165
+ },
+ "rag-coverage-v3-answers-20261218-01-0087": {
+  "router": 3.123,
+  "retrieval": 0.015,
+  "sufficiency": 3.768,
+  "draft": 5.671,
+  "verifier": 6.16,
+  "citations": 4.978,
+  "guardrails": 0.0,
+  "workflow": 23.794
+ },
+ "rag-coverage-v3-answers-20261218-01-0185": {
+  "router": 0.0,
+  "retrieval": 0.018,
+  "sufficiency": 0.0,
+  "draft": 15.144,
+  "verifier": 7.88,
+  "citations": 6.717,
+  "guardrails": 0.0,
+  "workflow": 29.845
+ },
+ "rag-coverage-v3-answers-20261218-01-0149": {
+  "router": 5.004,
+  "retrieval": 0.011,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 5.073
+ },
+ "rag-coverage-v3-answers-20261218-01-0227": {
+  "router": 0.0,
+  "retrieval": 0.029,
+  "sufficiency": 0.0,
+  "draft": 18.781,
+  "verifier": 19.093,
+  "citations": 4.207,
+  "guardrails": 0.0,
+  "workflow": 49.737
+ },
+ "rag-coverage-v3-answers-20261218-01-0053": {
+  "router": 5.01,
+  "retrieval": 0.03,
+  "sufficiency": 0.001,
+  "draft": 20.015,
+  "verifier": 23.954,
+  "citations": 11.533,
+  "guardrails": 0.0,
+  "workflow": 60.613
+ },
+ "rag-coverage-v3-answers-20261218-01-0151": {
+  "router": 3.393,
+  "retrieval": 0.011,
+  "sufficiency": 4.403,
+  "draft": 10.259,
+  "verifier": 11.915,
+  "citations": 12.006,
+  "guardrails": 0.0,
+  "workflow": 42.04
+ },
+ "rag-coverage-v3-answers-20261218-01-0023": {
+  "router": 5.137,
+  "retrieval": 0.016,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 5.212
+ },
+ "rag-coverage-v3-answers-20261218-01-0100": {
+  "router": 3.429,
+  "retrieval": 0.016,
+  "sufficiency": 0.0,
+  "draft": 16.945,
+  "verifier": 8.587,
+  "citations": 10.304,
+  "guardrails": 0.001,
+  "workflow": 39.352
+ },
+ "rag-coverage-v3-answers-20261218-01-0142": {
+  "router": 4.601,
+  "retrieval": 0.018,
+  "sufficiency": 0.0,
+  "draft": 0.001,
+  "verifier": 0.001,
+  "citations": 3.624,
+  "guardrails": 0.0,
+  "workflow": 8.305
+ },
+ "rag-coverage-v3-answers-20261218-01-0072": {
+  "router": 3.505,
+  "retrieval": 0.028,
+  "sufficiency": 0.0,
+  "draft": 10.82,
+  "verifier": 7.183,
+  "citations": 4.679,
+  "guardrails": 0.0,
+  "workflow": 26.264
+ },
+ "rag-coverage-v3-answers-20261218-01-0164": {
+  "router": 5.942,
+  "retrieval": 0.02,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 6.005
+ },
+ "rag-coverage-v3-answers-20261218-01-0172": {
+  "router": 2.517,
+  "retrieval": null,
+  "sufficiency": null,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 2.586
+ },
+ "rag-coverage-v3-answers-20261218-01-0016": {
+  "router": 0.0,
+  "retrieval": 0.018,
+  "sufficiency": 4.631,
+  "draft": 5.366,
+  "verifier": 3.694,
+  "citations": 1.445,
+  "guardrails": 0.0,
+  "workflow": 15.233
+ },
+ "rag-coverage-v3-answers-20261218-01-0138": {
+  "router": 0.0,
+  "retrieval": 0.01,
+  "sufficiency": 0.0,
+  "draft": 14.243,
+  "verifier": null,
+  "citations": 6.227,
+  "guardrails": 0.0,
+  "workflow": 20.535
+ },
+ "rag-coverage-v3-answers-20261218-01-0136": {
+  "router": 3.386,
+  "retrieval": 0.04,
+  "sufficiency": 0.0,
+  "draft": 17.883,
+  "verifier": 11.117,
+  "citations": 9.148,
+  "guardrails": 0.0,
+  "workflow": 41.628
+ },
+ "rag-coverage-v3-answers-20261218-01-0028": {
+  "router": 3.344,
+  "retrieval": 0.003,
+  "sufficiency": 3.47,
+  "draft": 6.309,
+  "verifier": 7.062,
+  "citations": 6.058,
+  "guardrails": 0.0,
+  "workflow": 26.312
+ },
+ "rag-coverage-v3-answers-20261218-01-0015": {
+  "router": 3.577,
+  "retrieval": 0.007,
+  "sufficiency": 0.001,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.642
+ },
+ "rag-coverage-v3-answers-20261218-01-0220": {
+  "router": 4.427,
+  "retrieval": 0.016,
+  "sufficiency": 4.698,
+  "draft": 5.561,
+  "verifier": 5.353,
+  "citations": 3.74,
+  "guardrails": 0.0,
+  "workflow": 23.894
+ },
+ "rag-coverage-v3-answers-20261218-01-0033": {
+  "router": 5.036,
+  "retrieval": 0.019,
+  "sufficiency": 0.0,
+  "draft": 19.977,
+  "verifier": 9.999,
+  "citations": 12.017,
+  "guardrails": 0.001,
+  "workflow": 47.115
+ },
+ "rag-coverage-v3-answers-20261218-01-0148": {
+  "router": 3.44,
+  "retrieval": 0.035,
+  "sufficiency": 0.001,
+  "draft": 39.061,
+  "verifier": 9.838,
+  "citations": 7.613,
+  "guardrails": 0.0,
+  "workflow": 73.378
+ },
+ "rag-coverage-v3-answers-20261218-01-0221": {
+  "router": 5.11,
+  "retrieval": 0.049,
+  "sufficiency": 0.0,
+  "draft": 14.458,
+  "verifier": 5.346,
+  "citations": 3.578,
+  "guardrails": 0.0,
+  "workflow": 28.596
+ },
+ "rag-coverage-v3-answers-20261218-01-0068": {
+  "router": 4.14,
+  "retrieval": 0.033,
+  "sufficiency": 0.0,
+  "draft": 17.567,
+  "verifier": 7.755,
+  "citations": 7.343,
+  "guardrails": 0.0,
+  "workflow": 36.905
+ },
+ "rag-coverage-v3-answers-20261218-01-0230": {
+  "router": 3.188,
+  "retrieval": 0.001,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.229
+ },
+ "rag-coverage-v3-answers-20261218-01-0188": {
+  "router": 3.564,
+  "retrieval": 0.016,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.643
+ },
+ "rag-coverage-v3-answers-20261218-01-0169": {
+  "router": 0.0,
+  "retrieval": 0.047,
+  "sufficiency": 0.0,
+  "draft": 17.848,
+  "verifier": 7.615,
+  "citations": 7.95,
+  "guardrails": 0.0,
+  "workflow": 33.554
+ },
+ "rag-coverage-v3-answers-20261218-01-0001": {
+  "router": 3.518,
+  "retrieval": 0.023,
+  "sufficiency": 0.001,
+  "draft": 0.007,
+  "verifier": 0.003,
+  "citations": 2.028,
+  "guardrails": 0.0,
+  "workflow": 5.639
+ },
+ "rag-coverage-v3-answers-20261218-01-0122": {
+  "router": 0.0,
+  "retrieval": 0.017,
+  "sufficiency": 0.0,
+  "draft": 24.572,
+  "verifier": 10.458,
+  "citations": 9.677,
+  "guardrails": 0.0,
+  "workflow": 44.809
+ },
+ "rag-coverage-v3-answers-20261218-01-0056": {
+  "router": 4.715,
+  "retrieval": 0.015,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.768
+ },
+ "rag-coverage-v3-answers-20261218-01-0173": {
+  "router": 0.0,
+  "retrieval": 0.011,
+  "sufficiency": 0.0,
+  "draft": 10.296,
+  "verifier": 5.369,
+  "citations": 3.215,
+  "guardrails": 0.0,
+  "workflow": 18.963
+ },
+ "rag-coverage-v3-answers-20261218-01-0115": {
+  "router": 3.441,
+  "retrieval": 0.005,
+  "sufficiency": 4.712,
+  "draft": 6.032,
+  "verifier": 5.977,
+  "citations": 4.482,
+  "guardrails": 0.0,
+  "workflow": 24.724
+ },
+ "rag-coverage-v3-answers-20261218-01-0084": {
+  "router": 3.632,
+  "retrieval": 0.025,
+  "sufficiency": 0.0,
+  "draft": 8.354,
+  "verifier": 6.222,
+  "citations": 4.059,
+  "guardrails": 0.0,
+  "workflow": 22.37
+ },
+ "rag-coverage-v3-answers-20261218-01-0043": {
+  "router": 0.0,
+  "retrieval": 0.015,
+  "sufficiency": 0.0,
+  "draft": 20.777,
+  "verifier": 7.918,
+  "citations": 7.173,
+  "guardrails": 0.0,
+  "workflow": 35.932
+ },
+ "rag-coverage-v3-answers-20261218-01-0214": {
+  "router": 3.559,
+  "retrieval": 0.025,
+  "sufficiency": 0.0,
+  "draft": 10.72,
+  "verifier": 6.749,
+  "citations": 4.583,
+  "guardrails": 0.0,
+  "workflow": 25.699
+ },
+ "rag-coverage-v3-answers-20261218-01-0155": {
+  "router": 4.775,
+  "retrieval": 0.02,
+  "sufficiency": 0.0,
+  "draft": 11.011,
+  "verifier": 8.471,
+  "citations": 5.739,
+  "guardrails": 0.0,
+  "workflow": 30.07
+ },
+ "rag-coverage-v3-answers-20261218-01-0126": {
+  "router": 0.0,
+  "retrieval": 0.04,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 0.079
+ },
+ "rag-coverage-v3-answers-20261218-01-0002": {
+  "router": 3.29,
+  "retrieval": 0.012,
+  "sufficiency": 5.088,
+  "draft": 5.745,
+  "verifier": 7.142,
+  "citations": 6.478,
+  "guardrails": 0.0,
+  "workflow": 27.821
+ },
+ "rag-coverage-v3-answers-20261218-01-0174": {
+  "router": 3.365,
+  "retrieval": 0.003,
+  "sufficiency": 3.565,
+  "draft": 4.463,
+  "verifier": 5.608,
+  "citations": 4.25,
+  "guardrails": 0.0,
+  "workflow": 21.331
+ },
+ "rag-coverage-v3-answers-20261218-01-0207": {
+  "router": 3.216,
+  "retrieval": 0.0,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.265
+ },
+ "rag-coverage-v3-answers-20261218-01-0026": {
+  "router": 3.263,
+  "retrieval": 0.001,
+  "sufficiency": 0.001,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.293
+ },
+ "rag-coverage-v3-answers-20261218-01-0031": {
+  "router": 3.3,
+  "retrieval": 0.027,
+  "sufficiency": 0.0,
+  "draft": 7.983,
+  "verifier": 7.82,
+  "citations": 7.028,
+  "guardrails": 0.0,
+  "workflow": 26.24
+ },
+ "rag-coverage-v3-answers-20261218-01-0143": {
+  "router": 3.838,
+  "retrieval": 0.017,
+  "sufficiency": 3.198,
+  "draft": 9.802,
+  "verifier": 11.62,
+  "citations": 12.016,
+  "guardrails": 0.002,
+  "workflow": 40.556
+ },
+ "rag-coverage-v3-answers-20261218-01-0085": {
+  "router": 5.047,
+  "retrieval": 0.012,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 5.13
+ },
+ "rag-coverage-v3-answers-20261218-01-0147": {
+  "router": 3.312,
+  "retrieval": 0.017,
+  "sufficiency": 3.222,
+  "draft": 5.528,
+  "verifier": 5.229,
+  "citations": 3.213,
+  "guardrails": 0.0,
+  "workflow": 20.588
+ },
+ "rag-coverage-v3-answers-20261218-01-0127": {
+  "router": 3.096,
+  "retrieval": 0.015,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.179
+ },
+ "rag-coverage-v3-answers-20261218-01-0234": {
+  "router": 3.357,
+  "retrieval": 0.019,
+  "sufficiency": 0.001,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.42
+ },
+ "rag-coverage-v3-answers-20261218-01-0047": {
+  "router": 3.41,
+  "retrieval": 0.032,
+  "sufficiency": 0.001,
+  "draft": 8.006,
+  "verifier": 15.24,
+  "citations": 2.683,
+  "guardrails": 0.0,
+  "workflow": 29.528
+ },
+ "rag-coverage-v3-answers-20261218-01-0061": {
+  "router": 4.346,
+  "retrieval": 0.057,
+  "sufficiency": 0.0,
+  "draft": 17.826,
+  "verifier": 6.979,
+  "citations": 4.863,
+  "guardrails": 0.0,
+  "workflow": 34.125
+ },
+ "rag-coverage-v3-answers-20261218-01-0212": {
+  "router": 3.376,
+  "retrieval": 0.029,
+  "sufficiency": 0.001,
+  "draft": 0.005,
+  "verifier": 0.003,
+  "citations": 1.331,
+  "guardrails": 0.0,
+  "workflow": 4.804
+ },
+ "rag-coverage-v3-answers-20261218-01-0179": {
+  "router": 3.342,
+  "retrieval": 0.052,
+  "sufficiency": 0.0,
+  "draft": 16.935,
+  "verifier": 6.129,
+  "citations": 4.32,
+  "guardrails": 0.0,
+  "workflow": 30.869
+ },
+ "rag-coverage-v3-answers-20261218-01-0208": {
+  "router": 0.0,
+  "retrieval": 0.042,
+  "sufficiency": 0.0,
+  "draft": 16.152,
+  "verifier": 8.476,
+  "citations": 7.573,
+  "guardrails": 0.0,
+  "workflow": 32.313
+ },
+ "rag-coverage-v3-answers-20261218-01-0062": {
+  "router": 4.686,
+  "retrieval": 0.038,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.76
+ },
+ "rag-coverage-v3-answers-20261218-01-0032": {
+  "router": 4.091,
+  "retrieval": 0.005,
+  "sufficiency": 3.498,
+  "draft": 4.077,
+  "verifier": 5.327,
+  "citations": 3.709,
+  "guardrails": 0.0,
+  "workflow": 20.798
+ },
+ "rag-coverage-v3-answers-20261218-01-0130": {
+  "router": 4.749,
+  "retrieval": 0.022,
+  "sufficiency": 0.0,
+  "draft": 0.005,
+  "verifier": 0.001,
+  "citations": 2.228,
+  "guardrails": 0.0,
+  "workflow": 7.074
+ },
+ "rag-coverage-v3-answers-20261218-01-0029": {
+  "router": 3.473,
+  "retrieval": 0.05,
+  "sufficiency": 0.0,
+  "draft": 9.482,
+  "verifier": null,
+  "citations": 3.589,
+  "guardrails": 0.0,
+  "workflow": 16.634
+ },
+ "rag-coverage-v3-answers-20261218-01-0162": {
+  "router": 3.346,
+  "retrieval": 0.012,
+  "sufficiency": 3.0,
+  "draft": 8.214,
+  "verifier": 9.946,
+  "citations": 9.898,
+  "guardrails": 0.0,
+  "workflow": 34.503
+ },
+ "rag-coverage-v3-answers-20261218-01-0134": {
+  "router": 0.0,
+  "retrieval": 0.017,
+  "sufficiency": 0.0,
+  "draft": 32.329,
+  "verifier": 8.592,
+  "citations": 5.541,
+  "guardrails": 0.001,
+  "workflow": 56.309
+ },
+ "rag-coverage-v3-answers-20261218-01-0052": {
+  "router": 3.481,
+  "retrieval": 0.009,
+  "sufficiency": 4.756,
+  "draft": 4.601,
+  "verifier": 5.311,
+  "citations": 3.282,
+  "guardrails": 0.0,
+  "workflow": 21.532
+ },
+ "rag-coverage-v3-answers-20261218-01-0070": {
+  "router": 3.517,
+  "retrieval": 0.026,
+  "sufficiency": 0.0,
+  "draft": 0.0,
+  "verifier": 0.0,
+  "citations": 1.31,
+  "guardrails": 0.0,
+  "workflow": 4.906
+ },
+ "rag-coverage-v3-answers-20261218-01-0067": {
+  "router": 3.681,
+  "retrieval": 0.008,
+  "sufficiency": 4.039,
+  "draft": 3.735,
+  "verifier": 4.486,
+  "citations": 2.544,
+  "guardrails": 0.0,
+  "workflow": 18.559
+ },
+ "rag-coverage-v3-answers-20261218-01-0223": {
+  "router": 3.53,
+  "retrieval": 0.032,
+  "sufficiency": 0.002,
+  "draft": 0.005,
+  "verifier": 0.004,
+  "citations": 2.352,
+  "guardrails": 0.0,
+  "workflow": 5.993
+ },
+ "rag-coverage-v3-answers-20261218-01-0210": {
+  "router": 4.271,
+  "retrieval": 0.042,
+  "sufficiency": 0.0,
+  "draft": 14.425,
+  "verifier": 8.163,
+  "citations": 10.554,
+  "guardrails": 0.0,
+  "workflow": 37.561
+ },
+ "rag-coverage-v3-answers-20261218-01-0090": {
+  "router": 0.0,
+  "retrieval": 0.01,
+  "sufficiency": 0.0,
+  "draft": 17.792,
+  "verifier": 24.491,
+  "citations": 6.864,
+  "guardrails": 0.0,
+  "workflow": 49.25
+ },
+ "rag-coverage-v3-answers-20261218-01-0129": {
+  "router": 3.728,
+  "retrieval": 0.0,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.772
+ },
+ "rag-coverage-v3-answers-20261218-01-0025": {
+  "router": 3.88,
+  "retrieval": 0.042,
+  "sufficiency": 0.0,
+  "draft": 8.435,
+  "verifier": 7.7,
+  "citations": 4.765,
+  "guardrails": 0.0,
+  "workflow": 24.867
+ },
+ "rag-coverage-v3-answers-20261218-01-0102": {
+  "router": 0.0,
+  "retrieval": 0.015,
+  "sufficiency": 0.0,
+  "draft": 15.867,
+  "verifier": 9.433,
+  "citations": 6.567,
+  "guardrails": 0.0,
+  "workflow": 31.947
+ },
+ "rag-coverage-v3-answers-20261218-01-0013": {
+  "router": 5.123,
+  "retrieval": 0.01,
+  "sufficiency": 5.898,
+  "draft": 4.67,
+  "verifier": 7.071,
+  "citations": 5.531,
+  "guardrails": 0.0,
+  "workflow": 28.385
+ },
+ "rag-coverage-v3-answers-20261218-01-0012": {
+  "router": 3.926,
+  "retrieval": 0.011,
+  "sufficiency": 0.0,
+  "draft": 0.004,
+  "verifier": 0.002,
+  "citations": 2.066,
+  "guardrails": 0.0,
+  "workflow": 6.079
+ },
+ "rag-coverage-v3-answers-20261218-01-0076": {
+  "router": 5.52,
+  "retrieval": 0.012,
+  "sufficiency": 0.0,
+  "draft": 27.034,
+  "verifier": 8.473,
+  "citations": 6.112,
+  "guardrails": 0.0,
+  "workflow": 47.206
+ },
+ "rag-coverage-v3-answers-20261218-01-0116": {
+  "router": 4.338,
+  "retrieval": 0.035,
+  "sufficiency": 0.0,
+  "draft": 35.562,
+  "verifier": 23.665,
+  "citations": 9.749,
+  "guardrails": 0.0,
+  "workflow": 73.447
+ },
+ "rag-coverage-v3-answers-20261218-01-0074": {
+  "router": 0.0,
+  "retrieval": 0.01,
+  "sufficiency": 0.002,
+  "draft": 16.885,
+  "verifier": 10.107,
+  "citations": 6.482,
+  "guardrails": 0.0,
+  "workflow": 33.551
+ },
+ "rag-coverage-v3-answers-20261218-01-0195": {
+  "router": 3.755,
+  "retrieval": 0.021,
+  "sufficiency": 0.001,
+  "draft": 17.009,
+  "verifier": 10.417,
+  "citations": 7.71,
+  "guardrails": 0.0,
+  "workflow": 39.022
+ },
+ "rag-coverage-v3-answers-20261218-01-0201": {
+  "router": 4.222,
+  "retrieval": 0.012,
+  "sufficiency": 3.427,
+  "draft": 5.374,
+  "verifier": 6.982,
+  "citations": 4.867,
+  "guardrails": 0.0,
+  "workflow": 24.949
+ },
+ "rag-coverage-v3-answers-20261218-01-0139": {
+  "router": 3.764,
+  "retrieval": 0.01,
+  "sufficiency": 4.024,
+  "draft": 8.824,
+  "verifier": 10.98,
+  "citations": 10.532,
+  "guardrails": 0.0,
+  "workflow": 38.189
+ },
+ "rag-coverage-v3-answers-20261218-01-0144": {
+  "router": 4.209,
+  "retrieval": 0.03,
+  "sufficiency": 0.0,
+  "draft": 25.347,
+  "verifier": 11.5,
+  "citations": 9.975,
+  "guardrails": 0.0,
+  "workflow": 51.145
+ },
+ "rag-coverage-v3-answers-20261218-01-0135": {
+  "router": 3.871,
+  "retrieval": 0.017,
+  "sufficiency": 4.936,
+  "draft": 6.886,
+  "verifier": 8.085,
+  "citations": 6.63,
+  "guardrails": 0.001,
+  "workflow": 30.509
+ },
+ "rag-coverage-v3-answers-20261218-01-0153": {
+  "router": 4.131,
+  "retrieval": 0.0,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.188
+ },
+ "rag-coverage-v3-answers-20261218-01-0111": {
+  "router": 3.732,
+  "retrieval": 0.008,
+  "sufficiency": 4.281,
+  "draft": 3.165,
+  "verifier": 4.819,
+  "citations": 2.273,
+  "guardrails": 0.001,
+  "workflow": 18.404
+ },
+ "rag-coverage-v3-answers-20261218-01-0078": {
+  "router": 0.0,
+  "retrieval": 0.024,
+  "sufficiency": 0.0,
+  "draft": 20.153,
+  "verifier": 9.87,
+  "citations": 8.648,
+  "guardrails": 0.001,
+  "workflow": 38.8
+ },
+ "rag-coverage-v3-answers-20261218-01-0027": {
+  "router": 0.0,
+  "retrieval": 0.014,
+  "sufficiency": 6.222,
+  "draft": 9.42,
+  "verifier": null,
+  "citations": 1.629,
+  "guardrails": 0.001,
+  "workflow": 17.348
+ },
+ "rag-coverage-v3-answers-20261218-01-0092": {
+  "router": 4.2,
+  "retrieval": 0.029,
+  "sufficiency": 0.0,
+  "draft": 29.236,
+  "verifier": 21.253,
+  "citations": 9.724,
+  "guardrails": 0.0,
+  "workflow": 64.54
+ },
+ "rag-coverage-v3-answers-20261218-01-0089": {
+  "router": 3.975,
+  "retrieval": 0.001,
+  "sufficiency": 0.001,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.031
+ },
+ "rag-coverage-v3-answers-20261218-01-0204": {
+  "router": 0.0,
+  "retrieval": 0.02,
+  "sufficiency": 0.0,
+  "draft": 17.261,
+  "verifier": 9.097,
+  "citations": 8.282,
+  "guardrails": 0.0,
+  "workflow": 34.746
+ },
+ "rag-coverage-v3-answers-20261218-01-0086": {
+  "router": 0.0,
+  "retrieval": 0.018,
+  "sufficiency": 0.0,
+  "draft": 17.115,
+  "verifier": null,
+  "citations": 1.716,
+  "guardrails": 0.0,
+  "workflow": 18.933
+ },
+ "rag-coverage-v3-answers-20261218-01-0176": {
+  "router": 4.513,
+  "retrieval": 0.0,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.563
+ },
+ "rag-coverage-v3-answers-20261218-01-0022": {
+  "router": 4.298,
+  "retrieval": 0.026,
+  "sufficiency": 0.0,
+  "draft": 40.233,
+  "verifier": 23.567,
+  "citations": 11.023,
+  "guardrails": 0.0,
+  "workflow": 96.087
+ },
+ "rag-coverage-v3-answers-20261218-01-0099": {
+  "router": 4.226,
+  "retrieval": 0.018,
+  "sufficiency": 3.721,
+  "draft": 12.026,
+  "verifier": 25.7,
+  "citations": 12.006,
+  "guardrails": 0.0,
+  "workflow": 57.774
+ },
+ "rag-coverage-v3-answers-20261218-01-0190": {
+  "router": 3.831,
+  "retrieval": 0.007,
+  "sufficiency": 3.454,
+  "draft": 7.907,
+  "verifier": 10.741,
+  "citations": 11.578,
+  "guardrails": 0.001,
+  "workflow": 37.607
+ },
+ "rag-coverage-v3-answers-20261218-01-0017": {
+  "router": 3.689,
+  "retrieval": 0.013,
+  "sufficiency": 4.085,
+  "draft": 2.124,
+  "verifier": 4.228,
+  "citations": 1.833,
+  "guardrails": 0.0,
+  "workflow": 16.042
+ },
+ "rag-coverage-v3-answers-20261218-01-0175": {
+  "router": 4.3,
+  "retrieval": 0.03,
+  "sufficiency": 0.0,
+  "draft": 10.344,
+  "verifier": 7.992,
+  "citations": 5.564,
+  "guardrails": 0.0,
+  "workflow": 28.277
+ },
+ "rag-coverage-v3-answers-20261218-01-0194": {
+  "router": 3.921,
+  "retrieval": 0.017,
+  "sufficiency": 3.52,
+  "draft": 8.474,
+  "verifier": 8.552,
+  "citations": 6.57,
+  "guardrails": 0.0,
+  "workflow": 31.166
+ },
+ "rag-coverage-v3-answers-20261218-01-0157": {
+  "router": 0.001,
+  "retrieval": 0.037,
+  "sufficiency": 5.626,
+  "draft": 9.003,
+  "verifier": 5.706,
+  "citations": 3.784,
+  "guardrails": 0.0,
+  "workflow": 24.235
+ },
+ "rag-coverage-v3-answers-20261218-01-0057": {
+  "router": 4.799,
+  "retrieval": 0.028,
+  "sufficiency": 0.001,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.864
+ },
+ "rag-coverage-v3-answers-20261218-01-0228": {
+  "router": 3.919,
+  "retrieval": 0.013,
+  "sufficiency": 5.596,
+  "draft": 4.934,
+  "verifier": 8.019,
+  "citations": 6.706,
+  "guardrails": 0.0,
+  "workflow": 29.291
+ },
+ "rag-coverage-v3-answers-20261218-01-0060": {
+  "router": 4.867,
+  "retrieval": 0.019,
+  "sufficiency": 3.549,
+  "draft": 8.559,
+  "verifier": 10.481,
+  "citations": 8.899,
+  "guardrails": 0.0,
+  "workflow": 36.448
+ },
+ "rag-coverage-v3-answers-20261218-01-0035": {
+  "router": 4.292,
+  "retrieval": 0.044,
+  "sufficiency": 0.002,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.417
+ },
+ "rag-coverage-v3-answers-20261218-01-0014": {
+  "router": 4.517,
+  "retrieval": 0.046,
+  "sufficiency": 0.0,
+  "draft": 11.984,
+  "verifier": 26.583,
+  "citations": 12.003,
+  "guardrails": 0.0,
+  "workflow": 55.222
+ },
+ "rag-coverage-v3-answers-20261218-01-0051": {
+  "router": 0.0,
+  "retrieval": 0.015,
+  "sufficiency": 6.227,
+  "draft": 16.75,
+  "verifier": 11.628,
+  "citations": 11.132,
+  "guardrails": 0.0,
+  "workflow": 45.809
+ },
+ "rag-coverage-v3-answers-20261218-01-0110": {
+  "router": 0.0,
+  "retrieval": 0.024,
+  "sufficiency": 0.0,
+  "draft": 20.041,
+  "verifier": 22.228,
+  "citations": 10.552,
+  "guardrails": 0.0,
+  "workflow": 52.946
+ },
+ "rag-coverage-v3-answers-20261218-01-0231": {
+  "router": 0.0,
+  "retrieval": 0.028,
+  "sufficiency": 4.276,
+  "draft": 7.713,
+  "verifier": 6.144,
+  "citations": 4.194,
+  "guardrails": 0.0,
+  "workflow": 22.405
+ },
+ "rag-coverage-v3-answers-20261218-01-0054": {
+  "router": 4.118,
+  "retrieval": 0.022,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 4.199
+ },
+ "rag-coverage-v3-answers-20261218-01-0182": {
+  "router": 4.749,
+  "retrieval": 0.005,
+  "sufficiency": 3.887,
+  "draft": 8.132,
+  "verifier": 9.485,
+  "citations": 9.967,
+  "guardrails": 0.0,
+  "workflow": 36.292
+ },
+ "rag-coverage-v3-answers-20261218-01-0113": {
+  "router": 5.455,
+  "retrieval": 0.001,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 5.564
+ },
+ "rag-coverage-v3-answers-20261218-01-0183": {
+  "router": 6.638,
+  "retrieval": 0.056,
+  "sufficiency": 0.0,
+  "draft": 13.106,
+  "verifier": 11.575,
+  "citations": 9.094,
+  "guardrails": 0.0,
+  "workflow": 40.525
+ },
+ "rag-coverage-v3-answers-20261218-01-0152": {
+  "router": 6.999,
+  "retrieval": 0.02,
+  "sufficiency": 0.0,
+  "draft": 17.655,
+  "verifier": 24.332,
+  "citations": 11.3,
+  "guardrails": 0.0,
+  "workflow": 60.401
+ },
+ "rag-coverage-v3-answers-20261218-01-0191": {
+  "router": 6.792,
+  "retrieval": 0.027,
+  "sufficiency": 11.594,
+  "draft": 11.476,
+  "verifier": null,
+  "citations": 6.711,
+  "guardrails": 0.0,
+  "workflow": 36.669
+ },
+ "rag-coverage-v3-answers-20261218-01-0163": {
+  "router": 4.176,
+  "retrieval": 0.055,
+  "sufficiency": 0.0,
+  "draft": 8.678,
+  "verifier": 20.352,
+  "citations": 6.149,
+  "guardrails": 0.0,
+  "workflow": 39.478
+ },
+ "rag-coverage-v3-answers-20261218-01-0063": {
+  "router": 4.151,
+  "retrieval": 0.011,
+  "sufficiency": 3.961,
+  "draft": 5.318,
+  "verifier": 6.546,
+  "citations": 4.289,
+  "guardrails": 0.0,
+  "workflow": 24.356
+ },
+ "rag-coverage-v3-answers-20261218-01-0145": {
+  "router": 3.613,
+  "retrieval": 0.001,
+  "sufficiency": 0.0,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.663
+ },
+ "rag-coverage-v3-answers-20261218-01-0119": {
+  "router": 4.946,
+  "retrieval": 0.01,
+  "sufficiency": 5.304,
+  "draft": 10.005,
+  "verifier": 10.547,
+  "citations": 9.835,
+  "guardrails": 0.001,
+  "workflow": 40.746
+ },
+ "rag-coverage-v3-answers-20261218-01-0128": {
+  "router": 3.456,
+  "retrieval": 0.074,
+  "sufficiency": 0.002,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.588
+ },
+ "rag-coverage-v3-answers-20261218-01-0108": {
+  "router": 3.862,
+  "retrieval": 0.055,
+  "sufficiency": 0.001,
+  "draft": 21.088,
+  "verifier": 8.741,
+  "citations": 10.237,
+  "guardrails": 0.0,
+  "workflow": 44.063
+ },
+ "rag-coverage-v3-answers-20261218-01-0073": {
+  "router": 3.299,
+  "retrieval": 0.001,
+  "sufficiency": 0.001,
+  "draft": null,
+  "verifier": null,
+  "citations": null,
+  "guardrails": null,
+  "workflow": 3.357
+ }
+}

@@ -30,7 +30,7 @@ def verdict(point_ok: bool, bound_ok: bool) -> str:
 
 
 def combine(parts: list[tuple[str, str]]) -> str:
-    vs = [v for _, v in parts]
+    vs = [v for _, v in parts if v != "descriptive"]
     if any(v == "not met" for v in vs):
         return "not met"
     if any(v == "not tested" for v in vs):
@@ -91,12 +91,14 @@ def t4(ux: Path | None):
     g = "c1 answerable"
     ft = next(r for r in lat if r["group"] == g and r["measure"] == "first streamed answer text")
     fin = next(r for r in lat if r["group"] == g and r["measure"] == "final answer")
-    ov = next(r for r in rate if r["measure"].startswith("first citation overlaps the gold moment, PREREG lenient rule (all answerable"))
+    ov = next(r for r in rate if r["measure"].startswith("first citation overlaps the gold moment, PREREG lenient rule (all timed answerable"))
     parts = [
         (f"median first answer text {f(ft['median_s'], 1)} s [{f(ft['median_lo'], 1)}, {f(ft['median_hi'], 1)}] vs <= 15 s", verdict(float(ft["median_s"]) <= 15, float(ft["median_hi"]) <= 15)),
         (f"median final answer {f(fin['median_s'], 1)} s [{f(fin['median_lo'], 1)}, {f(fin['median_hi'], 1)}] vs <= 30 s", verdict(float(fin["median_s"]) <= 30, float(fin["median_hi"]) <= 30)),
         (f"first citation overlaps the gold moment (lenient rule, all answerable, n={ov['n']}) {f(ov['rate'])} [video bootstrap {f(ov['video_boot_lo'])}, {f(ov['video_boot_hi'])}] vs >= 0.70", verdict(float(ov["rate"]) >= 0.70, float(ov["video_boot_lo"]) >= 0.70)),
     ]
+    iou = next(r for r in rate if r["measure"].startswith("first citation overlaps the gold moment, IoU > 0 (without all owner-flagged"))
+    parts.append((f"first citation IoU > 0 on cases whose gold timing was not flagged (n={iou['n']}) {f(iou['rate'])} [video bootstrap {f(iou['video_boot_lo'])}, {f(iou['video_boot_hi'])}] (as in the brief, descriptive beside the pre-registered rule)", "descriptive"))
     return parts, "ux-v3 (`latency.csv`, `rates.csv`)"
 
 

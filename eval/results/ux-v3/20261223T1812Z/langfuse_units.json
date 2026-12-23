@@ -1,0 +1,756 @@
+{
+ "per_question": {
+  "rag-coverage-v3-answers-20261218-01-0018": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0120": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0048": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0094": {
+   "traces": 1,
+   "observations": 22,
+   "units": 23
+  },
+  "rag-coverage-v3-answers-20261218-01-0197": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0083": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0229": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0206": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0200": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0020": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0158": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0225": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0045": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0037": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0124": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0066": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0178": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0088": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0150": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0003": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0049": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0080": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0044": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0010": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0202": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0095": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0140": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0118": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0040": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0036": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0071": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0039": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0161": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0096": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0209": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0107": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0217": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0087": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0185": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0149": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0227": {
+   "traces": 1,
+   "observations": 20,
+   "units": 21
+  },
+  "rag-coverage-v3-answers-20261218-01-0053": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0151": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0023": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0100": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0142": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0072": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0164": {
+   "traces": 1,
+   "observations": 9,
+   "units": 10
+  },
+  "rag-coverage-v3-answers-20261218-01-0172": {
+   "traces": 1,
+   "observations": 5,
+   "units": 6
+  },
+  "rag-coverage-v3-answers-20261218-01-0016": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0138": {
+   "traces": 1,
+   "observations": 11,
+   "units": 12
+  },
+  "rag-coverage-v3-answers-20261218-01-0136": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0028": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0015": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0220": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0033": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0148": {
+   "traces": 1,
+   "observations": 21,
+   "units": 22
+  },
+  "rag-coverage-v3-answers-20261218-01-0221": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0068": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0230": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0188": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0169": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0001": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0122": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0056": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0173": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0115": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0084": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0043": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0214": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0155": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0126": {
+   "traces": 1,
+   "observations": 7,
+   "units": 8
+  },
+  "rag-coverage-v3-answers-20261218-01-0002": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0174": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0207": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0026": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0031": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0143": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0085": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0147": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0127": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0234": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0047": {
+   "traces": 1,
+   "observations": 21,
+   "units": 22
+  },
+  "rag-coverage-v3-answers-20261218-01-0061": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0212": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0179": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0208": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0062": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0032": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0130": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0029": {
+   "traces": 1,
+   "observations": 12,
+   "units": 13
+  },
+  "rag-coverage-v3-answers-20261218-01-0162": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0134": {
+   "traces": 1,
+   "observations": 20,
+   "units": 21
+  },
+  "rag-coverage-v3-answers-20261218-01-0052": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0070": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0067": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0223": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0210": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0090": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0129": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0025": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0102": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0013": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0012": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0076": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0116": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0074": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0195": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0201": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0139": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0144": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0135": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0153": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0111": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0078": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0027": {
+   "traces": 1,
+   "observations": 12,
+   "units": 13
+  },
+  "rag-coverage-v3-answers-20261218-01-0092": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0089": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0204": {
+   "traces": 1,
+   "observations": 15,
+   "units": 16
+  },
+  "rag-coverage-v3-answers-20261218-01-0086": {
+   "traces": 1,
+   "observations": 11,
+   "units": 12
+  },
+  "rag-coverage-v3-answers-20261218-01-0176": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0022": {
+   "traces": 1,
+   "observations": 22,
+   "units": 23
+  },
+  "rag-coverage-v3-answers-20261218-01-0099": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0190": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0017": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0175": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0194": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0157": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0057": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0228": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0060": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0035": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0014": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0051": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0110": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0231": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0054": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0182": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0113": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0183": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0152": {
+   "traces": 1,
+   "observations": 17,
+   "units": 18
+  },
+  "rag-coverage-v3-answers-20261218-01-0191": {
+   "traces": 1,
+   "observations": 13,
+   "units": 14
+  },
+  "rag-coverage-v3-answers-20261218-01-0163": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0063": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0145": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0119": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0128": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  },
+  "rag-coverage-v3-answers-20261218-01-0108": {
+   "traces": 1,
+   "observations": 16,
+   "units": 17
+  },
+  "rag-coverage-v3-answers-20261218-01-0073": {
+   "traces": 1,
+   "observations": 8,
+   "units": 9
+  }
+ },
+ "questions_with_trace": 149,
+ "questions_without_trace": [
+  "rag-coverage-v3-answers-20261218-01-0123"
+ ],
+ "units_total": 2288,
+ "units_per_question_median": 17,
+ "note": "units = traces + observations; no scores are written by the application"
+}

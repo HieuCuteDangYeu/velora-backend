@@ -110,7 +110,7 @@ class UxTests(unittest.TestCase):
             rows = U.load_rows(d)
             rates = U.rate_rows(rows)
             by = {r["measure"]: r for r in rates}
-            allc = by["first citation overlaps the gold moment, PREREG lenient rule (all answerable (as pre-registered))"]
+            allc = by["first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered))"]
             boundary = by["first citation overlaps the gold moment, PREREG lenient rule (without the range-boundary-flagged cases)"]
             self.assertEqual(allc["n"] - boundary["n"], 1)
 

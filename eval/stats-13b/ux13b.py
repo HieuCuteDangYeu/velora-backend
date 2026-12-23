@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import statistics
 import sys
 from collections import defaultdict
@@ -51,12 +52,14 @@ def boot_rate(rows, pred):
 
 def load_rows(run: Path) -> list[dict]:
     meta = {m["caseId"]: m for m in json.loads((run / "plan_meta.json").read_text())}
+    kf = run / "classification.jsonl"
+    kinds = {json.loads(l)["caseId"]: json.loads(l)["kind"] for l in kf.read_text().splitlines() if l.strip()} if kf.exists() else {}
     rows = []
     for line in (run / "results.jsonl").read_text().splitlines():
         if line.strip():
             r = json.loads(line)
             m = meta[r["caseId"]]
-            rows.append({**r, "video": m["video"], "boundaryFlagged": m["boundaryFlagged"], "anyFlagged": m["anyFlagged"],
+            rows.append({**r, "kind": kinds.get(r["caseId"]), "video": m["video"], "boundaryFlagged": m["boundaryFlagged"], "anyFlagged": m["anyFlagged"],
                          "goldStartSec": m.get("goldStartSec"), "goldEndSec": m.get("goldEndSec")})
     return rows
 
@@ -77,15 +80,20 @@ def latency_rows(rows: list[dict]) -> list[dict]:
     return out
 
 
+def declined(r: dict) -> bool:
+    return r["kind"] == "declined_no_evidence" if r.get("kind") else bool(r.get("abstained"))
+
+
 def rate_rows(rows: list[dict]) -> list[dict]:
     out = []
     c1 = [r for r in rows if r["phase"] == "c1"]
     for name, g in (("c1 all", c1), ("c2", [r for r in rows if r["phase"] == "c2"])):
         out.append({"measure": f"answer completed ({name})", **(boot_rate(g, lambda r: r.get("outcome") == "final") or {})})
     un = [r for r in c1 if not r["answerable"] and r.get("outcome") == "final"]
-    out.append({"measure": "unanswerable questions declined (abstained: no citation and refusal wording)", **(boot_rate(un, lambda r: r.get("abstained")) or {})})
+    out.append({"measure": "unanswerable questions declined (abstained: no citation and refusal wording)", **(boot_rate(un, declined) or {})})
     an = [r for r in rows if r["answerable"] and r.get("outcome") == "final"]
-    out.append({"measure": "answerable questions declined (should be 0)", **(boot_rate(an, lambda r: r.get("abstained")) or {})})
+    out.append({"measure": "answerable questions declined (should be 0)", **(boot_rate(an, declined) or {})})
+    out.append({"measure": "answerable questions refused because the named Reel title did not match the shared Reel (\"not available in this conversation\")", **(boot_rate(an, lambda r: r.get("kind") == "reel_title_unmatched") or {})})
     out.append({"measure": "answerable questions with at least one citation", **(boot_rate(an, lambda r: (r.get("citationCount") or 0) > 0) or {})})
     timed = [r for r in an if r.get("goldStartSec") is not None]  # only cases with a gold moment can have a citation overlap
     denominators = (("all timed answerable (as pre-registered)", timed), ("without the range-boundary-flagged cases", [r for r in timed if not r["boundaryFlagged"]]),
@@ -161,13 +169,54 @@ def cmd_analyze(run: Path, check: bool) -> None:
         print(json.dumps({"latency": lat[:4], "rates": rates[:6]}, indent=1, default=str)[:1800])
 
 
+# The client's own refusal pattern missed the router's standard wording, so the answers (kept outside git) are classified once more with the rules below.
+UNMATCHED = re.compile(r"not available in this conversation")
+DECLINE = re.compile(r"(?:does not contain enough|do(?:es)? not have enough|not enough|insufficient|cannot|can.t|could not|couldn.t|unable to|no relevant|hasn.t been shared|I can only help with Velora|không thể|chưa đủ|không có thông tin|không tìm thấy)", re.I)
+
+
+def cmd_classify(run: Path, answers: Path) -> None:
+    out = []
+    for line in answers.read_text().splitlines():
+        a = json.loads(line)
+        text = a.get("answer") or ""
+        res = next((json.loads(l) for l in (run / "results.jsonl").read_text().splitlines() if json.loads(l)["caseId"] == a["caseId"]), {})
+        kind = "reel_title_unmatched" if UNMATCHED.search(text) else "declined_no_evidence" if (res.get("citationCount") == 0 and DECLINE.search(text)) else "answered" if text else "no_answer"
+        out.append({"caseId": a["caseId"], "kind": kind})
+    (run / "classification.jsonl").write_text("".join(json.dumps(o) + "\n" for o in out))
+    from collections import Counter
+    print(Counter(o["kind"] for o in out))
+
+
+def cmd_manifest(run: Path, started: str) -> None:
+    """Run manifest (passes eval/lib/check-run.cjs). Question and answer text stay outside git (answers.jsonl, plan)."""
+    run = run.resolve()
+    outputs = sorted(str(f.relative_to(run)) for f in run.rglob("*") if f.is_file() and f.name != "manifest.json")
+    n = len([l for l in (run / "results.jsonl").read_text().splitlines() if l.strip()])
+    C.write_manifest(
+        run, goal="ux-v3 (Goal 13B step 4: user experience through the public chat endpoint, PREREG T4)", command=f"node eval/stats-13b/ux13b.cjs run ...; python3 -B eval/stats-13b/ux13b_langfuse.py stages; python3 -B eval/stats-13b/ux13b.py classify|analyze {run.relative_to(C.REPO)}", started=started,
+        flags={"endpoint": "https://velora-app.me (api gateway + socket.io, the path the phone app uses)", "concurrency": {"c1": 1, "c2": 2}, "questions": {"c1_answerable": 100, "c1_unanswerable": 20, "c2_answerable": 30},
+               "timeoutMs": 120000, "pauseMs": 4000, "startedLocalTime": "2026-12-24 01:12 +07 (quiet hour)", "productionChange": "none during the run (Langfuse Cloud keys were set on ai-service before the run)",
+               "timings": "ms since the send_message emit; the citation arrives inside the final message, so first citation time = final time of cited answers; first streamed text arrives within 100 ms of the final message (the answer is buffered until the verifier and citation steps finish)",
+               "classification": "classification.jsonl re-classifies answers outside git: the client's refusal pattern missed the router's standard decline wording; the same rule is applied to every answer"},
+        models={"answer": "production (Cloudflare Llama 3.3 70B draft, as deployed)", "stage_source": "Langfuse Cloud (jp), exported by ux13b_langfuse.py; read-only"},
+        dataset_files=[run / "plan_meta.json"], inputs={"plan": "outside git (question text); plan_meta.json lists case id, video, flags and gold range", "langfuse_units": json.loads((run / "langfuse_units.json").read_text())["units_total"]},
+        outputs=outputs, counts={"questions": n, "completed": sum(1 for l in (run / "results.jsonl").read_text().splitlines() if l.strip() and json.loads(l)["outcome"] == "final")})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["analyze"])
+    ap.add_argument("cmd", choices=["analyze", "classify", "manifest"])
+    ap.add_argument("--started")
     ap.add_argument("run", type=Path)
+    ap.add_argument("--answers", type=Path)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
-    cmd_analyze(a.run, a.check)
+    if a.cmd == "classify":
+        cmd_classify(a.run, a.answers)
+    elif a.cmd == "manifest":
+        cmd_manifest(a.run, a.started)
+    else:
+        cmd_analyze(a.run, a.check)
     return 0
 
 

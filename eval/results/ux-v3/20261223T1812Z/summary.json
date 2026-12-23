@@ -1,0 +1,27 @@
+{
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20261218
+ },
+ "by_phase": {
+  "c1": 120,
+  "c2": 30
+ },
+ "load": {
+  "first_sample": "2026-12-23T18:12:19.626Z",
+  "homelab_load1_max": 3.6,
+  "homelab_load1_median": 1.72,
+  "laptop_cpus": 16,
+  "laptop_load1_max": 7.78,
+  "laptop_load1_median": 4.51,
+  "last_sample": "2026-12-23T19:32:48.592Z",
+  "samples": 229
+ },
+ "outcomes": {
+  "error": 1,
+  "failed": 1,
+  "final": 147,
+  "timeout": 1
+ },
+ "questions": 150
+}

@@ -50309,6 +50309,36 @@
    "source": "freshness-v3/20261221T1554Z/t1_targets.csv [population=all short reels of the new run] p90_searchable_s",
    "value": 186.74
   },
+  "U.v3.s.u1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_s",
+   "value": 30.178
+  },
+  "U.v3.s.u1h": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_hi",
+   "value": 34.307
+  },
+  "U.v3.s.u1l": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_lo",
+   "value": 26.4895
+  },
+  "U.v3.s.u2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered))] rate",
+   "value": 0.4567901234567901
+  },
+  "U.v3.s.u3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=retrieval] median_s",
+   "value": 0.018
+  },
   "U.v3.s.vb": {
    "commit": "c23d9937941873b854878ec49b616d3b46f2c32f",
    "run": "freshness-v3/20261221T1554Z",
@@ -50332,6 +50362,228 @@
    "run": "generation-v3/20261222T0654Z-analysis",
    "source": "generation-v3/20261222T0654Z-analysis/comparisons.csv [population=new_only,metric=combined,config=no_verifier] ci_lo",
    "value": -0.0074
+  },
+  "U.v3.u.c2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] median_s",
+   "value": 42.552
+  },
+  "U.v3.u.c2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] median_hi",
+   "value": 52.7435
+  },
+  "U.v3.u.c2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] median_lo",
+   "value": 32.967
+  },
+  "U.v3.u.cit": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] median_s",
+   "value": 30.85
+  },
+  "U.v3.u.cit.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] median_hi",
+   "value": 34.991
+  },
+  "U.v3.u.cit.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] median_lo",
+   "value": 28.405
+  },
+  "U.v3.u.dec": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=unanswerable questions declined (abstained: no citation and refusal wording)] k",
+   "value": 19
+  },
+  "U.v3.u.decn": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=unanswerable questions declined (abstained: no citation and refusal wording)] n",
+   "value": 19
+  },
+  "U.v3.u.fin": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_s",
+   "value": 30.178
+  },
+  "U.v3.u.fin.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_hi",
+   "value": 34.307
+  },
+  "U.v3.u.fin.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_lo",
+   "value": 26.4895
+  },
+  "U.v3.u.fin2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_s",
+   "value": 30.178
+  },
+  "U.v3.u.ft": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] median_s",
+   "value": 30.136
+  },
+  "U.v3.u.ft.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] median_hi",
+   "value": 34.267
+  },
+  "U.v3.u.ft.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] median_lo",
+   "value": 26.4595
+  },
+  "U.v3.u.n": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=answer completed (c1 all)] k",
+   "value": 117
+  },
+  "U.v3.u.nn": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=answer completed (c1 all)] n",
+   "value": 120
+  },
+  "U.v3.u.ov": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered))] rate",
+   "value": 0.4567901234567901
+  },
+  "U.v3.u.ov.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered))] video_boot_hi",
+   "value": 0.525657894736842
+  },
+  "U.v3.u.ov.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered))] video_boot_lo",
+   "value": 0.3815632832080201
+  },
+  "U.v3.u.ovn": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered))] n",
+   "value": 81
+  },
+  "U.v3.u.p90": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] p90_s",
+   "value": 51.91749999999999
+  },
+  "U.v3.u.s1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=router] median_s",
+   "value": 3.831
+  },
+  "U.v3.u.s2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=retrieval] median_s",
+   "value": 0.018
+  },
+  "U.v3.u.s2b": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=retrieval] median_s",
+   "value": 0.018
+  },
+  "U.v3.u.s3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=sufficiency] median_s",
+   "value": 0.0
+  },
+  "U.v3.u.s3p": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=sufficiency] p90_s",
+   "value": 4.859700000000001
+  },
+  "U.v3.u.s4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=draft] median_s",
+   "value": 10.344
+  },
+  "U.v3.u.s5": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=verifier] median_s",
+   "value": 8.4745
+  },
+  "U.v3.u.s6": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [stage=citations] median_s",
+   "value": 6.57
+  },
+  "U.v3.u.uf": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, IoU > 0 (without all owner-flagged cases)] rate",
+   "value": 0.44
+  },
+  "U.v3.u.ufn": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=first citation overlaps the gold moment, IoU > 0 (without all owner-flagged cases)] n",
+   "value": 50
+  },
+  "U.v3.u.un": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] median_s",
+   "value": 4.165
+  },
+  "U.v3.u.un.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] median_hi",
+   "value": 4.94
+  },
+  "U.v3.u.un.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] median_lo",
+   "value": 3.781
+  },
+  "U.v3.u.unm": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=answerable questions refused because the named Reel title did not match the shared Reel (\"not available in this conversation\")] k",
+   "value": 8
+  },
+  "U.v3.u.unmn": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [measure=answerable questions refused because the named Reel title did not match the shared Reel (\"not available in this conversation\")] n",
+   "value": 128
   },
   "U.z0.cn": {
    "commit": "67d798b86420feed170807bcd0930e1453637507",

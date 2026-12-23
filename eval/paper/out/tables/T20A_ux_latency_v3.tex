@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering\small
+\caption{User experience: latency of the public chat endpoint on the Goal 13A questions.}
+\label{tab:t20a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Questions} & \textbf{Measure} & \textbf{Completed} & \textbf{Median [95\% CI] (s)} & \textbf{p90 [95\% CI] (s)} \\
+\midrule
+\multicolumn{5}{l}{\textit{answerable, concurrency 1 (100 asked)}} \\
+answerable, concurrency 1 (100 asked) & send acknowledged & 98 & 0.1 [0.1, 0.1] & 0.1 [0.1, 0.1] \\
+answerable, concurrency 1 (100 asked) & first streamed answer text & 98 & 30.1 [26.5, 34.3] & 51.9 [44.2, 60.6] \\
+answerable, concurrency 1 (100 asked) & final answer & 98 & 30.2 [26.5, 34.3] & 51.9 [44.3, 60.6] \\
+answerable, concurrency 1 (100 asked) & first citation & 92 & 30.9 [28.4, 35.0] & 53.0 [45.1, 60.7] \\
+\multicolumn{5}{l}{\textit{unanswerable, concurrency 1 (20 asked)}} \\
+unanswerable, concurrency 1 (20 asked) & send acknowledged & 19 & 0.1 [0.1, 0.1] & 0.2 [0.1, 0.2] \\
+unanswerable, concurrency 1 (20 asked) & first streamed answer text & 19 & 4.2 [3.8, 4.9] & 5.5 [4.9, 6.2] \\
+unanswerable, concurrency 1 (20 asked) & final answer & 19 & 4.2 [3.8, 4.9] & 5.5 [4.9, 6.3] \\
+\multicolumn{5}{l}{\textit{answerable, concurrency 2 (30 asked)}} \\
+answerable, concurrency 2 (30 asked) & send acknowledged & 30 & 0.1 [0.1, 0.1] & 0.1 [0.1, 0.1] \\
+answerable, concurrency 2 (30 asked) & first streamed answer text & 30 & 42.5 [32.9, 52.7] & 67.5 [60.1, 77.5] \\
+answerable, concurrency 2 (30 asked) & final answer & 30 & 42.6 [33.0, 52.7] & 67.6 [60.1, 77.5] \\
+answerable, concurrency 2 (30 asked) & first citation & 28 & 43.7 [33.4, 54.7] & 67.9 [60.1, 78.4] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright A client of the public chat endpoint (the path of the phone app) asked one new conversation per question; times run from the \texttt{send\_message} emit. Intervals: percentile bootstrap over videos (2,000 resamples, seed 20261218). The first streamed text arrives within 100 ms of the final message: the answer is held until the verifier and the citation step finish. The citation arrives inside the final message. Three of 150 questions did not complete (one 120 s timeout, one connection error, one \texttt{AI\_UNAVAILABLE}); they are in the denominator of the completion rate and out of the latencies. Source: ux-v3 \texttt{latency.csv}.\par}
+\end{table*}

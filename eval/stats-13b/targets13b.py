@@ -128,6 +128,12 @@ def main(argv=None) -> int:
     for name, parts in detail:
         for t, v in parts:
             lines.append(f"- {name}: {v}: {t}")
+    lines += ["", "## Notes", "",
+              "- T3 decline rate: the verdict uses the Wilson lower bound (0.940 with 60 of 60), as the PREREG known-limit sentence says; the video-level bootstrap is degenerate (all 1.0).",
+              "- T3 parts on the new-only set are descriptive; the verdict rows use the primary set (old 68 + new 174).",
+              "- T4 was run through the public chat endpoint on 2026-12-24 (01:12 to 02:33 +07): 147 of 150 questions completed (one timeout, one connection error, one AI_UNAVAILABLE). The first streamed text arrives within 100 ms of the final message, so the two medians are the same measurement in practice. "
+              "The gold overlap rate is counted on the 81 answerable questions with a timed gold moment (the others have none); 8 of 128 completed answerable questions (3 videos) were refused with \"not available in this conversation\" and count as misses. Declines were classified once more from the answers kept outside git because the client's first pattern missed the standard decline wording (applied to every answer; see the run manifest).",
+              "- T4 latency is a single-region measurement of one host pair (homelab ai-service, Cloudflare Llama 3.3 70B, a laptop hosting the local models); host load is in the run (`load.jsonl`, `summary.json`)."]
     a.out.write_text("\n".join(lines) + "\n")
     print(f"wrote {a.out}")
     return 0

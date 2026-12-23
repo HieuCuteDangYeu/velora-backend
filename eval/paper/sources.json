@@ -225,6 +225,14 @@
       "treeSha256": "eea67d1d424dc21a271a406705fcc956539b3671d22c8677f2a54249cc9d4118",
       "lastCommit": "21dc29f0ae5105de7b0ed9cd9bc6b7fb12f5a448"
     },
+    "ux-v3/20261223T1812Z": {
+      "role": "Goal 13B: user experience through the public chat endpoint (100 + 20 answerable/unanswerable at concurrency 1, 30 at concurrency 2), Langfuse stage timings, T4 decisions",
+      "manifest": "manifest.json",
+      "registry_substitute": false,
+      "files": 14,
+      "treeSha256": "2e755198292a9c50e44a8b72bade7ef15479fa62e6ee8a90aa4205e4d62f8e40",
+      "lastCommit": "14075a591dc3656a62112393177cc1d5265cb01b"
+    },
     "freshness-v3/20261221T1554Z": {
       "role": "Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions)",
       "manifest": "manifest.json",

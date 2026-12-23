@@ -37721,6 +37721,1062 @@
    "source": "gen_ablation/20261209T163918Z/table_citations.csv [config=no_sufficiency_check,questions=question does not name the range] best_iou",
    "value": 1.0
   },
+  "T20A.r1.c1 answerable.send acknowledged.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] n",
+   "value": 98
+  },
+  "T20A.r1.c1 answerable.send acknowledged.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] median_s",
+   "value": 0.121
+  },
+  "T20A.r1.c1 answerable.send acknowledged.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] median_hi",
+   "value": 0.125
+  },
+  "T20A.r1.c1 answerable.send acknowledged.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] median_lo",
+   "value": 0.117
+  },
+  "T20A.r1.c1 answerable.send acknowledged.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] p90_s",
+   "value": 0.136
+  },
+  "T20A.r1.c1 answerable.send acknowledged.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] p90_hi",
+   "value": 0.14
+  },
+  "T20A.r1.c1 answerable.send acknowledged.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=send acknowledged] p90_lo",
+   "value": 0.133
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] n",
+   "value": 30
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] median_s",
+   "value": 0.1215
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] median_hi",
+   "value": 0.125
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] median_lo",
+   "value": 0.1185
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] p90_s",
+   "value": 0.1375
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] p90_hi",
+   "value": 0.148
+  },
+  "T20A.r10.c2 answerable (concurrency 2).send acknowledged.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=send acknowledged] p90_lo",
+   "value": 0.125
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] n",
+   "value": 30
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] median_s",
+   "value": 42.516999999999996
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] median_hi",
+   "value": 52.7055
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] median_lo",
+   "value": 32.934
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] p90_s",
+   "value": 67.50760000000001
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] p90_hi",
+   "value": 77.464
+  },
+  "T20A.r11.c2 answerable (concurrency 2).first streamed answer text.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first streamed answer text] p90_lo",
+   "value": 60.063
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] n",
+   "value": 30
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] median_s",
+   "value": 42.552
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] median_hi",
+   "value": 52.7435
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] median_lo",
+   "value": 32.967
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] p90_s",
+   "value": 67.5506
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] p90_hi",
+   "value": 77.512
+  },
+  "T20A.r12.c2 answerable (concurrency 2).final answer.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=final answer] p90_lo",
+   "value": 60.091
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] n",
+   "value": 28
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] median_s",
+   "value": 43.688500000000005
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] median_hi",
+   "value": 54.7365
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] median_lo",
+   "value": 33.4406125
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] p90_s",
+   "value": 67.8978
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] p90_hi",
+   "value": 78.391
+  },
+  "T20A.r13.c2 answerable (concurrency 2).first citation.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c2 answerable (concurrency 2),measure=first citation] p90_lo",
+   "value": 60.091
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] n",
+   "value": 98
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] median_s",
+   "value": 30.136
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] median_hi",
+   "value": 34.267
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] median_lo",
+   "value": 26.4595
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] p90_s",
+   "value": 51.871199999999995
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] p90_hi",
+   "value": 60.575
+  },
+  "T20A.r2.c1 answerable.first streamed answer text.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first streamed answer text] p90_lo",
+   "value": 44.236
+  },
+  "T20A.r3.c1 answerable.final answer.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] n",
+   "value": 98
+  },
+  "T20A.r3.c1 answerable.final answer.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_s",
+   "value": 30.178
+  },
+  "T20A.r3.c1 answerable.final answer.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_hi",
+   "value": 34.307
+  },
+  "T20A.r3.c1 answerable.final answer.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] median_lo",
+   "value": 26.4895
+  },
+  "T20A.r3.c1 answerable.final answer.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] p90_s",
+   "value": 51.91749999999999
+  },
+  "T20A.r3.c1 answerable.final answer.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] p90_hi",
+   "value": 60.613
+  },
+  "T20A.r3.c1 answerable.final answer.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=final answer] p90_lo",
+   "value": 44.294
+  },
+  "T20A.r4.c1 answerable.first citation.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] n",
+   "value": 92
+  },
+  "T20A.r4.c1 answerable.first citation.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] median_s",
+   "value": 30.85
+  },
+  "T20A.r4.c1 answerable.first citation.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] median_hi",
+   "value": 34.991
+  },
+  "T20A.r4.c1 answerable.first citation.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] median_lo",
+   "value": 28.405
+  },
+  "T20A.r4.c1 answerable.first citation.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] p90_s",
+   "value": 52.98250000000001
+  },
+  "T20A.r4.c1 answerable.first citation.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] p90_hi",
+   "value": 60.6840875
+  },
+  "T20A.r4.c1 answerable.first citation.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 answerable,measure=first citation] p90_lo",
+   "value": 45.13982
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] n",
+   "value": 19
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] median_s",
+   "value": 0.124
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] median_hi",
+   "value": 0.132
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] median_lo",
+   "value": 0.111
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] p90_s",
+   "value": 0.15459999999999996
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] p90_hi",
+   "value": 0.203
+  },
+  "T20A.r6.c1 unanswerable.send acknowledged.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=send acknowledged] p90_lo",
+   "value": 0.1316
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] n",
+   "value": 19
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] median_s",
+   "value": 4.153
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] median_hi",
+   "value": 4.916
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] median_lo",
+   "value": 3.768
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] p90_s",
+   "value": 5.474799999999999
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] p90_hi",
+   "value": 6.244
+  },
+  "T20A.r7.c1 unanswerable.first streamed answer text.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=first streamed answer text] p90_lo",
+   "value": 4.8584
+  },
+  "T20A.r8.c1 unanswerable.final answer.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] n",
+   "value": 19
+  },
+  "T20A.r8.c1 unanswerable.final answer.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] median_s",
+   "value": 4.165
+  },
+  "T20A.r8.c1 unanswerable.final answer.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] median_hi",
+   "value": 4.94
+  },
+  "T20A.r8.c1 unanswerable.final answer.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] median_lo",
+   "value": 3.781
+  },
+  "T20A.r8.c1 unanswerable.final answer.4": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] p90_s",
+   "value": 5.507
+  },
+  "T20A.r8.c1 unanswerable.final answer.4.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] p90_hi",
+   "value": 6.274
+  },
+  "T20A.r8.c1 unanswerable.final answer.4.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/latency.csv [group=c1 unanswerable,measure=final answer] p90_lo",
+   "value": 4.892199999999999
+  },
+  "T20B.r0.rate0.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 0] n",
+   "value": 120
+  },
+  "T20B.r0.rate0.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 0] rate",
+   "value": 0.975
+  },
+  "T20B.r0.rate0.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 0] wilson_hi",
+   "value": 0.9914618252300978
+  },
+  "T20B.r0.rate0.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 0] wilson_lo",
+   "value": 0.9290699666721339
+  },
+  "T20B.r1.rate1.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 1] n",
+   "value": 30
+  },
+  "T20B.r1.rate1.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 1] rate",
+   "value": 1.0
+  },
+  "T20B.r1.rate1.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 1] wilson_hi",
+   "value": 1.0
+  },
+  "T20B.r1.rate1.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 1] wilson_lo",
+   "value": 0.8864866068260314
+  },
+  "T20B.r10.rate10.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 10] n",
+   "value": 50
+  },
+  "T20B.r10.rate10.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 10] rate",
+   "value": 0.44
+  },
+  "T20B.r10.rate10.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 10] wilson_hi",
+   "value": 0.5769397197834314
+  },
+  "T20B.r10.rate10.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 10] wilson_lo",
+   "value": 0.3116219921125717
+  },
+  "T20B.r11.rate11.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 11] n",
+   "value": 50
+  },
+  "T20B.r11.rate11.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 11] rate",
+   "value": 0.44
+  },
+  "T20B.r11.rate11.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 11] wilson_hi",
+   "value": 0.5769397197834314
+  },
+  "T20B.r11.rate11.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 11] wilson_lo",
+   "value": 0.3116219921125717
+  },
+  "T20B.r12.rate12.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 12] n",
+   "value": 128
+  },
+  "T20B.r12.rate12.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 12] rate",
+   "value": 1.0
+  },
+  "T20B.r2.rate2.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 2] n",
+   "value": 19
+  },
+  "T20B.r2.rate2.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 2] rate",
+   "value": 1.0
+  },
+  "T20B.r2.rate2.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 2] wilson_hi",
+   "value": 1.0
+  },
+  "T20B.r2.rate2.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 2] wilson_lo",
+   "value": 0.8318207759473838
+  },
+  "T20B.r3.rate3.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 3] n",
+   "value": 128
+  },
+  "T20B.r3.rate3.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 3] rate",
+   "value": 0.0
+  },
+  "T20B.r3.rate3.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 3] wilson_hi",
+   "value": 0.029136956273508402
+  },
+  "T20B.r3.rate3.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 3] wilson_lo",
+   "value": 0.0
+  },
+  "T20B.r4.rate4.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 4] n",
+   "value": 128
+  },
+  "T20B.r4.rate4.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 4] rate",
+   "value": 0.0625
+  },
+  "T20B.r4.rate4.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 4] wilson_hi",
+   "value": 0.11848791104425863
+  },
+  "T20B.r4.rate4.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 4] wilson_lo",
+   "value": 0.03200692569506119
+  },
+  "T20B.r5.rate5.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 5] n",
+   "value": 128
+  },
+  "T20B.r5.rate5.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 5] rate",
+   "value": 0.9375
+  },
+  "T20B.r5.rate5.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 5] wilson_hi",
+   "value": 0.9679930743049387
+  },
+  "T20B.r5.rate5.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 5] wilson_lo",
+   "value": 0.8815120889557413
+  },
+  "T20B.r6.rate6.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 6] n",
+   "value": 81
+  },
+  "T20B.r6.rate6.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 6] rate",
+   "value": 0.4567901234567901
+  },
+  "T20B.r6.rate6.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 6] wilson_hi",
+   "value": 0.5647598410332293
+  },
+  "T20B.r6.rate6.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 6] wilson_lo",
+   "value": 0.3527333268436461
+  },
+  "T20B.r7.rate7.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 7] n",
+   "value": 81
+  },
+  "T20B.r7.rate7.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 7] rate",
+   "value": 0.4567901234567901
+  },
+  "T20B.r7.rate7.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 7] wilson_hi",
+   "value": 0.5647598410332293
+  },
+  "T20B.r7.rate7.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 7] wilson_lo",
+   "value": 0.3527333268436461
+  },
+  "T20B.r8.rate8.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 8] n",
+   "value": 75
+  },
+  "T20B.r8.rate8.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 8] rate",
+   "value": 0.4266666666666667
+  },
+  "T20B.r8.rate8.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 8] wilson_hi",
+   "value": 0.5394720767072307
+  },
+  "T20B.r8.rate8.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 8] wilson_lo",
+   "value": 0.3210074201902475
+  },
+  "T20B.r9.rate9.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 9] n",
+   "value": 75
+  },
+  "T20B.r9.rate9.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 9] rate",
+   "value": 0.4266666666666667
+  },
+  "T20B.r9.rate9.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 9] wilson_hi",
+   "value": 0.5394720767072307
+  },
+  "T20B.r9.rate9.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/rates.csv [row 9] wilson_lo",
+   "value": 0.3210074201902475
+  },
+  "T20C.r0.guardrails.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] n",
+   "value": 121
+  },
+  "T20C.r0.guardrails.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] median_s",
+   "value": 0.0
+  },
+  "T20C.r0.guardrails.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] median_hi",
+   "value": 0.0
+  },
+  "T20C.r0.guardrails.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] median_lo",
+   "value": 0.0
+  },
+  "T20C.r0.guardrails.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] p90_s",
+   "value": 0.001
+  },
+  "T20C.r0.guardrails.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] p90_hi",
+   "value": 0.001
+  },
+  "T20C.r0.guardrails.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 0] p90_lo",
+   "value": 0.0
+  },
+  "T20C.r1.router.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] n",
+   "value": 149
+  },
+  "T20C.r1.router.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] median_s",
+   "value": 3.831
+  },
+  "T20C.r1.router.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] median_hi",
+   "value": 4.1356125
+  },
+  "T20C.r1.router.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] median_lo",
+   "value": 3.5505
+  },
+  "T20C.r1.router.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] p90_s",
+   "value": 5.8904000000000005
+  },
+  "T20C.r1.router.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] p90_hi",
+   "value": 7.036
+  },
+  "T20C.r1.router.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 1] p90_lo",
+   "value": 5.231752500000003
+  },
+  "T20C.r2.retrieval.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] n",
+   "value": 148
+  },
+  "T20C.r2.retrieval.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] median_s",
+   "value": 0.018
+  },
+  "T20C.r2.retrieval.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] median_hi",
+   "value": 0.02
+  },
+  "T20C.r2.retrieval.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] median_lo",
+   "value": 0.017
+  },
+  "T20C.r2.retrieval.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] p90_s",
+   "value": 0.04260000000000003
+  },
+  "T20C.r2.retrieval.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] p90_hi",
+   "value": 0.049
+  },
+  "T20C.r2.retrieval.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 2] p90_lo",
+   "value": 0.035
+  },
+  "T20C.r3.sufficiency.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] n",
+   "value": 148
+  },
+  "T20C.r3.sufficiency.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] median_s",
+   "value": 0.0
+  },
+  "T20C.r3.sufficiency.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] median_hi",
+   "value": 0.001
+  },
+  "T20C.r3.sufficiency.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] median_lo",
+   "value": 0.0
+  },
+  "T20C.r3.sufficiency.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] p90_s",
+   "value": 4.859700000000001
+  },
+  "T20C.r3.sufficiency.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] p90_hi",
+   "value": 5.771
+  },
+  "T20C.r3.sufficiency.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 3] p90_lo",
+   "value": 4.26
+  },
+  "T20C.r4.draft.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] n",
+   "value": 121
+  },
+  "T20C.r4.draft.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] median_s",
+   "value": 10.344
+  },
+  "T20C.r4.draft.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] median_hi",
+   "value": 12.026899999999994
+  },
+  "T20C.r4.draft.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] median_lo",
+   "value": 8.824
+  },
+  "T20C.r4.draft.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] p90_s",
+   "value": 21.43
+  },
+  "T20C.r4.draft.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] p90_hi",
+   "value": 27.034
+  },
+  "T20C.r4.draft.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 4] p90_lo",
+   "value": 18.33882500000001
+  },
+  "T20C.r5.verifier.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] n",
+   "value": 116
+  },
+  "T20C.r5.verifier.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] median_s",
+   "value": 8.4745
+  },
+  "T20C.r5.verifier.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] median_hi",
+   "value": 9.6615
+  },
+  "T20C.r5.verifier.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] median_lo",
+   "value": 7.992
+  },
+  "T20C.r5.verifier.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] p90_s",
+   "value": 24.4115
+  },
+  "T20C.r5.verifier.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] p90_hi",
+   "value": 25.692800000000002
+  },
+  "T20C.r5.verifier.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 5] p90_lo",
+   "value": 22.77220000000001
+  },
+  "T20C.r6.citations.1": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] n",
+   "value": 121
+  },
+  "T20C.r6.citations.2": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] median_s",
+   "value": 6.57
+  },
+  "T20C.r6.citations.2.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] median_hi",
+   "value": 7.339
+  },
+  "T20C.r6.citations.2.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] median_lo",
+   "value": 6.058
+  },
+  "T20C.r6.citations.3": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] p90_s",
+   "value": 11.728
+  },
+  "T20C.r6.citations.3.hi": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] p90_hi",
+   "value": 12.006
+  },
+  "T20C.r6.citations.3.lo": {
+   "commit": "14075a591dc3656a62112393177cc1d5265cb01b",
+   "run": "ux-v3/20261223T1812Z",
+   "source": "ux-v3/20261223T1812Z/stages.csv [row 6] p90_lo",
+   "value": 10.73481
+  },
   "T3.r0.full.1": {
    "commit": "2e7a2a42be00ff47b338d49033ae391bd65db0bf",
    "run": "gen_ablation/20261209T163918Z",

@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\small
+\caption{User experience: completion, declines, citations and gold overlap.}
+\label{tab:t20b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Measure} & \textbf{n} & \textbf{Rate [Wilson 95\% CI]} \\
+\midrule
+answer completed (c1 all) & 120 & 0.975 [0.93, 0.99] \\
+answer completed (c2) & 30 & 1.000 [0.89, 1.00] \\
+unanswerable questions declined (abstained: no citation and refusal wording) & 19 & 1.000 [0.83, 1.00] \\
+answerable questions declined (should be 0) & 128 & 0.000 [0.00, 0.03] \\
+answerable questions refused because the named Reel title did not match the shared Reel ("not available in this conversation") & 128 & 0.062 [0.03, 0.12] \\
+answerable questions with at least one citation & 128 & 0.938 [0.88, 0.97] \\
+first citation overlaps the gold moment, PREREG lenient rule (all timed answerable (as pre-registered)) & 81 & 0.457 [0.35, 0.56] \\
+first citation overlaps the gold moment, IoU > 0 (all timed answerable (as pre-registered)) & 81 & 0.457 [0.35, 0.56] \\
+first citation overlaps the gold moment, PREREG lenient rule (without the range-boundary-flagged cases) & 75 & 0.427 [0.32, 0.54] \\
+first citation overlaps the gold moment, IoU > 0 (without the range-boundary-flagged cases) & 75 & 0.427 [0.32, 0.54] \\
+first citation overlaps the gold moment, PREREG lenient rule (without all owner-flagged cases) & 50 & 0.440 [0.31, 0.58] \\
+first citation overlaps the gold moment, IoU > 0 (without all owner-flagged cases) & 50 & 0.440 [0.31, 0.58] \\
+citations per answerable answer, median (descriptive) & 128 & 1.0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Rates over completed answers unless the row says otherwise. The gold overlap is counted on answerable questions with a gold moment (81 of 130; the others have no timed gold). The pre-registered rule is the lenient overlap rule; ``IoU $>$ 0'' is the brief's rule and gives the same counts here. ``Unflagged'' drops every case whose gold timing the owner flagged. Declines were classified from the answers kept outside the repository (\texttt{classification.jsonl}): the client's first refusal pattern missed the standard wording, so every answer was classified again with one rule (see the run manifest). Source: ux-v3 \texttt{rates.csv}.\par}
+\end{table*}

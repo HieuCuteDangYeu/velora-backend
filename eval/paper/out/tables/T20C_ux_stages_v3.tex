@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\small
+\caption{User experience: where the time goes, by stage (Langfuse).}
+\label{tab:t20c}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Stage} & \textbf{Turns} & \textbf{Median [95\% CI] (s)} & \textbf{p90 [95\% CI] (s)} \\
+\midrule
+guardrails & 121 & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] \\
+router & 149 & 3.83 [3.55, 4.14] & 5.89 [5.23, 7.04] \\
+retrieval & 148 & 0.02 [0.02, 0.02] & 0.04 [0.04, 0.05] \\
+sufficiency & 148 & 0.00 [0.00, 0.00] & 4.86 [4.26, 5.77] \\
+draft & 121 & 10.34 [8.82, 12.03] & 21.43 [18.34, 27.03] \\
+verifier & 116 & 8.47 [7.99, 9.66] & 24.41 [22.77, 25.69] \\
+citations & 121 & 6.57 [6.06, 7.34] & 11.73 [10.73, 12.01] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\footnotesize\raggedright Stage durations from the Langfuse observations of the production AI service (exported into the run; \texttt{stages.json}); a stage that did not run for a turn (a declined question skips the draft, the verifier and the citation step) is not counted. Guardrails are the observations of type GUARDRAIL (the citation-coverage gate; the input guardrail has no observation). Video-level bootstrap as in T20A. Source: ux-v3 \texttt{stages.csv}.\par}
+\end{table*}

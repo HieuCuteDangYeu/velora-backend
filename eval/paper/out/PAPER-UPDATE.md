@@ -179,6 +179,7 @@ Frozen configuration, datasets and nuggets (tags paper-freeze-v3-20261219, paper
 ### Not run or partial
 
 - T4 user experience: 147 of 150 questions completed (one 120 s timeout, one connection error, one `AI_UNAVAILABLE` on an unanswerable question); the three are counted in the completion rate and left out of the latencies. Host load during the run: homelab load average median 1.7 (max 3.6); the laptop that hosts the local models and runs this client had a load average median 4.5 of 16 cores (max 7.8). Declines were classified a second time from the answers kept outside git, because the client's first pattern missed the standard decline wording (DEVIATIONS-style note in the run manifest).
+- Cleanup (step 6): the 60 `[paper-test]` reels, their storage objects and index entries were deleted from production after the last run (60 of 60, verified; log in `eval/results/cleanup-v3/20261224T0200Z/LOG.md`). The 150 `UX 13B` conversations of the T4 run remain.
 - Judge scoring: 3,509 of 3,510 new-case items scored; one (`transcript_only`, replay 3, case 0102) was left unscored because the pinned judge omitted one nugget on every retry (DEVIATIONS 2026-12-22).
 - Retrieval models: BGE-M3 and mMARCO arms come from the production pools and reranker scores of the collection; e5-large and bge-reranker ran on CPU side indexes (see the run manifest).
 

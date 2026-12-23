@@ -150,7 +150,7 @@ async function ask(session, io, wsBase, item, timeoutMs) {
     // a citation reaches the client inside the final message, so its time is the final time (no separate citation event exists)
     out.firstCitationMs = cites.length ? out.finalMs : null;
     out.streamedTokens = st.tokens; out.citations = cites; out.citationCount = cites.length; out.answerChars = answer.length;
-    out.refusalWording = REFUSAL.test(answer); out.abstained = cites.length === 0 && out.refusalWording;
+    out.refusalWording = REFUSAL.test(answer.replace(/[\u2018\u2019]/g, "'")); out.abstained = cites.length === 0 && out.refusalWording;
     out.failure = st.failure ? String(st.failure?.error?.code ?? st.failure?.reason ?? 'failed').slice(0, 80) : null;
     out.messageId = st.message?.id ?? null;
     out.answer = answer;

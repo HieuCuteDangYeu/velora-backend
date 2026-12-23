@@ -87,8 +87,9 @@ def rate_rows(rows: list[dict]) -> list[dict]:
     an = [r for r in rows if r["answerable"] and r.get("outcome") == "final"]
     out.append({"measure": "answerable questions declined (should be 0)", **(boot_rate(an, lambda r: r.get("abstained")) or {})})
     out.append({"measure": "answerable questions with at least one citation", **(boot_rate(an, lambda r: (r.get("citationCount") or 0) > 0) or {})})
-    denominators = (("all answerable (as pre-registered)", an), ("without the range-boundary-flagged cases", [r for r in an if not r["boundaryFlagged"]]),
-                    ("without all owner-flagged cases", [r for r in an if not r["anyFlagged"]]))
+    timed = [r for r in an if r.get("goldStartSec") is not None]  # only cases with a gold moment can have a citation overlap
+    denominators = (("all timed answerable (as pre-registered)", timed), ("without the range-boundary-flagged cases", [r for r in timed if not r["boundaryFlagged"]]),
+                    ("without all owner-flagged cases", [r for r in timed if not r["anyFlagged"]]))
     for label, g in denominators:
         out.append({"measure": f"first citation overlaps the gold moment, PREREG lenient rule ({label})", **(boot_rate(g, lambda r: bool(r.get("firstCitationLenientHit"))) or {})})
         out.append({"measure": f"first citation overlaps the gold moment, IoU > 0 ({label})", **(boot_rate(g, lambda r: (r.get("firstCitationIou") or 0) > 0) or {})})

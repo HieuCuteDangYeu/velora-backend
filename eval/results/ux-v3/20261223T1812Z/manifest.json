@@ -1,0 +1,98 @@
+{
+ "manifestVersion": 1,
+ "goal": "ux-v3 (Goal 13B step 4: user experience through the public chat endpoint, PREREG T4)",
+ "status": "complete",
+ "git": {
+  "commit": "06132f759f895d8181254006c1b0e1d20dd13f3a",
+  "branch": "paper/results-v3",
+  "dirty": false
+ },
+ "command": "node eval/stats-13b/ux13b.cjs run ...; python3 -B eval/stats-13b/ux13b_langfuse.py stages; python3 -B eval/stats-13b/ux13b.py classify|analyze eval/results/ux-v3/20261223T1812Z",
+ "startedAt": "2026-12-23T18:12:00Z",
+ "endedAt": "2026-12-23T19:36:51.532634Z",
+ "flags": {
+  "endpoint": "https://velora-app.me (api gateway + socket.io, the path the phone app uses)",
+  "concurrency": {
+   "c1": 1,
+   "c2": 2
+  },
+  "questions": {
+   "c1_answerable": 100,
+   "c1_unanswerable": 20,
+   "c2_answerable": 30
+  },
+  "timeoutMs": 120000,
+  "pauseMs": 4000,
+  "startedLocalTime": "2026-12-24 01:12 +07 (quiet hour)",
+  "productionChange": "none during the run (Langfuse Cloud keys were set on ai-service before the run)",
+  "timings": "ms since the send_message emit; the citation arrives inside the final message, so first citation time = final time of cited answers; first streamed text arrives within 100 ms of the final message (the answer is buffered until the verifier and citation steps finish)",
+  "classification": "classification.jsonl re-classifies answers outside git: the client's refusal pattern missed the router's standard decline wording; the same rule is applied to every answer"
+ },
+ "models": {
+  "answer": "production (Cloudflare Llama 3.3 70B draft, as deployed)",
+  "stage_source": "Langfuse Cloud (jp), exported by ux13b_langfuse.py; read-only"
+ },
+ "prompts": {
+  "apps/ai-service/src/application/use-cases/build-grounded-answer-revision.use-case.ts": "1d046bc647fb7016e39e9a54b303e6a193b731d21346b4d8d6a0f5ca231b8ce6",
+  "apps/ai-service/src/application/use-cases/check-context-sufficiency.use-case.ts": "8ea22d2590f8c1200cf211bf074c381a0f1d82b097cf51c786095b87c332f46f",
+  "apps/ai-service/src/application/use-cases/classify-rag-input.use-case.ts": "46e93d28247b6f3e085d539921ea4f2ab7f146a349a207d4f06b68e5f611902a",
+  "apps/ai-service/src/application/use-cases/context-tool-agent.use-case.ts": "eb44821ae903e4df3acc3ee05dfb5dd048637df8341feda0e15d78e7967f497f",
+  "apps/ai-service/src/application/use-cases/generate-draft-answer.use-case.ts": "8629114328aec917ff0612e546c81cf6e1b3f6230ab0de76180fe37cf304df0c",
+  "apps/ai-service/src/application/use-cases/query-router-agent.use-case.ts": "814058b3053c8b479f95ed53b026ab76b2f409e0fb69dd110a20bb9d950109e9",
+  "apps/ai-service/src/application/use-cases/rewrite-retrieval-query.use-case.ts": "d1b8e7cdfafe76afcd1f42076e8e98c44f72f2ab3c2f184bd1ae9caddfe12ad8",
+  "apps/ai-service/src/application/use-cases/stream-final-answer.use-case.ts": "9520b430efef7bbac8580023f7c4f11e020acea21cbe6df5be9eabc563dfe17a",
+  "apps/ai-service/src/application/use-cases/verifier-agent.use-case.ts": "bc6f0a98ecf132b6fec2e185274557480f9e18c37b19e81570c6e5d788f84175",
+  "apps/ai-service/src/domain/services/rag-guardrail/rag-output-guardrail.ts": "d20eb03035fe4b8024a844a2cf0db1ae9d40cf34a13ff614eb55e12379013347",
+  "apps/ai-service/src/infrastructure/adapters/chat-prompt-builder.adapter.ts": "5b06571c83abb1b345e1f76e160b70a4731c8532f50060260977df60154e2689",
+  "apps/ai-service/src/infrastructure/adapters/deterministic-retrieval-engine.adapter.ts": "9c78627da6167ed152b4c73977d5771ce536496578cc4d782cacb0a56ffbbbfa",
+  "apps/ai-service/src/infrastructure/adapters/llm/conversation-summary.prompt.ts": "eafa7222c235947a562aaed5652af58c122c8f411529b4a0136cf3dfc4440ad5",
+  "apps/ai-service/src/infrastructure/adapters/remote-evidence-answer-check.adapter.ts": "01f3f7744660f309f6a307ab21f5294e648203fee87f9ba4e9da9305c77f83c9",
+  "apps/ai-service/src/infrastructure/adapters/structured-llm-citation-attribution.adapter.ts": "f4d2879d7cbf571cc1188c0eeab6b1609c19a1c246cce7284c42dcc977371537",
+  "eval/judge_v2/prompts/v1/nugget_judge.txt": "d565ead45f813b5ddb963ce6e1c04f71ea5d36764838b11161e0d12ec19b83fb",
+  "eval/judge_v2/prompts/v1/nuggets_extract.txt": "0c3820dd89f158a9b6f6447b68f4d061ec93b3beeca1a4a17632d2bfbdd4256e",
+  "eval/judge_v2/prompts/v1/pairwise.txt": "0a9cc1044eeb1a38363727b88174ffb038b4f6b635a7037c9ac317ddd3f1b004",
+  "eval/judge_v2/prompts/v3/claims.txt": "3dc687221a9128f6e3e43d333642f108f7aa9c95cdd502f50a8ec1f4d28a73bb",
+  "eval/judge_v2/settings.json": "4df6e21b8e89a739186512ccd65d0748a57911e14c754e95632fcc5f32dbc82a"
+ },
+ "dataset": {
+  "sha256": "8d8d35a5468834bf0fa2c94c71482a10cb316ce763adb8b3d8bc55517cf14eae",
+  "files": {
+   "eval/results/ux-v3/20261223T1812Z/plan_meta.json": "96b616caeb9324d08b81442f3c0bda1cb55bce84308734536c6138f23fa16fda"
+  }
+ },
+ "frozen": {
+  "checks": "OK: 20 prompt files, 24 dataset files, judge ids match eval/FROZEN.md | OK: 20 prompt files, 6 dataset files, judge ids match eval/FROZEN-v3.md | OK: 20 prompt files, 3 dataset files, judge ids match eval/FROZEN-v3-nuggets.md",
+  "files": [
+   "eval/FROZEN.md",
+   "eval/FROZEN-v3.md",
+   "eval/FROZEN-v3-nuggets.md"
+  ]
+ },
+ "seeds": {
+  "bootstrap_and_permutation": 20261207
+ },
+ "resamples": 10000,
+ "inputs": {
+  "plan": "outside git (question text); plan_meta.json lists case id, video, flags and gold range",
+  "langfuse_units": 2288
+ },
+ "outputs": {
+  "classification.jsonl": "5f3fa0a96d0b904731aa049cdef740f9edbf50d22cca38b0d6b1124225e72598",
+  "langfuse_observations.json": "0a11e18b57ab5b52a1e0ff6a385ad4de477ebfd43e6fcc1e4ed55b257577a140",
+  "langfuse_units.json": "aafea183ebe0af7b4f3ff57a5bae27e6b4c140937e4123d7e4c505ac2732ac28",
+  "latency.csv": "6918309b8f53bbe6f6594ca8cb32b5cfc8f4ef7f5620b23b2a5108295f9b2a7a",
+  "load.jsonl": "97393830891efd43224e942c153bda2309b3604063f9fb060642a59555582da0",
+  "per_question.csv": "4ec3be394393249517433c6b49f21b410a96a7eb97ebd772cf024f971612740d",
+  "plan_meta.json": "96b616caeb9324d08b81442f3c0bda1cb55bce84308734536c6138f23fa16fda",
+  "rates.csv": "89f72ddd9984fa1f0d0fac32bb11a3f926edb4cd8edcd9451c7698d83575e3f1",
+  "results.jsonl": "13fce0936c2ecafb5ec2b4798a7e0de0557fd45fdcad54cc396690603b08a50f",
+  "run.log": "d9ce8007818ea8984e30e2e853a3ee453345484cb87377adb5052d4368015280",
+  "stages.csv": "4b0e7be0a78f2838412fc32329fcec38d27589b0dac2bd824709d432b1609241",
+  "stages.json": "b3bdada1aa3843dfc5bbef481525cfb1efff46130fcdc5f37c760de3c1ad5ee4",
+  "summary.json": "d5618d592b60022c9a3c1ff156e9b46aa5976f9ae631c826a6999b7fba0a884f"
+ },
+ "counts": {
+  "questions": 150,
+  "completed": 147
+ }
+}

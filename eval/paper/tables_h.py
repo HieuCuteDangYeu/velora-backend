@@ -317,3 +317,61 @@ def t19b_answer_model_tests(reg, runs) -> Table:
                                                       Lab(f"{r.n('n_cases', 0).value:.0f} ({r.n('n_videos', 0).value:.0f})"),
                                                       CI(r.n("diff_vs_70b", 3), r.n("ci_lo", 3), r.n("ci_hi", 3), r.raw("significant") == "True", 3, 3), r.n("p", 4), r.n("p_holm", 4)])
     return t
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ T20: user experience through the public chat endpoint (T4)
+UX_GROUPS = [("c1 answerable", "answerable, concurrency 1 (100 asked)"), ("c1 unanswerable", "unanswerable, concurrency 1 (20 asked)"), ("c2 answerable (concurrency 2)", "answerable, concurrency 2 (30 asked)")]
+UX_MEASURES = [("send acknowledged", "send acknowledged"), ("first streamed answer text", "first streamed answer text"), ("final answer", "final answer"), ("first citation", "first citation")]
+
+
+def t20a_ux_latency(reg, runs) -> Table:
+    run = runs["ux_v3"]
+    lat = run.csv("latency.csv")
+    cols = ["Questions", "Measure", "Completed", "Median [95% CI] (s)", "p90 [95% CI] (s)"]
+    note = (r"A client of the public chat endpoint (the path of the phone app) asked one new conversation per question; times run from the \texttt{send\_message} emit. Intervals: percentile bootstrap over videos (2,000 resamples, seed 20261218). "
+            r"The first streamed text arrives within 100 ms of the final message: the answer is held until the verifier and the citation step finish. The citation arrives inside the final message. "
+            r"Three of 150 questions did not complete (one 120 s timeout, one connection error, one \texttt{AI\_UNAVAILABLE}); they are in the denominator of the completion rate and out of the latencies. Source: ux-v3 \texttt{latency.csv}.")
+    t = Table("T20A", "User experience: latency of the public chat endpoint on the Goal 13A questions.", cols, "llccc", reg, note, wide=True)
+    for g, glabel in UX_GROUPS:
+        t.span(glabel)
+        for m, mlabel in UX_MEASURES:
+            rr = lat.where(group=g, measure=m)
+            if not rr:
+                continue
+            r = rr[0]
+            t.add_row(f"{g}.{m}", [Lab(glabel), Lab(mlabel), r.n("n", 0), r.ci("median_s", "median_lo", "median_hi", digits=1, ci_digits=1, rate=False), r.ci("p90_s", "p90_lo", "p90_hi", digits=1, ci_digits=1, rate=False)])
+    return t
+
+
+def t20b_ux_rates(reg, runs) -> Table:
+    run = runs["ux_v3"]
+    rates = run.csv("rates.csv")
+    cols = ["Measure", "n", "Rate [Wilson 95\\% CI]"]
+    note = (r"Rates over completed answers unless the row says otherwise. The gold overlap is counted on answerable questions with a gold moment (81 of 130; the others have no timed gold). "
+            r"The pre-registered rule is the lenient overlap rule; ``IoU $>$ 0'' is the brief's rule and gives the same counts here. ``Unflagged'' drops every case whose gold timing the owner flagged. "
+            r"Declines were classified from the answers kept outside the repository (\texttt{classification.jsonl}): the client's first refusal pattern missed the standard wording, so every answer was classified again with one rule (see the run manifest). Source: ux-v3 \texttt{rates.csv}.")
+    t = Table("T20B", "User experience: completion, declines, citations and gold overlap.", cols, "lcc", reg, note, wide=True)
+    for i, r in enumerate(rates.rows_as_list()):
+        label = r.raw("measure")
+        if not r.has("rate"):
+            continue
+        if r.has("wilson_lo"):
+            cell = r.ci("rate", "wilson_lo", "wilson_hi", digits=3)
+        else:
+            cell = r.n("rate", 1)
+        t.add_row(f"rate{i}", [Lab(label), r.n("n", 0), cell])
+    return t
+
+
+def t20c_ux_stages(reg, runs) -> Table:
+    run = runs["ux_v3"]
+    st = run.csv("stages.csv")
+    cols = ["Stage", "Turns", "Median [95% CI] (s)", "p90 [95% CI] (s)"]
+    note = (r"Stage durations from the Langfuse observations of the production AI service (exported into the run; \texttt{stages.json}); a stage that did not run for a turn (a declined question skips the draft, the verifier and the citation step) is not counted. "
+            r"Guardrails are the observations of type GUARDRAIL (the citation-coverage gate; the input guardrail has no observation). Video-level bootstrap as in T20A. Source: ux-v3 \texttt{stages.csv}.")
+    t = Table("T20C", "User experience: where the time goes, by stage (Langfuse).", cols, "lccc", reg, note, wide=True)
+    for r in st.rows_as_list():
+        if r.raw("n") in ("0", "", None):
+            continue
+        t.add_row(r.raw("stage"), [Lab(r.raw("stage")), r.n("n", 0), r.ci("median_s", "median_lo", "median_hi", digits=2, ci_digits=2, rate=False), r.ci("p90_s", "p90_lo", "p90_hi", digits=2, ci_digits=2, rate=False)])
+    return t

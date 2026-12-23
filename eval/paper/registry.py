@@ -49,6 +49,7 @@ RUNS = {
     "models-v3/20261221T1521Z-retrieval": "Goal 13B: the T13 model rows (multilingual-e5-large, bge-reranker-v2-m3, mMARCO, no reranker) on the held-out videos",
     "generation-v3/20261222T0654Z-analysis": "Goal 13B: generation ablation on the Goal 13A answer cases (five configurations, three replays, Judge v2.4), old 68 reused from Goal 4b",
     "models-v3-answers/20261222T1100Z-analysis": "Goal 13B: T12 answer-model rows (Llama 4 Scout, local Gemma 4 E2B) on the 234 new answer cases, configuration full, Judge v2.4; per-item files archived outside the repository",
+    "ux-v3/20261223T1812Z": "Goal 13B: user experience through the public chat endpoint (100 + 20 answerable/unanswerable at concurrency 1, 30 at concurrency 2), Langfuse stage timings, T4 decisions",
     "freshness-v3/20261221T1554Z": "Goal 13B: freshness of the Goal 13A ingestion run by the RQ1 method (OLS and Theil-Sen per video minute, success rates, consistency bounds, T1 target decisions)",
     "dataset-v2/20261221T2100Z-spot-check": "Goal 13A: owner's spot check of 60 retrieval rows, answer-case error from the nugget review, T2 sensitivity design counts (aggregates only)",
 }

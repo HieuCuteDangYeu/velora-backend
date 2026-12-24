@@ -1418,10 +1418,12 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       state: RagChatWorkflowState,
     ): Promise<Partial<RagChatWorkflowState>> => {
       // The draft has passed verification here. Showing it now, screened by the output check, saves the viewer the
-      // citation step; citations arrive with the final message, which also replaces the text if it changes.
+      // citation step; citations arrive with the final message, which also replaces the text if it changes (6.5% of
+      // turns in development round 2, when the citation check asks for a rewrite).
+      // AI_RAG_ANSWER_BEFORE_CITATIONS_ENABLED=false restores publishing at the end.
       const publishedAnswer =
-        this.config.get<string>('AI_RAG_ANSWER_BEFORE_CITATIONS_ENABLED') ===
-          'true' &&
+        this.config.get<string>('AI_RAG_ANSWER_BEFORE_CITATIONS_ENABLED') !==
+          'false' &&
         state.publishedAnswer === undefined &&
         state.answer?.trim()
           ? await this.streamFinalAnswerUseCase.execute(state)

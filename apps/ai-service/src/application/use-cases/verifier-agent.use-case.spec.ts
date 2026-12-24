@@ -1110,13 +1110,10 @@ describe('VerifierAgentUseCase', () => {
         }),
       ),
     };
-    const useCase = new VerifierAgentUseCase(
-      service as never,
-      {
-        ...config,
-        boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
-      } as unknown as IAiApplicationConfig,
-    );
+    const useCase = new VerifierAgentUseCase(service as never, {
+      ...config,
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
+    });
 
     await expect(useCase.execute(input)).resolves.toMatchObject({
       passed: false,
@@ -1147,13 +1144,10 @@ describe('VerifierAgentUseCase', () => {
         }),
       ),
     };
-    const useCase = new VerifierAgentUseCase(
-      service as never,
-      {
-        ...config,
-        boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
-      } as unknown as IAiApplicationConfig,
-    );
+    const useCase = new VerifierAgentUseCase(service as never, {
+      ...config,
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
+    });
 
     await expect(useCase.execute(input)).resolves.toMatchObject({
       passed: false,
@@ -1201,13 +1195,10 @@ describe('VerifierAgentUseCase', () => {
         }),
       ),
     };
-    const useCase = new VerifierAgentUseCase(
-      service as never,
-      {
-        ...config,
-        boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
-      } as unknown as IAiApplicationConfig,
-    );
+    const useCase = new VerifierAgentUseCase(service as never, {
+      ...config,
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
+    });
 
     await expect(useCase.execute(input)).resolves.toMatchObject({
       passed: false,
@@ -2386,7 +2377,7 @@ describe('VerifierAgentUseCase', () => {
     const useCase = new VerifierAgentUseCase(llm as never, {
       ...config,
       boolean: jest.fn(() => false),
-    } as unknown as IAiApplicationConfig);
+    });
 
     await expect(
       useCase.execute(

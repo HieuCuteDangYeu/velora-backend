@@ -975,4 +975,38 @@ describe('BuildRagCitationsUseCase', () => {
     expect(result.citations).toHaveLength(1);
     expect(result.citations[0].evidenceType).toBe('METADATA');
   });
+
+  it('takes citations from the draft claims without calling the model when switched on', async () => {
+    const attribute = jest.fn();
+    const chunk = {
+      chunkId: 'c1',
+      reelId: 'reel-1',
+      distance: 0,
+      chunkText: 'Tomatoes need six hours of sun.',
+      evidenceText: 'Tomatoes need six hours of sun.',
+      evidenceType: 'TRANSCRIPT',
+      startTime: 3,
+      endTime: 9,
+    };
+
+    const result = await new BuildRagCitationsUseCase({ attribute }, {
+      boolean: () => true,
+    } as never).execute({
+      userMessage: 'What do tomatoes need?',
+      answer: 'Tomatoes need six hours of sun.',
+      answerClaims: [
+        { claim: 'Tomatoes need six hours of sun.', evidenceIds: ['e0'] },
+      ],
+      route: { intent: 'REEL_VIDEO_QUESTION' },
+      contextSufficiency: { sufficient: true, recommendedAction: 'ANSWER' },
+      rerankedChunks: [chunk],
+      retrievedChunks: [chunk],
+    } as never);
+
+    expect(attribute).not.toHaveBeenCalled();
+    expect(result.citations).toEqual([
+      expect.objectContaining({ reelId: 'reel-1', startTime: 3, endTime: 9 }),
+    ]);
+    expect(result.coverage.coverage).toBe(1);
+  });
 });

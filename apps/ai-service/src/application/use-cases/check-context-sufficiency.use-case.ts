@@ -692,7 +692,25 @@ ${JSON.stringify(
         .filter(Boolean)
         .map((title) => this.normalizeReelTitle(title)),
     );
-    return requestedTitles.some((title) => !availableTitles.has(title));
+    // A requested title matches a retrieved Reel when the two normalized titles are equal or one is a whole-word
+    // run inside the other ("Episode 12" for "Episode 12 | Building Your Brand", or the full title with a
+    // "[prefix] " the library added). "Episode 1" does not match "Episode 10", and "Episode 10" does not match
+    // "Episode 14", so a request for a different Reel is still refused.
+    return requestedTitles.some(
+      (title) =>
+        ![...availableTitles].some((available) =>
+          this.reelTitlesMatch(title, available),
+        ),
+    );
+  }
+
+  private reelTitlesMatch(requested: string, available: string): boolean {
+    if (requested === available) return true;
+    const containsRun = (outer: string, inner: string): boolean =>
+      inner.length > 0 && ` ${outer} `.includes(` ${inner} `);
+    return (
+      containsRun(available, requested) || containsRun(requested, available)
+    );
   }
 
   private getCompleteFirstSegmentComparisonEvidenceIds(

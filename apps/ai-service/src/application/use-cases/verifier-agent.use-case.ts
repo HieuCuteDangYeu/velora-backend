@@ -207,8 +207,10 @@ export class VerifierAgentUseCase {
       };
     }
 
-    // The model pass can be switched off; the deterministic checks above always run.
-    if (!this.config.boolean('AI_RAG_VERIFIER_LLM_ENABLED', true)) {
+    // The model pass is off by default (development round 1, 2026-12: answers 3.3 s sooner, combined score,
+    // faithfulness and declines unchanged). AI_RAG_VERIFIER_LLM_ENABLED=true restores it. The deterministic
+    // checks above always run.
+    if (!this.config.boolean('AI_RAG_VERIFIER_LLM_ENABLED', false)) {
       return {
         passed: true,
         confidence: 1,

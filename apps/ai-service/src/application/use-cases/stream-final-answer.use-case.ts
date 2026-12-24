@@ -140,6 +140,8 @@ export class StreamFinalAnswerUseCase {
     state: RagChatWorkflowState,
     answer: string,
   ): void {
+    // Tokens are appended by the client, so a second copy would be shown twice.
+    if (state.publishedAnswer !== undefined) return;
     for (const token of this.chunkAnswer(answer)) {
       this.chatTokenPublisher.publishToken({
         conversationId: state.conversationId,

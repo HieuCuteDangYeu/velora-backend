@@ -36,6 +36,26 @@ describe('StreamFinalAnswerUseCase', () => {
     expect(publishedCalls.map(([input]) => input.token).join('')).toBe(answer);
   });
 
+  it('publishes nothing more once the answer was already shown to the viewer', async () => {
+    const publisher = { publishToken: jest.fn() };
+    const useCase = new StreamFinalAnswerUseCase(
+      { generateResponseStream: jest.fn() },
+      publisher,
+      { build: jest.fn() },
+    );
+
+    await expect(
+      useCase.execute({
+        userId: 'user-1',
+        conversationId: 'conversation-1',
+        userMessage: 'Why?',
+        answer: 'A revised answer.',
+        publishedAnswer: 'A first answer.',
+      } as unknown as RagChatWorkflowState),
+    ).resolves.toBe('A revised answer.');
+    expect(publisher.publishToken).not.toHaveBeenCalled();
+  });
+
   describe('output enforcement', () => {
     const REEL = '507f1f77bcf86cd799439011';
     const secret = 'gsk_abcdefghijklmnopqrstuvwxyz123456';

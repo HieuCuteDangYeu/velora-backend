@@ -524,6 +524,8 @@ export interface RagChatWorkflowState {
   memoryReady?: boolean;
 
   answer?: string;
+  /** Text already sent to the viewer before the turn ended; nothing further is streamed once set. */
+  publishedAnswer?: string;
   answerClaims?: RagAnswerClaim[];
   answerDiagnostics?: StructuredLlmCallDiagnostics[];
   generationEvidence?: RagGenerationEvidence[];

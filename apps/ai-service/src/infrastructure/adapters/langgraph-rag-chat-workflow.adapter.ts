@@ -127,6 +127,7 @@ const RagChatStateSchema = new StateSchema({
   memoryReady: z.boolean().default(false),
 
   answer: z.string().optional(),
+  publishedAnswer: z.string().optional(),
   answerClaims: z.array(z.any()).optional(),
   answerDiagnostics: z.array(z.any()).default([]),
   generationEvidence: z.array(z.any()).optional(),
@@ -1416,6 +1417,17 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
     return async (
       state: RagChatWorkflowState,
     ): Promise<Partial<RagChatWorkflowState>> => {
+      // The draft has passed verification here. Showing it now, screened by the output check, saves the viewer the
+      // citation step; citations arrive with the final message, which also replaces the text if it changes (6.5% of
+      // turns in development round 2, when the citation check asks for a rewrite).
+      // AI_RAG_ANSWER_BEFORE_CITATIONS_ENABLED=false restores publishing at the end.
+      const publishedAnswer =
+        this.config.get<string>('AI_RAG_ANSWER_BEFORE_CITATIONS_ENABLED') !==
+          'false' &&
+        state.publishedAnswer === undefined &&
+        state.answer?.trim()
+          ? await this.streamFinalAnswerUseCase.execute(state)
+          : undefined;
       const assessment = await this.timed('citationNode', nodeTimings, () =>
         this.buildRagCitationsUseCase.execute(state),
       );
@@ -1425,6 +1437,7 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       );
 
       return {
+        ...(publishedAnswer === undefined ? {} : { publishedAnswer }),
         citations: assessment.citations,
         citationCoverage: assessment.coverage,
         citationDiagnostics: assessment.coverage.diagnostics,

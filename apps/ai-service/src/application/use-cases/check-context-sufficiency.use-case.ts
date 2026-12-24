@@ -706,6 +706,12 @@ ${JSON.stringify(
 
   private reelTitlesMatch(requested: string, available: string): boolean {
     if (requested === available) return true;
+    // Off: titles must be equal.
+    if (
+      this.config.get?.<string>('AI_RAG_TITLE_CONTAINMENT_ENABLED') !== 'true'
+    ) {
+      return false;
+    }
     const containsRun = (outer: string, inner: string): boolean =>
       inner.length > 0 && ` ${outer} `.includes(` ${inner} `);
     return (

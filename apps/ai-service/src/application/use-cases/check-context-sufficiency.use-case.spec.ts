@@ -133,6 +133,33 @@ describe('CheckContextSufficiencyUseCase', () => {
     expect(service.generateObject).toHaveBeenCalledTimes(1);
   });
 
+  it('requires the exact title unless containment is switched on', async () => {
+    const service = { generateObject: jest.fn() };
+    const useCase = new CheckContextSufficiencyUseCase(
+      service as never,
+      config,
+    );
+    const state = {
+      userMessage: 'Quote the first complete sentence in "Episode 12".',
+      route: { intent: 'REEL_VIDEO_QUESTION', needsRetrieval: true },
+      rerankedChunks: [
+        {
+          reelId: 'shared-reel',
+          title: 'Episode 12 | Building Your Professional Brand',
+          evidenceType: 'TRANSCRIPT',
+          evidenceText: 'The hero returned home.',
+          chunkText: 'The hero returned home.',
+          tags: [],
+        },
+      ],
+    } as unknown as RagChatWorkflowState;
+
+    await expect(useCase.execute(state)).resolves.toMatchObject({
+      sufficient: false,
+      diagnostics: { decisionSource: 'DETERMINISTIC_REEL_TITLE_MISMATCH' },
+    });
+  });
+
   describe.each([
     [
       'a partial quote of the stored title',
@@ -175,10 +202,12 @@ describe('CheckContextSufficiencyUseCase', () => {
           recommendedAction: 'ANSWER',
         }),
       };
-      const useCase = new CheckContextSufficiencyUseCase(
-        service as never,
-        config,
-      );
+      const useCase = new CheckContextSufficiencyUseCase(service as never, {
+        ...config,
+        get: jest.fn((key: string) =>
+          key === 'AI_RAG_TITLE_CONTAINMENT_ENABLED' ? 'true' : undefined,
+        ),
+      } as unknown as IAiApplicationConfig);
       const state = {
         userMessage: `Quote the first complete sentence in ${quoted}.`,
         route: {

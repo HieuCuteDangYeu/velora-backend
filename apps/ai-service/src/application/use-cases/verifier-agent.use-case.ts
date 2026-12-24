@@ -207,6 +207,30 @@ export class VerifierAgentUseCase {
       };
     }
 
+    // The model pass is off by default (development round 1, 2026-12: answers 3.3 s sooner, combined score,
+    // faithfulness and declines unchanged). AI_RAG_VERIFIER_LLM_ENABLED=true restores it. The deterministic
+    // checks above always run.
+    if (!this.config.boolean('AI_RAG_VERIFIER_LLM_ENABLED', false)) {
+      return {
+        passed: true,
+        confidence: 1,
+        issues: [],
+        requiresRevision: false,
+        supportedClaimMappings: [],
+        contradictions: [],
+        diagnostics: {
+          providerStatus: 'NOT_CALLED',
+          decisionSource: 'NOT_REQUIRED',
+          finalPassed: true,
+          confidence: 1,
+          issues: [],
+          requiresRevision: false,
+          escalated: false,
+          exactProvenance: this.exactProvenance(state),
+        },
+      };
+    }
+
     const maxAttempts = Math.round(
       this.config.number('AI_VERIFIER_MAX_ATTEMPTS', 2, 1, 2),
     );

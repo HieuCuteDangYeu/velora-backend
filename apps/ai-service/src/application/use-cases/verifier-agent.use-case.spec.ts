@@ -332,7 +332,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalation = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const failClosedUseCase = new VerifierAgentUseCase(
       noRepairService as never,
@@ -686,7 +686,7 @@ describe('VerifierAgentUseCase', () => {
 
     const noEscalationConfig: IAiApplicationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     };
     const verification = await new VerifierAgentUseCase(
       service as never,
@@ -870,7 +870,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     };
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -904,7 +904,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -939,7 +939,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -970,7 +970,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1039,7 +1039,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1114,7 +1114,7 @@ describe('VerifierAgentUseCase', () => {
       service as never,
       {
         ...config,
-        boolean: jest.fn(() => false),
+        boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
       } as unknown as IAiApplicationConfig,
     );
 
@@ -1151,7 +1151,7 @@ describe('VerifierAgentUseCase', () => {
       service as never,
       {
         ...config,
-        boolean: jest.fn(() => false),
+        boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
       } as unknown as IAiApplicationConfig,
     );
 
@@ -1205,7 +1205,7 @@ describe('VerifierAgentUseCase', () => {
       service as never,
       {
         ...config,
-        boolean: jest.fn(() => false),
+        boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
       } as unknown as IAiApplicationConfig,
     );
 
@@ -1229,7 +1229,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     };
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1286,7 +1286,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const useCase = new VerifierAgentUseCase(service as never, {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     });
     const input = state({ answer, evidenceText: supportedClaim });
     input.userMessage =
@@ -1517,7 +1517,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1580,7 +1580,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1613,7 +1613,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1650,7 +1650,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1853,7 +1853,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -1919,7 +1919,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const noEscalationConfig = {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     } as unknown as IAiApplicationConfig;
     const useCase = new VerifierAgentUseCase(
       service as never,
@@ -2165,7 +2165,7 @@ describe('VerifierAgentUseCase', () => {
     };
     const useCase = new VerifierAgentUseCase(service as never, {
       ...config,
-      boolean: jest.fn(() => false),
+      boolean: jest.fn((key: string) => key === 'AI_RAG_VERIFIER_LLM_ENABLED'),
     });
     const input = state({ answer, evidenceText });
     input.userMessage =
@@ -2379,5 +2379,23 @@ describe('VerifierAgentUseCase', () => {
       issues: ['Required semantic answer verification was unavailable.'],
       diagnostics: { decisionSource: 'FAIL_CLOSED' },
     });
+  });
+
+  it('passes the draft without a model call when the verifier model is switched off', async () => {
+    const llm = { generateObject: jest.fn() };
+    const useCase = new VerifierAgentUseCase(llm as never, {
+      ...config,
+      boolean: jest.fn(() => false),
+    } as unknown as IAiApplicationConfig);
+
+    await expect(
+      useCase.execute(
+        state({ answer: 'A claim.', evidenceText: 'Other words.' }),
+      ),
+    ).resolves.toMatchObject({
+      passed: true,
+      diagnostics: { providerStatus: 'NOT_CALLED' },
+    });
+    expect(llm.generateObject).not.toHaveBeenCalled();
   });
 });

@@ -202,12 +202,15 @@ describe('CheckContextSufficiencyUseCase', () => {
           recommendedAction: 'ANSWER',
         }),
       };
-      const useCase = new CheckContextSufficiencyUseCase(service as never, {
-        ...config,
-        get: jest.fn((key: string) =>
-          key === 'AI_RAG_TITLE_CONTAINMENT_ENABLED' ? 'true' : undefined,
-        ),
-      } as unknown as IAiApplicationConfig);
+      const useCase = new CheckContextSufficiencyUseCase(
+        service as never,
+        {
+          ...config,
+          get: jest.fn((key: string) =>
+            key === 'AI_RAG_TITLE_CONTAINMENT_ENABLED' ? 'true' : undefined,
+          ),
+        } as unknown as IAiApplicationConfig,
+      );
       const state = {
         userMessage: `Quote the first complete sentence in ${quoted}.`,
         route: {

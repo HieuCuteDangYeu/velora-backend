@@ -49763,6 +49763,30 @@
    "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] combined_lo",
    "value": 0.7544
   },
+  "U.v3.g.pd": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] decline_cases",
+   "value": 84
+  },
+  "U.v3.g.pdl": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] decline_wilson_lo",
+   "value": 0.9563
+  },
+  "U.v3.g.pdn": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] decline_cases",
+   "value": 84
+  },
+  "U.v3.g.pdr": {
+   "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
+   "run": "generation-v3/20261222T0654Z-analysis",
+   "source": "generation-v3/20261222T0654Z-analysis/table.csv [population=primary,config=full] decline_rate",
+   "value": 1.0
+  },
   "U.v3.g.pf": {
    "commit": "36bee878be9ee4a1f3db13e2a8d0bdf33ba2a990",
    "run": "generation-v3/20261222T0654Z-analysis",

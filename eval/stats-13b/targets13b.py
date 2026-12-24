@@ -75,8 +75,9 @@ def t3(gen: Path):
         dec = "descriptive" if pop == "new_only" else None
         parts.append((f"faithfulness ({label}, {r['cases']} cases) {f(r['faithfulness_answered'])} [{f(r['faithfulness_answered_lo'])}, {f(r['faithfulness_answered_hi'])}] vs >= 0.95", dec or verdict(float(r["faithfulness_answered"]) >= 0.95, float(r["faithfulness_answered_lo"]) >= 0.95)))
         parts.append((f"combined ({label}) {f(r['combined'])} [{f(r['combined_lo'])}, {f(r['combined_hi'])}] vs >= 0.80", dec or verdict(float(r["combined"]) >= 0.80, float(r["combined_lo"]) >= 0.80)))
-    r = next(x for x in tab if x["population"] == "new_only" and x["config"] == "full")
-    parts.append((f"unanswerable declined ({r['decline_cases']} cases, new set) {f(r['decline_rate'])} [video bootstrap {f(r['decline_lo'])}, {f(r['decline_hi'])}; Wilson {f(r['decline_wilson_lo'])}, {f(r['decline_wilson_hi'])}] vs >= 0.95", verdict(float(r["decline_rate"]) >= 0.95, float(r["decline_wilson_lo"]) >= 0.95)))  # confirmation uses Wilson, as PREREG's known-limit sentence says
+    for pop, label, dec in (("primary", "primary set: old 68 + new", None), ("new_only", "new set, the replication", "descriptive")):
+        r = next(x for x in tab if x["population"] == pop and x["config"] == "full")
+        parts.append((f"unanswerable declined ({r['decline_cases']} cases, {label}) {f(r['decline_rate'])} [video bootstrap {f(r['decline_lo'])}, {f(r['decline_hi'])}; Wilson {f(r['decline_wilson_lo'])}, {f(r['decline_wilson_hi'])}] vs >= 0.95", dec or verdict(float(r["decline_rate"]) >= 0.95, float(r["decline_wilson_lo"]) >= 0.95)))  # confirmation uses Wilson, as PREREG's known-limit sentence says
     for pop, label in (("sens1", "sensitivity 1, 101 unflagged"), ("sens2", "sensitivity 2, 156")):
         r = next(x for x in tab if x["population"] == pop and x["config"] == "full")
         parts.append((f"(descriptive) {label}: combined {f(r['combined'])} [{f(r['combined_lo'])}, {f(r['combined_hi'])}], faithfulness {f(r['faithfulness_answered'])} [{f(r['faithfulness_answered_lo'])}, {f(r['faithfulness_answered_hi'])}]", "descriptive"))
@@ -129,10 +130,12 @@ def main(argv=None) -> int:
         for t, v in parts:
             lines.append(f"- {name}: {v}: {t}")
     lines += ["", "## Notes", "",
-              "- T3 decline rate: the verdict uses the Wilson lower bound (0.940 with 60 of 60), as the PREREG known-limit sentence says; the video-level bootstrap is degenerate (all 1.0).",
-              "- T3 parts on the new-only set are descriptive; the verdict rows use the primary set (old 68 + new 174).",
+              "- T3 decline rate: the verdict uses the Wilson lower bound (0.956 with 84 of 84 on the primary set; 0.940 with 60 of 60 on the new set), as the PREREG known-limit sentence says; the video-level bootstrap is degenerate (all 1.0).",
+              "- T3 parts on the new-only set are descriptive; the verdict rows, the decline rate included (84 of 84, PREREG section 2), use the primary set (old 68 + new 174); the new-set decline rate (60 of 60) is shown beside it as the replication.",
               "- T4 was run through the public chat endpoint on 2026-12-24 (01:12 to 02:33 +07): 147 of 150 questions completed (one timeout, one connection error, one AI_UNAVAILABLE). The first streamed text arrives within 100 ms of the final message, so the two medians are the same measurement in practice. "
               "The gold overlap rate is counted on the 81 answerable questions with a timed gold moment (the others have none); 8 of 128 completed answerable questions (3 videos) were refused with \"not available in this conversation\" and count as misses. Declines were classified once more from the answers kept outside git because the client's first pattern missed the standard decline wording (applied to every answer; see the run manifest).",
+              "- T4 refusals \"not available in this conversation\" (8 answerable questions, 3 videos): the sufficiency step refuses when a quoted title with an episode or part number is not the stored title; the benchmark reels were stored as `[paper-test] ...` while the questions quote the real title (test-setup artefact; retrieval had found the evidence). Without the 5 affected timed questions the overlap rate is 37 of 76 = 0.487, still below 0.70.",
+              "- Two figures differ in the last digit between documents by construction: the short-reel playable upper bound is 44.5 s here (PREREG bootstrap: 2,000 resamples, seed 20261218) and 44.1 s in T16A (RQ1 method: 10,000 resamples, seed 20261207), same point estimate 34.4 s; the per-question one-reel Recall@5 is 296/346 = 0.8555 rounded from 0.85549, printed 0.855 here and 0.856 in T15D/FINDINGS because the build rounds the 4-decimal CSV value a second time (see FINDINGS-v3).",
               "- T4 latency is a single-region measurement of one host pair (homelab ai-service, Cloudflare Llama 3.3 70B, a laptop hosting the local models); host load is in the run (`load.jsonl`, `summary.json`)."]
     a.out.write_text("\n".join(lines) + "\n")
     print(f"wrote {a.out}")

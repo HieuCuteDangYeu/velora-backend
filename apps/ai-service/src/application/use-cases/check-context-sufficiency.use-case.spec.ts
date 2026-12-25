@@ -133,6 +133,128 @@ describe('CheckContextSufficiencyUseCase', () => {
     expect(service.generateObject).toHaveBeenCalledTimes(1);
   });
 
+  it('requires the exact title when containment is switched off', async () => {
+    const service = { generateObject: jest.fn() };
+    const useCase = new CheckContextSufficiencyUseCase(
+      service as never,
+      {
+        ...config,
+        get: jest.fn((key: string) =>
+          key === 'AI_RAG_TITLE_CONTAINMENT_ENABLED' ? 'false' : undefined,
+        ),
+      } as unknown as IAiApplicationConfig,
+    );
+    const state = {
+      userMessage: 'Quote the first complete sentence in "Episode 12".',
+      route: { intent: 'REEL_VIDEO_QUESTION', needsRetrieval: true },
+      rerankedChunks: [
+        {
+          reelId: 'shared-reel',
+          title: 'Episode 12 | Building Your Professional Brand',
+          evidenceType: 'TRANSCRIPT',
+          evidenceText: 'The hero returned home.',
+          chunkText: 'The hero returned home.',
+          tags: [],
+        },
+      ],
+    } as unknown as RagChatWorkflowState;
+
+    await expect(useCase.execute(state)).resolves.toMatchObject({
+      sufficient: false,
+      diagnostics: { decisionSource: 'DETERMINISTIC_REEL_TITLE_MISMATCH' },
+    });
+  });
+
+  describe.each([
+    [
+      'a partial quote of the stored title',
+      '"Episode 12"',
+      'Episode 12 | Building Your Professional Brand – BCIS 4385 Podcast',
+      true,
+    ],
+    [
+      'the full title inside a library prefix',
+      '"Walkthrough Part 33 (Gedo Mark Seal)"',
+      '[library] Walkthrough Part 33 (Gedo Mark Seal)',
+      true,
+    ],
+    [
+      'punctuation that differs from the stored title',
+      '"Part 1 - Kite Vectors"',
+      'Part 1: Kite Vectors',
+      true,
+    ],
+    [
+      'episode 1 against episode 10',
+      '"Alpha Episode 1"',
+      'Alpha Episode 10',
+      false,
+    ],
+    [
+      'a different episode of the same series',
+      '"Alpha Episode 10"',
+      'Alpha Episode 14',
+      false,
+    ],
+  ])('named title check: %s', (_name, quoted, stored, matches) => {
+    it(matches ? 'continues to semantic sufficiency' : 'refuses', async () => {
+      const service = {
+        generateObject: jest.fn().mockResolvedValue({
+          sufficient: true,
+          confidence: 1,
+          supportedEvidenceIds: ['e0'],
+          reason: 'The requested Reel transcript is available.',
+          recommendedAction: 'ANSWER',
+        }),
+      };
+      const useCase = new CheckContextSufficiencyUseCase(
+        service as never,
+        {
+          ...config,
+          get: jest.fn((key: string) =>
+            key === 'AI_RAG_TITLE_CONTAINMENT_ENABLED' ? 'true' : undefined,
+          ),
+        } as unknown as IAiApplicationConfig,
+      );
+      const state = {
+        userMessage: `Quote the first complete sentence in ${quoted}.`,
+        route: {
+          intent: 'REEL_VIDEO_QUESTION',
+          reelQuestionType: 'TRANSCRIPT_CONTENT',
+          transcriptRequestKind: 'FIRST_COMPLETE_UTTERANCE',
+          needsRetrieval: true,
+          requiredEvidence: ['TRANSCRIPT'],
+        },
+        rerankedChunks: [
+          {
+            reelId: 'shared-reel',
+            title: stored,
+            evidenceType: 'TRANSCRIPT',
+            evidenceText: 'The hero returned home.',
+            chunkText: 'The hero returned home.',
+            tags: [],
+          },
+        ],
+      } as unknown as RagChatWorkflowState;
+
+      const result = await useCase.execute(state);
+      if (matches) {
+        expect(result.diagnostics?.decisionSource).not.toBe(
+          'DETERMINISTIC_REEL_TITLE_MISMATCH',
+        );
+        expect(service.generateObject).toHaveBeenCalledTimes(1);
+      } else {
+        expect(result).toMatchObject({
+          sufficient: false,
+          diagnostics: {
+            decisionSource: 'DETERMINISTIC_REEL_TITLE_MISMATCH',
+          },
+        });
+        expect(service.generateObject).not.toHaveBeenCalled();
+      }
+    });
+  });
+
   it('uses the exact indexed transcript range instead of an earlier overlapping chunk', async () => {
     const service = { generateObject: jest.fn() };
     const useCase = new CheckContextSufficiencyUseCase(

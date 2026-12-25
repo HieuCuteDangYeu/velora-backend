@@ -1,8 +1,10 @@
 import {
   CitationAttributionProviderError,
   type CitationAttributionCandidate,
+  type CitationAttributionResult,
   type ICitationAttributionService,
 } from '@ai/domain/interfaces/citation-attribution.service.interface';
+import type { IAiApplicationConfig } from '@ai/domain/interfaces/ai-application-config.interface';
 import type {
   RagChatWorkflowState,
   RagCitationEvidenceMapping,
@@ -10,7 +12,7 @@ import type {
   RagCitationCoverageResult,
   RagCitationDiagnostics,
 } from '@ai/domain/interfaces/rag-chat-workflow.interface';
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { truncateEvidenceText } from '@ai/domain/services/rag-prompt-bounds';
 import { allowsGroundedGeneration } from '@ai/domain/services/rag-context-policy';
 
@@ -33,6 +35,9 @@ export class BuildRagCitationsUseCase {
   constructor(
     @Inject('ICitationAttributionService')
     private readonly citationAttributionService: ICitationAttributionService,
+    @Optional()
+    @Inject('IAiApplicationConfig')
+    private readonly config?: IAiApplicationConfig,
   ) {}
 
   async execute(state: RagChatWorkflowState): Promise<RagCitationAssessment> {
@@ -63,13 +68,16 @@ export class BuildRagCitationsUseCase {
     const maxCitations = this.citationLimit(state);
 
     try {
-      const attribution = await this.citationAttributionService.attribute({
-        question: state.userMessage,
-        answer,
-        proposedClaims: state.answerClaims,
-        candidates: candidates.map((candidate) => candidate.attribution),
-        maxCitations,
-      });
+      const fromDraft = this.draftAttribution(state, candidates);
+      const attribution =
+        fromDraft ??
+        (await this.citationAttributionService.attribute({
+          question: state.userMessage,
+          answer,
+          proposedClaims: state.answerClaims,
+          candidates: candidates.map((candidate) => candidate.attribution),
+          maxCitations,
+        }));
 
       if (attribution.selections.length === 0) {
         const fallback = this.buildVerifierMappingFallback(state, candidates, {
@@ -152,13 +160,13 @@ export class BuildRagCitationsUseCase {
         coverage: {
           ...coverage,
           diagnostics: {
-            decisionSource: 'LLM',
+            decisionSource: fromDraft ? 'DETERMINISTIC' : 'LLM',
             selectedEvidenceIds,
             deterministicSupportingEvidenceIds: [],
             selectedEvidenceMappings,
             modelRole: attribution.diagnostics?.modelRole,
             model: attribution.diagnostics?.model,
-            providerStatus: 'SUCCESS',
+            providerStatus: fromDraft ? 'NOT_CALLED' : 'SUCCESS',
             ...(attribution.diagnostics?.semanticCalls
               ? { semanticCalls: attribution.diagnostics.semanticCalls }
               : {}),
@@ -208,6 +216,51 @@ export class BuildRagCitationsUseCase {
         },
       };
     }
+  }
+
+  /**
+   * The answer model already names the evidence behind each claim, and the draft contract checked those ids.
+   * When every claim has one, they are used as the attribution instead of asking a second model. Any claim
+   * without a known id sends the turn to the model, as before. On by default;
+   * AI_RAG_CITATIONS_FROM_DRAFT_ENABLED=false asks the model every time.
+   */
+  private draftAttribution(
+    state: RagChatWorkflowState,
+    candidates: GroundedCitationCandidate[],
+  ): CitationAttributionResult | undefined {
+    const claims = state.answerClaims ?? [];
+    if (
+      !this.config?.boolean('AI_RAG_CITATIONS_FROM_DRAFT_ENABLED', true) ||
+      claims.length === 0
+    )
+      return undefined;
+    const known = new Set(
+      candidates.map((candidate) => candidate.attribution.evidenceId),
+    );
+    if (
+      claims.some(
+        (claim) =>
+          claim.evidenceIds.length === 0 ||
+          claim.evidenceIds.some((id) => !known.has(id)),
+      )
+    )
+      return undefined;
+    return {
+      claims: claims.map((claim) => ({
+        claim: claim.claim,
+        supported: true,
+        evidenceIds: claim.evidenceIds,
+        confidence: 1,
+      })),
+      // One source per claim first, so a claim is not crowded out by another claim's second source.
+      selections: [
+        ...claims.map((claim) => claim.evidenceIds[0]),
+        ...claims.flatMap((claim) => claim.evidenceIds.slice(1)),
+      ].map((evidenceId) => ({ evidenceId, confidence: 1 })),
+      factualClaimCount: claims.length,
+      supportedClaimCount: claims.length,
+      coverage: 1,
+    };
   }
 
   private notRequired(): RagCitationAssessment {

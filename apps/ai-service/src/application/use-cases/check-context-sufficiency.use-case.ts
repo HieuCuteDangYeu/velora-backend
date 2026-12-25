@@ -706,9 +706,9 @@ ${JSON.stringify(
 
   private reelTitlesMatch(requested: string, available: string): boolean {
     if (requested === available) return true;
-    // Off: titles must be equal.
+    // On by default; AI_RAG_TITLE_CONTAINMENT_ENABLED=false requires equal titles again.
     if (
-      this.config.get?.<string>('AI_RAG_TITLE_CONTAINMENT_ENABLED') !== 'true'
+      this.config.get?.<string>('AI_RAG_TITLE_CONTAINMENT_ENABLED') === 'false'
     ) {
       return false;
     }

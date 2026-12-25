@@ -133,11 +133,16 @@ describe('CheckContextSufficiencyUseCase', () => {
     expect(service.generateObject).toHaveBeenCalledTimes(1);
   });
 
-  it('requires the exact title unless containment is switched on', async () => {
+  it('requires the exact title when containment is switched off', async () => {
     const service = { generateObject: jest.fn() };
     const useCase = new CheckContextSufficiencyUseCase(
       service as never,
-      config,
+      {
+        ...config,
+        get: jest.fn((key: string) =>
+          key === 'AI_RAG_TITLE_CONTAINMENT_ENABLED' ? 'false' : undefined,
+        ),
+      } as unknown as IAiApplicationConfig,
     );
     const state = {
       userMessage: 'Quote the first complete sentence in "Episode 12".',

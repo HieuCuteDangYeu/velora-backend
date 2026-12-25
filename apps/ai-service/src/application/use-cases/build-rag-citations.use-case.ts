@@ -221,7 +221,8 @@ export class BuildRagCitationsUseCase {
   /**
    * The answer model already names the evidence behind each claim, and the draft contract checked those ids.
    * When every claim has one, they are used as the attribution instead of asking a second model. Any claim
-   * without a known id sends the turn to the model, as before.
+   * without a known id sends the turn to the model, as before. On by default;
+   * AI_RAG_CITATIONS_FROM_DRAFT_ENABLED=false asks the model every time.
    */
   private draftAttribution(
     state: RagChatWorkflowState,
@@ -229,7 +230,7 @@ export class BuildRagCitationsUseCase {
   ): CitationAttributionResult | undefined {
     const claims = state.answerClaims ?? [];
     if (
-      !this.config?.boolean('AI_RAG_CITATIONS_FROM_DRAFT_ENABLED', false) ||
+      !this.config?.boolean('AI_RAG_CITATIONS_FROM_DRAFT_ENABLED', true) ||
       claims.length === 0
     )
       return undefined;

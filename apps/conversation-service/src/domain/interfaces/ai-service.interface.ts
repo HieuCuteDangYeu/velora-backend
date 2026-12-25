@@ -35,6 +35,8 @@ export interface AskQuestionStreamInput {
   memory?: AiChatMemoryContext;
   /** Reel the user's message replies to, when it replies to a shared Reel. */
   replyToReelId?: string;
+  /** Evaluation only; ai-service decides whether to honour it. */
+  pipelineProfile?: 'v3';
   /** Photos sent with the message; the AI reads them from storage by key. */
   images?: AskQuestionImage[];
 }

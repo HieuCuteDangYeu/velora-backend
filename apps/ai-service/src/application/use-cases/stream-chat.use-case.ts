@@ -16,6 +16,11 @@ import type { AskQuestionImage } from '@common/ai/dtos/ask-question.dto';
 import { formatRagImageHint } from '@ai/domain/services/rag-image-context';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { DescribeChatImagesUseCase } from './describe-chat-images.use-case';
+import type { IAiApplicationConfig } from '@ai/domain/interfaces/ai-application-config.interface';
+import {
+  baselineTurnAllowed,
+  runAsBaselineTurn,
+} from '@ai/domain/services/baseline-turn';
 
 export interface StreamChatResult {
   answer: string;
@@ -39,6 +44,9 @@ export class StreamChatUseCase {
     private readonly classifyRagInputUseCase?: ClassifyRagInputUseCase,
     @Optional()
     private readonly describeChatImagesUseCase?: DescribeChatImagesUseCase,
+    @Optional()
+    @Inject('IAiApplicationConfig')
+    private readonly config?: IAiApplicationConfig,
   ) {}
 
   async execute(input: {
@@ -48,6 +56,8 @@ export class StreamChatUseCase {
     memory?: AiChatMemoryContext;
     replyToReelId?: string;
     images?: AskQuestionImage[];
+    /** Evaluation only; see baseline-turn.ts. */
+    pipelineProfile?: 'v3';
   }): Promise<StreamChatResult> {
     const hasImages = (input.images?.length ?? 0) > 0;
     // A photo sent without words asks the one thing the bot is scoped to answer about photos.
@@ -85,9 +95,16 @@ export class StreamChatUseCase {
         })
       : undefined;
 
-    // The model server answers one request at a time, so a burst of turns would only queue
-    // behind it until a model timeout. Admission turns the overflow away quickly instead.
-    const result = await this.chatAdmission.run(() =>
+    const baseline =
+      input.pipelineProfile === 'v3' &&
+      !!this.config &&
+      baselineTurnAllowed((key) => this.config!.get<string>(key), input.userId);
+    if (baseline) {
+      this.logger.log(
+        `[EvalOverride] profile=v3 conversationId=${input.conversationId}`,
+      );
+    }
+    const turn = () =>
       this.ragChatWorkflow.execute({
         message,
         userId: input.userId,
@@ -95,7 +112,13 @@ export class StreamChatUseCase {
         memory: input.memory,
         ...(input.replyToReelId ? { replyToReelId: input.replyToReelId } : {}),
         ...(images ? { images } : {}),
-      } satisfies RagChatWorkflowInput),
+      } satisfies RagChatWorkflowInput);
+
+    // The model server answers one request at a time, so a burst of turns would only queue
+    // behind it until a model timeout. Admission turns the overflow away quickly instead.
+    // The baseline scope opens inside the admitted work, so a queued turn keeps it.
+    const result = await this.chatAdmission.run(() =>
+      baseline ? runAsBaselineTurn(turn) : turn(),
     );
 
     const imageDescription = formatRagImageHint(images, 240);

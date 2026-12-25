@@ -1,3 +1,4 @@
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import { BuildRagCitationsUseCase } from '@ai/application/use-cases/build-rag-citations.use-case';
 import {
   BuildGroundedAnswerRevisionUseCase,
@@ -1424,6 +1425,7 @@ export class LangGraphRagChatWorkflowAdapter implements IRagChatWorkflow {
       const publishedAnswer =
         this.config.get<string>('AI_RAG_ANSWER_BEFORE_CITATIONS_ENABLED') !==
           'false' &&
+        !isBaselineTurn() &&
         state.publishedAnswer === undefined &&
         state.answer?.trim()
           ? await this.streamFinalAnswerUseCase.execute(state)

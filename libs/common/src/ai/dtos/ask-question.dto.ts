@@ -33,6 +33,8 @@ export const AskQuestionPayloadSchema = z.object({
   memory: AiChatMemoryContextSchema.optional(),
   /** The Reel the user swipe-replied to, so "this reel" resolves to it. */
   replyToReelId: z.string().min(1).max(128).optional(),
+  /** Evaluation only: answer as before v4. ai-service ignores it unless overrides are enabled for the user. */
+  pipelineProfile: z.literal('v3').optional(),
   /** Images sent with this turn, read by the AI from storage. */
   images: z
     .array(AskQuestionImageSchema)

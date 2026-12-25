@@ -312,6 +312,9 @@ export class AiController {
         memory: data.memory,
         ...(data.replyToReelId ? { replyToReelId: data.replyToReelId } : {}),
         ...(data.images?.length ? { images: data.images } : {}),
+        ...(data.pipelineProfile === 'v3'
+          ? { pipelineProfile: 'v3' as const }
+          : {}),
       });
 
       if (!result.answer || result.answer.trim() === '') {

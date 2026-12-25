@@ -32,6 +32,26 @@ describe('ProcessBotReplyUseCase reply-to-Reel hint', () => {
     return { useCase, askQuestionStream, findMessageById };
   };
 
+  it.each([
+    ['eval-v3-abc', 'v3'],
+    ['app-abc', undefined],
+    [undefined, undefined],
+  ])(
+    'asks for the previous pipeline only for evaluation client ids (%s)',
+    async (clientMessageId, profile) => {
+      const { useCase, askQuestionStream } = build(jest.fn());
+      const message = buildUserMessage();
+      message.clientMessageId = clientMessageId;
+
+      await useCase.execute(message);
+
+      const [sent] = askQuestionStream.mock.calls[0] as [
+        { pipelineProfile?: string },
+      ];
+      expect(sent.pipelineProfile).toBe(profile);
+    },
+  );
+
   it('passes the replied-to Reel so "this reel" is not ambiguous', async () => {
     const { useCase, askQuestionStream, findMessageById } = build(
       jest.fn().mockResolvedValue(

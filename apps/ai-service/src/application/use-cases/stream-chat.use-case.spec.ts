@@ -1,4 +1,5 @@
 import { ChatBusyError } from '@ai/domain/errors/chat-busy.error';
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import { ChatImageUnreadableError } from '@ai/domain/errors/chat-image-unreadable.error';
 import { DEFAULT_IMAGE_ONLY_QUESTION } from '@common/ai/chat-image';
 import {
@@ -40,6 +41,43 @@ describe('StreamChatUseCase', () => {
     expect(admitted).toBe(1);
     expect(execute).toHaveBeenCalledWith({ ...input, memory: undefined });
   });
+
+  it.each([
+    ['a listed user with overrides on', 'true', 'user-0, user-1', 'v3', true],
+    ['overrides off', 'false', 'user-1', 'v3', false],
+    ['an unlisted user', 'true', 'user-2', 'v3', false],
+    ['no profile asked', 'true', 'user-1', undefined, false],
+  ] as const)(
+    'answers as before v4 only for %s',
+    async (_name, enabled, users, pipelineProfile, baseline) => {
+      let seen: boolean | undefined;
+      const execute = jest.fn(async () => {
+        await Promise.resolve();
+        seen = isBaselineTurn();
+        return { answer: 'Hi!' };
+      });
+      const values: Record<string, string> = {
+        AI_EVAL_OVERRIDES_ENABLED: enabled,
+        AI_EVAL_OVERRIDE_USER_IDS: users,
+      };
+      const useCase = new StreamChatUseCase(
+        { execute },
+        { run: <T>(task: () => Promise<T>) => task() },
+        shadow,
+        undefined,
+        undefined,
+        { get: (key: string) => values[key] } as never,
+      );
+
+      await useCase.execute({
+        ...input,
+        ...(pipelineProfile ? { pipelineProfile } : {}),
+      });
+
+      expect(seen).toBe(baseline);
+      expect(isBaselineTurn()).toBe(false);
+    },
+  );
 
   it('never starts the workflow when the turn is refused', async () => {
     const execute = jest.fn();

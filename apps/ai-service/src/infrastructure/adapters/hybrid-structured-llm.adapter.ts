@@ -1,3 +1,4 @@
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import { isLongRangeTurn } from '@ai/domain/services/long-range-turn';
 import type {
   GenerateStructuredObjectInput,
@@ -94,6 +95,8 @@ export class HybridStructuredLlmAdapter implements IStructuredLlmService {
   /** Opt-in per role: AI_CLOUDFLARE_LLM_ENABLED=true and AI_CLOUDFLARE_LLM_ROLES lists the role. */
   private useCloudflare(role?: string): boolean {
     if (!this.cloudflareEnabled()) return false;
+    // The pre-v4 pipeline routed on the local model.
+    if (role === 'ROUTER' && isBaselineTurn()) return false;
     const roles = (this.config.get<string>('AI_CLOUDFLARE_LLM_ROLES') ?? '')
       .split(',')
       .map((item) => item.trim())

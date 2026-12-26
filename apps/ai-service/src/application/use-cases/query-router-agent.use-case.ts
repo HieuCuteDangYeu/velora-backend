@@ -1,3 +1,4 @@
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import {
   isGreetingOrThanksOnly,
   readRouterRulesEnabled,
@@ -646,6 +647,12 @@ export class QueryRouterAgentUseCase {
   }
 
   private buildSystemPrompt(): string {
+    // The hosted router took general how-to questions for small talk more often than the local one did; off: unchanged.
+    const adviceRule =
+      this.config.get?.<string>('AI_ROUTER_ADVICE_SCOPE_RULE') === 'true' &&
+      !isBaselineTurn()
+        ? '\n  Advice and how-to questions about the user\'s own study, work, money, health or daily life (for example "How can I keep my houseplants alive?") are OFF_TOPIC too, unless they ask about Velora or about what a shared Reel says.'
+        : '';
     return `
 You route Velora AI messages by meaning. Return only schema-valid JSON and never answer the user.
 Output exactly these top-level fields and no others: intent, reelQuestionType, transcriptRequestKind, recommendationAction, tools, reason. recommendationAction contains exactly: type, query, allowPersonalizedFallback, suggestedQueries. The application derives referenceTarget, requiredEvidence, retrieval/memory/verification flags, and result-count policy from intent and reelQuestionType; do not output those fields.
@@ -661,7 +668,7 @@ Routing precedence:
 Intent meanings:
 - NORMAL_CHAT: greetings, thanks, small talk about the assistant itself, questions about the Velora app, clarification of an earlier turn, or recommendation/discovery requests for Velora content.
 - OFF_TOPIC: the message has nothing to do with Velora, its Reels or videos, the user's own chat history or saved memory, or the assistant itself. Examples: general-knowledge, science or history questions, programming or math help, homework, translation, creative writing, news, health or legal advice. Requests to explain, write, translate, calculate, plan or advise about something unrelated to Velora are OFF_TOPIC even when they are polite, short or phrased like ordinary chat.
-  OFF_TOPIC examples: "How does a binary search tree work?", "Write a thank-you email to my landlord", "What is the difference between a virus and a bacterium?", "Translate this sentence into German", "Plan a three-day trip to Rome", "Suggest names for my new puppy".
+  OFF_TOPIC examples: "How does a binary search tree work?", "Write a thank-you email to my landlord", "What is the difference between a virus and a bacterium?", "Translate this sentence into German", "Plan a three-day trip to Rome", "Suggest names for my new puppy".${adviceRule}
   NORMAL_CHAT examples: "Hi, who are you?", "Recommend videos about woodworking", "How do I edit my Velora profile?", "Thanks, that helps!". A request to find or recommend videos is discovery, so it is NORMAL_CHAT whatever the topic.
   Choose OFF_TOPIC only when you are sure: anything that could refer to a shared Reel, an earlier turn, the user's saved information or content discovery is not OFF_TOPIC.
 - REEL_VIDEO_QUESTION: the user asks about a reel/video/clip/media item shared in the current conversation.

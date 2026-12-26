@@ -181,6 +181,7 @@ describe('CheckContextSufficiencyUseCase', () => {
     }
 
     expect(prompts[0]).not.toContain('to empty strings');
+    expect(prompts).toHaveLength(2);
     expect(prompts[1]).toBe(
       `${prompts[0]}\nWhen sufficient is true, set reason and userFacingReason to empty strings.`,
     );

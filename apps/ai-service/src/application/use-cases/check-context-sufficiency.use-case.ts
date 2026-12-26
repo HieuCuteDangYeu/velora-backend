@@ -518,7 +518,7 @@ Rules:
     // The two text fields are read only when the evidence is insufficient (retry query, refusal text); writing
     // them on every sufficient turn costs the local model about a second. Off unless switched on.
     return this.config.get?.<string>('AI_RAG_SUFFICIENCY_SHORT_REPLY') ===
-      'true'
+      'true' && !isBaselineTurn()
       ? `${fullPrompt}\nWhen sufficient is true, set reason and userFacingReason to empty strings.`
       : fullPrompt;
   }

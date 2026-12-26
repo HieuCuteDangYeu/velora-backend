@@ -506,13 +506,20 @@ Rules:
 17. A comparison does not require a prewritten comparative conclusion in the retrieved evidence. When every requested Reel and required modality has direct evidence for its requested portion, mark sufficient true and include evidence for each source; answer generation and verification handle the comparison.
 18. For a time-bounded transcript summary, assess the actual text coverage across the requested interval. Exact or overlapping timestamps do not prove that a short chunk contains every material statement. If retrieved text is only a clipped fragment or covers only part of an interval with multiple distinct statements, mark insufficient and request more transcript evidence. When sufficient, include every retrieved chunk needed to cover the interval's distinct statements.
 `.trim();
-    return transcriptSegmentRequestKind(
-      state.userMessage,
-      state.route,
-      state.retrievalPlan,
-    ) === 'MULTI_REEL_COMPARISON'
-      ? `${prompt}\n19. For a request about the first indexed transcript segments, when retrievalPlan.sourceOrder is ASC and retrievalPlan.requiresReelCoverage is true, assess the earliest source-ordered transcript item for each Reel as its first indexed segment. A nonzero startTime does not disqualify it; direct transcript evidence from every requested Reel is still required.`
-      : prompt;
+    const fullPrompt =
+      transcriptSegmentRequestKind(
+        state.userMessage,
+        state.route,
+        state.retrievalPlan,
+      ) === 'MULTI_REEL_COMPARISON'
+        ? `${prompt}\n19. For a request about the first indexed transcript segments, when retrievalPlan.sourceOrder is ASC and retrievalPlan.requiresReelCoverage is true, assess the earliest source-ordered transcript item for each Reel as its first indexed segment. A nonzero startTime does not disqualify it; direct transcript evidence from every requested Reel is still required.`
+        : prompt;
+    // The two text fields are read only when the evidence is insufficient (retry query, refusal text); writing
+    // them on every sufficient turn costs the local model about a second. Off unless switched on.
+    return this.config.get?.<string>('AI_RAG_SUFFICIENCY_SHORT_REPLY') ===
+      'true'
+      ? `${fullPrompt}\nWhen sufficient is true, set reason and userFacingReason to empty strings.`
+      : fullPrompt;
   }
 
   private buildUserPrompt(state: RagChatWorkflowState): string {

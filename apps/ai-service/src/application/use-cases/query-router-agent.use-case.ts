@@ -1,3 +1,4 @@
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import {
   isGreetingOrThanksOnly,
   readRouterRulesEnabled,
@@ -648,7 +649,8 @@ export class QueryRouterAgentUseCase {
   private buildSystemPrompt(): string {
     // The hosted router took general how-to questions for small talk more often than the local one did; off: unchanged.
     const adviceRule =
-      this.config.get?.<string>('AI_ROUTER_ADVICE_SCOPE_RULE') === 'true'
+      this.config.get?.<string>('AI_ROUTER_ADVICE_SCOPE_RULE') === 'true' &&
+      !isBaselineTurn()
         ? '\n  Advice and how-to questions about the user\'s own study, work, money, health or daily life (for example "How can I keep my houseplants alive?") are OFF_TOPIC too, unless they ask about Velora or about what a shared Reel says.'
         : '';
     return `

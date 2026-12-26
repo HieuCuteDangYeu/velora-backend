@@ -133,6 +133,60 @@ describe('CheckContextSufficiencyUseCase', () => {
     expect(service.generateObject).toHaveBeenCalledTimes(1);
   });
 
+  it('asks for empty text fields on sufficient turns only when switched on', async () => {
+    const prompts: string[] = [];
+    for (const value of [undefined, 'true']) {
+      const service = {
+        generateObject: jest.fn().mockResolvedValue({
+          sufficient: true,
+          confidence: 1,
+          supportedEvidenceIds: ['e0'],
+          reason: '',
+          userFacingReason: '',
+          recommendedAction: 'ANSWER',
+        }),
+      };
+      const useCase = new CheckContextSufficiencyUseCase(
+        service as never,
+        {
+          ...config,
+          get: jest.fn((key: string) =>
+            key === 'AI_RAG_SUFFICIENCY_SHORT_REPLY' ? value : undefined,
+          ),
+        } as unknown as IAiApplicationConfig,
+      );
+      await useCase.execute({
+        userMessage: 'What does the speaker say about watering?',
+        route: {
+          intent: 'REEL_VIDEO_QUESTION',
+          needsRetrieval: true,
+          requiredEvidence: ['TRANSCRIPT'],
+        },
+        rerankedChunks: [
+          {
+            chunkId: 'c1',
+            reelId: 'r1',
+            chunkText: 'Water them every Tuesday.',
+            tags: [],
+            startTime: 0,
+            endTime: 4,
+          },
+        ],
+        accessibleReelIds: ['r1'],
+      } as unknown as RagChatWorkflowState);
+      prompts.push(
+        (service.generateObject.mock.calls[0][0] as { systemPrompt: string })
+          .systemPrompt,
+      );
+    }
+
+    expect(prompts[0]).not.toContain('to empty strings');
+    expect(prompts).toHaveLength(2);
+    expect(prompts[1]).toBe(
+      `${prompts[0]}\nWhen sufficient is true, set reason and userFacingReason to empty strings.`,
+    );
+  });
+
   it('requires the exact title when containment is switched off', async () => {
     const service = { generateObject: jest.fn() };
     const useCase = new CheckContextSufficiencyUseCase(

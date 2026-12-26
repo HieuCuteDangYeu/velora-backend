@@ -1,3 +1,4 @@
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import {
   CitationAttributionProviderError,
   type CitationAttributionCandidate,
@@ -231,6 +232,7 @@ export class BuildRagCitationsUseCase {
     const claims = state.answerClaims ?? [];
     if (
       !this.config?.boolean('AI_RAG_CITATIONS_FROM_DRAFT_ENABLED', true) ||
+      isBaselineTurn() ||
       claims.length === 0
     )
       return undefined;

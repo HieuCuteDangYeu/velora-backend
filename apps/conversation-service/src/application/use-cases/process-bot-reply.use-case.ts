@@ -56,6 +56,11 @@ export class ProcessBotReplyUseCase {
         conversationId: userMessage.conversationId,
         memory: answerMemory,
         ...(replyToReelId ? { replyToReelId } : {}),
+        // Evaluation messages ask for the previous pipeline by their client id; ai-service honours it only for
+        // listed test users with overrides enabled.
+        ...(userMessage.clientMessageId?.startsWith('eval-v3-')
+          ? { pipelineProfile: 'v3' as const }
+          : {}),
         ...(images.length > 0 ? { images } : {}),
       });
 

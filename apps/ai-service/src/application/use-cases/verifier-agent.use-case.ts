@@ -1,3 +1,4 @@
+import { isBaselineTurn } from '@ai/domain/services/baseline-turn';
 import type { IAiApplicationConfig } from '@ai/domain/interfaces/ai-application-config.interface';
 import type {
   RagChatWorkflowState,
@@ -210,7 +211,10 @@ export class VerifierAgentUseCase {
     // The model pass is off by default (development round 1, 2026-12: answers 3.3 s sooner, combined score,
     // faithfulness and declines unchanged). AI_RAG_VERIFIER_LLM_ENABLED=true restores it. The deterministic
     // checks above always run.
-    if (!this.config.boolean('AI_RAG_VERIFIER_LLM_ENABLED', false)) {
+    if (
+      !this.config.boolean('AI_RAG_VERIFIER_LLM_ENABLED', false) &&
+      !isBaselineTurn()
+    ) {
       return {
         passed: true,
         confidence: 1,

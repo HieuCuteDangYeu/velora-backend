@@ -7,6 +7,7 @@ import {
   markLongRangeTurn,
   runTurnScope,
 } from '@ai/domain/services/long-range-turn';
+import { runAsBaselineTurn } from '@ai/domain/services/baseline-turn';
 import {
   OllamaStructuredCompletionProviderError,
   OllamaStructuredLlmAdapter,
@@ -162,6 +163,26 @@ describe('HybridStructuredLlmAdapter', () => {
       expect(a.cloudflare.generateObject).not.toHaveBeenCalled();
       expect(b.cloudflare.generateObject).not.toHaveBeenCalled();
       expect(c.cloudflare.generateObject).not.toHaveBeenCalled();
+    });
+
+    it('routes on the local model for a baseline turn, and leaves the other roles alone', async () => {
+      const { adapter, cloudflare, ollama } = setup({
+        AI_CLOUDFLARE_LLM_ENABLED: 'true',
+        AI_CLOUDFLARE_LLM_ROLES: 'ANSWER,ROUTER',
+      });
+      await runAsBaselineTurn(async () => {
+        await expect(adapter.generateObject(request('ROUTER'))).resolves.toBe(
+          'ollama',
+        );
+        await expect(adapter.generateObject(request('ANSWER'))).resolves.toBe(
+          'cloudflare',
+        );
+      });
+      await expect(adapter.generateObject(request('ROUTER'))).resolves.toBe(
+        'cloudflare',
+      );
+      expect(ollama.generateObject).toHaveBeenCalledTimes(1);
+      expect(cloudflare.generateObject).toHaveBeenCalledTimes(2);
     });
 
     it('falls back to Ollama with the original request when Cloudflare fails', async () => {
